@@ -5,7 +5,7 @@
   "description": "Little Light: a family-friendly third-person Bible adventure. Noah's Valley production slice.",
   "scripts": {
     "build": "python3 tools/build.py",
-    "test": "node tests/playthrough.js"
+    "test": "node tests/m1.js"
   },
   "devDependencies": {
     "playwright-core": "1.49.0",

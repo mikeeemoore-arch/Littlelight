@@ -1,6 +1,6 @@
 # Status
 
-Build: **v0.10** (27 December 2026). Milestone in progress: **M1, Noah playable slice** (N01, N02, N04).
+Build: **v0.11** (27 December 2026). Milestone: **M1, Noah playable slice** (N01, N02, N04) is implemented and passes its automated acceptance run. It has **not** been played on a real phone or tablet yet, so M1 is not signed off.
 
 Legend: **Verified** = implemented and passes its test · **Partial** = playable but short of the design · **Planned** = not started · **Blocked** = needs art or a decision.
 
@@ -8,10 +8,10 @@ Legend: **Verified** = implemented and passes its test · **Partial** = playable
 
 | ID | Mission | Status | What exists | What is missing |
 |---|---|---|---|---|
-| N01 | Meet Noah | Partial | Spawn with the ark in view, find Noah, three short lines, mission card, storybook page | Three route checkpoints; measuring rope pickup and delivery to the bench |
-| N02 | Builder's Helper | Partial | Take boards from two benches, two-handed carry, five ghost slots in the door wall, Noah cheers | Three unique wood bundles delivered first; final inspection with Noah; authored carry clips |
+| N01 | Meet Noah | Verified in test; not yet device-tested | Rope pickup near the spawn (authored PickUp clip), three route landmarks (junction, stream bridge, work yard), Noah's greeting and the Genesis premise, rope placed on Noah's bench, mission card, storybook page. Reload mid-mission keeps landmarks; a carried rope returns to where it was found | No voice acting; landmarks are toasts, not illustrated markers |
+| N02 | Builder's Helper | Verified in test; not yet device-tested | Three unique bundles (`wood_01..03`) carried to the marked spot, then five boards from the benches into the door wall, then inspection with Noah. Authored CarryIdle / CarryWalk / Place clips. Reload never duplicates a bundle | Noah does not physically saw the bundles into boards (the boards appear on the benches) |
 | N03 | A Place for Everyone | Blocked | Nothing | Ark interior art |
-| N04 | Two by Two | Partial | Sheep pair led with clover, rabbit pair won by standing still, followers walk the player's footsteps to pens | Goat and deer pairs; six stable animal IDs and three pair IDs; staging positions by the ark |
+| N04 | Two by Two | Verified in test; not yet device-tested | Six animals with stable IDs (`N04-sheep-01/02`, `N04-goat-01/02`, `N04-deer-01/02`). Sheep follow clover; goats follow once petted but stop if you run; deer must be won by standing still and bolt if rushed. Each animal is counted only when it reaches the staging area by the ark itself; lost followers recover; reload never double-counts | Animals stage beside the ark and do not board (boarding needs the ark interior, N03). Escorting more than one species at once is possible but not required |
 | N05 | Supplies for the Voyage | Planned | Nothing | Supply props, storage, gates |
 | N06 | Safe Inside | Blocked | Nothing | Interior, rain, flooded exterior |
 | N07 | Looking for Land | Blocked | Nothing | Interior, dove |
@@ -29,14 +29,14 @@ Eden, the Garden of Light hub and chapters 3 to 12: **Planned**.
 | Navigation and collision | Verified in test | Uses the art pack's navigation adapter |
 | Followers | Verified in test | Walk the player's trail, hurry when behind, recover if lost |
 | Wind and river motion | Verified compiling and moving in test | Not judged on a real device |
-| Missions | Partial | Hard-coded in `game.js`; not yet data-driven with the design's event model |
+| Missions | Partial | Stable IDs N01 / N02 / N04 and data tables for landmarks, bundles, staging spots and animals; completion rules are still functions in `game.js`, not the design's full event model |
 | Interaction | Partial | One context action chosen by distance; no registry with stable IDs |
-| Carrying | Partial | Arms are steered in code; authored carry clips delivered but not integrated |
-| Saving | Partial | One local save, versioned, old saves migrate; no profiles, no per-objective checkpoints |
+| Carrying | Verified in test and by screenshot | Authored PickUp, CarryIdle, CarryWalk, Place clips; the item rides between the two hand bones; no jumping with full hands; anything can be put down |
+| Saving | Partial | One local save, versioned; v0.10 saves migrate (tested: finished and half-way saves); no profiles, no per-objective checkpoints |
 | Storybook, map, journal | Verified in test | Pictures are photographs of the 3D world |
 | Fireflies, little lights | Verified in test | 34 fireflies, 8 lights |
 | Automatic graphics quality | Implemented, untested on a slow device | |
-| Test mode | Verified in test | Tap the version label five times |
+| Test mode | Verified in test | Tap the version label five times; ten jump points across N01, N02, N04 |
 | Touch controls | Confirmed working by Mike on an iPhone (portrait) | iPad and landscape untested |
 | Keyboard | Verified in test | |
 | Game controller | Implemented, untested on real hardware | |

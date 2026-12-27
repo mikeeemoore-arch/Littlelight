@@ -19,7 +19,8 @@ shell = rd('src/shell.html').replace('%%GAME%%', rd('src/game.js')).replace('%%N
 data = ("<script>/* embedded game data: the world placement file, the valley scene, and the four rigged characters */\n"
         "window.LL_WORLD=" + json.dumps(w, separators=(',', ':')) + ";\n"
         "window.LL_VALLEY=\"" + b64('assets/world/noahs-valley-world-mobile.slim.glb') + "\";\n"
-        "window.LL_MODELS={" + ",".join(f'{n}:"{b64("assets/models/" + n + ".glb")}"' for n in ['explorer', 'noah', 'sheep', 'rabbit']) + "};</script>\n")
+        "window.LL_MODELS={" + ",".join(f'{n}:"{b64("assets/models/" + n + ".glb")}"' for n in ['explorer', 'noah', 'sheep', 'rabbit', 'goat', 'deer']) + "};\n"
+        "window.LL_PROPS={" + ",".join(f'{n}:"{b64("assets/props/" + n + ".glb")}"' for n in ['rope', 'bundle']) + "};</script>\n")
 assert shell.count('%%DATA%%') == 1
 os.makedirs(os.path.join(R, 'dist'), exist_ok=True)
 out = shell.replace('%%DATA%%', data)

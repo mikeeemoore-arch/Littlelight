@@ -1,5 +1,6 @@
 # Changelog
 
+- **v0.11 (M1)** N01 Meet Noah: measuring rope, three road landmarks, delivery to Noah's bench. N02 Builder's Helper: three wood bundles first, then the five-piece door wall, then Noah inspects. N04 Two by Two: sheep, goat and deer pairs with different approaches, counted one by one at a staging area beside the ark. New goat and deer models; explorer uses the authored pick-up, carry and place clips. Mission IDs are now N01 / N02 / N04. Changed on purpose: sheep now gather by the ark instead of the old sheep pen; the shy rabbit pair is optional wildlife; Two by Two reopens on older saves because it now needs goats and deer (sheep already led home stay counted). Jumping is off while carrying with both hands.
 - **v0.10** Illustrated storybook with turnable pages, valley map, firefly trails, animal journal, Noah works at the wall and cheers, wild rabbits can be tamed, automatic graphics quality, sub-stepped updates for frame-rate independence, test mode.
 - **v0.9.1** Timber sits on the real bench tops; three tall boards lie side by side.
 - **v0.9** Timber is taken from visible piles on the workbenches; boards are held with both hands; clover in the right hand; portrait HUD fix.
