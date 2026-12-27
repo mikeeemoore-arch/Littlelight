@@ -1,5 +1,5 @@
 "use strict";
-const $=id=>document.getElementById(id),VER='0.11',SAVE='little-light-save',TAU=Math.PI*2;
+const $=id=>document.getElementById(id),VER='0.11.1',SAVE='little-light-save',TAU=Math.PI*2;
 const rnd=(a,b)=>a+Math.random()*(b-a),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),hyp=Math.hypot;
 let seed=11;const R=()=>(seed=(seed*16807)%2147483647)/2147483647;
 
@@ -57,7 +57,8 @@ const CT=W.colliders.filter(c=>c.kind==='tree'),CBU=W.colliders.filter(c=>c.kind
 const PEN={x:-56,z:-31,r:5.5},RPEN={x:53,z:-30,r:5},CLOVER={x:-17,z:74},BURROW={x:57.5,z:56.5},FRAME={x:-18,z:-43};
 const PICK={tall:{x:-24,z:-48,hx:1.6,hz:.42,top:2.79},beam:{x:-39,z:-42,hx:1.6,hz:.42,top:2.79}};   // the workbenches under the two yard shelters
 // ---- M1 mission data (stable IDs from the design document; positions from the M1 anchor file) ----
-const ROPE={id:'rope_01',x:-25,z:78},ROPE_REST={x:PICK.tall.x-1.22,z:PICK.tall.z-.1};            // where the rope starts, and its place on Noah's bench
+const ROPE={id:'rope_01',x:PICK.beam.x-.95,z:PICK.beam.z+.25,y:PICK.beam.top+.03},   // the rope waits on the other workbench in the yard
+ROPE_REST={x:PICK.tall.x-1.22,z:PICK.tall.z-.1};            // where the rope starts, and its place on Noah's bench
 const CPS=[{id:'N01_junction',n:'the path junction',x:-20,z:55},{id:'N01_bridge',n:'the stream bridge',x:14,z:-8},{id:'N01_yard',n:'Noah\'s work yard',x:AN.ark_yard_arrival.x,z:AN.ark_yard_arrival.z}];
 const BUNDLES=[{id:'wood_01',x:-36,z:-36.5},{id:'wood_02',x:5.5,z:-31.5},{id:'wood_03',x:33,z:-38.5}],DROP={x:-21.7,z:-41.1};
 const STAGE={sheep:[[14,-27],[17,-27]],goat:[[20,-27],[14,-30]],deer:[[17,-30],[20,-30]]},STAGE_C={x:17,z:-28.5,r:7};   // staging spots beside the ark
@@ -136,7 +137,7 @@ function buildProps(){ // the measuring rope and three wood bundles. Simple stan
   P.hRope=mk('rope');P.hBundle=mk('bundle');P.hBundle.rotation.y=Math.PI/2;P.held.add(P.hRope,P.hBundle);
 }
 function showProps(){const n01=G.n01,carR=P.carry==='rope';
-  props.rope.visible=!carR;if(!carR){if(n01.give)props.rope.position.set(ROPE_REST.x,PICK.tall.top+.03,ROPE_REST.z);else if(!props.rope.userData.loose)props.rope.position.set(ROPE.x,terr(ROPE.x,ROPE.z)+.04,ROPE.z)}
+  props.rope.visible=!carR;if(!carR){if(n01.give)props.rope.position.set(ROPE_REST.x,PICK.tall.top+.03,ROPE_REST.z);else if(!props.rope.userData.loose)props.rope.position.set(ROPE.x,ROPE.y,ROPE.z)}
   props.bundles.forEach((g,i)=>g.visible=!G.bundles.includes(BUNDLES[i].id)&&!(P.carry==='bundle'&&P.carryId===i));
   props.stack.forEach((g,i)=>g.visible=i<G.bundles.length);props.zone.visible=G.talk&&G.bundles.length<3;
   P.hRope.visible=carR;P.hBundle.visible=P.carry==='bundle'}
@@ -302,8 +303,8 @@ const herdOf=k=>animals.filter(a=>a.pair===k);
 function nextGoal(){
   // ---- N01 Meet Noah
   if(!(G.talk&&G.n01.give)){
-    if(P.carry!=='rope'&&!G.n01.give&&(G.talk||dP(ROPE)<30||!G.n01.cp.length))return{t:G.talk?'N01 · Fetch Noah\'s measuring rope':'N01 · Pick up the measuring rope',x:props.rope.position.x,z:props.rope.position.z};
     if(!G.talk){const c=CPS.find(c=>!G.n01.cp.includes(c.id));return c?{t:'N01 · Follow the road to '+c.n,x:c.x,z:c.z}:{t:'N01 · Say hello to Noah',x:noah.x,z:noah.z}}
+    if(P.carry!=='rope'){const r=props.rope.position,l=props.rope.userData.loose;return{t:'N01 · Fetch the measuring rope'+(l?'':' from the other workbench'),x:r.x,z:r.z+(l?0:1.2)}}
     return{t:'N01 · Put the rope on Noah\'s bench',x:PICK.tall.x,z:PICK.tall.z+1.4}}
   // ---- N02 Builder's Helper
   const sl=G.slots.length,nb=G.bundles.length;
@@ -336,8 +337,8 @@ function fit(){
 function talk(){
   noah.wave=1.6;once(noah.rig,'Wave');if(!twoHand())once(P.rig,'Wave');P.face=Math.atan2(noah.x-P.x,noah.z-P.z);const sl=G.slots.length,nb=G.bundles.length;
   if(!G.talk){G.talk=1;CPS.forEach(c=>{if(!G.n01.cp.includes(c.id))G.n01.cp.push(c.id)});save();showProps();
-    cap('Noah',['Welcome, friend! I\'m Noah.','God told me that a great flood is coming. He told me to build this ark, to keep my family and the animals safe.',P.carry==='rope'?'You found my measuring rope! Would you put it on my bench?':'It is a very big job. I left my measuring rope back by the meadow road. Could you bring it to my bench?'])}
-  else if(!G.n01.give)cap('Noah',[P.carry==='rope'?'My bench is just there, under the shelter.':'My measuring rope is back by the meadow road, where you started.']);
+    cap('Noah',['Welcome, friend! I\'m Noah.','God told me that a great flood is coming. He told me to build this ark, to keep my family and the animals safe.',P.carry==='rope'?'You found my measuring rope! Would you put it on my bench?':'It is a very big job. My measuring rope is on the other workbench, just over there. Could you bring it to my bench?'])}
+  else if(!G.n01.give)cap('Noah',[P.carry==='rope'?'My bench is just there, under the shelter.':'My measuring rope is on the other workbench, just over there.']);
   else if(nb<3)cap('Noah',['We need wood. There are three bundles around the yard. Set them down by the door wall.']);
   else if(sl<5)cap('Noah',['The boards are cut and waiting on the benches. Tall boards stand side by side, then two beams go across.']);
   else if(!G.insp){G.insp=1;save();noah.yaw=Math.atan2(FRAME.x-noah.x,FRAME.z-noah.z);once(noah.rig,'Reach',.9);cap('Noah',['Let me look… Straight and strong!','God said to put a door in the side of the ark. This wall will hold it. Thank you, builder!']);checkCheer()}
@@ -364,7 +365,7 @@ function context(){
       if(G.bundles.length>=3){cap('Noah',['Three bundles! I will cut them into boards. Look on the workbenches.']);noah.wave=1.6;once(noah.rig,'Wave')}else toast('Wood delivered: '+G.bundles.length+' of 3')},DROP.x,DROP.z-.5)};
   if(hyp(P.x-noah.x,P.z-noah.z)<2.8)return{label:'👋 Talk to Noah',fn:talk};
   if(!twoHand()){
-    if(!G.n01.give){const r=props.rope.position;if(hyp(P.x-r.x,P.z-r.z)<1.7)return{label:'Pick up the rope',fn:()=>pickUp('rope',null,r.x,r.z,()=>{props.rope.userData.loose=false;if(!G.talk)toast('Noah\'s measuring rope! Follow the road to the big ark.')})}}
+    if(!G.n01.give){const r=props.rope.position;if(hyp(P.x-r.x,P.z-r.z)<(props.rope.userData.loose?1.7:2.1))return{label:'Pick up the rope',fn:()=>pickUp('rope',null,r.x,r.z,()=>{props.rope.userData.loose=false;if(!G.talk)toast('A measuring rope! Noah will want this.')})}}
     if(G.talk&&G.bundles.length<3)for(let i=0;i<3;i++){if(G.bundles.includes(BUNDLES[i].id))continue;const b=props.bundles[i].position;if(hyp(P.x-b.x,P.z-b.z)<1.7)return{label:'Pick up the wood',fn:()=>pickUp('bundle',i,b.x,b.z)}}
     if(G.bundles.length>=3&&G.slots.length<5)for(const k of ['tall','beam'])if(dBench(PICK[k])<1.5&&SLOTS.some((s,i)=>s.k===k&&!G.slots.includes(i)))return{label:k==='tall'?'Take a tall board':'Take a short beam',fn:()=>pickUp(k,null,PICK[k].x,PICK[k].z)};
     if(dP(CLOVER)<2.6&&P.carry!=='clover'&&!pairIn('sheep'))return{label:'🍀 Pick clover',fn:()=>{setCarry('clover');sfx.pick();once(P.rig,'Reach',1.4);toast('Sheep love clover. Show it to them!')}};
@@ -502,7 +503,7 @@ function updAnimals(dt){
             if((d<3.4&&P.spd>1)||(d<7.5&&(P.spd>4.4||!P.onG))){deerCalm=0;pair.forEach(q=>{if(q.home)return;const an=Math.atan2(q.x-P.x,q.z-P.z)+rnd(-.4,.4);q.tx=q.x+Math.sin(an)*11;q.tz=q.z+Math.cos(an)*11;q.flee=2;once(q.rig,'React')});toast('The deer are shy. Come closer slowly, then stand very still.')}
             else if(tNow-shyHint>9&&d<8){shyHint=tNow;toast('The deer are watching you. Stand very still…')}}}
         if(a.kind==='deer'&&G.deer&&!a.fol&&!a.flee)a.fol=true;
-        if(a.flee>0){a.flee-=dt;mv=walkTo(a,a.tx,a.tz,5.4,dt);if(a.flee<=0){a.ox=a.x;a.oz=a.z}}
+        if(a.flee>0){a.flee-=dt;mv=walkTo(a,a.tx,a.tz,5.4,dt);if(a.flee<=0)a.t=rnd(2,4)}   // a startled deer wanders back toward its own spot, so it can always be found again
         else if(a.fol){
           if(a.dawdle&&d<7){a.dawdle-=dt;if(a.dawdle<=0){a.munch=1.6;a.dawdle=rnd(7,11)}}
           if(a.munch>0)a.munch-=dt;else mv=follow(a,dt);

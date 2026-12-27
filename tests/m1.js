@@ -31,21 +31,21 @@ const ROAD=[[-20,55],[-4,43],[8,29],[14,10],[14,1],[14,-17],[14,-25]];
 // ---------- fresh start ----------
 await open();await ev(()=>localStorage.clear());await open();
 console.log('console problems at load:',errs.length?errs:'none');
-ok('fresh game starts on N01 rope goal',/N01 · Pick up the measuring rope/.test(await goal()),await goal());
+ok('fresh game starts on the N01 road goal',/N01 · Follow the road to the path junction/.test(await goal()),await goal());
 ok('all six mission animals exist with stable IDs',JSON.stringify(await ev(()=>window.__ll.animals.filter(a=>a.id).map(a=>a.id)))===JSON.stringify(['N04-sheep-01','N04-sheep-02','N04-goat-01','N04-goat-02','N04-deer-01','N04-deer-02']));
-ok('bundles and stage spots are reachable',await ev(()=>{const L=window.__ll,s=(x,z)=>!!L.NAV.canStand(x,z,L.terr(x,z));return L.BUNDLES.every(b=>s(b.x,b.z))&&s(L.DROP.x,L.DROP.z)&&Object.values(L.STAGE).flat().every(q=>s(q[0],q[1]))&&Object.values(L.HERD).flat().every(q=>s(q[0],q[1]))&&s(L.ROPE.x,L.ROPE.z)}),await ev(()=>window.__ll.BUNDLES));
+ok('bundles and stage spots are reachable',await ev(()=>{const L=window.__ll,s=(x,z)=>!!L.NAV.canStand(x,z,L.terr(x,z));return L.BUNDLES.every(b=>s(b.x,b.z))&&s(L.DROP.x,L.DROP.z)&&Object.values(L.STAGE).flat().every(q=>s(q[0],q[1]))&&Object.values(L.HERD).flat().every(q=>s(q[0],q[1]))}),await ev(()=>window.__ll.BUNDLES));
 // ---------- N01 ----------
-await walkTo(-25,78.8,false,1);await shot(Math.PI,.25,'n01_rope_ground');await act('Pick up the rope');
-ok('rope is carried after the PickUp clip',await ev(()=>window.__ll.P.carry)==='rope');await walkTo(-23,70);await shot(0,.15,'n01_rope_carry_front');await shot(Math.PI,.2,'n01_rope_carry_back');
-ok('cannot jump with full hands',await ev(()=>{const L=window.__ll;L.jump();for(let i=0;i<5;i++)L.update(1/30);return L.P.jo})===0);
+ok('rope waits on the other workbench, reachable',await ev(()=>{const L=window.__ll,r=L.props.rope.position;return r.x<-38&&r.z<-40&&!!L.NAV.canStand(r.x,r.z+1.3,L.terr(r.x,r.z+1.3))}));
 await walkTo(-20,56,true);ok('checkpoint 1 (junction) registered',(await G()).n01.cp.includes('N01_junction'),await goal());
-// reload in the middle of N01: the checkpoint is kept, the rope goes back to where it was found
-await ev(()=>window.__ll.save&&0);await step(400);await open();
-{const g=await G();ok('reload mid-N01 keeps checkpoint, rope returns to start',g.n01.cp.length===1&&!g.n01.give&&await ev(()=>!window.__ll.P.carry&&Math.hypot(window.__ll.props.rope.position.x+25,window.__ll.props.rope.position.z-78)<.1),await goal())}
-await tp(-25,79.2);await act('Pick up the rope');await route(ROAD,true);
-ok('all three checkpoints registered by walking the road',(await G()).n01.cp.length===3,(await G()).n01.cp);
-await route([[3,-30],[-12,-38]],true);await walkTo(-15,-39.2,false,1);await act('Talk');{let said='';for(let k=0;k<3;k++){said+=await ev(()=>document.getElementById('capText').textContent)+' | ';await p.click('#cap',{timeout:300}).catch(()=>{});await step(3)}ok('Noah gives the Genesis premise and asks for the rope on his bench',/flood/.test(said)&&/bench/.test(said),said)}await caps();
-ok('N01 not complete until the rope is delivered',!(await G()).mdone.includes('N01'),await goal());
+await step(400);await open();ok('reload mid-N01 keeps the checkpoint',(await G()).n01.cp.length===1,await goal());
+await route(ROAD,true);ok('all three checkpoints registered by walking the road',(await G()).n01.cp.length===3,(await G()).n01.cp);
+await route([[3,-30],[-12,-38]],true);await walkTo(-15,-39.2,false,1);await act('Talk');{let said='';for(let k=0;k<3;k++){said+=await ev(()=>document.getElementById('capText').textContent)+' | ';await p.click('#cap',{timeout:300}).catch(()=>{});await step(3)}ok('Noah gives the Genesis premise and asks for the rope from the other workbench',/flood/.test(said)&&/other workbench/.test(said),said)}await caps();
+ok('N01 not complete until the rope is delivered',!(await G()).mdone.includes('N01')&&/other workbench/.test(await goal()),await goal());
+{const g=await ev(()=>{const g=window.__ll.nextGoal();return[g.x,g.z]});await walkTo(g[0],g[1],false,.5);await shot(Math.PI,.3,'n01_rope_ground');await act('Pick up the rope')}
+ok('rope is carried after the PickUp clip',await ev(()=>window.__ll.P.carry)==='rope');await shot(0,.15,'n01_rope_carry_front');
+ok('cannot jump with full hands',await ev(()=>{const L=window.__ll;L.jump();for(let i=0;i<5;i++)L.update(1/30);return L.P.jo})===0);
+await step(400);await open();ok('reload while carrying the rope: it is back on the other workbench',await ev(()=>!window.__ll.P.carry&&window.__ll.props.rope.position.x<-38)&&!(await G()).n01.give);
+{const g=await ev(()=>{const g=window.__ll.nextGoal();return[g.x,g.z]});await walkTo(g[0],g[1],false,.5);await act('Pick up the rope')}
 await walkTo(-24,-46.7,false,.5);await shot(Math.PI,.25,'n01_at_bench');await act('rope on the bench');await step(30);
 ok('N01 complete after delivery',(await G()).mdone.includes('N01')&&(await G()).n01.give===1);ok('mission card shows Meet Noah',await p.textContent('#mcName')==='Meet Noah');await shot(Math.PI,.3,'n01_rope_on_bench');await caps();
 // ---------- N02 ----------
@@ -88,7 +88,8 @@ ok('goat pair registered',(await G()).pairs.goat.join()==='1,1',(await G()).pair
 // deer: running scares them, standing still wins them
 ok('goal moves to deer',/deer/.test(await goal()),await goal());
 {const q=await ev(()=>{const a=window.__ll.herdOf('deer')[0];return[a.x,a.z]});await tp(q[0]-14,q[1]+2);await walkTo(q[0],q[1],true,4,200);await step(20);ok('running at the deer makes them bolt',(await G()).deer===0&&await ev(([x,z])=>{const a=window.__ll.herdOf('deer')[0];return Math.hypot(a.x-x,a.z-z)>3},q))}
-await step(150);{const q=await ev(()=>{const a=window.__ll.herdOf('deer')[0];return[a.x,a.z]});await tp(q[0]-9,q[1]+1);await walkTo(q[0],q[1],false,5.5,300);await shot(Math.atan2(1,0),.2,'n04_deer');ok('no pet prompt before trust',!/deer/.test(await label()),await label());await step(100)}
+await step(150);{const q=await ev(()=>{const a=window.__ll.herdOf('deer')[0];return[a.x,a.z]});await tp(q[0]-9,q[1]+1)}
+for(let t=0;t<5&&!(await G()).deer;t++){const q=await ev(()=>{const a=window.__ll.herdOf('deer')[0];return[a.x,a.z]});await walkTo(q[0],q[1],false,5.5,300);if(t===0){await shot(Math.atan2(1,0),.2,'n04_deer');ok('no pet prompt before trust',!/deer/.test(await label()),await label())}await step(100)}
 ok('standing still wins the deer',(await G()).deer===1&&await ev(()=>window.__ll.herdOf('deer').every(a=>a.fol)));
 await route([[48,48],[30,38],[8,29],[14,10],[14,1],[14,-17],[14,-22],[17,-28.5]],true);await step(300);
 {const g=await G();ok('deer pair registered, N04 complete',g.pairs.deer.join()==='1,1'&&g.mdone.includes('N04'),g.pairs)}

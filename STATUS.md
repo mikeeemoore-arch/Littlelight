@@ -1,6 +1,6 @@
 # Status
 
-Build: **v0.11** (27 December 2026). Milestone: **M1, Noah playable slice** (N01, N02, N04) is implemented and passes its automated acceptance run. It has **not** been played on a real phone or tablet yet, so M1 is not signed off.
+Build: **v0.11.1** (27 December 2026). Milestone: **M1, Noah playable slice** (N01, N02, N04) is implemented and passes its automated acceptance run. It has **not** been played on a real phone or tablet yet, so M1 is not signed off.
 
 Legend: **Verified** = implemented and passes its test · **Partial** = playable but short of the design · **Planned** = not started · **Blocked** = needs art or a decision.
 
@@ -8,7 +8,7 @@ Legend: **Verified** = implemented and passes its test · **Partial** = playable
 
 | ID | Mission | Status | What exists | What is missing |
 |---|---|---|---|---|
-| N01 | Meet Noah | Verified in test; not yet device-tested | Rope pickup near the spawn (authored PickUp clip), three route landmarks (junction, stream bridge, work yard), Noah's greeting and the Genesis premise, rope placed on Noah's bench, mission card, storybook page. Reload mid-mission keeps landmarks; a carried rope returns to where it was found | No voice acting; landmarks are toasts, not illustrated markers |
+| N01 | Meet Noah | Verified in test; not yet device-tested | Three route landmarks (junction, stream bridge, work yard), Noah's greeting and the Genesis premise, rope fetched from the other workbench in the yard (authored PickUp clip) and placed on Noah's bench, mission card, storybook page. Reload mid-mission keeps landmarks; a carried rope returns to where it was found | No voice acting; landmarks are toasts, not illustrated markers |
 | N02 | Builder's Helper | Verified in test; not yet device-tested | Three unique bundles (`wood_01..03`) carried to the marked spot, then five boards from the benches into the door wall, then inspection with Noah. Authored CarryIdle / CarryWalk / Place clips. Reload never duplicates a bundle | Noah does not physically saw the bundles into boards (the boards appear on the benches) |
 | N03 | A Place for Everyone | Blocked | Nothing | Ark interior art |
 | N04 | Two by Two | Verified in test; not yet device-tested | Six animals with stable IDs (`N04-sheep-01/02`, `N04-goat-01/02`, `N04-deer-01/02`). Sheep follow clover; goats follow once petted but stop if you run; deer must be won by standing still and bolt if rushed. Each animal is counted only when it reaches the staging area by the ark itself; lost followers recover; reload never double-counts | Animals stage beside the ark and do not board (boarding needs the ark interior, N03). Escorting more than one species at once is possible but not required |
