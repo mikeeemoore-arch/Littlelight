@@ -1,0 +1,103 @@
+[
+  {
+    "name": "goat",
+    "bones": 19,
+    "clips": [
+      {
+        "name": "Idle",
+        "duration_seconds": 2.4,
+        "loop": true
+      },
+      {
+        "name": "Walk",
+        "duration_seconds": 0.8666666666666667,
+        "loop": true
+      },
+      {
+        "name": "Trot",
+        "duration_seconds": 0.5666666666666667,
+        "loop": true
+      },
+      {
+        "name": "Graze",
+        "duration_seconds": 3.2,
+        "loop": false
+      },
+      {
+        "name": "React",
+        "duration_seconds": 0.8666666666666667,
+        "loop": false
+      }
+    ],
+    "vertices": 4327,
+    "triangles": 8486
+  },
+  {
+    "name": "deer",
+    "bones": 19,
+    "clips": [
+      {
+        "name": "Idle",
+        "duration_seconds": 2.4,
+        "loop": true
+      },
+      {
+        "name": "Walk",
+        "duration_seconds": 0.8666666666666667,
+        "loop": true
+      },
+      {
+        "name": "Trot",
+        "duration_seconds": 0.5666666666666667,
+        "loop": true
+      },
+      {
+        "name": "Graze",
+        "duration_seconds": 3.2,
+        "loop": false
+      },
+      {
+        "name": "React",
+        "duration_seconds": 0.8666666666666667,
+        "loop": false
+      }
+    ],
+    "vertices": 5543,
+    "triangles": 10826
+  },
+  {
+    "name": "explorer",
+    "bones": 20,
+    "new_clips": [
+      {
+        "name": "PickUp",
+        "duration_seconds": 1.2,
+        "loop": false
+      },
+      {
+        "name": "CarryIdle",
+        "duration_seconds": 2.4,
+        "loop": true
+      },
+      {
+        "name": "CarryWalk",
+        "duration_seconds": 0.8666666666666667,
+        "loop": true
+      },
+      {
+        "name": "Place",
+        "duration_seconds": 1.2,
+        "loop": false
+      }
+    ],
+    "old_clips": [
+      "Idle",
+      "Jump",
+      "Pet",
+      "Reach",
+      "Run",
+      "Walk",
+      "Wave"
+    ]
+  }
+]

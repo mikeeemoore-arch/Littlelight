@@ -1,0 +1,51 @@
+# Little Light
+
+A family-friendly third-person Bible adventure for ages 5 to 12. This repository holds the **Noah's Valley** production slice.
+
+- **Design source of truth:** `docs/Little-Light-Master-Game-Design-Document.md`
+- **What is actually built and tested:** `STATUS.md`
+- **What changed in each version:** `CHANGELOG.md`
+
+## Play it
+
+The current build is published as a single file to the Claude play link. To build that file yourself:
+
+```
+python3 tools/build.py        # writes dist/index.html (about 12 MB, everything embedded)
+```
+
+Open `dist/index.html` through any local web server. It needs an internet connection the first time, because the 3D engine (three.js 0.147) and two fonts load from public CDNs. Bundling those for offline and app-store use is planned work, not done.
+
+## Test it
+
+```
+npm install
+python3 tools/build.py
+npm test                      # scripted playthrough in headless Chrome
+```
+
+The test plays all three built missions with real walking, checks saving, replay, the storybook, fireflies, frame-rate independence and test mode. It runs on software rendering, so it proves logic, **not** real-device performance.
+
+## Layout
+
+| Path | What it is |
+|---|---|
+| `src/game.js` | The game: movement, camera, missions, animals, storybook, map, saving. One file for now; splitting it into modules with data-driven missions is the next engineering step. |
+| `src/shell.html` | The page, styles and screens. |
+| `src/navigation.js` | Where feet can go: terrain, bridges, ramp, deck, colliders. From the world art pack, unchanged. |
+| `src/environment-motion.js` | Wind and river motion on the GPU. From the motion pack, unchanged. |
+| `assets/world/` | The valley (mobile model, textures shrunk for phones) and its placement data. |
+| `assets/models/` | The four rigged characters in the game today: explorer, Noah, sheep, rabbit. |
+| `assets/m1-incoming/` | Delivered for milestone M1 but **not in the game yet**: goat, deer, explorer with carry clips, measuring rope, wood bundle, mission anchors. |
+| `tools/` | Build script and the asset shrinking tools. |
+| `tests/` | The scripted playthrough. |
+| `versions/` | Source snapshots of every earlier version, v0.1 to v0.10. |
+| `docs/` | Design document, asset instructions and provenance notes. |
+
+## Rules of the road
+
+- The world is in meters. The ark is 300 cubits long (about 137 m). Do not rescale it.
+- Nothing is called done until it is implemented and tested. `STATUS.md` is the honest list.
+- No ads, purchases, accounts, tracking or data collection.
+- Storybook text is an original retelling with verse references. Gameplay chores are make-believe and labeled that way.
+- Asset rights still need a commercial review before any release. See `docs/ASSET-PROVENANCE.md`.

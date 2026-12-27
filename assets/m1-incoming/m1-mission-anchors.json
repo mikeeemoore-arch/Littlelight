@@ -1,0 +1,87 @@
+{
+  "world": "noahs-valley-world",
+  "notes": "Suggested anchors. All pass player-radius standability at terrain height for the delivered world. AI route and actual gameplay not tested. Preserve placement manifest.",
+  "anchors": {
+    "N01_junction": {
+      "x": -20,
+      "y": 1.841,
+      "z": 55
+    },
+    "N01_rope": {
+      "x": -25,
+      "y": 2.084,
+      "z": 78
+    },
+    "N04_sheep_01": {
+      "x": -12,
+      "y": 1.925,
+      "z": 78
+    },
+    "N04_sheep_02": {
+      "x": -9,
+      "y": 1.825,
+      "z": 70
+    },
+    "N04_goat_01": {
+      "x": 36,
+      "y": 2.116,
+      "z": 9
+    },
+    "N04_goat_02": {
+      "x": 42,
+      "y": 2.045,
+      "z": 15
+    },
+    "N04_deer_01": {
+      "x": 65,
+      "y": 3.179,
+      "z": 46
+    },
+    "N04_deer_02": {
+      "x": 72,
+      "y": 4.444,
+      "z": 34
+    },
+    "N04_stage_sheep_01": {
+      "x": 14,
+      "y": 1.73,
+      "z": -27
+    },
+    "N04_stage_sheep_02": {
+      "x": 17,
+      "y": 1.699,
+      "z": -27
+    },
+    "N04_stage_goat_01": {
+      "x": 20,
+      "y": 1.66,
+      "z": -27
+    },
+    "N04_stage_goat_02": {
+      "x": 14,
+      "y": 1.579,
+      "z": -30
+    },
+    "N04_stage_deer_01": {
+      "x": 17,
+      "y": 1.534,
+      "z": -30
+    },
+    "N04_stage_deer_02": {
+      "x": 20,
+      "y": 1.484,
+      "z": -30
+    }
+  },
+  "existingReferences": [
+    "main_bridge_south",
+    "main_bridge_north",
+    "ark_yard_arrival",
+    "noah",
+    "ark_workbench",
+    "build_wall_target",
+    "lumber_pickup_01",
+    "lumber_pickup_02",
+    "lumber_pickup_03"
+  ]
+}

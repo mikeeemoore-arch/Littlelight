@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Build the Ark</title>
+<meta name="claude:search" content="A kids' 3D walking and building game about Noah's ark, from Genesis 6. You play as Noah: listen to God's instructions, measure the ark in cubits by walking it out, chop wood, and build the frame, three decks, rooms, door, roof and pitch. Each building step asks a simple question answered from the Bible text, with verse references and a grown-ups page. A gentle Bible learning adventure for children on phone or tablet.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<style>
+/* One world, one theme: warm parchment panels over a bright valley. Display: Baloo 2. Body: Nunito. */
+:root{--ink:#2a2118;--parch:#fbf1d8;--wood:#b9793c;--olive:#4f8a3a;--sky:#9ed8f5;--gold:#f2b632;--no:#c8452f;color-scheme:light}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--sky);color:var(--ink);font-family:Nunito,system-ui,sans-serif;font-weight:600;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+h1,h2,button,.banner,#count{font-family:"Baloo 2",Nunito,system-ui,sans-serif}
+button{font-weight:800;font-size:20px;color:#fff;background:var(--olive);border:4px solid var(--ink);border-radius:18px;padding:10px 20px;box-shadow:0 5px 0 var(--ink);cursor:pointer}
+button:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
+button:focus-visible{outline:4px solid var(--gold);outline-offset:2px}
+button.alt{background:var(--wood)}button.plain{background:#fff;color:var(--ink)}
+.screen{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;gap:12px;padding:16px;overflow:auto;-webkit-overflow-scrolling:touch;background:rgba(42,33,24,.35);z-index:5}
+.screen.on{display:flex}
+.screen>*:first-child{margin-top:auto}.screen>*:last-child{margin-bottom:auto}
+.panel{background:var(--parch);border:4px solid var(--ink);border-radius:22px;padding:16px 18px;box-shadow:0 7px 0 rgba(0,0,0,.25);max-width:620px;width:100%}
+h1{margin:0;text-align:center;font-size:clamp(40px,11vw,72px);line-height:.95;color:#fff;-webkit-text-stroke:3px var(--ink);paint-order:stroke fill;text-shadow:0 6px 0 rgba(0,0,0,.25)}
+h1 small{display:block;font-size:.36em;color:var(--gold);margin-top:8px}
+h2{margin:0 0 8px;font-size:26px;line-height:1.1}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.tip{color:#fff;font-weight:800;text-align:center;text-shadow:0 2px 0 rgba(0,0,0,.55)}
+/* dialog sits at the bottom so the world stays visible */
+#dlg{position:fixed;left:0;right:0;bottom:0;display:none;justify-content:center;padding:12px 12px max(12px,env(safe-area-inset-bottom));z-index:4}
+#dlg.on{display:flex}
+#dName{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:18px;color:var(--wood)}
+#dText{font-size:21px;line-height:1.3;margin:2px 0 8px}
+#dVerse,.verse{display:inline-block;font-size:14px;font-weight:800;background:#efe0b4;border:2px solid var(--ink);border-radius:10px;padding:1px 8px}
+#dOpts{display:flex;flex-direction:column;gap:9px;margin:10px 0 4px}
+#dOpts button{background:#fff;color:var(--ink);text-align:left;font-size:20px}
+#dOpts button.ok{background:#cfeeb8}#dOpts button.bad{background:#f4c9bf;opacity:.6}
+#dFb{font-size:18px;line-height:1.3;margin-top:8px;min-height:0}
+#dNext{margin-top:10px;float:right}
+/* HUD */
+.hud{position:fixed;display:none;z-index:3}
+.hud.on{display:block}
+#banner{top:max(10px,env(safe-area-inset-top));left:10px;right:74px;background:var(--parch);border:4px solid var(--ink);border-radius:16px;padding:6px 12px;font-size:18px;font-weight:800;line-height:1.2;box-shadow:0 4px 0 rgba(0,0,0,.25)}
+#banner small{display:block;font-family:Nunito,sans-serif;font-size:14px;font-weight:800;color:#6b5330}
+#count{top:96px;left:50%;transform:translateX(-50%);font-size:44px;font-weight:800;color:#fff;-webkit-text-stroke:2px var(--ink);paint-order:stroke fill;white-space:nowrap}
+#toast{top:160px;left:50%;transform:translateX(-50%);max-width:88%;background:var(--ink);color:#fff;border-radius:14px;padding:8px 14px;font-size:17px;font-weight:800;text-align:center}
+.side{right:10px;width:54px;height:54px;padding:0;font-size:24px;border-radius:16px;background:#fff;color:var(--ink);box-shadow:0 4px 0 var(--ink)}
+#bScroll{top:max(10px,env(safe-area-inset-top))}#bVoice{top:calc(max(10px,env(safe-area-inset-top)) + 64px)}#bHome{top:calc(max(10px,env(safe-area-inset-top)) + 128px)}
+#act{left:50%;bottom:max(34px,env(safe-area-inset-bottom));transform:translateX(-50%);font-size:24px;padding:14px 24px;background:var(--gold);color:var(--ink);white-space:nowrap}
+#act:active{transform:translateX(-50%) translateY(4px)}
+#stick{width:110px;height:110px;border-radius:50%;border:4px solid rgba(255,255,255,.8);background:rgba(255,255,255,.2);pointer-events:none}
+#knob{position:absolute;left:50%;top:50%;width:48px;height:48px;margin:-24px;border-radius:50%;background:#fff;border:4px solid var(--ink)}
+.list{margin:6px 0;padding-left:20px;font-size:17px;line-height:1.35}
+.list li{margin:6px 0}
+.small{font-size:15px;line-height:1.35}
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+
+<div class="screen on" id="title">
+  <h1>BUILD THE ARK<small>Noah's story · Genesis 6</small></h1>
+  <div class="row"><button id="bPlay" style="font-size:30px;padding:14px 34px">▶ Play</button></div>
+  <div class="row"><button class="plain" id="bNew" style="display:none">Start over</button><button class="plain" id="bVoice0">🔈 Read to me: off</button><button class="alt" id="bGrown">For grown-ups</button></div>
+  <div class="tip">Left thumb walks · drag the right side to look around</div>
+</div>
+
+<div class="screen" id="scroll">
+  <div class="panel">
+    <h2>📜 What God told Noah</h2>
+    <ol class="list">
+      <li>Make an ark out of gopher wood. <span class="verse">Genesis 6:14</span></li>
+      <li>Make rooms inside it. <span class="verse">Genesis 6:14</span></li>
+      <li>Cover it with pitch, inside and out. <span class="verse">Genesis 6:14</span></li>
+      <li>Make it 300 cubits long, 50 cubits wide and 30 cubits high. <span class="verse">Genesis 6:15</span></li>
+      <li>Make a roof, and finish it one cubit from the top. <span class="verse">Genesis 6:16</span></li>
+      <li>Put the door in the side. <span class="verse">Genesis 6:16</span></li>
+      <li>Give it three decks: lower, second and third. <span class="verse">Genesis 6:16</span></li>
+    </ol>
+    <div class="small">A cubit is about as long as a grown-up's arm, from elbow to fingertips.</div>
+    <button id="bScrollBack" style="margin-top:12px">◀ Back</button>
+  </div>
+</div>
+
+<div class="screen" id="grown">
+  <div class="panel">
+    <h2>For grown-ups</h2>
+    <div class="small">Everything the game teaches comes from Genesis 6:5 to 6:22. The story is retold in simple words. It is not quoted from any one translation, so please read the passage together too.</div>
+    <h2 style="font-size:20px;margin-top:12px">From the text</h2>
+    <ul class="list small">
+      <li>Noah was righteous and walked with God (6:9). His sons were Shem, Ham and Japheth (6:10).</li>
+      <li>The earth was corrupt and full of violence, and it grieved God (6:5–6, 6:11–12).</li>
+      <li>God told Noah a flood was coming and to build an ark (6:13–14, 6:17).</li>
+      <li>Gopher wood, rooms, pitch inside and out (6:14).</li>
+      <li>300 by 50 by 30 cubits (6:15).</li>
+      <li>A roof finished to a cubit, a door in the side, three decks (6:16).</li>
+      <li>Noah, his wife, his sons and their wives would enter, with animals of every kind (6:18–19).</li>
+      <li>Noah did all that God commanded (6:22).</li>
+    </ul>
+    <h2 style="font-size:20px;margin-top:12px">What we added or simplified</h2>
+    <ul class="list small">
+      <li>The Bible does not give the length of a cubit. Historians put it near 18 inches, which is where our feet figures come from.</li>
+      <li>The Bible gives the ark's size, not its exact shape. We drew a plain box at true scale next to Noah.</li>
+      <li>Nobody knows which tree gopher wood was. Our trees are a guess.</li>
+      <li>The roof verse is hard to translate. Some Bibles say roof, some say window. We followed a common reading: an opening one cubit high under the roof.</li>
+      <li>The Bible does not say what order Noah built in, how long it took, or who helped. The order here is ours.</li>
+    </ul>
+    <button id="bGrownBack" style="margin-top:8px">◀ Back</button>
+  </div>
+</div>
+
+<div class="screen" id="done">
+  <div class="panel" style="text-align:center">
+    <h2 style="font-size:32px">The ark is finished!</h2>
+    <div style="font-size:20px;line-height:1.3">Noah did everything just as God told him. <span class="verse">Genesis 6:22</span></div>
+    <div id="doneStars" style="font-size:22px;font-weight:800;margin:12px 0"></div>
+    <div class="small">300 cubits long. 50 wide. 30 high. Three decks, rooms, a door in the side, and pitch inside and out.</div>
+    <div class="small" style="margin-top:8px"><b>Next:</b> the animals come to the ark. Coming soon.</div>
+    <div class="row" style="margin-top:14px"><button id="bExplore">Walk around the ark</button><button class="plain" id="bAgain">Start over</button></div>
+  </div>
+</div>
+
+<div id="dlg"><div class="panel">
+  <div id="dName"></div>
+  <div id="dText"></div>
+  <span id="dVerse"></span>
+  <div id="dOpts"></div>
+  <div id="dFb"></div>
+  <button id="dNext">Next ▶</button>
+</div></div>
+
+<div class="hud" id="banner"></div>
+<div class="hud" id="count"></div>
+<div class="hud" id="toast"></div>
+<button class="hud side" id="bScroll" aria-label="God's instructions">📜</button>
+<button class="hud side" id="bVoice" aria-label="Read to me">🔈</button>
+<button class="hud side" id="bHome" aria-label="Menu">🏠</button>
+<button class="hud" id="act"></button>
+<div class="hud" id="stick"><div id="knob"></div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const CUB=5;            // cubits per world unit, so the ark is 60 x 10 x 6 units and Noah is about 4 cubits tall
+const CARRY=4;
+const ORDER=['title','listen','mL','mW','mH','build','done'];
+const KEY='build-the-ark-v1';
+let S={stage:'title',q:false,step:0,stock:0,carry:0,bucket:false,pitch:0,stars:0,voice:false,px:62.5,pz:-0.8};
+
+const STEPS=[
+ {id:'frame',name:'the frame',cost:4,q:'What kind of wood did God tell Noah to use?',opts:['Gopher wood','Palm wood','Any wood he liked'],say:'God said to make the ark out of gopher wood.',v:'Genesis 6:14',done:'The frame is up! Nobody today knows for sure which tree gopher wood was.'},
+ {id:'decks',name:'the decks',cost:4,q:'How many decks did God say the ark should have?',opts:['3 decks','1 deck','7 decks'],say:'God said to give it a lower deck, a second deck and a third deck.',v:'Genesis 6:16',done:'Three decks: lower, second and third.'},
+ {id:'rooms',name:'the rooms',cost:3,q:'What did God tell Noah to make inside the ark?',opts:['Rooms','One big empty space','A garden'],say:'God said to make rooms in the ark.',v:'Genesis 6:14',done:'There are rooms on every deck now.'},
+ {id:'door',name:'the door',cost:1,q:'Where did God say to put the door?',opts:['In the side','On the roof','At the front'],say:'God said to put the door of the ark in its side.',v:'Genesis 6:16',done:'The door is in the side, just as God said.'},
+ {id:'roof',name:'the walls and roof',cost:4,q:'What measurement did God give for finishing the roof?',opts:['1 cubit','10 cubits','100 cubits'],say:'God said to make a roof and finish it one cubit from the top.',v:'Genesis 6:16',done:'The roof is on. We left an opening one cubit high under it. That is how many Bibles understand this verse.'},
+ {id:'pitch',name:'the pitch',cost:0,q:'Where did God say to put the pitch?',opts:['Inside and outside','Only on the outside','Only on the bottom'],say:'God said to cover the ark inside and out with pitch.',v:'Genesis 6:14'}
+];
+const INTRO=[
+ {t:'Long, long ago there lived a man named Noah. Noah was a good man, and he walked with God.',v:'Genesis 6:9'},
+ {t:'Noah had three sons. Their names were Shem, Ham and Japheth.',v:'Genesis 6:10'},
+ {t:'But the world had gone wrong. People everywhere were doing bad things and hurting each other. It made God very sad.',v:'Genesis 6:5–6, 6:11'},
+ {t:'God told Noah that a great flood was coming. Water would cover the whole earth.',v:'Genesis 6:13, 6:17'},
+ {t:'But God would keep Noah safe. He told Noah to build an ark. An ark is a giant boat. Noah, his wife, his sons and their wives would go inside, with animals of every kind.',v:'Genesis 6:14, 6:18–19'},
+ {t:'God told Noah exactly how to build it. Tap the scroll 📜 any time to read what God said.',v:'Genesis 6:14–16'},
+ {t:'Noah did everything just as God told him. Now you are Noah. Let\'s build the ark!',v:'Genesis 6:22',b:'Let\'s build ▶'}
+];
+const CUBIT=[
+ {t:'First we measure. God gave the size of the ark in cubits.'},
+ {t:'A cubit is about as long as a grown-up\'s arm, from the elbow to the fingertips. Hold up your arm and look!'}
+];
+const QL={q:'How long did God say to make the ark?',opts:['300 cubits','30 cubits','3,000 cubits'],say:'God said to make it 300 cubits long, 50 cubits wide and 30 cubits high.',v:'Genesis 6:15'};
+const QW={q:'How wide did God say to make the ark?',opts:['50 cubits','5 cubits','500 cubits'],say:'God said to make it 300 cubits long, 50 cubits wide and 30 cubits high.',v:'Genesis 6:15'};
+const QH={q:'How high did God say to make the ark?',opts:['30 cubits','3 cubits','300 cubits'],say:'God said to make it 300 cubits long, 50 cubits wide and 30 cubits high.',v:'Genesis 6:15'};
+
+/* ---------- saving ---------- */
+function save(){S.px=+player.position.x.toFixed(2);S.pz=+player.position.z.toFixed(2);try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function loadLocal(){try{const d=JSON.parse(localStorage.getItem(KEY)||'null');return d&&ORDER.includes(d.stage)?d:null}catch(e){return null}}
+
+/* ---------- voice and sound ---------- */
+function say(t){if(!S.voice)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/[📜▶]/g,''));u.rate=.92;speechSynthesis.speak(u)}catch(e){}}
+function setVoice(on){S.voice=on;$('bVoice0').textContent=(on?'🔊 Read to me: on':'🔈 Read to me: off');$('bVoice').textContent=on?'🔊':'🔈';if(!on)try{speechSynthesis.cancel()}catch(e){}}
+let AC=null;
+function beep(f,d,type){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=type||'triangle';o.frequency.value=f;g.gain.setValueAtTime(.12,AC.currentTime);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+d);o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}}
+const good=()=>{beep(660,.12);setTimeout(()=>beep(880,.18),110)};
+
+/* ---------- world ---------- */
+let renderer,scene,camera;
+const M=c=>new THREE.MeshLambertMaterial({color:c});
+function box(w,h,d,mat,x,y,z,parent){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);(parent||scene).add(m);return m}
+function cyl(r1,r2,h,mat,x,y,z,parent,seg){const m=new THREE.Mesh(new THREE.CylinderGeometry(r1,r2,h,seg||8),mat);m.position.set(x,y,z);(parent||scene).add(m);return m}
+const player=new THREE.Group();
+const trees=[],grow=[],ark={},mark={};
+const PILE={x:-3,z:5},PIT={x:12,z:-13};
+const mat={};
+let camYaw=-Math.PI/2,logMesh=[],bucketMesh,pileLogs=[],armL,armR;
+
+function buildWorld(){
+  renderer=new THREE.WebGLRenderer({canvas:$('gl'),antialias:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));
+  scene=new THREE.Scene();scene.background=new THREE.Color(0x9ed8f5);scene.fog=new THREE.Fog(0x9ed8f5,70,240);
+  camera=new THREE.PerspectiveCamera(60,1,.1,500);
+  scene.add(new THREE.HemisphereLight(0xffffff,0x6f8a4a,.62));
+  const sun=new THREE.DirectionalLight(0xfff2d0,.5);sun.position.set(-30,60,-20);scene.add(sun);
+  const ground=new THREE.Mesh(new THREE.PlaneGeometry(700,700),M(0x86c45a));ground.rotation.x=-Math.PI/2;scene.add(ground);
+  // soft patches and far hills for depth
+  const patch=M(0x79b84f);[[20,-30,14],[-30,25,18],[70,30,16],[-50,-30,20],[40,45,15],[95,-25,18]].forEach(p=>{const c=new THREE.Mesh(new THREE.CircleGeometry(p[2],18),patch);c.rotation.x=-Math.PI/2;c.position.set(p[0],.01,p[1]);scene.add(c)});
+  [[-150,-120,60,34,0x7fae7a],[40,-190,80,40,0x8ab6a0],[190,-60,70,30,0x7fae7a],[160,150,90,44,0x8ab6a0],[-80,190,70,32,0x7fae7a],[-200,40,80,38,0x8ab6a0]].forEach(h=>{const m=new THREE.Mesh(new THREE.ConeGeometry(h[2],h[3],7),M(h[4]));m.position.set(h[0],h[3]/2-2,h[1]);scene.add(m)});
+
+  // Noah
+  const robe=M(0xb98a5a),skin=M(0xe0a878),white=M(0xf3efe6),sash=M(0x7a3b2a);
+  box(.36,.5,.24,robe,0,.4,0,player);box(.38,.07,.26,sash,0,.42,0,player);
+  box(.14,.16,.16,robe,-.09,.08,0,player);box(.14,.16,.16,robe,.09,.08,0,player);
+  box(.22,.2,.2,skin,0,.76,0,player);box(.2,.14,.06,white,0,.68,.11,player);box(.24,.08,.22,white,0,.87,0,player);
+  armL=box(.09,.36,.1,robe,-.23,.46,0,player);armR=box(.09,.36,.1,robe,.23,.46,0,player);
+  const logM=M(0xa5713c);
+  for(let i=0;i<CARRY;i++){const l=cyl(.06,.06,.6,logM,0,.62+(i>>1)*.13,-.2-(i&1)*.13,player);l.rotation.z=Math.PI/2;l.visible=false;logMesh.push(l)}
+  bucketMesh=cyl(.11,.08,.16,M(0x5a4632),.3,.28,.05,player);bucketMesh.visible=false;
+  scene.add(player);
+
+  // trees
+  const trunkM=M(0x8a5a2b),leafM=M(0x3f8f3a),leafM2=M(0x4fa046);
+  [[-9,-4],[-12,2],[-8,9],[-14,12],[-18,5],[-20,-3],[-15,-9],[-7,-12],[-24,10],[-10,17],[-3,-8],[-22,-12],[-27,2],[-5,15],[25,-18],[40,-14],[55,-12],[30,20],[50,22],[70,6],[68,-8],[15,24],[66,14],[72,-2]].forEach((p,i)=>{
+    const g=new THREE.Group();g.position.set(p[0],0,p[1]);
+    const h=2+(i%3)*.4;
+    cyl(.22,.32,h,trunkM,0,h/2,0,g);
+    const top=new THREE.Mesh(new THREE.IcosahedronGeometry(1.25+(i%2)*.25,0),i%2?leafM:leafM2);top.position.y=h+.7;top.rotation.y=i;g.add(top);
+    scene.add(g);trees.push({x:p[0],z:p[1],g,top,logs:3,t:0,shake:0});
+  });
+
+  // wood pile and pitch pit
+  const pad=new THREE.Mesh(new THREE.CircleGeometry(2,16),M(0xd9c48f));pad.rotation.x=-Math.PI/2;pad.position.set(PILE.x,.02,PILE.z);scene.add(pad);
+  for(let i=0;i<12;i++){const l=cyl(.14,.14,1.6,logM,PILE.x-.6+(i%4)*.4,.14+Math.floor(i/4)*.27,PILE.z,null);l.rotation.x=Math.PI/2;l.visible=false;pileLogs.push(l)}
+  box(.1,1.1,.1,trunkM,PILE.x-1.5,.55,PILE.z+1.5);box(.9,.5,.06,M(0xf3e2b0),PILE.x-1.5,1.1,PILE.z+1.5);
+  cyl(1.7,1.7,.06,M(0x1d1712),PIT.x,.03,PIT.z,null,16);
+  for(let i=0;i<9;i++){const a=i/9*6.283;box(.5,.3,.4,M(0x8d8a84),PIT.x+Math.cos(a)*1.9,.15,PIT.z+Math.sin(a)*1.9).rotation.y=a}
+
+  // measuring ropes and stakes
+  const rope=M(0xf6efe0),stakeM=M(0x7a4a22);
+  const stake=(x,z,par)=>cyl(.07,.07,.9,stakeM,x,.45,z,par);
+  mark.start=stake(60,0);
+  mark.ropeL=new THREE.Group();box(74,.05,.07,rope,24,.05,0,mark.ropeL);for(let c=50;c<=350;c+=50)cyl(.05,.05,.3,stakeM,60-c/CUB,.15,.25,mark.ropeL);scene.add(mark.ropeL);
+  mark.ropeW=new THREE.Group();box(.07,.05,17,rope,0,.05,8.5,mark.ropeW);for(let c=10;c<=80;c+=10)cyl(.05,.05,.3,stakeM,-.25,.15,c/CUB,mark.ropeW);scene.add(mark.ropeW);
+  mark.L=new THREE.Group();stake(0,0,mark.L);box(60,.05,.07,rope,30,.05,0,mark.L);scene.add(mark.L);
+  mark.W=new THREE.Group();stake(0,10,mark.W);stake(60,10,mark.W);box(.07,.05,10,rope,0,.05,5,mark.W);box(.07,.05,10,rope,60,.05,5,mark.W);box(60,.05,.07,rope,30,.05,10,mark.W);
+  const sand=new THREE.Mesh(new THREE.PlaneGeometry(60,10),M(0xd9c48f));sand.rotation.x=-Math.PI/2;sand.position.set(30,.015,5);mark.W.add(sand);scene.add(mark.W);
+  mark.H=new THREE.Group();box(.14,6,.14,stakeM,-.4,3,-.4,mark.H);for(let c=5;c<=30;c+=5)box(.4,.05,.05,rope,-.4,c/CUB,-.4,mark.H);scene.add(mark.H);
+
+  // the ark, built in parts. 60 x 10 x 6 units = 300 x 50 x 30 cubits.
+  mat.wood=M(0xc58a4a);mat.wood2=M(0xa86f38);mat.plank=M(0xb97a3e);mat.roof=M(0xa2652f);mat.deck=M(0xd9a565);mat.room=M(0xcf9a58);mat.door=M(0x7a4a22);
+  const part=id=>{const g=new THREE.Group();g.visible=false;scene.add(g);ark[id]=g;return g};
+  let g=part('frame');
+  [.12,9.88].forEach(z=>{box(60,.25,.25,mat.wood,30,.125,z,g);box(60,.15,.15,mat.wood,30,2,z,g);box(60,.15,.15,mat.wood,30,4,z,g)});
+  for(let x=0;x<=60;x+=5){const xx=Math.min(59.88,Math.max(.12,x));box(.2,.2,10,mat.wood,xx,.1,5,g);box(.25,5.85,.25,mat.wood2,xx,2.925,.12,g);box(.25,5.85,.25,mat.wood2,xx,2.925,9.88,g)}
+  g=part('decks');[.3,2.05,4.05].forEach(y=>box(59.6,.1,9.6,mat.deck,30,y,5,g));
+  g=part('rooms');[.3,2.05,4.05].forEach(y=>{box(58,1.2,.08,mat.room,30,y+.65,5,g);for(let x=6;x<=54;x+=6)box(.08,1.2,9.2,mat.room,x,y+.65,5,g)});
+  g=part('door');box(.18,1.85,.22,mat.door,6.9,1.27,.05,g);box(.18,1.85,.22,mat.door,9.1,1.27,.05,g);box(2.4,.18,.22,mat.door,8,2.2,.05,g);box(.1,1.75,2.1,mat.door,6.85,1.25,-1.1,g);
+  g=part('roof'); // walls stop one cubit (0.2) below the roof
+  box(60,5.3,.12,mat.plank,30,3,9.94,g);box(6.9,5.3,.12,mat.plank,3.45,3,.06,g);box(50.9,5.3,.12,mat.plank,34.55,3,.06,g);box(2.2,3.36,.12,mat.plank,8,3.97,.06,g);
+  box(.12,5.3,10,mat.plank,.06,3,5,g);box(.12,5.3,10,mat.plank,59.94,3,5,g);box(61,.15,11,mat.roof,30,5.925,5,g);
+  ark.pitch=new THREE.Group();scene.add(ark.pitch);
+  onResize();
+}
+function onResize(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
+
+const idx=()=>ORDER.indexOf(S.stage);
+function refreshWorld(){
+  const i=idx();
+  mark.ropeL.visible=S.stage==='mL';mark.ropeW.visible=S.stage==='mW';
+  mark.L.visible=i>=3;mark.W.visible=i>=4;
+  const built=n=>S.stage==='done'||(S.stage==='build'&&S.step>n);
+  mark.H.visible=i>=5&&!built(4);
+  STEPS.forEach((s,n)=>{if(ark[s.id]&&s.id!=='pitch')ark[s.id].visible=built(n)});
+  const dark=S.pitch>=1,all=S.pitch>=2;
+  mat.deck.color.setHex(dark?0x5a4128:0xd9a565);mat.room.color.setHex(dark?0x523a24:0xcf9a58);
+  mat.plank.color.setHex(all?0x3b2a1d:0xb97a3e);mat.roof.color.setHex(all?0x2f2218:0xa2652f);mat.wood.color.setHex(all?0x3b2a1d:0xc58a4a);mat.wood2.color.setHex(all?0x33241a:0xa86f38);mat.door.color.setHex(all?0x2a1d14:0x7a4a22);
+  pileLogs.forEach((l,n)=>l.visible=n<S.stock);
+  logMesh.forEach((l,n)=>l.visible=n<S.carry);bucketMesh.visible=S.bucket;
+}
+
+/* ---------- dialogs and questions ---------- */
+let modal=false,playing=false;
+function openDlg(){modal=true;toastT=0;$('toast').classList.remove('on');$('dlg').classList.add('on');joy.id=null;joy.x=joy.y=0;$('stick').classList.remove('on')}
+function closeDlg(){modal=false;$('dlg').classList.remove('on')}
+function dialog(pages,done){
+  let i=0;openDlg();
+  const show=()=>{const p=pages[i];$('dName').textContent='';$('dText').textContent=p.t;$('dVerse').textContent=p.v||'';$('dVerse').style.display=p.v?'':'none';$('dOpts').innerHTML='';$('dFb').textContent='';$('dNext').style.display='';$('dNext').textContent=i<pages.length-1?'Next ▶':(p.b||'OK ▶');say(p.t)};
+  $('dNext').onclick=()=>{beep(520,.06);i++;if(i<pages.length)show();else{closeDlg();if(done)done()}};
+  show();
+}
+function quiz(Q,done){
+  openDlg();let first=true;
+  $('dName').textContent='Question';$('dText').textContent=Q.q;$('dVerse').style.display='none';$('dFb').textContent='';$('dNext').style.display='none';
+  const el=$('dOpts');el.innerHTML='';
+  const opts=Q.opts.map((t,n)=>({t,ok:n===0}));for(let k=opts.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[opts[k],opts[j]]=[opts[j],opts[k]]}
+  opts.forEach(o=>{const b=document.createElement('button');b.textContent=o.t;if(o.ok)b.dataset.ok='1';
+    b.onclick=()=>{
+      if(o.ok){b.classList.add('ok');[...el.children].forEach(c=>c.disabled=true);good();if(first)S.stars++;
+        $('dFb').textContent=(first?'⭐ Yes! ':'Yes! ')+Q.say+' ('+Q.v+')';say('Yes! '+Q.say);
+        $('dNext').style.display='';$('dNext').textContent='OK ▶';$('dNext').onclick=()=>{closeDlg();done(first)}}
+      else{first=false;b.classList.add('bad');b.disabled=true;beep(200,.2,'sine');$('dFb').textContent='Not quite. Let\'s check: '+Q.say+' ('+Q.v+') Try again!';say('Not quite. '+Q.say+' Try again!')}
+    };el.appendChild(b)});
+  say(Q.q);
+}
+let toastT=0;
+function toast(t){$('toast').textContent=t;$('toast').classList.add('on');toastT=4;say(t)}
+
+/* ---------- game flow ---------- */
+function enter(stage){S.stage=stage;S.q=false;save();refreshWorld();run()}
+function run(){
+  const st=S.stage;
+  if(st==='listen')dialog(INTRO,()=>enter('mL'));
+  else if(st==='mL'){if(!S.q)dialog(CUBIT,()=>quiz(QL,()=>{S.q=true;save();toast('Walk along the rope. Plant your stake at 300 cubits.')}))}
+  else if(st==='mW'){if(!S.q)quiz(QW,()=>{S.q=true;save();toast('Now walk along the short rope. Plant your stake at 50 cubits.')})}
+  else if(st==='mH')quiz(QH,()=>{mark.H.visible=true;mark.H.scale.y=.01;grow.push(mark.H);dialog([{t:'30 cubits high! That is about 45 feet, as tall as a four-story building. See the tall pole?'},{t:'Now we know the size: 300 long, 50 wide, 30 high. Time to build!',v:'Genesis 6:15'}],()=>enter('build'))});
+  else if(st==='build'){if(!S.q)dialog([{t:'The ark is made of wood. Walk up to a tree and chop it. You can carry '+CARRY+' logs at a time.'},{t:'Carry your logs to the wood pile at the end of the ark. When you have enough, you can build!'}],()=>{S.q=true;save()})}
+  else if(st==='done')showDone();
+}
+function showDone(){$('doneStars').textContent='⭐ '+S.stars+' of 9 answers right on the first try';$('done').classList.add('on');modal=true;say('The ark is finished! Noah did everything just as God told him.')}
+
+const d2=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z);
+const P=()=>({x:player.position.x,z:player.position.z});
+const cubL=()=>Math.round(Math.max(0,60-player.position.x)*CUB);
+const cubW=()=>Math.round(Math.max(0,player.position.z)*CUB);
+function nearArk(){const p=P();return Math.hypot(Math.max(-p.x,0,p.x-60),Math.max(-p.z,0,p.z-10))<2.6}
+function nearTree(){const p=P();let best=null,bd=2;trees.forEach(t=>{const d=d2(p,t);if(t.logs>0&&d<bd){bd=d;best=t}});return best}
+
+function plant(){
+  if(S.stage==='mL'){
+    if(Math.abs(player.position.z)>3)return toast('Stand next to the long rope first.');
+    const c=cubL();
+    if(c>=294&&c<=306){good();S.stage='mW';S.q=false;save();refreshWorld();dialog([{t:'300 cubits! That is about 450 feet. Longer than a football field!'},{t:'Look back at how far you walked. The ark is going to be HUGE.'}],run)}
+    else toast(c<294?'That is '+c+' cubits. God said 300. Keep walking!':'That is '+c+' cubits. Too far! God said 300. Walk back a little.');
+  }else if(S.stage==='mW'){
+    if(Math.abs(player.position.x)>3)return toast('Stand next to the short rope first.');
+    const c=cubW();
+    if(c>=47&&c<=53){good();S.stage='mH';S.q=false;save();refreshWorld();dialog([{t:'50 cubits wide! That is about 75 feet.'}],run)}
+    else toast(c<47?'That is '+c+' cubits. God said 50. A little more!':'That is '+c+' cubits. Too far! God said 50.');
+  }
+}
+function chop(){const t=nearTree();if(!t||S.carry>=CARRY)return;t.logs--;t.shake=.35;S.carry++;beep(150,.08,'square');if(t.logs===0){t.top.visible=false;t.t=30}refreshWorld();save()}
+function drop(){S.stock+=S.carry;S.carry=0;beep(300,.1);refreshWorld();save();const st=STEPS[S.step];if(S.stock<st.cost)toast((st.cost-S.stock)+' more for '+st.name+'.')}
+function build(){
+  const st=STEPS[S.step];
+  quiz(st,()=>{S.stock-=st.cost;S.step++;save();refreshWorld();const g=ark[st.id];g.scale.y=.01;grow.push(g);dialog([{t:st.done,v:st.v}],()=>{if(STEPS[S.step].id==='pitch')dialog([{t:'Last job! Pitch is sticky black tar. It keeps the water out.'},{t:'Fill your bucket at the black pitch pit, then carry it back to the ark.'}])})});
+}
+function fill(){S.bucket=true;beep(240,.15,'sine');refreshWorld();save();toast('Bucket full! Carry it to the ark.')}
+function spread(){
+  const go=()=>{S.bucket=false;S.pitch++;good();save();refreshWorld();
+    if(S.pitch>=2){S.stage='done';save();dialog([{t:'Pitch on the inside. Pitch on the outside. Just as God said!',v:'Genesis 6:14'}],showDone)}
+    else toast('The inside is covered. Get one more bucket for the outside!')};
+  if(S.pitch===0&&!S.pq)quiz(STEPS[5],()=>{S.pq=true;go()});else go();
+}
+function context(){
+  if(!S.q&&S.stage!=='done')return null;
+  if(S.stage==='mL'||S.stage==='mW')return{label:'📏 Plant the stake',fn:plant};
+  if(S.stage!=='build')return null;
+  const st=STEPS[S.step],p=P();
+  if(st.id==='pitch'){
+    if(!S.bucket&&d2(p,PIT)<3.2)return{label:'🪣 Fill the bucket',fn:fill};
+    if(S.bucket&&nearArk())return{label:'🖌️ Spread the pitch',fn:spread};
+    return null;
+  }
+  const np=d2(p,PILE)<3.6;
+  if(np&&S.carry>0)return{label:'🪵 Drop the wood',fn:drop};
+  if(np&&S.stock>=st.cost)return{label:'🔨 Build '+st.name,fn:build};
+  if(S.carry<CARRY&&nearTree())return{label:'🪓 Chop',fn:chop};
+  return null;
+}
+function goal(){
+  const st=S.stage;
+  if(st==='mL')return['Measure the length','Walk the long rope and plant a stake.'];
+  if(st==='mW')return['Measure the width','Walk the short rope and plant a stake.'];
+  if(st==='build'){const s=STEPS[S.step];
+    if(s.id==='pitch')return['Cover the ark with pitch',S.bucket?'Carry the bucket to the ark.':'Fill a bucket at the black pit. '+S.pitch+' of 2 done.'];
+    const need=Math.max(0,s.cost-S.stock);
+    return['Build '+s.name,(need?'Wood pile: '+S.stock+' of '+s.cost+' logs.':'Enough wood! Go to the wood pile.')+(S.carry?' Carrying '+S.carry+'.':'')];}
+  if(st==='done')return['The ark is ready','Walk all the way around it. It is 300 cubits long!'];
+  return null;
+}
+
+/* ---------- input ---------- */
+const joy={id:null,ox:0,oy:0,x:0,y:0},look={id:null,x:0},keys={};
+const cv=$('gl');
+cv.addEventListener('pointerdown',e=>{if(!playing||modal)return;
+  if(e.clientX<innerWidth*.5&&joy.id===null){joy.id=e.pointerId;joy.ox=e.clientX;joy.oy=e.clientY;joy.x=joy.y=0;const s=$('stick');s.style.left=(e.clientX-55)+'px';s.style.top=(e.clientY-55)+'px';s.classList.add('on');$('knob').style.transform=''}
+  else if(look.id===null){look.id=e.pointerId;look.x=e.clientX}
+  try{cv.setPointerCapture(e.pointerId)}catch(_){}});
+cv.addEventListener('pointermove',e=>{
+  if(e.pointerId===joy.id){let dx=(e.clientX-joy.ox)/50,dy=(e.clientY-joy.oy)/50;const m=Math.hypot(dx,dy);if(m>1){dx/=m;dy/=m}joy.x=dx;joy.y=dy;$('knob').style.transform='translate('+dx*36+'px,'+dy*36+'px)'}
+  else if(e.pointerId===look.id){camYaw-=(e.clientX-look.x)*.007;look.x=e.clientX}});
+const up=e=>{if(e.pointerId===joy.id){joy.id=null;joy.x=joy.y=0;$('stick').classList.remove('on')}if(e.pointerId===look.id)look.id=null};
+cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=true;if((e.key===' '||e.key==='Enter')&&playing&&!modal&&ctx){e.preventDefault();ctx.fn()}});
+addEventListener('keyup',e=>{keys[e.key.toLowerCase()]=false});
+addEventListener('resize',onResize);
+
+/* ---------- loop ---------- */
+let last=0,ctx=null,ctxLabel='',walk=0,saveT=0;
+function tick(t){
+  requestAnimationFrame(tick);
+  const dt=Math.min(.05,(t-last)/1000||0);last=t;
+  let moving=false;
+  if(playing&&!modal){
+    let jx=joy.x,jy=-joy.y;
+    if(keys.a||keys.arrowleft)jx-=1;if(keys.d||keys.arrowright)jx+=1;if(keys.w||keys.arrowup)jy+=1;if(keys.s||keys.arrowdown)jy-=1;
+    if(keys.q)camYaw+=dt*1.8;if(keys.e)camYaw-=dt*1.8;
+    const m=Math.hypot(jx,jy);
+    if(m>.12){if(m>1){jx/=m;jy/=m}
+      const fx=Math.sin(camYaw),fz=Math.cos(camYaw),rx=-Math.cos(camYaw),rz=Math.sin(camYaw);
+      const vx=fx*jy+rx*jx,vz=fz*jy+rz*jx,sp=5.2;
+      let x=player.position.x+vx*sp*dt,z=player.position.z+vz*sp*dt;
+      trees.forEach(tr=>{const d=Math.hypot(x-tr.x,z-tr.z);if(d<.55&&d>0){x=tr.x+(x-tr.x)/d*.55;z=tr.z+(z-tr.z)/d*.55}});
+      if((S.stage==='build'&&S.step>=1)||S.stage==='done'){const a=.45;if(x>-a&&x<60+a&&z>-a&&z<10+a){const dl=x+a,dr=60+a-x,dn=z+a,df=10+a-z,mn=Math.min(dl,dr,dn,df);if(mn===dl)x=-a;else if(mn===dr)x=60+a;else if(mn===dn)z=-a;else z=10+a}}
+      x=Math.max(-110,Math.min(150,x));z=Math.max(-110,Math.min(110,z));
+      player.position.x=x;player.position.z=z;player.rotation.y=Math.atan2(vx,vz);moving=true;walk+=dt*11;
+    }
+    saveT+=dt;if(saveT>4){saveT=0;save()}
+  }
+  const sw=moving?Math.sin(walk)*.6:0;armL.rotation.x=sw;armR.rotation.x=-sw;player.position.y=moving?Math.abs(Math.sin(walk))*.05:0;
+  const fx=Math.sin(camYaw),fz=Math.cos(camYaw);
+  camera.position.set(player.position.x-fx*4.4,2.4,player.position.z-fz*4.4);camera.lookAt(player.position.x,.9,player.position.z);
+  for(let i=grow.length-1;i>=0;i--){const g=grow[i];g.scale.y=Math.min(1,g.scale.y+dt*1.3);if(g.scale.y>=1)grow.splice(i,1)}
+  trees.forEach(tr=>{if(tr.shake>0){tr.shake-=dt;tr.g.rotation.z=Math.sin(tr.shake*40)*.06}else tr.g.rotation.z=0;if(tr.logs===0){tr.t-=dt;if(tr.t<=0){tr.logs=3;tr.top.visible=true}}});
+  if(toastT>0){toastT-=dt;if(toastT<=0)$('toast').classList.remove('on')}
+  // HUD
+  const show=playing&&!modal;
+  ctx=show?context():null;const lab=ctx?ctx.label:'';
+  if(lab!==ctxLabel){ctxLabel=lab;$('act').textContent=lab;$('act').classList.toggle('on',!!lab)}
+  const g=show?goal():null,bn=$('banner');
+  if(g){const h=g[0]+'\n'+g[1];if(bn.dataset.h!==h){bn.dataset.h=h;bn.textContent=g[0];const s=document.createElement('small');s.textContent=g[1];bn.appendChild(s)}}
+  bn.classList.toggle('on',!!g);
+  const meas=show&&S.q&&(S.stage==='mL'||S.stage==='mW');
+  $('count').classList.toggle('on',meas);if(meas)$('count').textContent=(S.stage==='mL'?cubL():cubW())+' cubits';
+  ['bScroll','bVoice','bHome'].forEach(id=>$(id).classList.toggle('on',playing));
+  renderer.render(scene,camera);
+}
+
+/* ---------- screens ---------- */
+function play(){$('title').classList.remove('on');playing=true;if(S.stage==='title')enter('listen');else{refreshWorld();run()}}
+function reset(){const v=S.voice;S={stage:'title',q:false,step:0,stock:0,carry:0,bucket:false,pitch:0,stars:0,voice:v,px:62.5,pz:-0.8};player.position.set(S.px,0,S.pz);camYaw=-Math.PI/2;trees.forEach(t=>{t.logs=3;t.top.visible=true});refreshWorld();try{localStorage.removeItem(KEY)}catch(e){}}
+$('act').onclick=()=>{if(ctx&&!modal)ctx.fn()};
+$('bPlay').onclick=()=>{beep(520,.08);play()};
+$('bNew').onclick=()=>{reset();$('bNew').style.display='none';$('bPlay').textContent='▶ Play'};
+$('bVoice0').onclick=()=>setVoice(!S.voice);$('bVoice').onclick=()=>{setVoice(!S.voice);save()};
+$('bGrown').onclick=()=>$('grown').classList.add('on');$('bGrownBack').onclick=()=>$('grown').classList.remove('on');
+let scrollWasModal=false;
+$('bScroll').onclick=()=>{scrollWasModal=modal;modal=true;$('scroll').classList.add('on')};
+$('bScrollBack').onclick=()=>{$('scroll').classList.remove('on');modal=scrollWasModal};
+$('bHome').onclick=()=>{save();closeDlg();$('done').classList.remove('on');modal=false;playing=false;try{speechSynthesis.cancel()}catch(e){}$('bPlay').textContent='▶ Keep going';$('bNew').style.display='';$('title').classList.add('on')};
+$('bExplore').onclick=()=>{$('done').classList.remove('on');modal=false};
+$('bAgain').onclick=()=>{$('done').classList.remove('on');modal=false;reset();enter('listen')};
+
+function start(d){
+  try{buildWorld()}catch(e){document.body.innerHTML='<div style="padding:24px;font:600 18px system-ui">This game needs 3D graphics (WebGL), and this browser would not start it. Try another browser or device.</div>';return}
+  const sv=d&&ORDER.includes(d.stage)?d:loadLocal();
+  if(sv&&sv.stage!=='title'){S=Object.assign(S,sv);$('bPlay').textContent='▶ Keep going';$('bNew').style.display=''}
+  player.position.set(S.px,0,S.pz);setVoice(!!S.voice);refreshWorld();
+  try{window.claude&&window.claude.hot&&window.claude.hot.snapshot(()=>S)}catch(e){}
+  window.__ark={get S(){return S},player,context,plant,trees,PILE,PIT,yaw:y=>{camYaw=y}};
+  requestAnimationFrame(tick);
+}
+if(window.claude&&window.claude.hot&&window.claude.hot.ready)window.claude.hot.ready(start);else start((window.claude&&window.claude.hot&&window.claude.hot.data)||null);
+</script>
+</body>
+</html>

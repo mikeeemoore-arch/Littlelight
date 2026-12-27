@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Little Light</title>
+<meta name="claude:search" content="Little Light is a gentle 3D third-person Bible adventure for kids, set in a big open valley with a meadow, a village, a forest and Noah's full-size unfinished ark. Walk, sprint and jump around a small living valley, pet and lead sheep with clover, win over shy rabbits by standing still, carry boards to finish the door wall, walk up the long ramp onto the deck, and find eight hidden little lights. Doing things unlocks short storybook pages retold from Genesis 6 with verse references. A cozy open-world kids' game for phone, tablet, keyboard or controller.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<style>
+/* Storybook valley. One committed theme: cream paper panels, plum ink, sun-gold actions. Display Baloo 2, body Nunito. */
+:root{--ink:#2b2433;--cream:#fff7e3;--leaf:#3f9a52;--sun:#ffc93c;--sky:#a8dcf7;--berry:#e2574c;color-scheme:light}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--sky);color:var(--ink);font-family:Nunito,system-ui,sans-serif;font-weight:600;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+h1,h2,h3,button,#goal,#capWho{font-family:"Baloo 2",Nunito,system-ui,sans-serif}
+button{font-weight:800;font-size:19px;color:#fff;background:var(--leaf);border:3px solid var(--ink);border-radius:16px;padding:9px 18px;box-shadow:0 4px 0 var(--ink);cursor:pointer}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+button:disabled{opacity:.7;cursor:wait}
+button:focus-visible{outline:4px solid var(--sun);outline-offset:2px}
+button.plain{background:#fff;color:var(--ink)}button.warn{background:var(--berry)}
+.screen{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;gap:12px;padding:16px;overflow:auto;-webkit-overflow-scrolling:touch;background:rgba(43,36,51,.4);z-index:6}
+.screen.on{display:flex}
+.screen>*:first-child{margin-top:auto}.screen>*:last-child{margin-bottom:auto}
+.panel{background:var(--cream);border:3px solid var(--ink);border-radius:22px;padding:16px 18px;box-shadow:0 6px 0 rgba(0,0,0,.25);max-width:640px;width:100%}
+h1{margin:0;text-align:center;font-size:clamp(44px,12vw,84px);line-height:.9;color:var(--sun);-webkit-text-stroke:3px var(--ink);paint-order:stroke fill;text-shadow:0 6px 0 rgba(0,0,0,.25)}
+h1 small{display:block;font-size:.3em;color:#fff;margin-top:10px;-webkit-text-stroke:2px var(--ink)}
+h2{margin:0 0 8px;font-size:26px;line-height:1.1}h3{margin:12px 0 2px;font-size:20px}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.tip{color:#fff;font-weight:800;text-align:center;text-shadow:0 2px 0 rgba(0,0,0,.55);font-size:15px}
+.small{font-size:15px;line-height:1.4}
+.verse{display:inline-block;font-size:13px;font-weight:800;background:#f3e3b3;border:2px solid var(--ink);border-radius:9px;padding:0 7px;margin-top:4px}
+.page{border-top:2px dashed #cdb98a;padding:8px 0}.page.lock{color:#9a8f7c}
+.page p{margin:2px 0;font-size:17px;line-height:1.35}
+.hud{position:fixed;display:none;z-index:3}.hud.on{display:block}
+#goal{top:max(8px,env(safe-area-inset-top));left:max(8px,env(safe-area-inset-left));max-width:min(62vw,420px);background:var(--cream);color:var(--ink);font-size:15px;line-height:1.2;text-align:left;padding:6px 12px;border-radius:14px;box-shadow:0 3px 0 rgba(0,0,0,.3)}
+#lights{top:max(8px,env(safe-area-inset-top));right:calc(max(8px,env(safe-area-inset-right)) + 112px);background:var(--ink);color:#fff;font-weight:800;font-size:15px;border-radius:12px;padding:6px 10px}
+.side{top:max(8px,env(safe-area-inset-top));width:48px;height:48px;padding:0;font-size:22px;border-radius:14px;background:#fff;color:var(--ink);box-shadow:0 3px 0 var(--ink)}
+#bBook{right:calc(max(8px,env(safe-area-inset-right)) + 54px)}#bPause{right:max(8px,env(safe-area-inset-right))}
+#bBook.new{background:var(--sun);animation:pulse 1s infinite}
+@keyframes pulse{50%{transform:scale(1.12)}}
+#toast{top:64px;left:50%;transform:translateX(-50%);max-width:86%;background:var(--ink);color:#fff;border-radius:14px;padding:7px 14px;font-size:16px;font-weight:800;text-align:center;pointer-events:none}
+#mc{top:50%;left:50%;transform:translate(-50%,-62%);background:var(--cream);border:3px solid var(--ink);border-radius:22px;padding:10px 26px 14px;text-align:center;box-shadow:0 6px 0 rgba(0,0,0,.28);cursor:pointer;animation:pop .35s}
+@keyframes pop{from{transform:translate(-50%,-62%) scale(.6);opacity:0}}
+.mcStar{font-size:40px;line-height:1}.mcTop{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:#a3662a}#mcName{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:28px;line-height:1.1}#mcSub{font-size:15px;font-weight:800;margin-top:4px}
+#arrow{top:62px;left:max(12px,env(safe-area-inset-left));margin-left:0;width:44px;height:44px;font-size:28px;line-height:44px;text-align:center;background:var(--sun);border:3px solid var(--ink);border-radius:50%;pointer-events:none}
+#cap{left:50%;transform:translateX(-50%);bottom:max(128px,calc(env(safe-area-inset-bottom) + 118px));width:min(92%,560px);background:var(--cream);border:3px solid var(--ink);border-radius:18px;padding:8px 14px;box-shadow:0 5px 0 rgba(0,0,0,.25);cursor:pointer}
+#capWho{font-weight:800;color:#a3662a;font-size:16px}#capText{font-size:19px;line-height:1.3}
+#cap small{float:right;color:#8d8170;font-weight:800}
+#act{left:50%;transform:translateX(-50%);bottom:max(30px,env(safe-area-inset-bottom));font-size:21px;padding:13px 22px;background:var(--sun);color:var(--ink);white-space:nowrap}
+#act:active{transform:translateX(-50%) translateY(3px)}
+#jump{right:max(16px,env(safe-area-inset-right));bottom:max(24px,env(safe-area-inset-bottom));width:84px;height:84px;border-radius:50%;padding:0;font-size:17px;background:#3b82f6}
+#sprint{right:max(26px,env(safe-area-inset-right));bottom:calc(max(24px,env(safe-area-inset-bottom)) + 96px);width:62px;height:62px;border-radius:50%;padding:0;font-size:26px;background:#fff}
+#sprint.onn{background:var(--sun)}
+#stick{width:112px;height:112px;border-radius:50%;border:4px solid rgba(255,255,255,.85);background:rgba(255,255,255,.2);pointer-events:none}
+#knob{position:absolute;left:50%;top:50%;width:48px;height:48px;margin:-24px;border-radius:50%;background:#fff;border:3px solid var(--ink)}
+#fps{left:max(8px,env(safe-area-inset-left));bottom:4px;font-size:11px;font-weight:800;color:#fff;text-shadow:0 1px 0 #000;opacity:.75;pointer-events:none}
+@media (max-height:480px){#cap{bottom:96px}#toast{top:56px}#arrow{top:54px}}
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+
+<div class="screen on" id="title">
+  <h1>LITTLE LIGHT<small>Noah's Valley</small></h1>
+  <div class="row"><button id="bPlay" style="font-size:30px;padding:13px 36px">▶ Play</button></div>
+  <div class="row"><button class="plain" id="bVoice0">🔈 Read to me: off</button><button class="plain" id="bGrown">For grown-ups</button></div>
+  <div class="tip">Left thumb walks · drag the right side to look · turn your phone sideways for the best view</div>
+  <div class="tip" style="opacity:.8">Test build v0.8</div>
+</div>
+
+<div class="screen" id="book"><div class="panel">
+  <h2>📖 Storybook and missions</h2>
+  <div id="bookBody"></div>
+  <div class="small" style="margin-top:8px;color:#6d6252">Fitting boards and leading animals to pens is make-believe play. The words on these pages are retold from Genesis 6.</div>
+  <button id="bBookBack" style="margin-top:12px">◀ Back to the valley</button>
+</div></div>
+
+<div class="screen" id="pause"><div class="panel">
+  <h2>Paused</h2>
+  <div class="row" style="justify-content:flex-start"><button id="bResume">▶ Keep playing</button><button class="plain" id="bSound">🔊 Sound: on</button><button class="plain" id="bVoice1">🔈 Read to me: off</button><button class="plain" id="bGrass">🌿 Grass: on</button><button class="plain" id="bSens">🎥 Camera: normal</button></div>
+  <h3>How to play</h3>
+  <div class="small"><b>Touch:</b> left thumb moves, drag the right side to look, Jump button, 🏃 run on or off, gold button to do things.<br><b>Keyboard:</b> WASD or arrows, drag the mouse to look, Space jumps, E does things, Shift runs, Tab opens the book, Esc pauses.<br><b>Controller:</b> left stick moves, right stick looks, ✕ (bottom button) jumps, ▢ (left button) does things, hold R2 or click the left stick to run, Options pauses.</div>
+  <div class="row" style="justify-content:flex-start;margin-top:12px"><button class="plain" id="bGrown2">For grown-ups</button><button class="warn" id="bReset">Start over</button></div>
+  <div class="small" style="margin-top:8px;color:#8d8170">Little Light · test build v0.8 · saves on this device</div>
+</div></div>
+
+<div class="screen" id="grown"><div class="panel">
+  <h2>For grown-ups</h2>
+  <div class="small">This is an early test of one small part of Noah's valley. The storybook pages are short retellings of Genesis 6:9 to 6:22 in simple words. They are not quoted from any one translation, so please read the passage together too.</div>
+  <h3>What is from the Bible</h3>
+  <div class="small">Noah walked with God (6:9). The earth was full of violence and it grieved God (6:5–6, 6:11). God told Noah to build an ark of gopher wood with rooms, pitch inside and out, 300 by 50 by 30 cubits, with a roof, a door in the side and three decks (6:14–16). Two of every kind of animal would come to Noah (6:19–20). Noah did all that God commanded (6:22). The ark in the game is built to that size, 300 by 50 by 30 cubits, using an 18-inch cubit: about 137 by 23 by 14 meters next to the characters.</div>
+  <h3>What is make-believe</h3>
+  <div class="small">The child explorer, everything Noah says in the game, the pens, leading animals with clover, the village, fitting boards into the door wall, the ramp, and the little lights. The ark's boat shape is a guess too: Genesis gives its size, not its shape. Genesis says the animals came to Noah. It does not describe pens or helpers. A cubit's length (about 18 inches) comes from history, not the text.</div>
+  <button id="bGrownBack" style="margin-top:12px">◀ Back</button>
+</div></div>
+
+<div class="screen" id="confirm"><div class="panel" style="text-align:center">
+  <h2>Start over?</h2>
+  <div class="small">This clears everything you have found and built on this device.</div>
+  <div class="row" style="margin-top:12px"><button class="plain" id="bNo">No, keep my game</button><button class="warn" id="bYes">Yes, start over</button></div>
+</div></div>
+
+<button class="hud" id="goal"></button>
+<div class="hud" id="lights"></div>
+<button class="hud side" id="bBook" aria-label="Storybook">📖</button>
+<button class="hud side" id="bPause" aria-label="Pause">⏸</button>
+<div class="hud" id="toast"></div>
+<div class="hud" id="mc"><div class="mcStar">⭐</div><div class="mcTop">Mission complete</div><div id="mcName"></div><div id="mcSub"></div></div>
+<div class="hud" id="arrow">⬆</div>
+<div class="hud" id="cap"><small>tap ▶</small><div id="capWho"></div><div id="capText"></div></div>
+<button class="hud" id="act"></button>
+<button class="hud" id="jump">JUMP</button>
+<button class="hud" id="sprint" aria-label="Run">🏃</button>
+<div class="hud" id="stick"><div id="knob"></div></div>
+<div class="hud" id="fps"></div>
+
+%%DATA%%<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/utils/SkeletonUtils.js"></script>
+<script>
+%%NAV%%
+</script>
+<script>
+%%MOTION%%
+</script>
+<script>
+%%GAME%%</script>
+</body>
+</html>

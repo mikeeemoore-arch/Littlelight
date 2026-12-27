@@ -1,0 +1,27 @@
+#!/usr/bin/env python3
+"""Builds dist/index.html: the whole game as ONE file (code + world + characters embedded).
+That single file is what gets published to the Claude play link. Run:  python3 tools/build.py"""
+import base64, json, os
+R = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
+rd = lambda p: open(os.path.join(R, p), encoding='utf-8').read()
+b64 = lambda p: base64.b64encode(open(os.path.join(R, p), 'rb').read()).decode()
+
+# The placement file is shipped trimmed: heights to 2 decimals, colliders to 3, and the parts the game does not read removed.
+w = json.loads(rd('assets/world/world-placement.json'))
+w['terrain']['heights'] = [round(h, 2) for h in w['terrain']['heights']]
+for c in w['colliders']:
+    for k in list(c):
+        if isinstance(c[k], float): c[k] = round(c[k], 3)
+w['water']['centerline'] = [[round(v, 2) for v in p] for p in w['water']['centerline']]
+for k in ('roads', 'zones', 'notes'): w.pop(k, None)
+
+shell = rd('src/shell.html').replace('%%GAME%%', rd('src/game.js')).replace('%%NAV%%', rd('src/navigation.js')).replace('%%MOTION%%', rd('src/environment-motion.js'))
+data = ("<script>/* embedded game data: the world placement file, the valley scene, and the four rigged characters */\n"
+        "window.LL_WORLD=" + json.dumps(w, separators=(',', ':')) + ";\n"
+        "window.LL_VALLEY=\"" + b64('assets/world/noahs-valley-world-mobile.slim.glb') + "\";\n"
+        "window.LL_MODELS={" + ",".join(f'{n}:"{b64("assets/models/" + n + ".glb")}"' for n in ['explorer', 'noah', 'sheep', 'rabbit']) + "};</script>\n")
+assert shell.count('%%DATA%%') == 1
+os.makedirs(os.path.join(R, 'dist'), exist_ok=True)
+out = shell.replace('%%DATA%%', data)
+open(os.path.join(R, 'dist/index.html'), 'w', encoding='utf-8').write(out)
+print('built dist/index.html', round(len(out) / 1e6, 2), 'MB')
