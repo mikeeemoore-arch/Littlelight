@@ -1,0 +1,68 @@
+[
+ {
+  "name": "explorer",
+  "full": 11990,
+  "drawsBefore": 1,
+  "drawsAfter": 1,
+  "far": 2398,
+  "bytes": 111940
+ },
+ {
+  "name": "noah",
+  "full": 11758,
+  "drawsBefore": 1,
+  "drawsAfter": 1,
+  "far": 2350,
+  "bytes": 109460
+ },
+ {
+  "name": "sheep",
+  "full": 5968,
+  "drawsBefore": 1,
+  "drawsAfter": 1,
+  "far": 1632,
+  "bytes": 70928
+ },
+ {
+  "name": "rabbit",
+  "full": 5764,
+  "drawsBefore": 1,
+  "drawsAfter": 1,
+  "far": 1290,
+  "bytes": 63292
+ },
+ {
+  "name": "goat",
+  "full": 8486,
+  "drawsBefore": 10,
+  "drawsAfter": 1,
+  "far": 1696,
+  "bytes": 53848
+ },
+ {
+  "name": "deer",
+  "full": 10826,
+  "drawsBefore": 10,
+  "drawsAfter": 1,
+  "far": 2164,
+  "bytes": 68004
+ },
+ {
+  "name": "Village_gardens_and_market",
+  "full": 27240,
+  "far": 5436,
+  "bytes": 151060
+ },
+ {
+  "name": "Ark_hull_300_cubits",
+  "full": 64206,
+  "far": 13074,
+  "bytes": 498284
+ },
+ {
+  "name": "Distant_rolling_hills.001",
+  "full": 33620,
+  "far": 6724,
+  "bytes": 99364
+ }
+]

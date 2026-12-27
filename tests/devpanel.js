@@ -12,8 +12,8 @@ ok('title and pause screens show the current version',await p.evaluate(()=>[...d
 await p.click('#bPlay');await p.waitForTimeout(2500);
 ok('normal play: no test panel or stats on screen',await p.evaluate(()=>!document.getElementById('dev').classList.contains('on')&&getComputedStyle(document.getElementById('devHud')).display==='none'));
 ok('version label in play shows v0.13',/v0\.13/.test(await p.textContent('#fps')),await p.textContent('#fps'));
-const save0=await p.evaluate(()=>localStorage.getItem('little-light-save'));
 await p.keyboard.press('`');await p.waitForTimeout(700);
+const save0=await p.evaluate(()=>{window.__ll.save&&0;return localStorage.getItem('little-light-save')});   // taken once the panel is open: normal play before that may still autosave
 const stats=await p.textContent('#devStats');ok('panel opens with the ` key and shows position, fps, frame time, draw calls, triangles and graphics profile',/x -?\d/.test(stats)&&/fps/.test(stats)&&/frame \d/.test(stats)&&/draw calls/.test(stats)&&/triangles/.test(stats)&&/graphics:/.test(stats));console.log(stats);
 await p.screenshot({path:out+'/Little-Light-v0.13-developer-panel.jpg',type:'jpeg',quality:88});
 const names=await p.evaluate(()=>[...document.querySelectorAll('#devBody button')].map(b=>b.textContent));ok('panel lists places and mission points',names.filter(n=>/\(-?\d+, -?\d+\)/.test(n)).length>=14&&names.some(n=>/N04/.test(n)),names.length+' buttons');
@@ -25,5 +25,5 @@ ok('every place button moves the player there',good===places.length,good+' of '+
 await p.waitForTimeout(1200);ok('live numbers stay on screen while playing in test mode',/draw calls/.test(await p.textContent('#devHud')));await p.screenshot({path:out+'/Little-Light-v0.13-live-numbers.jpg',type:'jpeg',quality:88});
 for(let i=0;i<10;i++){await p.evaluate(i=>window.__ll.devGo(i),i);await p.waitForTimeout(250)}
 await p.evaluate(()=>{window.__ll.devOpen();[...document.querySelectorAll('#devBody button')].find(b=>/Leave test mode/.test(b.textContent)).click()});await p.waitForTimeout(600);
-ok('leaving test mode restores the real save exactly',save0===await p.evaluate(()=>localStorage.getItem('little-light-save')));
+{const s1=await p.evaluate(()=>localStorage.getItem('little-light-save'));const A=JSON.parse(save0||'{}'),B=JSON.parse(s1||'{}'),diff=Object.keys({...A,...B}).filter(k=>JSON.stringify(A[k])!==JSON.stringify(B[k])).map(k=>[k,A[k],B[k]]);ok('leaving test mode restores the real save exactly',save0===s1,diff)}
 console.log('page errors:',errs.length?errs:'none');if(errs.length)fails++;console.log(fails?'FAILED '+fails:'ALL PASSED');await b.close();srv.close();process.exit(fails?1:0)})();

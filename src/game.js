@@ -1,5 +1,5 @@
 "use strict";
-const $=id=>document.getElementById(id),VER='0.13.1',SAVE='little-light-save',TAU=Math.PI*2;
+const $=id=>document.getElementById(id),VER='0.13.2',SAVE='little-light-save',TAU=Math.PI*2;
 const rnd=(a,b)=>a+Math.random()*(b-a),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),hyp=Math.hypot;
 let seed=11;const R=()=>(seed=(seed*16807)%2147483647)/2147483647;
 
@@ -81,10 +81,15 @@ const FLYPATH=[[[-25,79],[-15,55],[-4,43],[8,29],[14,12]],[[14,-26],[3,-29],[-10
 let cloverG=null,noah,frameG,valleyOK=false,motion=null,daylight=null,groundFx=null,shadowsOn=false;const COARSE=matchMedia('(pointer:coarse)').matches;const grassObj=[];
 // Trees and rocks show out to 150 m. Grass, flowers and bushes are too small to see far away, so their tiles switch off beyond 70 m.
 function showTiles(){const gr=G.grass!==0,Q=PROFILE[gq],bd=(t)=>hyp(Math.max(t.x0-P.x,P.x-t.x1,0),Math.max(t.z0-P.z,P.z-t.z1,0));
-  for(const t of tiles){const d=bd(t);t.near=d<Q.trees;t.o.visible=t.near;if(t.near)for(const o of t.small)o.visible=d<Q.small&&(gr||/^(bush|riverdetail)/i.test(o.userData.mn))}
-  for(const c of cells){const d=bd(c);c.near=d<Q.trees&&(c.big.children.length>0||d<Q.cover);c.small.visible=gr&&d<Q.cover;if(c.small.visible)for(const m of c.small.children)if(m.userData.full)m.count=Math.max(1,Math.round(m.userData.full*Q.coverShare))}
-  for(const t of terrLod){const d=bd(t),far=d>Q.near;t.full.visible=!far;t.lod.visible=far}
-  const md=Q.small+15;for(const f of motes)f.s.layers.set(hyp(f.s.position.x-P.x,f.s.position.z-P.z)>md?1:0)}   // far fireflies are skipped by the camera without touching their own on/off state
+  for(const t of tiles){const d=bd(t);t.near=band(t.near,d,Q.trees);t.o.visible=t.near;t.smallOn=t.near&&band(t.smallOn,d,Q.small);if(t.near)for(const o of t.small)o.visible=t.smallOn&&(gr||/^(bush|riverdetail)/i.test(o.userData.mn))}
+  for(const c of cells){const d=bd(c);c.coverOn=band(c.coverOn,d,Q.cover);c.near=band(c.near,d,Q.trees)&&(c.big.children.length>0||c.coverOn);c.small.visible=gr&&c.coverOn;if(c.small.visible)for(const m of c.small.children)if(m.userData.full)m.count=Math.max(1,Math.round(m.userData.full*Q.coverShare))}
+  for(const t of terrLod){const d=bd(t);t.isNear=band(t.isNear,d,Q.near);t.full.visible=t.isNear;t.lod.visible=!t.isNear}
+  const md=Q.small+15;for(const f of motes)f.s.layers.set(hyp(f.s.position.x-P.x,f.s.position.z-P.z)>md?1:0);   // far fireflies are skipped by the camera without touching their own on/off state
+  // lighter far versions: animals and Noah, the ark hull, the village gardens
+  for(const A of rigs){const L=A.lod;if(!L||!A.owner||A.owner===P.g)continue;const d=hyp(A.owner.position.x-P.x,A.owner.position.z-P.z),full=band(!L.isFar,d,Q.charFar);if(full===L.isFar){L.isFar=!full;L.full.visible=full;L.far.visible=!full}}
+  for(const F of farSwap){const b=F.box,d=hyp(Math.max(b.min.x-P.x,P.x-b.max.x,0),Math.max(b.min.z-P.z,P.z-b.max.z,0)),full=F.always?false:band(F.isFull,d,Q[F.key]);if(full!==F.isFull){F.isFull=full;F.full.visible=full;F.far.visible=!full}}
+  // set dressing and small ambient objects far from the player are skipped (camera layers, so nothing else about them changes)
+  for(const o of smallThings){const far=!band(!o.userData.llFar,hyp(o.position.x-P.x,o.position.z-P.z),Q.props);if(far!==!!o.userData.llFar){o.userData.llFar=far;o.traverse(c=>c.layers.set(far?1:0))}}}
 function setGrass(on){G.grass=on?1:0;showTiles();$('bGrass').textContent=on?'🌿 Grass: on':'🌿 Grass: off (faster)'}
 
 /* ================= build ================= */
@@ -116,7 +121,7 @@ function buildWorld(){
   const by2=z=>NAV.surfaceAt(14,z,99).y+1.02;
   [[12.04,by2(-6),-6],[15.96,by2(-11),-11],[-18,4.97,-43],[-57,terr(-57,-21.5)+.02,-21.5]].forEach((p,i)=>doves.push(makeDove(p[0],p[1],p[2],i)));
   for(let i=0;i<6;i++){const g=new THREE.Group(),wm=M(0x4a4a55);const a=box(.7,.04,.22,wm,.35,0,0,g),b=box(.7,.04,.22,wm,-.35,0,0,g);scene.add(g);birds.push({g,a,b,r:22+i*9,h:20+i*3,ph:i*1.3,sp:.1+i*.015})}
-  [0xffb347,0xfff07a,0xff8fb3,0x9ad0ff,0xffffff].forEach((c,k)=>{const bm=new THREE.MeshBasicMaterial({color:lin(c),side:THREE.DoubleSide});for(let i=0;i<3;i++){const g=new THREE.Group(),wg=new THREE.PlaneGeometry(.11,.13),a=new THREE.Mesh(wg,bm),b=new THREE.Mesh(wg,bm);a.position.x=.055;b.position.x=-.055;const pa=new THREE.Group(),pb=new THREE.Group();pa.add(a);pb.add(b);g.add(pa,pb);g.rotation.x=-1.1;const h=new THREE.Group();h.add(g);scene.add(h);flies.push({h,pa,pb,hx:1e9,hz:0,ph:R()*6,sp:.6+R()*.5,r:1+R()*2})}});
+  [0xffb347,0xfff07a,0xff8fb3,0x9ad0ff,0xffffff].forEach((c,k)=>{const bm=new THREE.MeshBasicMaterial({color:lin(c),side:THREE.DoubleSide});for(let i=0;i<3;i++){const g=new THREE.Group(),wg=new THREE.PlaneGeometry(.11,.13),a=new THREE.Mesh(wg,bm),b=new THREE.Mesh(wg,bm);a.position.x=.055;b.position.x=-.055;const pa=new THREE.Group(),pb=new THREE.Group();pa.add(a);pb.add(b);g.add(pa,pb);g.rotation.x=-1.1;const h=new THREE.Group();h.add(g);scene.add(h);smallThings.push(h);flies.push({h,pa,pb,hx:1e9,hz:0,ph:R()*6,sp:.6+R()*.5,r:1+R()*2})}});
   const cm=new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.9,fog:false});
   for(let i=0;i<8;i++){const g=new THREE.Group();ball(9,cm,0,0,0,g,1,1.6,.5,1);ball(7,cm,9,.8,2,g,1,1.3,.5,1);ball(6,cm,-9,.3,-2,g,1,1.3,.5,1);g.position.set(-320+i*90,95+(i%3)*14,-260+((i*137)%480));scene.add(g);clouds.push(g)}
   // little lights
@@ -208,7 +213,10 @@ function onResize(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false)
 const MODELS={explorer:{h:1.25/1.45},noah:{h:1.7/1.4},sheep:{h:.68/1.45},rabbit:{h:.35/1.45},goat:{k:1/1.45},deer:{k:1/1.45}};   // goat and deer keep their authored size
 const lambertCache=new Map();
 let modelsLoaded=0;const rigs=[];
-function makeRig(root,clips){const mixer=new THREE.AnimationMixer(root),acts={};clips.forEach(c=>{acts[c.name]=mixer.clipAction(c)});const A={mixer,acts,cur:null,once:0};rigs.push(A);return A}
+function makeRig(root,clips,owner,kind){const mixer=new THREE.AnimationMixer(root),acts={};clips.forEach(c=>{acts[c.name]=mixer.clipAction(c)});const A={mixer,acts,cur:null,once:0,owner:owner||null,lag:0,lod:null,root,kind};rigs.push(A);if(kind)attachFar(A);return A}
+// The far version of a character is a second skinned mesh bound to the SAME skeleton as the full one, so one animation drives both and switching cannot change the pose.
+function attachFar(A){const geo=lodGeo[A.kind];if(!geo){(lodWait[A.kind]||(lodWait[A.kind]=[])).push(A);return}if(A.lod)return;let full=null;A.root.traverse(o=>{if(o.isSkinnedMesh&&!full)full=o});if(!full)return;
+  const far=new THREE.SkinnedMesh(geo,full.material);far.bind(full.skeleton,full.bindMatrix);far.position.copy(full.position);far.quaternion.copy(full.quaternion);far.scale.copy(full.scale);far.frustumCulled=false;far.castShadow=full.castShadow;far.visible=false;far.name=full.name+'_far';full.parent.add(far);A.lod={full,far,isFar:false}}
 function loop(A,name,ts){if(!A||A.once>0||!A.acts[name])return;const a=A.acts[name];a.timeScale=ts||1;if(A.cur===name)return;a.reset().setLoop(THREE.LoopRepeat,Infinity).fadeIn(.18).play();if(A.cur&&A.acts[A.cur])A.acts[A.cur].fadeOut(.18);A.cur=name}
 function once(A,name,ts){if(!A||!A.acts[name])return;const a=A.acts[name];if(A.cur&&A.cur!==name&&A.acts[A.cur])A.acts[A.cur].fadeOut(.12);a.timeScale=ts||1;a.reset().setLoop(THREE.LoopOnce,1);a.clampWhenFinished=true;a.fadeIn(.12).play();A.cur=name;A.once=a.getClip().duration/(ts||1)}
 function lambert(o){const m=o.material;let n=lambertCache.get(m);   // lighter material, same colours, textures and vertex colours
@@ -217,7 +225,7 @@ function lambert(o){const m=o.material;let n=lambertCache.get(m);   // lighter m
 // 1) Rooting: a clump whose base is not on the ground is set onto the terrain height at its own spot.
 // 2) Shading: leaves and blades are flat cards, so with plain lighting every downward-facing card goes near-black.
 //    Their normals are leaned toward "up" so a plant is lit as one soft shape, the usual treatment for card foliage.
-const plantFix={moved:0,total:0,underwater:0},foliageMat=new Map(),dressObj=[],cells=[],terrLod=[];
+const plantFix={moved:0,total:0,underwater:0},foliageMat=new Map(),dressObj=[],cells=[],terrLod=[],farSwap=[],smallThings=[],lodGeo={},lodWait={};
 function rootPlants(root){const m=new THREE.Matrix4(),w=new THREE.Matrix4(),inv=new THREE.Matrix4(),v=new THREE.Vector3(),done=new Set();
   root.updateMatrixWorld(true);
   root.traverse(o=>{if(!o.isMesh)return;const mn=o.userData.mn||'';if(!/^(Bush_variant|Grass_variant|Wildflower_variant|Tree_variant)/i.test(mn))return;const isTree=/^Tree/i.test(mn);
@@ -295,7 +303,7 @@ function growWorld(root){
     if(cloverG)cloverG.visible=false}
   for(const c of cells)delete c.items;return made}
 // Far-away ground: each 50 m terrain piece gets a second, much lighter mesh (a 5 m grid with a short skirt to hide seams) used beyond the profile's 'near' distance.
-let farMat=null;
+let farMat=null,shadowTick=0;
 function buildTerrainLod(root){const list=[];root.traverse(o=>{if(o.isMesh&&/^Terrain_\d+_\d+$/.test(o.name))list.push(o)});
   for(const o of list){const q=o.geometry,p=q.attributes.position;if(p.count!==2601)throw new Error('unexpected terrain layout');const pick=[],skirt=[];
     if(!q.boundingBox)q.computeBoundingBox();const river=q.boundingBox.min.y<.3,S=river?2:5,n=river?26:11;      // pieces the river runs through use a finer grid and keep the highest nearby point, so the banks do not open up
@@ -320,7 +328,10 @@ function loadModels(done){
   const put=(holder,src,keep)=>{holder.children.forEach(c=>{if(!keep||!keep.includes(c))c.visible=false});holder.add(src)};
   const vegIds=['tree_02_olive_ancient','tree_10_cypress_young','tree_12_juniper','grass_06_dry_foxtail','grass_08_damp_meadow'].filter(id=>(window.LL_KIT||{})[id]);
   const vegReady=Promise.all(vegIds.map(id=>new Promise(res=>L.parse(b64buf(window.LL_KIT[id]),'',q=>{q.scene.updateMatrixWorld(true);let geo=null;q.scene.traverse(o=>{if(o.isMesh&&!geo){geo=o.geometry.clone();geo.applyMatrix4(o.matrixWorld);geo.computeBoundingBox()}});kitVeg[id]=geo;res()},()=>res()))));
-  vegReady.then(()=>{if(window.LL_VALLEY)L.parse(b64buf(window.LL_VALLEY),'',g=>{const J=g.parser.json,meshOf={};J.nodes.forEach(n=>{if(n.name&&n.mesh!=null){const m=J.meshes[n.mesh].name||'';meshOf[n.name]=m;meshOf[n.name.replace(/\s/g,'_').replace(/[\[\].:\/]/g,'')]=m}});g.scene.traverse(o=>{if(o.isMesh){lambert(o);if(o.isInstancedMesh){o.computeBoundingSphere&&o.computeBoundingSphere();o.frustumCulled=false}}
+  const farGltf={},FAR=window.LL_FAR||{world:{},chars:{}};
+  const farReady=Promise.all(Object.keys(FAR.world).map(k=>new Promise(res=>L.parse(b64buf(FAR.world[k]),'',q=>{farGltf[k]=q;res()},()=>res()))));
+  Object.keys(FAR.chars).forEach(k=>L.parse(b64buf(FAR.chars[k]),'',q=>{let geo=null;q.scene.traverse(o=>{if((o.isSkinnedMesh||o.isMesh)&&!geo)geo=o.geometry});lodGeo[k]=geo;(lodWait[k]||[]).forEach(attachFar);lodWait[k]=[]},e=>console.warn('far version of',k,'not loaded')));
+  Promise.all([vegReady,farReady]).then(()=>{if(window.LL_VALLEY)L.parse(b64buf(window.LL_VALLEY),'',g=>{const J=g.parser.json,meshOf={};J.nodes.forEach(n=>{if(n.name&&n.mesh!=null){const m=J.meshes[n.mesh].name||'';meshOf[n.name]=m;meshOf[n.name.replace(/\s/g,'_').replace(/[\[\].:\/]/g,'')]=m}});g.scene.traverse(o=>{if(o.isMesh){lambert(o);if(o.isInstancedMesh){o.computeBoundingSphere&&o.computeBoundingSphere();o.frustumCulled=false}}
       const t=!o.isMesh&&/^Nature_tile_(\d)_(\d)$/.exec(o.name);if(t){   // only the 20 tile groups; their child meshes carry the same name plus an index and must not be mistaken for tiles
       const x0=-125+ +t[1]*50,z1=100- +t[2]*50;tiles.push({o,x0,x1:x0+50,z0:z1-50,z1,small:[],near:true,box:new THREE.Box3(new THREE.Vector3(x0-4,-4,z1-54),new THREE.Vector3(x0+54,24,z1+4))})}
       if(o.isMesh){const mn=meshOf[o.name]||'';o.userData.mn=mn;if(/^(grass|wildflower|flower)/i.test(mn))grassObj.push(o);if(/^(grass|wildflower|bush|riverdetail)/i.test(mn)){const t=tiles.find(t=>t.o===o.parent);if(t)t.small.push(o)}}});   // the mesh name lives in the file's mesh table, not on the instanced object
@@ -332,6 +343,10 @@ function loadModels(done){
     rootPlants(g.scene);
     try{const made=growWorld(g.scene);worldStats.added=made}catch(e){console.warn('extra ground cover not added:',e)}
     try{buildTerrainLod(g.scene)}catch(e){console.warn('distant ground kept at full detail:',e.message)}
+    // far versions of the big scenery: same place, same material, fewer triangles. The hills are always far away, so they always use theirs.
+    for(const k of Object.keys(farGltf)){let full=null;const want=k.replace(/[^a-z0-9]/gi,'');g.scene.traverse(o=>{if(o.isMesh&&!full&&o.name.replace(/[^a-z0-9]/gi,'')===want)full=o});if(!full)continue;let far=null;farGltf[k].scene.traverse(o=>{if(o.isMesh&&!far)far=o});if(!far)continue;
+      far.material=full.material;far.castShadow=false;far.receiveShadow=false;far.name=full.name+'_far';farGltf[k].scene.updateMatrixWorld(true);full.parent.add(farGltf[k].scene);full.geometry.computeBoundingBox();
+      const always=/hills/i.test(k);far.visible=always;full.visible=!always;farSwap.push({full,far,box:full.geometry.boundingBox.clone().applyMatrix4(full.matrixWorld),key:/hull/i.test(k)?'hullFar':'gardenFar',always,isFull:!always})}
     setGfx(G.gfx||'auto');
     try{motion=installValleyMotion(g,{THREE,mobile:true})}catch(e){console.warn('wind and water motion not installed:',e.message)}   // GPU-only sway and river flow
     g.scene.traverse(o=>{if(o.userData.treeShadow)o.castShadow=!COARSE});worldStats.motion=motion&&motion.stats?motion.stats:null;   // the wind module turns plant shadows off; big trees get theirs back on desktop only
@@ -344,14 +359,14 @@ function loadModels(done){
     sc.traverse(o=>{if(o.isMesh){if(o.material.map)o.material.map.anisotropy=4;o.material=new THREE.MeshLambertMaterial({color:o.material.color,map:o.material.map,vertexColors:!!o.material.vertexColors});o.frustumCulled=false;o.castShadow=true}});
     sc.scale.setScalar(k);sc.position.set(-(bb.min.x+bb.max.x)/2*k,-bb.min.y*k,-(bb.min.z+bb.max.z)/2*k);
     const wrap=new THREE.Group();wrap.add(sc);
-    if(name==='explorer'){put(P.b,wrap,[P.held]);P.rig=makeRig(wrap,g.animations);const B={};['Chest','HandR','HandL'].forEach(n=>B[n]=wrap.getObjectByName(n));if(Object.values(B).every(Boolean))P.bones=B;else console.warn('carry bones not found')}
-    else if(name==='noah'){put(noah.b,wrap,[noah.pl]);noah.rig=makeRig(wrap,g.animations)}
-    else animals.filter(a=>a.kind===name).forEach((a,i)=>{const w=i?THREE.SkeletonUtils.clone(wrap):wrap;put(a.b,w);a.rig=makeRig(w,g.animations)});
+    if(name==='explorer'){put(P.b,wrap,[P.held]);P.rig=makeRig(wrap,g.animations,P.g,null);const B={};['Chest','HandR','HandL'].forEach(n=>B[n]=wrap.getObjectByName(n));if(Object.values(B).every(Boolean))P.bones=B;else console.warn('carry bones not found')}
+    else if(name==='noah'){put(noah.b,wrap,[noah.pl]);noah.rig=makeRig(wrap,g.animations,noah.g,'noah')}
+    else animals.filter(a=>a.kind===name).forEach((a,i)=>{const w=i?THREE.SkeletonUtils.clone(wrap):wrap;put(a.b,w);a.rig=makeRig(w,g.animations,a.g,name)});
     modelsLoaded++;
   },e=>console.warn('model not loaded, keeping the simple version:',name))});
   const kit=window.LL_KIT||{},kitScene={};
   [...new Set(DRESS.map(d=>d[0]))].forEach(id=>{if(kit[id])L.parse(b64buf(kit[id]),'',g=>{g.scene.traverse(o=>{if(o.isMesh){lambert(o);o.castShadow=true;o.receiveShadow=true}});
-    DRESS.forEach(d=>{if(d[0]!==id)return;const c=g.scene.clone(true);c.position.set(d[1],terr(d[1],d[2])+d[5],d[2]);c.rotation.y=d[3];c.userData.area=d[6];scene.add(c);dressObj.push(c)})},e=>console.warn('kit prop not loaded:',id))});
+    DRESS.forEach(d=>{if(d[0]!==id)return;const c=g.scene.clone(true);c.position.set(d[1],terr(d[1],d[2])+d[5],d[2]);c.rotation.y=d[3];c.userData.area=d[6];scene.add(c);dressObj.push(c);smallThings.push(c)})},e=>console.warn('kit prop not loaded:',id))});
   Object.keys(window.LL_PROPS||{}).forEach(kind=>L.parse(b64buf(window.LL_PROPS[kind]),'',g=>{const sc=g.scene;sc.traverse(o=>{if(o.isMesh)o.material=new THREE.MeshLambertMaterial({color:o.material.color,map:o.material.map,vertexColors:!!o.material.vertexColors})});
     const s=kind==='rope'?1.5:1.25;[props.rope,P.hRope,...props.bundles,...props.stack,P.hBundle].forEach(h=>{if(h.userData.kind!==kind)return;h.userData.fb.visible=false;const c=sc.clone(true);c.scale.multiplyScalar(h===P.hBundle?.8:s);h.add(c)})},e=>console.warn('prop not loaded:',kind)));
 }
@@ -591,7 +606,8 @@ function update(dt){
   if((visT-=dt)<=0){visT=.5;showTiles()}
   // ---- particles and animation mixers
   for(let i=parts.length-1;i>=0;i--){const p=parts[i];p.life-=dt;p.vy+=p.gr*dt;p.s.position.x+=p.vx*dt;p.s.position.y+=p.vy*dt;p.s.position.z+=p.vz*dt;const k=clamp(p.life*2,0,1);p.s.scale.set(p.sz*k,p.sz*k,1);if(p.life<=0){scene.remove(p.s);parts.splice(i,1)}}
-  for(let i=0;i<rigs.length;i++){const A=rigs[i];A.mixer.update(dt);if(A.once>0)A.once-=dt}
+  for(let i=0;i<rigs.length;i++){const A=rigs[i];if(A.once>0)A.once-=dt;const o=A.owner;if(o&&o!==P.g&&(!o.visible||o.userData.off)&&A.once<=0){A.lag=Math.min(A.lag+dt,2);continue}   // hidden or off-screen: animation is not computed, and catches up when seen again
+    A.mixer.update(dt+A.lag);A.lag=0}
   carryPose();
   // ---- timers and HUD
   if(toastT>0&&(toastT-=dt)<=0)$('toast').classList.remove('on');
@@ -694,19 +710,23 @@ function camBlocked(cx,cy,cz,d){ // true when the camera would sit inside the ar
   return false}
 const _fr=new THREE.Frustum(),_pm=new THREE.Matrix4(),_sp=new THREE.Sphere(new THREE.Vector3(),2.2);
 function cullTiles(){camera.updateMatrixWorld();_pm.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse);_fr.setFromProjectionMatrix(_pm);for(const t of tiles)t.o.visible=t.near&&_fr.intersectsBox(t.box);for(const c of cells)c.o.visible=c.near&&_fr.intersectsBox(c.box);
-  for(const a of animals)if(a.g.visible&&!a.fol){_sp.center.set(a.x,a.y+.6,a.z);if(!_fr.intersectsSphere(_sp))a.g.visible=false}}   // animals off-screen are not drawn; the next update shows them again   // plant tiles behind or beside the camera are skipped
+  for(const a of animals){if(!a.g.visible){a.g.userData.off=true;continue}_sp.center.set(a.x,a.y+.6,a.z);const on=_fr.intersectsSphere(_sp);a.g.userData.off=!on;if(!on&&!a.fol)a.g.visible=false}
+  if(noah){_sp.center.set(noah.x,noah.g.position.y+.9,noah.z);noah.g.userData.off=!_fr.intersectsSphere(_sp)}}   // animals off-screen are not drawn; the next update shows them again   // plant tiles behind or beside the camera are skipped
 function render(){
   const fx=Math.sin(camYaw),fz=Math.cos(camYaw),cp=Math.cos(camPitch),sp=Math.sin(camPitch);let d=5.8;
   const ty=P.y+1.0;let cx,cy,cz;
   for(let k=0;k<8;k++){cx=P.x-fx*cp*d;cz=P.z-fz*cp*d;cy=ty+sp*d+.35;if(!camBlocked(cx,cy,cz,d))break;d*=.74}
   const floorY=(P.fy>ARK.deckY-1.5?-99:terr(cx,cz))+.4;if(cy<floorY)cy=floorY;
-  camera.position.set(cx,cy,cz);camera.lookAt(P.x,ty,P.z);cullTiles();if(daylight)daylight.update(camera.position);renderer.render(scene,camera);
+  camera.position.set(cx,cy,cz);camera.lookAt(P.x,ty,P.z);cullTiles();if(daylight){daylight.update(camera.position);if(shadowsOn){const sh=daylight.sun.shadow;sh.autoUpdate=false;sh.needsUpdate=(shadowTick=1-shadowTick)===0}}renderer.render(scene,camera);   // the shadow picture is redrawn every second frame
 }
 let last=0,fpsN=0,fpsT=0,gq=0,gqLow=0,gqHigh=0,gqUps=0,gqWarm=0,gqCeil=0,gqUpT=-99;
 const GQ=[1,.8,.64,.5];   // share of the device's full sharpness at each quality step
 // What each automatic step draws. small = bushes, flowers, kit grass; cover = the added grass clusters and ferns; near = how far full-detail ground reaches.
-const PROFILE=[{name:'full',shadows:true,small:70,cover:40,coverShare:1,trees:150,near:80,animals:95},{name:'no shadows',shadows:false,small:60,cover:36,coverShare:1,trees:150,near:70,animals:90},
-  {name:'light',shadows:false,small:45,cover:28,coverShare:.6,trees:120,near:55,animals:70},{name:'minimal',shadows:false,small:30,cover:18,coverShare:.35,trees:85,near:40,animals:50}];
+// charFar = beyond this an animal or Noah uses its lighter far version; hullFar / gardenFar = the same for the ark hull and the village gardens mesh; props = how far set dressing and small ambient things are drawn.
+const PROFILE=[{name:'full',shadows:true,small:70,cover:40,coverShare:1,trees:150,near:80,animals:95,charFar:20,hullFar:105,gardenFar:95,props:110},{name:'no shadows',shadows:false,small:60,cover:36,coverShare:1,trees:150,near:70,animals:90,charFar:17,hullFar:95,gardenFar:85,props:100},
+  {name:'light',shadows:false,small:45,cover:28,coverShare:.6,trees:120,near:55,animals:70,charFar:13,hullFar:75,gardenFar:65,props:80},{name:'minimal',shadows:false,small:30,cover:18,coverShare:.35,trees:85,near:40,animals:50,charFar:10,hullFar:55,gardenFar:50,props:60}];
+// Every distance switch has a band: something that is shown stays shown until 8% past its distance, so walking along a boundary cannot make it blink.
+const band=(was,d,D)=>d<(was?D*1.08:D);
 let SOFT=false,GPU='unknown';
 // Real shadows only at the top quality step; the soft blob shadows under characters take over when they are off.
 // The lightest step also drops the fine ground detail and the extra-sharp texture filtering: cheap on a graphics chip, very slow without one.
@@ -792,6 +812,7 @@ function devStats(){const s=frameMs.slice().sort((a,b)=>a-b),n=s.length||1,avg=s
     lastCalls+' draw calls   '+lastTris.toLocaleString()+' triangles\n'+
     'graphics: '+G.gfx+' → step '+gq+' "'+PROFILE[gq].name+'"   pixel ratio '+renderer.getPixelRatio().toFixed(2)+'   shadows '+(shadowsOn?'on':'off')+'\n'+
     'canvas '+renderer.domElement.width+'×'+renderer.domElement.height+'   geometries '+mem.geometries+'   textures '+mem.textures+'\n'+
+    'far versions in use: '+rigs.filter(A=>A.lod&&A.lod.isFar&&A.owner.visible).length+' of '+rigs.filter(A=>A.lod&&A.owner.visible).length+' visible characters · '+farSwap.map(F=>(F.key==='hullFar'?'hull':F.always?'hills':'gardens')+' '+(F.isFull?'full':'far')).join(' · ')+'\n'+
     'renderer: '+GPU.slice(0,70)+(SOFT?'\n⚠ SOFTWARE DRAWING: no graphics chip is in use here. Frame rates on this screen say nothing about phones or tablets.':'')}
 function devTeleport(x,z,yaw){if(!dev)dev={real:JSON.stringify(G)};const s=NAV.canStand(x,z,terr(x,z))||NAV.surfaceAt(x,z,terr(x,z)+.2);P.x=x;P.z=z;P.fy=x===0&&z===-71?ARK.deckY:s.y;P.jo=0;P.vx=P.vz=0;P.vy=0;P.onG=true;P.face=yaw;camYaw=yaw;trail.length=0;trail0=0;visT=0;$('dev').classList.remove('on');modal=false;toast('Test mode: '+P.x.toFixed(0)+', '+P.z.toFixed(0),true)}
 function devOpen(){const b=$('devBody');b.innerHTML='';const head=t=>{const h=el('div','small','');h.innerHTML='<b>'+t+'</b>';h.style.marginTop='6px';b.appendChild(h)},btn=(t,fn,cls)=>{const x=el('button',cls||'plain',t);x.style.cssText='font-size:14px;padding:7px 10px';x.onclick=fn;b.appendChild(x);return x};
@@ -834,7 +855,7 @@ function start(d){document.querySelectorAll('.ver').forEach(e=>e.textContent='v'
   const pb=$('bPlay'),label=pb.textContent;pb.disabled=true;pb.textContent='Loading the valley…';
   setTimeout(()=>loadModels(()=>{pb.disabled=false;pb.textContent=label;if(!valleyOK){const f=new THREE.Mesh(new THREE.PlaneGeometry(250,200),M(0x7fbf58));f.rotation.x=-Math.PI/2;f.position.y=1.2;scene.add(f);toast('The valley art did not load on this device.',true)}}),60);
   try{window.claude&&window.claude.hot&&window.claude.hot.snapshot(()=>G)}catch(e){}
-  window.__ll={get G(){return G},gqNow:()=>gq,worldStats,lodCheck,kitVeg,cells,terrLod,devTeleport,devOpen,devStats,LOCS,PROFILE,get SOFT(){return SOFT},DEVS,plantFix,tiles,get scene(){return scene},get loaded(){return modelsLoaded+(valleyOK?1:0)},P,animals,noah,doves,rigs,context,update,render,nextGoal,MISSIONS,replay,PICK,piles,setCarry,props,BUNDLES,DROP,ROPE,CPS,STAGE,STAGE_C,HERD,herdOf,applySave,motes,pics,takePics,devGo,devExit,get dev(){return !!dev},get gq(){return gq},NAV,AN,terr,LIGHTS,PEN,RPEN,CLOVER,BURROW,trail,cam:(y,p)=>{camYaw=y;if(p!=null)camPitch=p},keys,jump:()=>{jumpQ=true},info:()=>({calls:renderer.info.render.calls,tris:renderer.info.render.triangles,motion:motion&&motion.stats}),get motion(){return motion},
+  window.__ll={get G(){return G},gqNow:()=>gq,worldStats,lodCheck,kitVeg,farSwap,smallThings,cells,terrLod,devTeleport,devOpen,devStats,LOCS,PROFILE,get SOFT(){return SOFT},DEVS,plantFix,tiles,get scene(){return scene},get loaded(){return modelsLoaded+(valleyOK?1:0)},P,animals,noah,doves,rigs,context,update,render,nextGoal,MISSIONS,replay,PICK,piles,setCarry,props,BUNDLES,DROP,ROPE,CPS,STAGE,STAGE_C,HERD,herdOf,applySave,motes,pics,takePics,devGo,devExit,get dev(){return !!dev},get gq(){return gq},NAV,AN,terr,LIGHTS,PEN,RPEN,CLOVER,BURROW,trail,cam:(y,p)=>{camYaw=y;if(p!=null)camPitch=p},keys,jump:()=>{jumpQ=true},info:()=>({calls:renderer.info.render.calls,tris:renderer.info.render.triangles,motion:motion&&motion.stats}),get motion(){return motion},
     view:(px,py,pz,tx,ty,tz)=>{camera.position.set(px,py,pz);camera.lookAt(tx,ty,tz);cullTiles();renderer.render(scene,camera)},motionStep:dt=>motion&&motion.update(dt),groundChunks:()=>groundFx&&groundFx.chunks,dressObj,DRESS,get shadowsOn(){return shadowsOn}};
   if(!window.__LL_TEST)requestAnimationFrame(tick);
 }

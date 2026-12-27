@@ -1,6 +1,6 @@
 # Status
 
-Build: **v0.13.1** on branch `m1-world-v013` (exterior world quality and performance; awaiting review by Mike and ChatGPT). M1 is not signed off; M2 not started.
+Build: **v0.13.2** on branch `v0.14-perf` (exterior world quality and performance; awaiting review by Mike and ChatGPT). M1 is not signed off; M2 not started.
 
 Legend: **Verified** = implemented and passes its test · **Partial** = playable but short of the design · **Planned** = not started · **Blocked** = needs art or a decision.
 

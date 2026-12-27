@@ -26,6 +26,7 @@ data = ("<script>/* embedded game data: the world placement file, the valley sce
         "window.LL_DRESS=" + json.dumps(dress, separators=(',', ':')) + ";\n"
         "window.LL_SCATTER=" + rd('assets/world/scatter.json') + ";\n"
         "window.LL_BUSH=" + rd('assets/veg/bushes.json') + ";\n"
+        "window.LL_FAR={world:{" + ",".join(f'"{os.path.basename(p)[:-4]}":"{b64(os.path.relpath(p, R))}"' for p in sorted(__import__('glob').glob(os.path.join(R, 'assets/world/far/*.glb')))) + "},chars:{" + ",".join(f'{n}:"{b64("assets/models/lod/" + n + "_far.glb")}"' for n in ['noah', 'sheep', 'rabbit', 'goat', 'deer']) + "}};\n"
         "window.LL_PROPS={" + ",".join(f'{n}:"{b64("assets/props/" + n + ".glb")}"' for n in ['rope', 'bundle']) + "};</script>\n")
 assert shell.count('%%DATA%%') == 1
 os.makedirs(os.path.join(R, 'dist'), exist_ok=True)
