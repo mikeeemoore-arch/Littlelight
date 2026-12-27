@@ -1,15 +1,16 @@
 "use strict";
-const $=id=>document.getElementById(id),VER='0.14.1',SAVE='little-light-save',TAU=Math.PI*2;
+const $=id=>document.getElementById(id),VER='0.15.0',SAVE='little-light-save',TAU=Math.PI*2;
 const rnd=(a,b)=>a+Math.random()*(b-a),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),hyp=Math.hypot;
 let seed=11;const R=()=>(seed=(seed*16807)%2147483647)/2147483647;
 
 /* ================= save ================= */
 // v4: the world is now the big open valley, so older saves start fresh at the new spawn.
-function fresh(){const s=window.LL_WORLD.anchors.spawn;return{v:4,lights:[],slots:[],sheep:[0,0,0],rab:[0,0],friend:0,talk:0,deck:0,cheer:0,seen:0,px:s.x,pz:s.z,py:s.y,voice:0,sound:1,grass:1,sens:1,mdone:[],mshown:[],flies:[],met:{},gfx:'auto',n01:{cp:[],give:0,friend:0},bundles:[],insp:0,pairs:{sheep:[0,0],goat:[0,0],deer:[0,0]},deer:0,n02:{prep:[0,0,0,0,0],loose:-1,onArk:0},trust:{},deerT:0,stars:{}}}
-function load(){try{const d=JSON.parse(localStorage.getItem(SAVE));if(d&&d.v===4&&Array.isArray(d.lights)&&Array.isArray(d.slots)&&Array.isArray(d.sheep)&&Array.isArray(d.rab)){const s=Object.assign(fresh(),d);if(!d.n01)s.legacy=1;if(!d.n02)s.pre14=1;return s}}catch(e){}return null}
+function fresh(){const s=window.LL_WORLD.anchors.spawn;return{v:4,lights:[],slots:[],sheep:[0,0,0],rab:[0,0],friend:0,talk:0,deck:0,cheer:0,seen:0,px:s.x,pz:s.z,py:s.y,voice:0,sound:1,grass:1,sens:1,mdone:[],mshown:[],flies:[],met:{},gfx:'auto',n01:{cp:[],give:0,friend:0},bundles:[],insp:0,pairs:{sheep:[0,0],goat:[0,0],deer:[0,0]},deer:0,n02:{prep:[0,0,0,0,0],loose:-1,onArk:0},trust:{},deerT:0,stars:{},n03:{in:0,meet:0,bed:0,water:0,food:0,done:0},n04old:0,in:null}}
+function load(){try{const d=JSON.parse(localStorage.getItem(SAVE));if(d&&d.v===4&&Array.isArray(d.lights)&&Array.isArray(d.slots)&&Array.isArray(d.sheep)&&Array.isArray(d.rab)){const s=Object.assign(fresh(),d);if(!d.n01)s.legacy=1;if(!d.n02)s.pre14=1;if(!d.n03)s.pre15=1;return s}}catch(e){}return null}
 let G=fresh();
 let dev=null;   // test mode: while it is on, nothing is saved
-function save(){if(dev)return;G.px=+P.x.toFixed(2);G.pz=+P.z.toFixed(2);G.py=+P.fy.toFixed(2);try{localStorage.setItem(SAVE,JSON.stringify(G))}catch(e){}}
+function save(){if(dev)return;if(IN)G.in={d:IN.deck,x:+P.x.toFixed(2),z:+P.z.toFixed(2)};else{G.in=null;G.px=+P.x.toFixed(2);G.pz=+P.z.toFixed(2);G.py=+P.fy.toFixed(2)}   // inside the ark the valley position is left alone: it is where you will come out
+  try{localStorage.setItem(SAVE,JSON.stringify(G))}catch(e){}}
 
 /* ================= sound and voice ================= */
 let AC=null;
@@ -50,7 +51,8 @@ const mat={};
 const b64buf=b=>{const t=atob(b),u=new Uint8Array(t.length);for(let i=0;i<t.length;i++)u[i]=t.charCodeAt(i);return u.buffer};
 // Assets come in one of two forms, chosen by the build: text embedded in the page (single-file build) or 'url:<path>' fetched when first needed (modular build).
 // Everything downstream is the same code for both.
-function loadBuf(v){return typeof v==='string'&&v.slice(0,4)==='url:'?fetch(v.slice(4)).then(r=>{if(!r.ok)throw new Error(r.status+' '+v.slice(4));return r.arrayBuffer()}):new Promise(res=>res(b64buf(v)))}
+function loadBuf(v){if(typeof v==='string'&&v.slice(0,5)==='json:')return fetch(v.slice(5)).then(r=>{if(!r.ok)throw new Error(r.status+' '+v.slice(5));return r.json()}).then(j=>b64buf(j[0]));   // a model kept beside the page as a small data file
+  return typeof v==='string'&&v.slice(0,4)==='url:'?fetch(v.slice(4)).then(r=>{if(!r.ok)throw new Error(r.status+' '+v.slice(4));return r.arrayBuffer()}):new Promise(res=>res(b64buf(v)))}
 function parseAsset(L,v,ok,err){const bad=err||(e=>console.warn('asset not loaded:',e&&e.message||e));loadBuf(v).then(buf=>L.parse(buf,'',ok,bad)).catch(bad)}
 // In the modular build the things a child does not need in the first seconds (animals, props, far versions) are requested only after the valley is on screen.
 const lazyQ=[];function lazy(fn){if(window.LL_LAZY&&!valleyOK)lazyQ.push(fn);else fn()}function runLazy(){while(lazyQ.length)lazyQ.shift()()}
@@ -363,7 +365,7 @@ function loadModels(done){
     g.scene.traverse(o=>{if(o.userData.treeShadow)o.castShadow=!COARSE});worldStats.motion=motion&&motion.stats?motion.stats:null;   // the wind module turns plant shadows off; big trees get theirs back on desktop only
     const plainGround=new Map();g.scene.traverse(o=>{if(o.isMesh&&/^Terrain_\d+_\d+$/.test(o.name))plainGround.set(o,o.material)});
     installGroundDetail({THREE,gltf:g,textureURL:window.LL_GROUND,mobile:COARSE}).then(r=>{groundFx=r;plainGround.forEach((plain,o)=>groundSwap.push({o,plain,detail:o.material}));setGroundLite()}).catch(e=>console.warn('ground detail not installed, plain ground kept:',e.message));
-    scene.add(g.scene);setGrass(G.grass!==0);setShadows();valleyOK=true;done();runLazy()},e=>{console.warn('valley not loaded',e);done();valleyOK=false;const q=lazyQ.splice(0);q.forEach(f=>f())});else done()});
+    scene.add(g.scene);setGrass(G.grass!==0);setShadows();valleyOK=true;done();runLazy();buildEntrance()},e=>{console.warn('valley not loaded',e);done();valleyOK=false;const q=lazyQ.splice(0);q.forEach(f=>f())});else done()});
   Object.keys(MODELS).forEach(name=>{const b64=(window.LL_MODELS||{})[name];if(!b64)return;(name==='explorer'||name==='noah'?f=>f():lazy)(()=>parseAsset(L,b64,g=>{
     const sc=g.scene,cfg=MODELS[name];sc.updateMatrixWorld(true);
     const bb=new THREE.Box3().setFromObject(sc),k=cfg.k||cfg.h/(bb.max.y-bb.min.y);
@@ -393,10 +395,10 @@ function startAct(clip,ts,at,fn,fx,fz){if(P.act)return;if(fx!=null)P.face=Math.a
 function stepAct(dt){const A=P.act;if(!A)return;A.t+=dt;if(!A.fired&&A.t>=A.dur*A.at){A.fired=true;A.fn()}if(A.t>=A.dur){P.act=null;if(P.rig)P.rig.once=0}}
 function carryPose(){const B=P.bones;if(!B||!P.carry)return;P.g.updateMatrixWorld(true);
   if(P.carry==='clover'||P.carry==='hay'){B.HandR.getWorldPosition(_e);P.b.worldToLocal(_e);P.held.position.set(_e.x,_e.y-.02,_e.z+.03);return}
-  B.HandL.getWorldPosition(_a);B.HandR.getWorldPosition(_b);_e.copy(_a).add(_b).multiplyScalar(.5);P.b.worldToLocal(_e);const bun=P.carry==='bundle';P.held.position.set(_e.x*.4,_e.y+(bun?-.13:.03),_e.z+(bun?.07:.03))}
+  B.HandL.getWorldPosition(_a);B.HandR.getWorldPosition(_b);_e.copy(_a).add(_b).multiplyScalar(.5);P.b.worldToLocal(_e);const bun=P.carry==='bundle',it=P.carry==='item';P.held.position.set(_e.x*.4,_e.y+(bun?-.13:it?-.08:.03),_e.z+(bun?.07:it?.16:.03))}
 
 /* ================= particles ================= */
-function puff(kind,x,y,z,n,sp,up,size){for(let i=0;i<n;i++){const s=new THREE.Sprite(mat['p_'+kind]);const sz=(size||.3)*1.5*rnd(.7,1.2);s.scale.set(sz,sz,1);s.position.set(x+rnd(-.2,.2),y+rnd(-.15,.15),z+rnd(-.2,.2));scene.add(s);parts.push({s,vx:rnd(-sp,sp)*1.3,vy:up*1.3*rnd(.6,1.2),vz:rnd(-sp,sp)*1.3,life:rnd(.7,1.2),sz,gr:kind==='dust'?-5:0})}}
+function puff(kind,x,y,z,n,sp,up,size){for(let i=0;i<n;i++){const s=new THREE.Sprite(mat['p_'+kind]);const sz=(size||.3)*1.5*rnd(.7,1.2);s.scale.set(sz,sz,1);s.position.set(x+rnd(-.2,.2),y+rnd(-.15,.15),z+rnd(-.2,.2));(IN?inScene:scene).add(s);parts.push({s,vx:rnd(-sp,sp)*1.3,vy:up*1.3*rnd(.6,1.2),vz:rnd(-sp,sp)*1.3,life:rnd(.7,1.2),sz,gr:kind==='dust'?-5:0})}}
 
 /* ================= UI bits ================= */
 let toastT=0,capQ=[],capT=0,hintT=0,modal=false,playing=false;
@@ -408,6 +410,7 @@ function newPage(name){toast('📖 New storybook page: '+name);$('bBook').classL
 const PAGES=[
  {n:'Noah',has:()=>!!(G.talk&&G.n01.give),how:'Meet Noah and bring him his measuring rope.',t:['Long ago there lived a man named Noah. Noah was a good man, and he walked with God.','The world had gone wrong. People were hurting each other, and it made God very sad.','God told Noah that a great flood was coming, and to build an ark. An ark is a giant boat. It would keep Noah, his family and the animals safe.'],v:'Genesis 6:9, 6:11–14, 6:17–18'},
  {n:'The Ark',has:()=>G.slots.length>=5&&!!G.insp,how:'Finish the door wall and show Noah.',t:['God told Noah just how to build the ark. Make it out of gopher wood. Make rooms inside. Cover it with pitch, inside and out.','Make it 300 cubits long, 50 cubits wide and 30 cubits high. A cubit is about as long as a grown-up\'s arm, from elbow to fingertips. That is longer than a football field, and the ark in this valley is that big!','Give it a roof, three decks, and a door in the side.'],v:'Genesis 6:14–16'},
+ {n:'A Place for Everyone',has:()=>!!G.n03.done,how:'Get three stalls ready inside the ark.',t:['The ark needed room for Noah\'s family and for living creatures.','Noah made preparations for them, including food for the journey.','In our adventure, we help make the animals comfortable.'],v:'Genesis 6:19–21'},
  {n:'The Animals',has:()=>animalsDone(),how:'Bring the sheep, goats and deer to the ark.',t:['God said that two of every kind of animal would come to Noah, a male and a female, to be kept alive.','God told Noah to bring every kind of food too, for his family and for the animals.','Noah did everything just as God told him.'],v:'Genesis 6:19–22'}
 ];
 let bookTab='story',bookPage=0;
@@ -432,7 +435,7 @@ function drawBook(tab){if(tab)bookTab=tab;takePics();const body=$('bookBody');bo
     pin(noah.x,noah.z,'spot','Noah');pin(STAGE_C.x+9,STAGE_C.z,'spot','Animals gather');if(!pairIn('goat'))pin(HERD.goat[0][0],HERD.goat[0][1]+4,'spot','Goats');if(!pairIn('deer'))pin(HERD.deer[0][0]+4,HERD.deer[0][1]-5,'spot','Deer');
     if(G.friend)pin(BURROW.x,BURROW.z,'spot','Rabbit burrow');if(G.deck)pin(AN.ark_ramp_start.x,AN.ark_ramp_start.z-12,'spot','Ramp');
     LIGHTS.forEach((l,i)=>{if(G.lights.includes(i))pin(l[0],l[1],'star','✨')});
-    const g=nextGoal();pin(g.x,g.z,'goalpin','');const me=pin(P.x,P.z,'me','▲');me.style.transform='translate(-50%,-50%) rotate('+(Math.PI-P.face)+'rad)';
+    const g=IN?{x:ENTR.x,z:ENTR.z}:nextGoal();pin(g.x,g.z,'goalpin','');const me=pin(IN?ENTR.x:P.x,IN?ENTR.z:P.z,'me','▲');me.style.transform='translate(-50%,-50%) rotate('+(Math.PI-P.face)+'rad)';
     wrap.appendChild(el('div','north','N ↑'));body.appendChild(wrap);body.appendChild(el('div','note','▲ is you. The gold ring is where your next goal is. ✨ are little lights you have found.'))}
   else{const row=(icon,t,ok)=>{const c=el('div','mcard'+(ok?' done':' soon'));c.appendChild(el('div','mnum',icon));const d=el('div','mtxt');d.appendChild(el('b','',t));c.appendChild(d);body.appendChild(c)};
     row('✨','Little lights: '+G.lights.length+' of 8',G.lights.length>0);row('🌟','Fireflies: '+G.flies.length+' of '+motes.length,G.flies.length>0);
@@ -449,6 +452,7 @@ const pairIn=k=>G.pairs[k][0]&&G.pairs[k][1],pairsIn=()=>PAIRS.filter(pairIn).le
 // Missions are data (src/missions/noah.js). The game hands every step this context and never names a species or a board itself.
 const SP=LLM.species,trusted=a=>{const need=SP[a.kind]&&SP[a.kind].need;if(!need)return true;if(a.kind==='deer')return G.deerT>=1;if(a.kind==='goat')return P.carry==='hay';return (G.trust[a.id]||0)===3};
 const CTX={get G(){return G},P,CLOVER,DROP,get noah(){return noah},pairIn,
+  arkDoor(){return P.fy>ARK.deckY-1.2?ENTR:AN.ark_ramp_start},helper(){return helper||M2D.animals.anchors.family_helper},n03Step(){return n3Step()},n03Ready(){return n3Ready()},
   nearestOf(kind){let b=null,bd=1e9;for(const a of animals){if(a.kind!==kind)continue;const d=hyp(P.x-a.x,P.z-a.z);if(d<bd){bd=d;b=a}}return b||CLOVER},
   nextLandmark(){return CPS.find(c=>!G.n01.cp.includes(c.id))||{n:'Noah',x:noah.x,z:noah.z}},
   ropeSpot(){const r=props.rope.position,l=props.rope.userData.loose;return{x:r.x,z:r.z+(l?0:1.2)}},
@@ -471,24 +475,31 @@ const val=(v,c)=>typeof v==='function'?v(c):v;
 const MISSIONS=[
  {id:'N01',n:'Meet Noah',d:'Make a friend in the meadow, meet Noah, and measure a board with his rope.',page:'Noah',done:()=>LLM.missions.N01.steps.every(s=>s.done(CTX))},
  {id:'N02',n:'Builder\'s Helper',d:'Bring wood, then measure, saw, carry, fit and hammer the door wall together.',page:'The Ark',done:()=>LLM.missions.N02.steps.every(s=>s.done(CTX))},
- {n:'A Place for Everyone',d:'Not built yet.'},
+ {id:'N03',n:'A Place for Everyone',d:'Go inside the ark and get three stalls ready: bedding, water and a food bin.',page:'A Place for Everyone',done:()=>LLM.missions.N03.steps.every(s=>s.done(CTX))},
  {id:'N04',n:'Two by Two',d:'Win the trust of the sheep, the goats and the deer, and lead each pair to the ark.',page:'The Animals',done:()=>LLM.missions.N04.steps.every(s=>s.done(CTX))},
  {n:'Supplies for the Voyage',d:'Not built yet.'},{n:'Safe Inside',d:'Not built yet.'},{n:'Looking for Land',d:'Not built yet.'},{n:'The Rainbow Promise',d:'Not built yet.'}];
 let mcT=0;
 function checkMissions(){if(capT>0||mcT>0)return;for(const m of MISSIONS){if(m.done&&m.done()&&!G.mshown.includes(m.id)){G.mshown.push(m.id);if(!G.mdone.includes(m.id))G.mdone.push(m.id);save();
   $('mcName').textContent=m.n;$('mcSub').textContent='📖 New storybook page: '+m.page;$('mc').classList.add('on');mcT=5;sfx.fanfare();puff('spark',P.x,P.y+1.8,P.z,14,1.8,1.8,.4);$('bBook').classList.add('new');say('Mission complete! '+m.n);break}}}
-function replay(id){if(dev)return toast('Leave test mode first.');if(id==='N01'){G.talk=0;G.n01={cp:[],give:0,friend:0}}if(id==='N02'){G.slots=[];G.bundles=[];G.insp=0;G.n02={prep:[0,0,0,0,0],loose:-1,onArk:0}}if(id==='N04'){G.pairs={sheep:[0,0],goat:[0,0],deer:[0,0]};G.deer=0;G.deerT=0;G.trust={}}G.cheer=0;G.mshown=G.mshown.filter(x=>x!==id);save();applySave();closeScreen('book');toast('Playing "'+MISSIONS.find(m=>m.id===id).n+'" again!')}
+function replay(id){if(dev)return toast('Leave test mode first.');if(id==='N01'){G.talk=0;G.n01={cp:[],give:0,friend:0}}if(id==='N02'){G.slots=[];G.bundles=[];G.insp=0;G.n02={prep:[0,0,0,0,0],loose:-1,onArk:0}}if(id==='N03'){G.n04old=n04Open()?1:0;G.n03={in:0,meet:0,bed:0,water:0,food:0,done:0}}if(id==='N04'){G.pairs={sheep:[0,0],goat:[0,0],deer:[0,0]};G.deer=0;G.deerT=0;G.trust={}}G.cheer=0;G.mshown=G.mshown.filter(x=>x!==id);save();applySave();closeScreen('book');toast('Playing "'+MISSIONS.find(m=>m.id===id).n+'" again!')}
 
 /* ================= goals and actions ================= */
 const dP=(o)=>hyp(P.x-o.x,P.z-o.z);
 const herdOf=k=>animals.filter(a=>a.pair===k);
-function nextGoal(){
-  for(const id of ['N01','N02','N04']){const M=LLM.missions[id],s=M.steps.find(s=>!s.done(CTX));if(!s)continue;const at=val(s.at,CTX)||noah;return{id:s.id,mission:id,icon:val(s.icon,CTX),t:val(s.text,CTX),hint:val(s.hint,CTX)||'',x:at.x,z:at.z}}
+const n04Open=()=>!!(G.n03.done||G.n04old);   // Two by Two opens after the stalls are ready (or was already open in a save from before v0.15)
+function goalRaw(){
+  for(const id of ['N01','N02','N03','N04']){if(id==='N03'&&!M2)continue;if(id==='N04'&&!n04Open()&&M2)continue;const M=LLM.missions[id],s=M.steps.find(s=>!s.done(CTX));if(!s)continue;const at=val(s.at,CTX)||noah;return{id:s.id,mission:id,icon:val(s.icon,CTX),t:val(s.text,CTX),hint:val(s.hint,CTX)||'',x:at.x,z:at.z,deck:s.deck||null,ring:val(s.ring,CTX)||0}}
   if(!G.deck)return{id:'free.deck',icon:'⛵',t:'Walk up the long ramp onto the ark',hint:'The ramp is the long wooden slope in the middle of the ark.',x:AN.ark_ramp_start.x,z:AN.ark_ramp_start.z};
-  if(G.lights.length<8){let b=null,bd=1e9;LIGHTS.forEach((l,i)=>{if(G.lights.includes(i))return;const d=hyp(P.x-l[0],P.z-l[1]);if(d<bd){bd=d;b=l}});return{id:'free.lights',icon:'✨',t:'Find the little lights · '+G.lights.length+'/8',hint:'Little lights are hidden around the valley. Walk into one to catch it.',x:b[0],z:b[1]}}
+  if(G.lights.length<8){let b=null,bd=1e9;LIGHTS.forEach((l,i)=>{if(G.lights.includes(i))return;const d=IN?0:hyp(P.x-l[0],P.z-l[1]);if(d<bd){bd=d;b=l}});return{id:'free.lights',icon:'✨',t:'Find the little lights · '+G.lights.length+'/8',hint:'Little lights are hidden around the valley. Walk into one to catch it.',x:b[0],z:b[1]}}
   return{id:'free.done',icon:'🌈',t:'You did everything! More is coming.',hint:'',x:noah.x,z:noah.z};
 }
-function setCarry(c,id){P.carry=c;P.carryId=c?(id==null?null:id):null;P.hTall.visible=c==='tall';P.hBeam.visible=c==='beam';P.hClover.visible=c==='clover';if(P.hHay)P.hHay.visible=c==='hay';showPiles();showProps()}
+// A goal lives either in the valley or on one deck. The arrow always points at something in the space you are in: the goal itself, or the way towards it.
+function nextGoal(){const g=goalRaw(),want=g.deck||null,here=IN?IN.deck:null;if(want===here)return g;g.ring=0;
+  if(here){const A=IN.D.anchors,a=want?A['to_'+want]:A.exit;g.x=a.x;g.z=a.z;return g}
+  const d=CTX.arkDoor();g.x=d.x;g.z=d.z;return g}
+function setCarry(c,id){P.carry=c;P.carryId=c?(id==null?null:id):null;P.hTall.visible=c==='tall';P.hBeam.visible=c==='beam';P.hClover.visible=c==='clover';if(P.hHay)P.hHay.visible=c==='hay';if(!P.hItem){P.hItem=new THREE.Group();P.held.add(P.hItem)}P.hItem.visible=c==='item';
+  if(c==='item'){const t=N3.find(q=>q.id===id),hold=P.hItem;while(hold.children.length)hold.remove(hold.children[0]);m2Prop(t.item).then(o=>{if(P.carry!=='item'||P.carryId!==id)return;o.scale.setScalar(t.carryScale);o.position.set(0,-.2*t.carryScale,0);hold.add(o)})}   // only the copy in the hands is made smaller; the thing itself keeps its real size
+  showPiles();showProps();inShowN03()}
 // ---- activities: one place opens any hands-on activity, pauses the valley, and hands back what happened
 const miniEnv={sfx:{tick:()=>tone(880,.04,'sine',.05),nudge:()=>sfx.nope(),saw:d=>tone(d>0?210:170,.16,'sawtooth',.05,d>0?150:120),hit:done=>{sfx.thunk();if(done)sfx.chime(3)},win:star=>{sfx.fanfare();if(star)sfx.chime(7)}},say:t=>say(t)};
 function activity(type,opts,starId){modal=true;joy.id=null;joy.x=joy.y=0;$('stick').classList.remove('on');return LLS.mini.open(type,opts,miniEnv).then(r=>{modal=false;if(r.done&&r.star&&starId&&!G.stars[starId]){G.stars[starId]=1;toast('⭐ Careful work! A gold star.',true)}return r})}
@@ -522,6 +533,7 @@ function talk(){
   else if(sl<5){const B=CTX.board();cap('Noah',[B?B.say:'Nearly there!'])}
   else if(!G.insp){G.insp=1;G.n02.onArk=1;save();   // both facts are saved together; the flight onto the ark is only the picture of it
     noah.yaw=Math.atan2(FRAME.x-noah.x,FRAME.z-noah.z);once(noah.rig,'Reach',.9);cap('Noah',['Let me look… Straight and strong!','God said to put a door in the side of the ark. Watch: your wall will hold it!']);wallT=2.6;checkCheer()}
+  else if(M2&&!G.n03.done&&!animalsDone()&&!(G.n04old&&pairsIn()>0))cap('Noah',['The animals will need comfortable places to rest before they come.','Go up the long ramp and inside the ark. My son Shem is waiting for you.']);
   else if(!animalsDone()){const k=PAIRS.find(p=>!pairIn(p));cap('Noah',[k==='sheep'?'God said the animals would come. Sheep trust a friend who feeds and pets them.':k==='goat'?'The goats by the river will follow a handful of hay.':'The deer in the forest are shy. Walk up slowly and stay near.'])}
   else cap('Noah',['Thank you, friend. We are doing just what God said.']);
 }
@@ -541,7 +553,8 @@ function putDown(){ // set a carried thing down where you stand. Boards go back 
   startAct('Place',1.6,.52,()=>{const k=P.carry,id=P.carryId,fx=P.x+Math.sin(P.face)*.7,fz=P.z+Math.cos(P.face)*.7,ok=NAV.canStand(fx,fz,P.fy);const x=ok?fx:P.x,z=ok?fz:P.z;
     if(k==='rope'){props.rope.userData.loose=true;props.rope.position.set(x,terr(x,z)+.04,z)}if(k==='bundle')props.bundles[id].position.set(x,terr(x,z)+.12,z);setCarry(null);sfx.land()})}
 function context(){
-  if(P.act||LLS.talk.active||LLS.mini.active)return null;
+  if(P.act||LLS.talk.active||LLS.mini.active||inBusy)return null;if(IN)return inContext();
+  if(nearEntrance()&&!P.carry)return{label:'🚪 Go inside the ark',fn:()=>inEnter('animals',null)};
   const B=G.bundles.length>=3&&G.slots.length<5?CTX.board():null;
   if(B&&G.n02.loose===B.slot&&hyp(P.x-FRAME.x,P.z-FRAME.z-1.2)<3.8&&!twoHand())return{label:'🔨 Hammer the pegs',fn:()=>hammerPegs(B.slot)};
   if((P.carry==='tall'||P.carry==='beam')&&hyp(P.x-FRAME.x,P.z-FRAME.z-1.2)<3.6)return{label:'🧱 Fit it in',fn:fit};
@@ -556,7 +569,7 @@ function context(){
       if(B.measure&&!(pr&1))return{label:'📏 Measure the board',fn:()=>benchWork(B)};if(B.saw&&!(pr&2))return{label:'🪚 Saw the board',fn:()=>benchWork(B)};
       return{label:B.kind==='tall'?'🤲 Take the board':'🤲 Take the beam',fn:()=>pickUp(B.kind,null,PICK[B.kind].x,PICK[B.kind].z)}}
     if(dP(CLOVER)<2.6&&P.carry!=='clover'&&!pairIn('sheep'))return{label:'🍀 Pick clover',fn:()=>{setCarry('clover');sfx.pick();once(P.rig,'Reach',1.4);toast('Sheep love clover. Take it to one!',true)}};
-    if(G.insp&&!pairIn('goat')&&P.carry!=='hay'&&dP(HAY)<2.3)return{label:'🌾 Take some hay',fn:()=>{setCarry('hay');sfx.pick();once(P.rig,'Reach',1.4);toast('Goats love hay. Show it to them!',true)}};
+    if(n04Open()&&!pairIn('goat')&&P.carry!=='hay'&&dP(HAY)<2.3)return{label:'🌾 Take some hay',fn:()=>{setCarry('hay');sfx.pick();once(P.rig,'Reach',1.4);toast('Goats love hay. Show it to them!',true)}};
     let best=null,bd=1.9;for(const a of animals){if(a.kind==='rabbit'&&(a.amb?!a.tame:(!G.friend||a.hide>0)))continue;if(a.kind==='deer'&&G.deerT<1)continue;const d=hyp(P.x-a.x,P.z-a.z);if(d<bd&&Math.abs(P.y-a.y)<1.2){bd=d;best=a}}
     if(best)return{label:best.kind==='sheep'&&P.carry==='clover'&&!((G.trust[best.id]||0)&1)&&!best.home?'🍀 Feed the sheep':'🤚 Pet the '+best.kind,fn:()=>petAnimal(best)};
   }else if(P.spd<.2&&P.onG)return{label:'Put it down',fn:P.carry==='tall'||P.carry==='beam'?()=>startAct('Place',1.6,.52,()=>{setCarry(null);toast('The board went back to its bench.',true)}):putDown};
@@ -590,11 +603,12 @@ function pad(dt){let o={x:0,y:0};try{const gp=[...(navigator.getGamepads?navigat
   if(edge(0))jumpQ=true;if(edge(2)&&ctx)ctx.fn();if(edge(10))toggleSprint();if(edge(9))openScreen('pause')}catch(e){}return o}
 function toggleSprint(){P.sprint=!P.sprint;$('sprint').classList.toggle('onn',P.sprint)}
 
+/*%%INTERIOR%%*/
 /* ================= update ================= */
 const turn=(a,b,k)=>{let d=((b-a+Math.PI)%TAU+TAU)%TAU-Math.PI;return a+d*(1-Math.exp(-k))};   // same turn speed at any frame rate
 let chirpT=3,saveT=0,hudT=0,visT=0,tNow=0,shyHint=0,rabCalm=0,deerCalm=0,deerStartle=-9,goatTold=false,nearShy=false;
 function update(dt){
-  tNow+=dt;
+  if(inBusy)return;tNow+=dt;
   // ---- player: the placement file's navigation decides where feet can go; a jump is a hop on top of that
   const gpad=pad(dt);let jx=joy.x+gpad.x,jy=-joy.y-gpad.y;
   if(keys.a||keys.arrowleft)jx-=1;if(keys.d||keys.arrowright)jx+=1;if(keys.w||keys.arrowup)jy+=1;if(keys.s||keys.arrowdown)jy-=1;
@@ -602,10 +616,10 @@ function update(dt){
   let m=hyp(jx,jy),moving=false;const run=P.sprint||keys.shift||padRun,two=twoHand();
   let wx=0,wz=0;if(m>.14){if(m>1){jx/=m;jy/=m;m=1}const fx=Math.sin(camYaw),fz=Math.cos(camYaw),sp=(run?(two?4.6:5.8):(nearShy?1.6:3.4))*Math.min(1,m*1.15)*(dev&&devFast?3:1);wx=(fx*jy-fz*jx)/m*sp;wz=(fz*jy+fx*jx)/m*sp}
   const k=1-Math.exp(-dt*(m>.14?9:13));P.vx+=(wx-P.vx)*k;P.vz+=(wz-P.vz)*k;                 // ease in and out instead of snapping to full speed
-  if(hyp(P.vx,P.vz)>.05){const f=NAV.moveGrounded({x:P.x,y:P.fy,z:P.z},P.vx*dt,P.vz*dt);
+  if(hyp(P.vx,P.vz)>.05){const f=IN?inMove(P,P.vx*dt,P.vz*dt):NAV.moveGrounded({x:P.x,y:P.fy,z:P.z},P.vx*dt,P.vz*dt);
     P.spd=hyp(f.x-P.x,f.z-P.z)/dt;P.x=f.x;P.z=f.z;P.fy=f.y;if(P.spd<hyp(P.vx,P.vz)*.5){P.vx*=.5;P.vz*=.5}       // bumped into something
     if(m>.14)P.face=turn(P.face,Math.atan2(wx,wz),dt*11);moving=P.spd>.45;P.walk+=dt*(run?15:11);
-    const lt=trail[trail.length-1];if(!lt||hyp(P.x-lt.x,P.z-lt.z)>.8){trail.push({x:P.x,z:P.z,y:P.fy});if(trail.length>700){trail.shift();trail0++}}
+    const lt=trail[trail.length-1];if(!IN&&(!lt||hyp(P.x-lt.x,P.z-lt.z)>.8)){trail.push({x:P.x,z:P.z,y:P.fy});if(trail.length>700){trail.shift();trail0++}}
   }else{P.spd=0;P.vx=P.vz=0}
   if(jumpQ&&P.onG&&!two){P.vy=5.8;P.onG=false;sfx.jump();once(P.rig,'Jump',1.1);puff('dust',P.x,P.fy+.08,P.z,3,.6,.5,.2)}jumpQ=false;
   if(!P.onG){P.vy-=17*dt;P.jo+=P.vy*dt;if(P.jo<=0){P.jo=0;P.vy=0;P.onG=true;sfx.land()}}
@@ -613,6 +627,9 @@ function update(dt){
   if(P.rig){if(moving&&P.rig.once>0&&P.rig.cur!=='Jump')P.rig.once=0;if(P.onG&&P.rig.cur==='Jump')P.rig.once=0;const cw=two&&P.rig.acts.CarryWalk;if(moving&&P.onG){const rn=P.spd>4.4;if(cw)loop(P.rig,'CarryWalk',1.6*clamp(P.spd/3.4,.55,1.5));else loop(P.rig,rn?'Run':'Walk',rn?1.7*clamp(P.spd/5.8,.8,1.15):1.6*clamp(P.spd/3.4,.55,1.3))}else if(P.onG)loop(P.rig,cw?'CarryIdle':'Idle')}
   else{const sw=moving&&P.onG?Math.sin(P.walk)*.8:0;P.legL.rotation.x=sw;P.legR.rotation.x=-sw;P.armL.rotation.x=-sw;P.armR.rotation.x=sw}
   P.sh.position.y=.04-P.jo/1.45;P.sh.scale.setScalar(clamp(1-P.jo*.35,.4,1));
+  if(IN)updInterior(dt);else updOutside(dt);
+  updCommon(dt)}
+function updOutside(dt){updEntrance();
   // ---- N01 route landmarks: passing one also counts any earlier one you skipped
   if(G.n01.cp.length<CPS.length)for(let i=CPS.length-1;i>=0;i--){const c=CPS[i];if(!G.n01.cp.includes(c.id)&&hyp(P.x-c.x,P.z-c.z)<8){for(let k=0;k<=i;k++)if(!G.n01.cp.includes(CPS[k].id))G.n01.cp.push(CPS[k].id);if(!G.talk){toast('📍 You reached '+c.n+'.');sfx.chime(i)}save();break}}
   // ---- standing on the ark
@@ -628,7 +645,7 @@ function update(dt){
       if(so.ark>=1){puff('spark',frameG.position.x+T.x,frameG.position.y+T.y,frameG.position.z+T.z,8,1.2,1.2,.4);if(i===0){sfx.thunk();sfx.chime(7)}}}});
   if(wallT>0&&(wallT-=dt)<=0)wallJoinsArk();
   {const want=noah&&(LLS.talk.active||(capNoah&&capT>0&&hyp(P.x-noah.x,P.z-noah.z)<6&&P.spd<.3));if(!want)capNoah=false;dlgK=clamp(dlgK+(want?dt*2.2:-dt*3),0,1)}
-  {const dl=herdOf('deer')[0];nearShy=!!(G.insp&&G.deerT<1&&dl&&!dl.home&&hyp(P.x-dl.x,P.z-dl.z)<11);if(nearShy&&!shyTold){shyTold=true;toast('🤫 Shh… walk softly. Do not run.',true)}}
+  {const dl=herdOf('deer')[0];nearShy=!!(n04Open()&&G.deerT<1&&dl&&!dl.home&&hyp(P.x-dl.x,P.z-dl.z)<11);if(nearShy&&!shyTold){shyTold=true;toast('🤫 Shh… walk softly. Do not run.',true)}}
   updAnimals(dt);updNoah(dt);
   // ---- doves, birds, clouds
   doves.forEach(d=>{
@@ -651,9 +668,11 @@ function update(dt){
   if((chirpT-=dt)<=0){chirpT=rnd(2.5,7);sfx.chirp()}
   // ---- far nature tiles rest while they are out in the fog
   if((visT-=dt)<=0){visT=.5;showTiles()}
+}
+function updCommon(dt){
   // ---- particles and animation mixers
-  for(let i=parts.length-1;i>=0;i--){const p=parts[i];p.life-=dt;p.vy+=p.gr*dt;p.s.position.x+=p.vx*dt;p.s.position.y+=p.vy*dt;p.s.position.z+=p.vz*dt;const k=clamp(p.life*2,0,1);p.s.scale.set(p.sz*k,p.sz*k,1);if(p.life<=0){scene.remove(p.s);parts.splice(i,1)}}
-  for(let i=0;i<rigs.length;i++){const A=rigs[i];if(A.once>0)A.once-=dt;const o=A.owner;if(o&&o!==P.g&&(!o.visible||o.userData.off)&&A.once<=0){A.lag=Math.min(A.lag+dt,2);continue}   // hidden or off-screen: animation is not computed, and catches up when seen again
+  for(let i=parts.length-1;i>=0;i--){const p=parts[i];p.life-=dt;p.vy+=p.gr*dt;p.s.position.x+=p.vx*dt;p.s.position.y+=p.vy*dt;p.s.position.z+=p.vz*dt;const k=clamp(p.life*2,0,1);p.s.scale.set(p.sz*k,p.sz*k,1);if(p.life<=0){if(p.s.parent)p.s.parent.remove(p.s);parts.splice(i,1)}}
+  for(let i=0;i<rigs.length;i++){const A=rigs[i];if(A.once>0)A.once-=dt;const o=A.owner;if(o&&o!==P.g&&(!o.visible||o.userData.off||(IN&&!A.inside))&&A.once<=0){A.lag=Math.min(A.lag+dt,2);continue}   // hidden or off-screen: animation is not computed, and catches up when seen again
     A.mixer.update(dt+A.lag);A.lag=0}
   carryPose();
   // ---- timers and HUD
@@ -662,7 +681,7 @@ function update(dt){
   if((saveT+=dt)>5){saveT=0;save()}
   ctx=context();
   if((hudT-=dt)<=0){hudT=.2;const lab=ctx?ctx.label:'';const a=$('act');if(a.textContent!==lab)a.textContent=lab;a.classList.toggle('on',!!lab);
-    checkMissions();ambUpdate();const g=nextGoal();const ge=$('goal');const gt=(g.icon||'🧭')+' '+g.t;if(ge.textContent!==gt)ge.textContent=gt;LLS.hints.tick(g.id,.25);ge.classList.toggle('nudge',LLS.hints.shouldNudge(40));$('lights').textContent='✨ '+G.lights.length+'/8'}
+    checkMissions();if(!IN)ambUpdate();const g=nextGoal();const ge=$('goal');const gt=(g.icon||'🧭')+' '+g.t;if(ge.textContent!==gt)ge.textContent=gt;LLS.hints.tick(g.id,.25);ge.classList.toggle('nudge',LLS.hints.shouldNudge(40));$('lights').textContent='✨ '+G.lights.length+'/8'}
   {const g=nextGoal(),far=hyp(g.x-P.x,g.z-P.z);if(hintT>0)hintT-=dt;const on=far>(hintT>0?3:14);$('arrow').classList.toggle('on',on);if(on)$('arrow').style.transform='rotate('+(-(Math.atan2(g.x-P.x,g.z-P.z)-camYaw))+'rad)'}   // the valley is big, so the arrow stays up when the next thing is far away
 }
 function walkTo(a,tx,tz,sp,dt){const dx=tx-a.x,dz=tz-a.z,L=hyp(dx,dz);if(L<.2)return 0;const f=NAV.moveGrounded({x:a.x,y:a.y,z:a.z},dx/L*sp*dt,dz/L*sp*dt),mv=hyp(f.x-a.x,f.z-a.z)/dt;a.x=f.x;a.z=f.z;a.y=f.y;a.yaw=turn(a.yaw,Math.atan2(dx,dz),dt*8);return mv}
@@ -686,7 +705,7 @@ function updAnimals(dt){
       if(a.home){ // settled at its own spot beside the ark
         if(hyp(a.tx-a.x,a.tz-a.z)>.6)mv=walkTo(a,a.tx,a.tz,1.5,dt);else{if((a.t-=dt)<=0){a.t=rnd(4,9);if(R()<.5)a.munch=3}if(a.munch>0)a.munch-=dt;else if(d<5)a.yaw=turn(a.yaw,Math.atan2(P.x-a.x,P.z-a.z),dt*3)}}
       else{
-        const active=!!G.insp;                                                                          // animals only come to the ark once the wall is built (N04)
+        const active=n04Open();                                                                          // animals only come to the ark once the wall is built (N04)
         if(a.kind==='sheep'&&a.pair){ // sheep: fed and petted = a friend who follows. Clover in your hand makes an unfed sheep walk up to you.
           const t=G.trust[a.id]||0,want=active&&t===3;if(want&&!a.fol){a.fol=true;a.ti=null;a.hop=.4;once(a.rig,'React')}if(!want&&a.fol){a.fol=false;a.ox=a.x;a.oz=a.z}
           if(!a.fol&&P.carry==='clover'&&!(t&1)&&d<9&&d>1.7){if(!a.sniffed){a.sniffed=true;sfx.baa();puff('bang',a.x,a.y+1.5,a.z,1,0,.4,.5)}a.come=1}else a.come=0}
@@ -770,7 +789,7 @@ const _fr=new THREE.Frustum(),_pm=new THREE.Matrix4(),_sp=new THREE.Sphere(new T
 function cullTiles(){camera.updateMatrixWorld();_pm.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse);_fr.setFromProjectionMatrix(_pm);for(const t of tiles)t.o.visible=t.near&&_fr.intersectsBox(t.box);for(const c of cells)c.o.visible=c.near&&_fr.intersectsBox(c.box);
   for(const a of animals){if(!a.g.visible){a.g.userData.off=true;continue}_sp.center.set(a.x,a.y+.6,a.z);const on=_fr.intersectsSphere(_sp);a.g.userData.off=!on;if(!on&&!a.fol)a.g.visible=false}
   if(noah){_sp.center.set(noah.x,noah.g.position.y+.9,noah.z);noah.g.userData.off=!_fr.intersectsSphere(_sp)}}   // animals off-screen are not drawn; the next update shows them again   // plant tiles behind or beside the camera are skipped
-function render(){
+function render(){if(IN)return renderInside();
   const fx=Math.sin(camYaw),fz=Math.cos(camYaw),cp=Math.cos(camPitch),sp=Math.sin(camPitch);let d=5.8;
   const ty=P.y+1.0;let cx,cy,cz;
   for(let k=0;k<8;k++){cx=P.x-fx*cp*d;cz=P.z-fz*cp*d;cy=ty+sp*d+.35;if(!camBlocked(cx,cy,cz,d))break;d*=.74}
@@ -798,7 +817,7 @@ let SOFT=false,GPU='unknown';
 // The lightest step also drops the fine ground detail and the extra-sharp texture filtering: cheap on a graphics chip, very slow without one.
 const groundSwap=[];let groundLite=null;
 function setGroundLite(){const lite=PROFILE[gq].name==='minimal';if(lite===groundLite||!groundSwap.length)return;groundLite=lite;for(const s of groundSwap){s.o.material=lite?s.plain:s.detail}const m=groundSwap[0].plain.map;if(m){m.anisotropy=lite?1:4;m.needsUpdate=true}}
-function setShadows(){const on=PROFILE[gq].shadows&&!window.__NOSHADOW;shadowsOn=on;if(daylight)daylight.sun.castShadow=on;shadowM.visible=!on}
+function setShadows(){const on=PROFILE[gq].shadows&&!window.__NOSHADOW;shadowsOn=on;if(daylight)daylight.sun.castShadow=on;shadowM.visible=!on||!!IN}
 function applyGQ(){setShadows();setGroundLite();const base=Math.min(devicePixelRatio||1,matchMedia('(pointer:coarse)').matches?1.5:2);renderer.setPixelRatio(Math.max(.5,base*GQ[gq]));onResize();showTiles()}
 function setGfx(m){G.gfx=m;gq=window.__GQ!=null?window.__GQ:m==='low'?3:m==='auto'&&SOFT?3:0;gqLow=gqHigh=gqUps=0;gqCeil=SOFT?3:0;applyGQ();   // no graphics chip (software drawing): start at the lightest step
   $('bGfx').textContent='✨ Graphics: '+m}
@@ -832,6 +851,8 @@ function takePics(){if(pics.map||!valleyOK)return;try{
   hidden.forEach(h=>h[0].visible=h[1])}catch(e){console.warn('pictures not taken',e)}}
 
 /* ================= screens ================= */
+function migrate015(){ // saves from before v0.15: the animals were already waiting after the wall was inspected, so they stay available; N03 is simply offered next
+  if(!G.n03||typeof G.n03!=='object')G.n03={in:0,meet:0,bed:0,water:0,food:0,done:0};if(!G.pre15)return;delete G.pre15;G.n04old=G.insp?1:0;G.in=null}
 function migrate014(){ // saves from v0.11 to v0.13 gain the v0.14 fields without losing a thing
   if(G.insp&&G.n02&&!G.n02.onArk)G.n02.onArk=1;                                                          // v0.14 checkpoint saves closed in the 2.6 s between the inspection and the wall lifting off
   if(!G.pre14)return;delete G.pre14;                                                                     // set by load() for a save written before v0.14
@@ -848,9 +869,10 @@ function migrate(){ // a save from before v0.11 keeps everything it earned and g
   const old={m1:'N01',m2:'N02',m4:'N04'};for(const k of ['mdone','mshown'])G[k]=[...new Set((G[k]||[]).map(id=>old[id]||id))].filter(id=>id!=='N04'||animalsDone());   // Two by Two now needs goats and deer, so it reopens
 }
 function applySave(){
-  migrate();migrate014();
+  migrate();migrate014();migrate015();
   let s=NAV.canStand(G.px,G.pz,G.py);for(let r=.4;!s&&r<=6;r+=.4)for(let k=0;k<12&&!s;k++){const x=G.px+Math.sin(k*TAU/12)*r,z=G.pz+Math.cos(k*TAU/12)*r,q=NAV.canStand(x,z,G.py);if(q){s=q;G.px=x;G.pz=z}}   // saved right up against something: step to the nearest free spot instead of going back to the start
   if(!s){const a=AN.spawn;G.px=a.x;G.pz=a.z;G.py=a.y;s=NAV.canStand(a.x,a.z,a.y)||{y:a.y}}   // a bad old position goes back to the start
+  if(IN)inExitNow();
   P.x=G.px;P.z=G.pz;P.fy=s.y;P.jo=0;P.y=P.fy;P.vy=0;P.onG=true;P.act=null;props.rope.userData.loose=false;
   BUNDLES.forEach((b,i)=>props.bundles[i].position.set(b.x,terr(b.x,b.z)+.12,b.z));                       // a bundle or rope dropped somewhere returns to where it was found
   setCarry(null);P.g.position.set(P.x,P.y,P.z);trail.length=0;trail0=0;
@@ -864,21 +886,28 @@ function applySave(){
     a.y=((a.kind==='rabbit'&&!a.amb&&G.friend)||(a.kind==='deer'&&G.deerT>=1&&G.insp))&&!a.home?P.fy:terr(a.x,a.z);a.g.position.set(a.x,a.y,a.z)});
   noah.g.position.set(noah.x,terr(noah.x,noah.z),noah.z);
   P.vx=P.vz=0;rabCalm=0;deerCalm=0;setVoice(!!G.voice);setSound(!!G.sound);setSens(G.sens||1);
+  if(G.in&&M2&&M2D[G.in.d])inEnter(G.in.d,{x:G.in.x,z:G.in.z},true);   // the game was left inside the ark: go straight back to that deck and spot
 }
 /* ================= test mode (for the people making the game) =================
    Tap the version label five times. Your real game is set aside untouched and comes back when you leave. */
-const DONE1=s=>{s.talk=1;s.n01={cp:CPS.map(c=>c.id),give:1,friend:1}},DONE2=s=>{DONE1(s);s.bundles=BUNDLES.map(b=>b.id);s.slots=[0,1,2,3,4];s.insp=1;s.n02={prep:[3,3,3,3,3],loose:-1,onArk:1}},at=(s,x,z)=>{s.px=x;s.pz=z;s.py=terr(x,z)};
+const DONE1=s=>{s.talk=1;s.n01={cp:CPS.map(c=>c.id),give:1,friend:1}},DONE2=s=>{DONE1(s);s.bundles=BUNDLES.map(b=>b.id);s.slots=[0,1,2,3,4];s.insp=1;s.n02={prep:[3,3,3,3,3],loose:-1,onArk:1}},at=(s,x,z)=>{s.px=x;s.pz=z;s.py=terr(x,z)},N3NEW=()=>({in:0,meet:0,bed:0,water:0,food:0,done:0}),DONE3=s=>{DONE2(s);s.n03={in:1,meet:1,bed:2,water:2,food:2,done:1}},door=s=>{s.px=ENTR.ox;s.pz=ENTR.oz;s.py=ARK.deckY};
 const DEVS=[['N01: fresh start in the meadow',s=>{s.talk=0;s.n01={cp:[],give:0,friend:0};s.bundles=[];s.slots=[];s.insp=0;s.n02={prep:[0,0,0,0,0],loose:-1,onArk:0};s.trust={};s.mdone=[];s.px=AN.spawn.x;s.pz=AN.spawn.z;s.py=AN.spawn.y}],
  ['N01: beside Noah, not yet met',s=>{s.talk=0;s.n01={cp:CPS.map(c=>c.id),give:0,friend:1};s.bundles=[];s.slots=[];s.insp=0;s.mdone=[];at(s,-15,-38)}],
  ['N02: at the yard, 0 of 3 bundles',s=>{DONE1(s);s.bundles=[];s.slots=[];s.insp=0;s.n02={prep:[0,0,0,0,0],loose:-1,onArk:0};s.mdone=['N01'];at(s,-20,-38)}],
  ['N02: wood delivered, first board to measure',s=>{DONE1(s);s.bundles=BUNDLES.map(b=>b.id);s.slots=[];s.insp=0;s.n02={prep:[0,0,0,0,0],loose:-1,onArk:0};s.mdone=['N01'];at(s,-24,-46.4)}],
  ['N02: wall done, show Noah',s=>{DONE2(s);s.insp=0;s.n02.onArk=0;s.mdone=['N01'];at(s,-17,-39)}],
- ['N04: at the clover (sheep)',s=>{DONE2(s);s.pairs={sheep:[0,0],goat:[0,0],deer:[0,0]};s.trust={};s.deer=0;s.deerT=0;s.mdone=['N01','N02'];at(s,CLOVER.x+1.5,CLOVER.z+1.5)}],
- ['N04: sheep in, at the goats\' hay',s=>{DONE2(s);s.pairs={sheep:[1,1],goat:[0,0],deer:[0,0]};s.deer=0;s.deerT=0;s.mdone=['N01','N02'];at(s,HAY.x-1.2,HAY.z+1.2)}],
- ['N04: sheep and goats in, near the deer',s=>{DONE2(s);s.pairs={sheep:[1,1],goat:[1,1],deer:[0,0]};s.deer=0;s.deerT=0;s.mdone=['N01','N02'];at(s,52,46)}],
+ ['N04: at the clover (sheep)',s=>{DONE3(s);s.pairs={sheep:[0,0],goat:[0,0],deer:[0,0]};s.trust={};s.deer=0;s.deerT=0;s.mdone=['N01','N02'];at(s,CLOVER.x+1.5,CLOVER.z+1.5)}],
+ ['N04: sheep in, at the goats\' hay',s=>{DONE3(s);s.pairs={sheep:[1,1],goat:[0,0],deer:[0,0]};s.deer=0;s.deerT=0;s.mdone=['N01','N02'];at(s,HAY.x-1.2,HAY.z+1.2)}],
+ ['N04: sheep and goats in, near the deer',s=>{DONE3(s);s.pairs={sheep:[1,1],goat:[1,1],deer:[0,0]};s.deer=0;s.deerT=0;s.mdone=['N01','N02'];at(s,52,46)}],
  ['On the ark deck',s=>{s.px=0;s.pz=-71;s.py=ARK.deckY}],
- ['Everything finished',s=>{DONE2(s);s.pairs={sheep:[1,1],goat:[1,1],deer:[1,1]};s.deer=1;s.deerT=1;s.deck=1}]];
-function devGo(i){if(!dev)dev={real:JSON.stringify(G)};const s=JSON.parse(dev.real);s.cheer=0;DEVS[i][1](s);s.mshown=MISSIONS.filter(m=>m.id).map(m=>m.id).filter(id=>{const keep=G;G=s;const d=MISSIONS.find(m=>m.id===id).done();G=keep;return d});s.mdone=[...new Set([...(s.mdone||[]),...s.mshown])];G=s;applySave();capQ=[];nextCap();$('dev').classList.remove('on');modal=false;toast('Test mode: '+DEVS[i][0],true)}
+ ['Everything finished',s=>{DONE3(s);s.pairs={sheep:[1,1],goat:[1,1],deer:[1,1]};s.deer=1;s.deerT=1;s.deck=1}],
+ // the first ten keep their numbers (tests and notes refer to them); newer states are added below
+ ['N03: on the ark, at the way in',s=>{DONE2(s);s.n03=N3NEW();s.mdone=['N01','N02'];door(s)}],
+ ['N03: inside, Shem not yet met',s=>{DONE2(s);s.n03=N3NEW();s.n03.in=1;s.mdone=['N01','N02'];door(s);s.in={d:'animals',x:0,z:0}}],
+ ['N03: inside, bedding set down, trough filled',s=>{DONE2(s);s.n03={in:1,meet:1,bed:1,water:2,food:0,done:0};s.mdone=['N01','N02'];door(s);s.in={d:'animals',x:-9.7,z:4.6}}],
+ ['N03: stalls ready, tell Shem',s=>{DONE2(s);s.n03={in:1,meet:1,bed:2,water:2,food:2,done:0};s.mdone=['N01','N02'];door(s);s.in={d:'animals',x:-4,z:0}}],
+ ['Inside: supplies deck',s=>{door(s);s.in={d:'supplies',x:0,z:0}}],['Inside: family deck',s=>{door(s);s.in={d:'family',x:0,z:0}}]];
+function devGo(i){if(!dev)dev={real:JSON.stringify(G)};const s=JSON.parse(dev.real);s.cheer=0;s.in=null;if(!s.n03)s.n03=N3NEW();DEVS[i][1](s);s.mshown=MISSIONS.filter(m=>m.id).map(m=>m.id).filter(id=>{const keep=G;G=s;const d=MISSIONS.find(m=>m.id===id).done();G=keep;return d});s.mdone=[...new Set([...(s.mdone||[]),...s.mshown])];G=s;applySave();capQ=[];nextCap();$('dev').classList.remove('on');modal=false;toast('Test mode: '+DEVS[i][0],true)}
 function devExit(){devFast=false;window.__GQ=devWas?devWas.gq:null;if(devHud){devHud=false;$('devHud').style.display='none'}if(dev){G=JSON.parse(dev.real);dev=null;applySave()}if(devWas){G.gfx=devWas.gfx;G.grass=devWas.grass;devWas=null}setGfx(G.gfx||'auto');setGrass(G.grass!==0);   // forced quality step, live numbers, fast walking and any graphics change made in the panel are all undone
   $('dev').classList.remove('on');modal=['book','pause','grown','confirm'].some(s=>$(s).classList.contains('on'));toast('Back to your real game.',true)}
 const LOCS=[['Starting meadow',-25,81,Math.PI],['Clover patch and sheep',-15,77,Math.PI*.8],['Village square and well',-64,36,Math.PI*.35],['Market stalls',-72,44,Math.PI*.6],['Village homes (east)',-52,45,Math.PI*.5],['Orchard',-97,72,Math.PI*.3],['Forest',62,44,Math.PI*.9],['Forest road, log stack',74,52,-Math.PI*.3],['River bank',24,3,-Math.PI*.45],['Main bridge',14,5,Math.PI],['Village bridge',-82,13,Math.PI],['Noah\'s workshop',-20,-45,Math.PI*.9],['Ark ramp',9,-27,Math.PI],['Animal gathering area',21,-23,Math.PI*.75],['Old sheep pen',-58,-21,Math.PI],['Ark deck',0,-71,Math.PI/2]];
@@ -891,7 +920,7 @@ function devStats(){const s=frameMs.slice().sort((a,b)=>a-b),n=s.length||1,avg=s
     'canvas '+renderer.domElement.width+'×'+renderer.domElement.height+'   geometries '+mem.geometries+'   textures '+mem.textures+'\n'+
     'far versions in use: '+rigs.filter(A=>A.lod&&A.lod.isFar&&A.owner.visible).length+' of '+rigs.filter(A=>A.lod&&A.owner.visible).length+' visible characters · '+farSwap.map(F=>(F.key==='hullFar'?'hull':F.always?'hills':'gardens')+' '+(F.isFull?'full':'far')).join(' · ')+'\n'+
     'renderer: '+GPU.slice(0,70)+(SOFT?'\n⚠ SOFTWARE DRAWING: no graphics chip is in use here. Frame rates on this screen say nothing about phones or tablets.':'')}
-function devTeleport(x,z,yaw){if(!dev)dev={real:JSON.stringify(G)};const s=NAV.canStand(x,z,terr(x,z))||NAV.surfaceAt(x,z,terr(x,z)+.2);P.x=x;P.z=z;P.fy=x===0&&z===-71?ARK.deckY:s.y;P.jo=0;P.vx=P.vz=0;P.vy=0;P.onG=true;P.face=yaw;camYaw=yaw;trail.length=0;trail0=0;visT=0;$('dev').classList.remove('on');modal=false;toast('Test mode: '+P.x.toFixed(0)+', '+P.z.toFixed(0),true)}
+function devTeleport(x,z,yaw){if(!dev)dev={real:JSON.stringify(G)};if(IN)inExitNow();const s=NAV.canStand(x,z,terr(x,z))||NAV.surfaceAt(x,z,terr(x,z)+.2);P.x=x;P.z=z;P.fy=x===0&&z===-71?ARK.deckY:s.y;P.jo=0;P.vx=P.vz=0;P.vy=0;P.onG=true;P.face=yaw;camYaw=yaw;trail.length=0;trail0=0;visT=0;$('dev').classList.remove('on');modal=false;toast('Test mode: '+P.x.toFixed(0)+', '+P.z.toFixed(0),true)}
 function devOpen(){if(!devWas)devWas={gfx:G.gfx,grass:G.grass,gq:window.__GQ==null?null:window.__GQ};if(!dev)dev={real:JSON.stringify(G)};   // opening the panel is entering test mode: from here nothing is saved and everything is put back on leaving
   const b=$('devBody');b.innerHTML='';const head=t=>{const h=el('div','small','');h.innerHTML='<b>'+t+'</b>';h.style.marginTop='6px';b.appendChild(h)},btn=(t,fn,cls)=>{const x=el('button',cls||'plain',t);x.style.cssText='font-size:14px;padding:7px 10px';x.onclick=fn;b.appendChild(x);return x};
   $('devStats').textContent=devStats();
@@ -933,7 +962,7 @@ function start(d){document.querySelectorAll('.ver').forEach(e=>e.textContent='v'
   const pb=$('bPlay'),label=pb.textContent;pb.disabled=true;pb.textContent='Loading the valley…';
   setTimeout(()=>loadModels(()=>{pb.disabled=false;pb.textContent=label;if(!valleyOK){const f=new THREE.Mesh(new THREE.PlaneGeometry(250,200),M(0x7fbf58));f.rotation.x=-Math.PI/2;f.position.y=1.2;scene.add(f);toast('The valley art did not load on this device.',true)}}),60);
   try{window.claude&&window.claude.hot&&window.claude.hot.snapshot(()=>G)}catch(e){}
-  window.__ll={get camera(){return camera},camBlocked,get dlgK(){return dlgK},get wallT(){return wallT},get G(){return G},CTX,HAY,get modal(){return modal},arkSpot,slotObj,get hullZ(){return hullZ},gqNow:()=>gq,worldStats,lodCheck,kitVeg,farSwap,smallThings,cells,terrLod,devTeleport,devOpen,devStats,LOCS,PROFILE,get SOFT(){return SOFT},DEVS,plantFix,tiles,get scene(){return scene},get loaded(){return modelsLoaded+(valleyOK?1:0)},P,animals,noah,doves,rigs,context,update,render,nextGoal,MISSIONS,replay,PICK,piles,setCarry,props,BUNDLES,DROP,ROPE,CPS,STAGE,STAGE_C,HERD,herdOf,applySave,motes,pics,takePics,devGo,devExit,get dev(){return !!dev},get gq(){return gq},NAV,AN,terr,LIGHTS,PEN,RPEN,CLOVER,BURROW,trail,cam:(y,p)=>{camYaw=y;if(p!=null)camPitch=p},keys,jump:()=>{jumpQ=true},info:()=>({calls:renderer.info.render.calls,tris:renderer.info.render.triangles,motion:motion&&motion.stats}),get motion(){return motion},
+  window.__ll={get renderer(){return renderer},setGfx,get pics(){return pics},get IN(){return IN},get inBusy(){return inBusy},inEnter,inLeave,inFree,inHit,M2D,N3,ENTR,get helper(){return helper},get inScene(){return inScene},goalRaw,n04Open,get camera(){return camera},camBlocked,get dlgK(){return dlgK},get wallT(){return wallT},get G(){return G},CTX,HAY,get modal(){return modal},arkSpot,slotObj,get hullZ(){return hullZ},gqNow:()=>gq,worldStats,lodCheck,kitVeg,farSwap,smallThings,cells,terrLod,devTeleport,devOpen,devStats,LOCS,PROFILE,get SOFT(){return SOFT},DEVS,plantFix,tiles,get scene(){return scene},get loaded(){return modelsLoaded+(valleyOK?1:0)},P,animals,noah,doves,rigs,context,update,render,nextGoal,MISSIONS,replay,PICK,piles,setCarry,props,BUNDLES,DROP,ROPE,CPS,STAGE,STAGE_C,HERD,herdOf,applySave,motes,pics,takePics,devGo,devExit,get dev(){return !!dev},get gq(){return gq},NAV,AN,terr,LIGHTS,PEN,RPEN,CLOVER,BURROW,trail,cam:(y,p)=>{camYaw=y;if(p!=null)camPitch=p},keys,jump:()=>{jumpQ=true},info:()=>({calls:renderer.info.render.calls,tris:renderer.info.render.triangles,motion:motion&&motion.stats}),get motion(){return motion},
     view:(px,py,pz,tx,ty,tz)=>{camera.position.set(px,py,pz);camera.lookAt(tx,ty,tz);cullTiles();renderer.render(scene,camera)},motionStep:dt=>motion&&motion.update(dt),groundChunks:()=>groundFx&&groundFx.chunks,dressObj,DRESS,get shadowsOn(){return shadowsOn}};
   if(!window.__LL_TEST)requestAnimationFrame(tick);
 }

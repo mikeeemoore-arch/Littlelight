@@ -42,7 +42,7 @@ const ROAD=[[-20,55],[-4,43],[8,29],[14,10],[14,1],[14,-17],[14,-25]];
 await open();await ev(()=>localStorage.clear());await open();sim=0;
 console.log('console problems at load:',errs.length?errs:'none');
 ok('fresh game: first goal is a picture and a short task near the start',/^N01\.clover \| 🍀 Pick some clover/.test(await goal()),await goal());
-ok('reusable systems are present and separate from the mission data',await ev(()=>window.LLS.mini.types.join()==='measure,saw,hammer'&&!!window.LLS.talk&&!!window.LLS.hints&&Object.keys(window.LLM.missions).join()==='N01,N02,N04'&&window.LLM.boards.length===5&&Object.keys(window.LLM.species).join()==='sheep,goat,deer'));
+ok('reusable systems are present and separate from the mission data',await ev(()=>window.LLS.mini.types.join()==='measure,saw,hammer,spread,pour'&&!!window.LLS.talk&&!!window.LLS.hints&&Object.keys(window.LLM.missions).join()==='N01,N02,N03,N04'&&window.LLM.n03.length===3&&window.LLM.boards.length===5&&Object.keys(window.LLM.species).join()==='sheep,goat,deer'));
 // ---------- N01: a friend in the first minute ----------
 {const q=await goalAt();await walkTo(q[0],q[1],false,1.6)}await act('Pick clover');
 ok('goal moves to the lamb',/^N01\.lamb \| 🐑 Feed the lamb/.test(await goal()),await goal());
@@ -109,6 +109,17 @@ await step(190);
 {const g=await G(),at=await ev(()=>{const L=window.__ll;return L.slotObj.map((s,i)=>Math.hypot(s.piece.position.x-L.arkSpot(i).x,s.piece.position.y-L.arkSpot(i).y,s.piece.position.z-L.arkSpot(i).z)<.05)});
  ok('after the inspection the finished wall travels onto the side of the ark',g.insp===1&&g.n02.onArk===1&&at.every(Boolean),await ev(()=>+window.__ll.hullZ.toFixed(2)));await ev(()=>window.__ll.view(-12,9,-40,-18,6,-58));await p.screenshot({path:path.join(out,'m1_n02_wall_on_ark.jpg'),type:'jpeg',quality:82})}
 ok('N02 complete',(await G()).mdone.includes('N02'));await caps();
+// ---------- N03 comes next (its own acceptance run is tests/n03.js; here it is played through once, briefly, on the way to N04) ----------
+ok('after N02 the goal is N03: go inside the ark; Two by Two is not open yet',/^N03\.enter/.test(await goal())&&await ev(()=>!window.__ll.n04Open()),await goal());
+{const h=await ev(()=>[window.__ll.HAY.x,window.__ll.HAY.z]);await tp(h[0]-.9,h[1]+.9);await step(6);ok('before N03 the hay cannot be taken and the sheep do not follow',!/hay/.test(await label()),await label())}
+await tp(9,-33);await route([[9,-45],[9,-58],[6.5,-62.5],[4.6,-65]],true);await act('Go inside the ark',0);
+const settle=()=>p.waitForFunction(()=>{const L=window.__ll;return L.IN&&!L.inBusy&&Object.keys(L.IN.objs).length>=8&&L.helper},null,{timeout:30000});await settle();await step(10);
+const inTp=(x,z)=>ev(([x,z])=>{const L=window.__ll;L.P.x=x;L.P.z=z;L.P.vx=L.P.vz=0;for(let i=0;i<4;i++)L.update(1/30)},[x,z]);
+await inTp(-4.2,-.2);await act('Talk to Shem',20);await caps();
+for(const t of [['bedding',-6,-.6,-10.2,5.4,'spread'],['water trough',0,-.4,1.8,5.4,'pour'],['food bin',6,-.6,13.8,5.4,null]]){await inTp(t[1],t[2]);await act('Pick up the '+t[0]);await inTp(t[3],t[4]);await act('Put it here',40);if(t[5])await mini(t[5]);await caps()}
+await inTp(-4.2,-.2);await act('Talk to Shem',30);await caps();await step(30);
+ok('N03 complete inside the ark',(await G()).mdone.includes('N03')&&(await G()).n03.done===1,(await G()).mdone);
+await inTp(0,0);await act('Go outside',0);await p.waitForFunction(()=>!window.__ll.IN&&!window.__ll.inBusy,null,{timeout:15000});await step(20);await caps();
 // ---------- N04: three species, three ways ----------
 ok('N04 starts with the sheep',/^N04\.sheep/.test(await goal()),await goal());
 await tp(-15.5,75.5);if(/Pick clover/.test(await label()))await act('Pick clover');
@@ -147,14 +158,14 @@ await step(120);{const q=await ev(()=>{const a=window.__ll.herdOf('deer')[0];ret
 await step(300);{const g=await G();ok('deer pair registered, N04 complete',g.pairs.deer.join()==='1,1'&&g.mdone.includes('N04'),g.pairs)}
 ok('mission card shows Two by Two',await p.textContent('#mcName')==='Two by Two');await ev(()=>window.__ll.view(17,7,-14,17,1,-29));await p.screenshot({path:path.join(out,'m1_n04_all_staged.jpg'),type:'jpeg',quality:82});await caps();
 await step(400);await open();{const g=await G();ok('after a reload the wall sits against the real hull, not beside it',await ev(()=>{const L=window.__ll;return L.slotObj.every((s,i)=>Math.abs(s.piece.position.z-L.arkSpot(i).z)<.05)&&Math.abs(L.hullZ+58.6)>.01}),await ev(()=>+window.__ll.hullZ.toFixed(2)));
-ok('reload after M1: three missions done, six animals home, wall on the ark, nothing duplicated',['N01','N02','N04'].every(i=>g.mdone.includes(i))&&g.mdone.length===3&&g.bundles.length===3&&g.n02.onArk===1&&await ev(()=>window.__ll.animals.filter(a=>a.id).every(a=>a.home)))}
+ok('reload after M1: four missions done, six animals home, wall on the ark, nothing duplicated',['N01','N02','N03','N04'].every(i=>g.mdone.includes(i))&&g.mdone.length===4&&g.bundles.length===3&&g.n02.onArk===1&&await ev(()=>window.__ll.animals.filter(a=>a.id).every(a=>a.home)))}
 ok('no step leaves the child without a goal (softlock check on the finished game)',/^free\./.test(await goal()),await goal());
 // storybook
 await ev(()=>document.getElementById('bBook').click());await p.waitForTimeout(300);await p.setViewportSize({width:390,height:800});await p.waitForTimeout(200);
 for(const t of ['miss','map','finds']){await ev(t=>document.querySelector('#bookTabs [data-t='+t+']').click(),t);await p.waitForTimeout(200);await p.screenshot({path:path.join(out,'m1_book_'+t+'.jpg'),type:'jpeg',quality:82})}
 await ev(()=>document.getElementById('bBookBack').click());await p.setViewportSize({width:844,height:390});
 await ev(()=>window.__ll.replay('N02'));await step(5);{const g=await G();ok('replay N02 resets only N02',g.bundles.length===0&&g.slots.length===0&&!g.insp&&g.n02.onArk===0&&g.pairs.deer.join()==='1,1'&&g.talk===1)}
-{const before=await ev(()=>localStorage.getItem('little-light-save'));for(let i=0;i<10;i++){await ev(i=>window.__ll.devGo(i),i);await step(20)}await ev(()=>window.__ll.devExit());await step(3);ok('test mode: all 10 jumps run, real save untouched',before===await ev(()=>localStorage.getItem('little-light-save')))}
+{const before=await ev(()=>localStorage.getItem('little-light-save'));const nDev=await ev(()=>window.__ll.DEVS.length);for(let i=0;i<nDev;i++){await ev(i=>window.__ll.devGo(i),i);await p.waitForFunction(()=>!window.__ll.inBusy,null,{timeout:30000});await step(20)}await ev(()=>window.__ll.devExit());await step(3);ok('test mode: all '+nDev+' jumps run (including the decks), real save untouched, back in the valley',before===await ev(()=>localStorage.getItem('little-light-save'))&&nDev>=16&&await ev(()=>!window.__ll.IN))}
 // ---------- regression: things that worked before ----------
 await tp(9,-30);await route([[9,-45],[9,-62],[0,-70]],true);ok('ramp to the ark deck still works',(await G()).deck===1);
 await walkTo(0,-95,true,1.2,200);ok('deck edge still holds',await ev(()=>window.__ll.P.fy>10));
@@ -164,14 +175,14 @@ await tp(-21,73);await walkTo(-22,72);ok('little lights still collect',(await G(
 // ---------- older saves ----------
 const old=async(s)=>{await ev(s=>localStorage.setItem('little-light-save',JSON.stringify(Object.assign({v:4,lights:[0,3],slots:[],sheep:[0,0,0],rab:[0,0],friend:0,talk:0,deck:0,cheer:0,seen:1,px:-25,pz:83,py:2.06,voice:0,sound:1,grass:1,sens:1,mdone:[],mshown:[],flies:[1,2],met:{sheep:1},gfx:'auto'},s))),s);await open();return G()};
 {const g=await old({talk:1,slots:[0,1,2,3,4],sheep:[1,1,1],rab:[1,1],friend:1,deck:1,cheer:1,mdone:['m1','m2','m4'],mshown:['m1','m2','m4']});
- ok('finished v0.10 save: N01 and N02 stay done, wall shown on the ark, sheep credited, goats next',g.mdone.join()==='N01,N02'&&g.lights.length===2&&g.pairs.sheep.join()==='1,1'&&g.n02.onArk===1&&g.n01.friend===1&&/^N04\.goat/.test(await goal()),[g.mdone,await goal()])}
+ ok('finished v0.10 save: N01 and N02 stay done, wall shown on the ark, sheep credited, animals still open, N03 offered next',g.mdone.join()==='N01,N02'&&g.lights.length===2&&g.pairs.sheep.join()==='1,1'&&g.n02.onArk===1&&g.n01.friend===1&&g.n04old===1&&/^N03\.enter/.test(await goal())&&await ev(()=>window.__ll.goalRaw&&window.__ll.n04Open()),[g.mdone,await goal()])}
 {const g=await old({v:4,talk:1,n01:{cp:['N01_junction','N01_bridge','N01_yard'],give:1},bundles:['wood_01','wood_02','wood_03'],slots:[0,1],insp:0,pairs:{sheep:[0,0],goat:[0,0],deer:[0,0]},deer:0,mdone:['N01'],mshown:['N01']});
  ok('half-built v0.13 save: two boards stay, third board is next, no lamb errand added',g.slots.join()==='0,1'&&g.n02.prep[0]===3&&g.n01.friend===1&&/^N02\.build \| 🤲 Carry the board to the wall · 2\/5/.test(await goal()),await goal())}
 {const g=await old({v:4,talk:1,n01:{cp:['N01_junction','N01_bridge','N01_yard'],give:1},bundles:['wood_01','wood_02','wood_03'],slots:[0,1,2,3,4],insp:1,pairs:{sheep:[1,1],goat:[1,1],deer:[1,1]},deer:1,mdone:['N01','N02','N04'],mshown:['N01','N02','N04']});
- ok('finished v0.13 save: everything stays finished',g.mdone.length===3&&g.n02.onArk===1&&g.deerT===1&&await ev(()=>window.__ll.animals.filter(a=>a.id).every(a=>a.home))&&/^free\./.test(await goal()),await goal())}
+ ok('finished v0.13 save: everything stays finished, and N03 is offered',g.mdone.length===3&&g.mdone.includes('N04')&&g.n02.onArk===1&&g.deerT===1&&await ev(()=>window.__ll.animals.filter(a=>a.id).every(a=>a.home))&&/^N03\.enter/.test(await goal()),await goal())}
 {const g=await old({v:4,talk:1,n01:{cp:['N01_junction','N01_bridge','N01_yard'],give:1,friend:1},bundles:['wood_01','wood_02','wood_03'],slots:[0,1,2,3,4],insp:1,n02:{prep:[3,3,3,3,3],loose:-1,onArk:0},trust:{},deerT:0,stars:{},pairs:{sheep:[0,0],goat:[0,0],deer:[0,0]},deer:0,mdone:['N01'],mshown:['N01']});
  const at=await ev(()=>{const L=window.__ll;return L.slotObj.every((s,i)=>Math.hypot(s.piece.position.x-L.arkSpot(i).x,s.piece.position.y-L.arkSpot(i).y,s.piece.position.z-L.arkSpot(i).z)<.05)});
- ok('a v0.14 checkpoint save closed between the inspection and the wall lifting off is repaired: wall on the ark, N02 complete, N04 next',g.n02.onArk===1&&at&&g.mdone.includes('N02')&&/^N04\.sheep/.test(await goal()),[g.mdone,await goal()])}
+ ok('a v0.14 checkpoint save closed between the inspection and the wall lifting off is repaired: wall on the ark, N02 complete, N03 next',g.n02.onArk===1&&at&&g.mdone.includes('N02')&&/^N03\.enter/.test(await goal()),[g.mdone,await goal()])}
 console.log('console problems during the run:',errs.length?errs:'none');if(errs.length)fails++;
 console.log(fails?('FAILED: '+fails):'ALL PASSED');await b.close();srv.close();process.exit(fails?1:0);
 })().catch(e=>{console.error('TEST CRASH',e.message);process.exit(2)});

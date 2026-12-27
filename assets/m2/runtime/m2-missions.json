@@ -1,0 +1,271 @@
+{
+  "schema": "little-light-m2-missions-v1",
+  "status": "design data for integration, not a replacement for M1 mission implementation",
+  "order": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N06",
+    "N07",
+    "N08"
+  ],
+  "missions": [
+    {
+      "id": "N03",
+      "title": "A Place for Everyone",
+      "scene": "animals",
+      "page": "N03_page",
+      "requires": [
+        "N02"
+      ],
+      "objectives": [
+        {
+          "id": "n03_bedding",
+          "type": "deliver_fixture",
+          "pickup": "n03_bedding",
+          "target": "sheep_fixture",
+          "visual": "bedding_mat"
+        },
+        {
+          "id": "n03_water",
+          "type": "deliver_fixture",
+          "pickup": "n03_water",
+          "target": "goat_fixture",
+          "visual": "trough_empty"
+        },
+        {
+          "id": "n03_food",
+          "type": "deliver_fixture",
+          "pickup": "n03_food",
+          "target": "deer_fixture",
+          "visual": "food_bin_empty"
+        }
+      ],
+      "completion": "all three unique correct fixtures placed, then dialogue with helper",
+      "next": "N04"
+    },
+    {
+      "id": "N05",
+      "title": "Supplies for the Voyage",
+      "scene": "supplies",
+      "page": "N05_page",
+      "requires": [
+        "N04"
+      ],
+      "objectives": [
+        {
+          "id": "n05_ledger",
+          "type": "inspect",
+          "anchor": "ledger_interact"
+        },
+        {
+          "id": "n05_grain_1",
+          "type": "deliver",
+          "pickup": "n05_grain_1",
+          "target": "grain_socket_1"
+        },
+        {
+          "id": "n05_grain_2",
+          "type": "deliver",
+          "pickup": "n05_grain_2",
+          "target": "grain_socket_2"
+        },
+        {
+          "id": "n05_fruit_1",
+          "type": "deliver",
+          "pickup": "n05_fruit_1",
+          "target": "fruit_socket_1"
+        },
+        {
+          "id": "n05_fruit_2",
+          "type": "deliver",
+          "pickup": "n05_fruit_2",
+          "target": "fruit_socket_2"
+        },
+        {
+          "id": "n05_water_1",
+          "type": "deliver",
+          "pickup": "n05_water_1",
+          "target": "water_socket_1"
+        },
+        {
+          "id": "n05_water_2",
+          "type": "deliver",
+          "pickup": "n05_water_2",
+          "target": "water_socket_2"
+        },
+        {
+          "id": "n05_sheep_gate",
+          "type": "secure_gate",
+          "gate": "sheep_gate",
+          "requiresPair": "sheep"
+        },
+        {
+          "id": "n05_goat_gate",
+          "type": "secure_gate",
+          "gate": "goat_gate",
+          "requiresPair": "goat"
+        },
+        {
+          "id": "n05_deer_gate",
+          "type": "secure_gate",
+          "gate": "deer_gate",
+          "requiresPair": "deer"
+        }
+      ],
+      "completion": "ledger + six unique deliveries + three correctly closed gates; family acknowledges supplies",
+      "next": "N06"
+    },
+    {
+      "id": "N06",
+      "title": "Safe Inside",
+      "scene": "animals",
+      "phase": "flood",
+      "page": "N06_page",
+      "requires": [
+        "N05"
+      ],
+      "objectives": [
+        {
+          "id": "n06_sheep",
+          "type": "calm_animal_pair",
+          "anchor": "sheep_care_aisle"
+        },
+        {
+          "id": "n06_goat",
+          "type": "refill_water",
+          "anchor": "goat_care_aisle",
+          "replaceVisual": "trough_full"
+        },
+        {
+          "id": "n06_deer",
+          "type": "care_food",
+          "anchor": "deer_care_aisle",
+          "replaceVisual": "food_bin_full"
+        },
+        {
+          "id": "n06_basket",
+          "type": "secure_basket",
+          "pickup": "n06_loose_basket",
+          "target": "n06_basket_socket"
+        }
+      ],
+      "completion": "three care stations, one basket secured and flood narrative acknowledged",
+      "next": "N07"
+    },
+    {
+      "id": "N07",
+      "title": "Looking for Land",
+      "scene": "observation",
+      "phase": "flood",
+      "page": "N07_page",
+      "requires": [
+        "N06"
+      ],
+      "objectives": [
+        {
+          "id": "n07_waterline",
+          "type": "observe",
+          "anchor": "observe_waterline"
+        },
+        {
+          "id": "n07_branch",
+          "type": "observe",
+          "anchor": "observe_branch"
+        },
+        {
+          "id": "n07_dove",
+          "type": "observe_story",
+          "anchor": "observe_dove",
+          "sequence": [
+            "raven_departure",
+            "dove_first_return",
+            "dove_olive_leaf",
+            "dove_final_departure"
+          ]
+        },
+        {
+          "id": "n07_sort",
+          "type": "sort_three_clues",
+          "anchor": "sort_clues",
+          "clues": [
+            "waterline",
+            "branch",
+            "dove"
+          ]
+        },
+        {
+          "id": "n07_ramp",
+          "type": "secure_brace",
+          "anchor": "ramp_brace"
+        }
+      ],
+      "completion": "all three clues sorted, ramp task, narrative order; transition to dry land after time passes",
+      "next": "N08"
+    },
+    {
+      "id": "N08",
+      "title": "The Rainbow Promise",
+      "scene": "dry_land",
+      "page": "N08_page",
+      "requires": [
+        "N07"
+      ],
+      "objectives": [
+        {
+          "id": "n08_release_sheep",
+          "type": "release_pair",
+          "pair": "sheep",
+          "targets": [
+            "sheep_a",
+            "sheep_b"
+          ]
+        },
+        {
+          "id": "n08_release_goat",
+          "type": "release_pair",
+          "pair": "goat",
+          "targets": [
+            "goat_a",
+            "goat_b"
+          ]
+        },
+        {
+          "id": "n08_release_deer",
+          "type": "release_pair",
+          "pair": "deer",
+          "targets": [
+            "deer_a",
+            "deer_b"
+          ]
+        },
+        {
+          "id": "n08_plant",
+          "type": "plant",
+          "anchor": "plant",
+          "visual": "seedling"
+        },
+        {
+          "id": "n08_overlook",
+          "type": "reach",
+          "anchor": "overlook"
+        },
+        {
+          "id": "n08_rainbow",
+          "type": "story_ack",
+          "sequence": [
+            "covenant_reveal"
+          ]
+        }
+      ],
+      "completion": "six animals released uniquely, seedling planted, overlook reached and covenant story acknowledged; chapter result + durable reward",
+      "rewards": [
+        "ark_miniature",
+        "noah_storybook_complete"
+      ],
+      "next": "chapter_result"
+    }
+  ]
+}

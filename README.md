@@ -57,3 +57,10 @@ The test plays all three built missions with real walking, checks saving, replay
 - `assets/world/source/` holds the kit's full and mobile worlds and the ark interior exactly as delivered. The play build uses a compressed copy of the mobile world.
 - `docs/V0.13-REPORT.md` has the measurements, what was tested, and what is still wrong.
 - Developer panel in the game: five taps on the version label, the ` key, or `#dev` in the address.
+
+## v0.15 additions (M2-A)
+
+- `assets/m2/` is the M2 Noah asset pack exactly as delivered (77 GLBs, hashes match its manifest). `tools/m2_assets.py` prepares the files this version ships; `docs/M2A-ASSET-INVENTORY.md` lists what is used and what is stored for later.
+- `src/interior.js` is the inside of the ark (decks, collision, camera, stairs, N03 actions). The build places it into the game script where `src/game.js` says INTERIOR.
+- The single-file build is now `dist/index.html` **plus the folder `dist/m2/`** beside it (20 small data files, 7 MB). Serve or publish them together. The modular build carries the same models as `.glb` files.
+- `npm run test:n03` is the M2-A acceptance run; `npm test` is still the M1 run and now passes through N03 on its way to N04.

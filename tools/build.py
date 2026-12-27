@@ -21,7 +21,15 @@ def ground_jpeg():
     import io
     from PIL import Image
     o = io.BytesIO(); Image.open(os.path.join(R, 'assets/world/ground-detail-rgb.png')).convert('RGB').save(o, 'JPEG', quality=92); return base64.b64encode(o.getvalue()).decode()
-shell = rd('src/shell.html').replace('%%GAME%%', rd('src/game.js')).replace('%%NAV%%', rd('src/navigation.js')).replace('%%MOTION%%', rd('src/environment-motion.js')).replace('%%POLISH%%', rd('src/noah-polish.js')).replace('%%SYSTEMS%%', '\n'.join(rd(os.path.relpath(p, R)) for p in sorted(__import__('glob').glob(os.path.join(R, 'src/systems/*.js'))) + sorted(__import__('glob').glob(os.path.join(R, 'src/missions/*.js')))))
+import sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import m2_assets
+game_js = rd('src/game.js'); assert game_js.count('/*%%INTERIOR%%*/') == 1; game_js = game_js.replace('/*%%INTERIOR%%*/', rd('src/interior.js'))
+shell = rd('src/shell.html').replace('%%GAME%%', game_js).replace('%%NAV%%', rd('src/navigation.js')).replace('%%MOTION%%', rd('src/environment-motion.js')).replace('%%POLISH%%', rd('src/noah-polish.js')).replace('%%SYSTEMS%%', '\n'.join(rd(os.path.relpath(p, R)) for p in sorted(__import__('glob').glob(os.path.join(R, 'src/systems/*.js'))) + sorted(__import__('glob').glob(os.path.join(R, 'src/missions/*.js')))))
+# The M2 interior does not fit in the 16 MiB page, and does not need to: each model sits beside the page as a small data file
+# (a JSON array holding the model as base64, the form the artifact host serves and reviews) and is fetched when a deck is first entered.
+m2_files = m2_assets.prepare()
+os.makedirs(os.path.join(R, 'dist/m2'), exist_ok=True)
+for old in os.listdir(os.path.join(R, 'dist/m2')): os.remove(os.path.join(R, 'dist/m2', old))
+for n, pth in m2_files.items(): open(os.path.join(R, 'dist/m2', n + '.json'), 'w').write('["' + base64.b64encode(open(pth, 'rb').read()).decode() + '"]\n')
 data = ("<script>/* embedded game data: the world placement file, the valley scene, and the four rigged characters */\n"
         "window.LL_WORLD=" + json.dumps(w, separators=(',', ':')) + ";\n"
         "window.LL_VALLEY=\"" + b64('assets/world/noahs-valley-world-mobile.slim.glb') + "\";\n"
@@ -32,9 +40,10 @@ data = ("<script>/* embedded game data: the world placement file, the valley sce
         "window.LL_SCATTER=" + rd('assets/world/scatter.json') + ";\n"
         "window.LL_BUSH=" + rd('assets/veg/bushes.json') + ";\n"
         "window.LL_FAR={world:{" + ",".join(f'"{os.path.basename(p)[:-4]}":"{b64(os.path.relpath(p, R))}"' for p in sorted(__import__('glob').glob(os.path.join(R, 'assets/world/far/*.glb')))) + "},chars:{" + ",".join(f'{n}:"{b64("assets/models/lod/" + n + "_far.glb")}"' for n in ['noah', 'sheep', 'rabbit', 'goat', 'deer']) + "}};\n"
-        "window.LL_PROPS={" + ",".join(f'{n}:"{b64("assets/props/" + n + ".glb")}"' for n in ['rope', 'bundle']) + "};</script>\n")
+        "window.LL_PROPS={" + ",".join(f'{n}:"{b64("assets/props/" + n + ".glb")}"' for n in ['rope', 'bundle']) + "};\n"
+        "window.LL_M2=" + json.dumps({'layout': m2_assets.layout(), 'files': {n: 'json:m2/' + n + '.json' for n in m2_files}}, separators=(',', ':')) + ";</script>\n")
 assert shell.count('%%DATA%%') == 1
 os.makedirs(os.path.join(R, 'dist'), exist_ok=True)
 out = shell.replace('%%DATA%%', data)
 open(os.path.join(R, 'dist/index.html'), 'w', encoding='utf-8').write(out)
-print('built dist/index.html', round(len(out) / 1e6, 2), 'MB')
+print('built dist/index.html', round(len(out) / 1e6, 2), 'MB', '+ dist/m2/: %d files, %.2f MB' % (len(m2_files), sum(os.path.getsize(os.path.join(R, 'dist/m2', f)) for f in os.listdir(os.path.join(R, 'dist/m2'))) / 1e6))

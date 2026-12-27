@@ -1,0 +1,612 @@
+[
+  {
+    "id": "noahs_wife",
+    "file": "characters/full/noahs_wife.glb",
+    "triangles": 10268,
+    "bones": 18,
+    "height": 1.579270601272583,
+    "clips": [
+      {
+        "name": "Idle",
+        "seconds": 2.8
+      },
+      {
+        "name": "Walk",
+        "seconds": 1.0
+      },
+      {
+        "name": "Talk",
+        "seconds": 2.4
+      },
+      {
+        "name": "Wave",
+        "seconds": 1.6
+      },
+      {
+        "name": "Reach",
+        "seconds": 1.4
+      },
+      {
+        "name": "Celebrate",
+        "seconds": 1.8
+      }
+    ]
+  },
+  {
+    "id": "noahs_wife",
+    "file": "characters/mobile/noahs_wife.glb",
+    "triangles": 5206,
+    "bones": 18,
+    "height": 1.579270601272583,
+    "clips": [
+      {
+        "name": "Idle",
+        "seconds": 2.8
+      },
+      {
+        "name": "Walk",
+        "seconds": 1.0
+      },
+      {
+        "name": "Talk",
+        "seconds": 2.4
+      },
+      {
+        "name": "Wave",
+        "seconds": 1.6
+      },
+      {
+        "name": "Reach",
+        "seconds": 1.4
+      },
+      {
+        "name": "Celebrate",
+        "seconds": 1.8
+      }
+    ]
+  },
+  {
+    "id": "shem",
+    "file": "characters/full/shem.glb",
+    "triangles": 11808,
+    "bones": 18,
+    "height": 1.7473176717758179,
+    "clips": [
+      {
+        "name": "Idle",
+        "seconds": 2.8
+      },
+      {
+        "name": "Walk",
+        "seconds": 1.0
+      },
+      {
+        "name": "Talk",
+        "seconds": 2.4
+      },
+      {
+        "name": "Wave",
+        "seconds": 1.6
+      },
+      {
+        "name": "Reach",
+        "seconds": 1.4
+      },
+      {
+        "name": "Celebrate",
+        "seconds": 1.8
+      }
+    ]
+  },
+  {
+    "id": "shem",
+    "file": "characters/mobile/shem.glb",
+    "triangles": 5402,
+    "bones": 18,
+    "height": 1.7473176717758179,
+    "clips": [
+      {
+        "name": "Idle",
+        "seconds": 2.8
+      },
+      {
+        "name": "Walk",
+        "seconds": 1.0
+      },
+      {
+        "name": "Talk",
+        "seconds": 2.4
+      },
+      {
+        "name": "Wave",
+        "seconds": 1.6
+      },
+      {
+        "name": "Reach",
+        "seconds": 1.4
+      },
+      {
+        "name": "Celebrate",
+        "seconds": 1.8
+      }
+    ]
+  },
+  {
+    "id": "shem_wife",
+    "file": "characters/full/shem_wife.glb",
+    "triangles": 10268,
+    "bones": 18,
+    "height": 1.5893940925598145,
+    "clips": [
+      {
+        "name": "Idle",
+        "seconds": 2.8
+      },
+      {
+        "name": "Walk",
+        "seconds": 1.0
+      },
+      {
+        "name": "Talk",
+        "seconds": 2.4
+      },
+      {
+        "name": "Wave",
+        "seconds": 1.6
+      },
+      {
+        "name": "Reach",
+        "seconds": 1.4
+      },
+      {
+        "name": "Celebrate",
+        "seconds": 1.8
+      }
+    ]
+  },
+  {
+    "id": "shem_wife",
+    "file": "characters/mobile/shem_wife.glb",
+    "triangles": 5206,
+    "bones": 18,
+    "height": 1.5893940925598145,
+    "clips": [
+      {
+        "name": "Idle",
+        "seconds": 2.8
+      },
+      {
+        "name": "Walk",
+        "seconds": 1.0
+      },
+      {
+        "name": "Talk",
+        "seconds": 2.4
+      },
+      {
+        "name": "Wave",
+        "seconds": 1.6
+      },
+      {
+        "name": "Reach",
+        "seconds": 1.4
+      },
+      {
+        "name": "Celebrate",
+        "seconds": 1.8
+      }
+    ]
+  },
+  {
+    "id": "ham",
+    "file": "characters/full/ham.glb",
+    "triangles": 10948,
+    "bones": 18,
+    "height": 1.6863646507263184,
+    "clips": [
+      {
+        "name": "Idle",
+        "seconds": 2.8
+      },
+      {
+        "name": "Walk",
+        "seconds": 1.0
+      },
+      {
+        "name": "Talk",
+        "seconds": 2.4
+      },
+      {
+        "name": "Wave",
+        "seconds": 1.6
+      },
+      {
+        "name": "Reach",
+        "seconds": 1.4
+      },
+      {
+        "name": "Celebrate",
+        "seconds": 1.8
+      }
+    ]
+  },
+  {
+    "id": "ham",
+    "file": "characters/mobile/ham.glb",
+    "triangles": 5024,
+    "bones": 18,
+    "height": 1.6863646507263184,
+    "clips": [
+      {
+        "name": "Idle",
+        "seconds": 2.8
+      },
+      {
+        "name": "Walk",
+        "seconds": 1.0
+      },
+      {
+        "name": "Talk",
+        "seconds": 2.4
+      },
+      {
+        "name": "Wave",
+        "seconds": 1.6
+      },
+      {
+        "name": "Reach",
+        "seconds": 1.4
+      },
+      {
+        "name": "Celebrate",
+        "seconds": 1.8
+      }
+    ]
+  },
+  {
+    "id": "ham_wife",
+    "file": "characters/full/ham_wife.glb",
+    "triangles": 10268,
+    "bones": 18,
+    "height": 1.6197646856307983,
+    "clips": [
+      {
+        "name": "Idle",
+        "seconds": 2.8
+      },
+      {
+        "name": "Walk",
+        "seconds": 1.0
+      },
+      {
+        "name": "Talk",
+        "seconds": 2.4
+      },
+      {
+        "name": "Wave",
+        "seconds": 1.6
+      },
+      {
+        "name": "Reach",
+        "seconds": 1.4
+      },
+      {
+        "name": "Celebrate",
+        "seconds": 1.8
+      }
+    ]
+  },
+  {
+    "id": "ham_wife",
+    "file": "characters/mobile/ham_wife.glb",
+    "triangles": 5206,
+    "bones": 18,
+    "height": 1.6197646856307983,
+    "clips": [
+      {
+        "name": "Idle",
+        "seconds": 2.8
+      },
+      {
+        "name": "Walk",
+        "seconds": 1.0
+      },
+      {
+        "name": "Talk",
+        "seconds": 2.4
+      },
+      {
+        "name": "Wave",
+        "seconds": 1.6
+      },
+      {
+        "name": "Reach",
+        "seconds": 1.4
+      },
+      {
+        "name": "Celebrate",
+        "seconds": 1.8
+      }
+    ]
+  },
+  {
+    "id": "japheth",
+    "file": "characters/full/japheth.glb",
+    "triangles": 11808,
+    "bones": 18,
+    "height": 1.7777941226959229,
+    "clips": [
+      {
+        "name": "Idle",
+        "seconds": 2.8
+      },
+      {
+        "name": "Walk",
+        "seconds": 1.0
+      },
+      {
+        "name": "Talk",
+        "seconds": 2.4
+      },
+      {
+        "name": "Wave",
+        "seconds": 1.6
+      },
+      {
+        "name": "Reach",
+        "seconds": 1.4
+      },
+      {
+        "name": "Celebrate",
+        "seconds": 1.8
+      }
+    ]
+  },
+  {
+    "id": "japheth",
+    "file": "characters/mobile/japheth.glb",
+    "triangles": 5402,
+    "bones": 18,
+    "height": 1.7777941226959229,
+    "clips": [
+      {
+        "name": "Idle",
+        "seconds": 2.8
+      },
+      {
+        "name": "Walk",
+        "seconds": 1.0
+      },
+      {
+        "name": "Talk",
+        "seconds": 2.4
+      },
+      {
+        "name": "Wave",
+        "seconds": 1.6
+      },
+      {
+        "name": "Reach",
+        "seconds": 1.4
+      },
+      {
+        "name": "Celebrate",
+        "seconds": 1.8
+      }
+    ]
+  },
+  {
+    "id": "japheth_wife",
+    "file": "characters/full/japheth_wife.glb",
+    "triangles": 10268,
+    "bones": 18,
+    "height": 1.6298881769180298,
+    "clips": [
+      {
+        "name": "Idle",
+        "seconds": 2.8
+      },
+      {
+        "name": "Walk",
+        "seconds": 1.0
+      },
+      {
+        "name": "Talk",
+        "seconds": 2.4
+      },
+      {
+        "name": "Wave",
+        "seconds": 1.6
+      },
+      {
+        "name": "Reach",
+        "seconds": 1.4
+      },
+      {
+        "name": "Celebrate",
+        "seconds": 1.8
+      }
+    ]
+  },
+  {
+    "id": "japheth_wife",
+    "file": "characters/mobile/japheth_wife.glb",
+    "triangles": 5206,
+    "bones": 18,
+    "height": 1.6298881769180298,
+    "clips": [
+      {
+        "name": "Idle",
+        "seconds": 2.8
+      },
+      {
+        "name": "Walk",
+        "seconds": 1.0
+      },
+      {
+        "name": "Talk",
+        "seconds": 2.4
+      },
+      {
+        "name": "Wave",
+        "seconds": 1.6
+      },
+      {
+        "name": "Reach",
+        "seconds": 1.4
+      },
+      {
+        "name": "Celebrate",
+        "seconds": 1.8
+      }
+    ]
+  },
+  {
+    "id": "dove",
+    "file": "characters/full/dove.glb",
+    "triangles": 2620,
+    "bones": 11,
+    "height": 0.37700000405311584,
+    "clips": [
+      {
+        "name": "Idle",
+        "seconds": 2.4
+      },
+      {
+        "name": "Perch",
+        "seconds": 2.4
+      },
+      {
+        "name": "Peck",
+        "seconds": 0.9
+      },
+      {
+        "name": "Fly",
+        "seconds": 0.64
+      },
+      {
+        "name": "Glide",
+        "seconds": 1.6
+      },
+      {
+        "name": "Takeoff",
+        "seconds": 0.84
+      },
+      {
+        "name": "Land",
+        "seconds": 0.84
+      }
+    ]
+  },
+  {
+    "id": "dove",
+    "file": "characters/mobile/dove.glb",
+    "triangles": 2488,
+    "bones": 11,
+    "height": 0.37700000405311584,
+    "clips": [
+      {
+        "name": "Idle",
+        "seconds": 2.4
+      },
+      {
+        "name": "Perch",
+        "seconds": 2.4
+      },
+      {
+        "name": "Peck",
+        "seconds": 0.9
+      },
+      {
+        "name": "Fly",
+        "seconds": 0.64
+      },
+      {
+        "name": "Glide",
+        "seconds": 1.6
+      },
+      {
+        "name": "Takeoff",
+        "seconds": 0.84
+      },
+      {
+        "name": "Land",
+        "seconds": 0.84
+      }
+    ]
+  },
+  {
+    "id": "raven",
+    "file": "characters/full/raven.glb",
+    "triangles": 2620,
+    "bones": 11,
+    "height": 0.37700000405311584,
+    "clips": [
+      {
+        "name": "Idle",
+        "seconds": 2.4
+      },
+      {
+        "name": "Perch",
+        "seconds": 2.4
+      },
+      {
+        "name": "Peck",
+        "seconds": 0.9
+      },
+      {
+        "name": "Fly",
+        "seconds": 0.64
+      },
+      {
+        "name": "Glide",
+        "seconds": 1.6
+      },
+      {
+        "name": "Takeoff",
+        "seconds": 0.84
+      },
+      {
+        "name": "Land",
+        "seconds": 0.84
+      }
+    ]
+  },
+  {
+    "id": "raven",
+    "file": "characters/mobile/raven.glb",
+    "triangles": 2488,
+    "bones": 11,
+    "height": 0.37700000405311584,
+    "clips": [
+      {
+        "name": "Idle",
+        "seconds": 2.4
+      },
+      {
+        "name": "Perch",
+        "seconds": 2.4
+      },
+      {
+        "name": "Peck",
+        "seconds": 0.9
+      },
+      {
+        "name": "Fly",
+        "seconds": 0.64
+      },
+      {
+        "name": "Glide",
+        "seconds": 1.6
+      },
+      {
+        "name": "Takeoff",
+        "seconds": 0.84
+      },
+      {
+        "name": "Land",
+        "seconds": 0.84
+      }
+    ]
+  }
+]

@@ -1,10 +1,10 @@
 # Status
 
-Build: **v0.14.1** on branch `v0.14.1` (M1 stabilisation: N01, N02, N04 gameplay). **Awaiting Mike's hands-on approval on a real device.** M1 is not signed off. M2 is not started in the game: the M2 asset pack sits unloaded on its own branch `m2-noah-complete` and nothing from it is imported or activated here.
+Build: **v0.15.0** on branch `m2a-v0.15` (M2-A: the ark interior and N03 "A Place for Everyone"). **Awaiting review by Mike and ChatGPT.** M2-B and later are not started.
 
-Fallbacks kept untouched: **v0.13.2** (`baseline/v0.13.2-performance`, also the public "Little Light" page) and the **v0.14 checkpoint** (`checkpoint/v0.14-dev-2026-12-27`, commit 5be0a55).
+Kept untouched as fallbacks: **v0.14.1** (`baseline/v0.14.1-approved`, approved by Mike on his Duo), the v0.14 checkpoint, and **v0.13.2** (also the public "Little Light" page).
 
-All test results below come from headless Chrome with software rendering. v0.14 gameplay has not yet been played by a person or on a phone. The narration is still the browser voice; replacement narration is being produced by ChatGPT and is not part of this build.
+All test results below come from headless Chrome with software rendering. Nobody has yet played v0.15 by hand or on a phone. The narration is still the browser voice in this build (audio is a separate branch).
 
 Legend: **Verified** = implemented and passes its test · **Partial** = playable but short of the design · **Planned** = not started · **Blocked** = needs art or a decision.
 
@@ -14,8 +14,8 @@ Legend: **Verified** = implemented and passes its test · **Partial** = playable
 |---|---|---|---|---|
 | N01 | Meet Noah | Verified in test; not yet hands-on or device-tested | Pick clover and feed a lamb (first accomplishment in seconds), three route landmarks, choice conversation with Noah (Why? / How big? / Can I help?) with a two-person camera, rope fetched from the other workbench, measuring activity at Noah's bench. Hints on tapping the goal; "Later" leaves the activity without losing anything. | Mike's playtest; final narration audio |
 | N02 | Builder's Helper | Verified in test; not yet hands-on or device-tested | Three unique bundles (`wood_01..03`), then five boards with different steps (measure, saw, carry, fit, hammer pegs), inspection with Noah, then the wall moves onto the ark. Wall-on-ark is saved at the inspection itself and survives leaving at any moment. | Mike's playtest; touch feel of the three activities on a real phone |
-| N03 | A Place for Everyone | Planned (M2) | Nothing in the game | Art supplied in the M2 pack, not imported |
-| N04 | Two by Two | Verified in test; not yet hands-on or device-tested | Six animals with stable IDs (`N04-sheep-01/02`, `N04-goat-01/02`, `N04-deer-01/02`). Sheep: feed and pet for trust, then they follow. Goats: follow hay, wander off to look at things and return. Deer: slow approach fills trust; running startles them a few steps. Followers left behind or stuck are brought back. | Mike's playtest; deer trust speed (about 4 to 10 s) may need tuning |
+| N03 | A Place for Everyone | Verified in test; not yet hands-on or device-tested | Unlocks after N02. Up the ramp, in through the marked way in on the top deck, onto the animal deck. Shem (Noah's son) explains. Three tasks in any order: carry bedding to the sheep stall and rake it over the floor; carry the trough to the goat stall and pour it full; find the right stall for the food bin (the deer). Wrong stall: a kind word, nothing lost. Each stall visibly changes. Tell Shem; storybook page "A Place for Everyone" (Genesis 6:19–21). Saves at every step and inside the ark. | Mike's playtest. Animal boarding is M2-B. The storybook picture for this page is taken on the deck and is not kept after the app is closed. |
+| N04 | Two by Two | Verified in test (v0.14.1 approved by Mike on device) | As v0.14.1. Now opens after N03 for a new player. Saves from before v0.15 that had already reached it keep it open, with all animals and progress, and are offered N03 next. | Animals do not yet walk into the ark's stalls (M2-B). |
 | N05 | Supplies for the Voyage | Planned | Nothing | Supply props, storage, gates |
 | N06 | Safe Inside | Blocked | Nothing | Interior, rain, flooded exterior |
 | N07 | Looking for Land | Blocked | Nothing | Interior, dove |
@@ -27,6 +27,9 @@ Eden, the Garden of Light hub and chapters 3 to 12: **Planned**.
 
 | System | Status | Notes |
 |---|---|---|
+| Ark interior | Verified in test; not device-tested | Three decks from the M2 pack (animals, supplies, family), about 104 m × 18 m each, 4.1 m ceiling. One deck in memory at a time; the valley is not drawn while inside. Stairs between decks are marked spots with a short fade. Walls, columns, stall fences and open gates from the pack's 212 collision boxes. Camera shortens to stay inside the hull and out of walls; looks over the low stall fences. Lighting: warm ambient plus the four lamps nearest the child. |
+| Interior assets | Verified in test | 20 of the pack's 77 files are in this build (`docs/M2A-ASSET-INVENTORY.md`). They sit beside the page as small data files and are fetched when first needed, because the single page is at its 16 MiB limit. |
+| Activities | Verified in test | measure, saw, hammer (M1) plus spread and pour (new, reusable). Touch, keyboard and controller paths. |
 | Movement, jump, run | Verified in headless test; walking confirmed by Mike on an iPhone at 60 fps | Jump is a hop in place; no climbing |
 | Frame-rate independence | Verified in test | 6.48 / 6.48 / 6.45 / 6.44 m in 2 s at 15 / 30 / 60 / 120 fps |
 | Camera with collision | Partial | Pulls in for ark, houses, tree leaves; no fade of the character when very close |
@@ -59,3 +62,7 @@ Eden, the Garden of Light hub and chapters 3 to 12: **Planned**.
 1. Integrate the M1 assets: explorer carry clips, goat and deer, measuring rope, wood bundles, mission anchors.
 2. Bring N01, N02 and N04 up to the design and re-verify, including save and reload at each stage.
 3. Split `game.js` into modules and move missions into data.
+
+## Not built (later M2 stages)
+
+Animal boarding and stall gates (M2-B), N05 supplies, N06 flood and care, N07 observation and birds, N08 dry land and rainbow, Noah's family on the family deck, weather and water effects, recorded narration.

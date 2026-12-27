@@ -1,4 +1,4 @@
-/* Little Light reusable systems: hands-on activities (measuring, sawing, hammering).
+/* Little Light reusable systems: hands-on activities (measuring, sawing, hammering, spreading, pouring).
    Nothing in this file knows about Noah. A mission opens an activity with a small data object and gets a promise back:
        LLS.mini.open('measure', {target:4, total:6, unit:'cubit', title:'...'}).then(r => { r.done, r.star })
    Rules every activity follows: no timer, no fail screen, nothing is lost by leaving, a wrong try only nudges the child the right way,
@@ -131,6 +131,49 @@ window.LLS = window.LLS || {};
     };
   };
 
+  /* ---- SPREAD: rake loose material (straw, bedding) over a floor until it is covered ------------------------------ */
+  TYPES.spread = c => {
+    const o = c.opts, NX = 6, NZ = 3; c.cells = new Array(NX * NZ).fill(0); c.px = .5; c.py = .5; c.held = false; c.strokes = 0; c.path = 0;
+    const geo = () => { const x0 = c.W * .14, x1 = c.W * .86, y0 = c.H * .3, y1 = c.H * .84; return { x0, x1, y0, y1, cw: (x1 - x0) / NX, ch: (y1 - y0) / NZ } };
+    const cover = (x, y) => { const q = geo(), i = Math.floor((x - q.x0) / q.cw), j = Math.floor((y - q.y0) / q.ch); if (i < 0 || j < 0 || i >= NX || j >= NZ || c.won) return; const k = j * NX + i;
+      if (!c.cells[k]) { c.cells[k] = .01; chips(c, q.x0 + (i + .5) * q.cw, q.y0 + (j + .5) * q.ch, 5, '#e8cf7a'); S.sfx.tick && S.sfx.tick(); LLS.rumble(30, .4) }
+      if (c.cells.every(v => v > 0)) { c.star = c.strokes <= 4; win(c, o.done || 'Soft and cosy!') } };
+    c.down = p => { c.held = true; c.strokes++; c.px = p.x / c.W; c.py = p.y / c.H; cover(p.x, p.y) };
+    c.move = (p, held) => { if (!c.held || !held) return; const x0 = c.px * c.W, y0 = c.py * c.H; for (let i = 1; i <= 4; i++)cover(x0 + (p.x - x0) * i / 4, y0 + (p.y - y0) * i / 4); c.px = p.x / c.W; c.py = p.y / c.H };
+    c.up = () => { c.held = false };
+    const stepPath = d => { c.path = clamp(c.path + d, 0, NX * NZ - 1); const j = Math.floor(c.path / NX), i0 = c.path % NX, i = j % 2 ? NX - 1 - i0 : i0, q = geo(), x = q.x0 + (i + .5) * q.cw, y = q.y0 + (j + .5) * q.ch; c.px = x / c.W; c.py = y / c.H; cover(x, y) };   // keys and controller walk the rake along a back-and-forth path
+    c.key = (k, down) => { if (!['arrowright', 'arrowleft', 'd', 'a', ' ', 'enter'].includes(k)) return false; if (down) { if (!c.kUsed) { c.kUsed = true; c.strokes = 1; stepPath(0) } else stepPath(k === 'arrowleft' || k === 'a' ? -1 : 1) } return true };
+    c.pad = (ax, btn, dt) => { c.padT = (c.padT || 0) + Math.abs(ax) * dt; if (btn === 'press' || c.padT > .16) { c.padT = 0; if (!c.kUsed) { c.kUsed = true; c.strokes = 1; stepPath(0) } else stepPath(ax < -.3 ? -1 : 1) } };
+    c.draw = (g, dt) => {
+      const q = geo(); g.fillStyle = '#b98a55'; g.strokeStyle = '#6b4526'; g.lineWidth = 4 * c.u; rr(g, q.x0 - 10 * c.u, q.y0 - 10 * c.u, q.x1 - q.x0 + 20 * c.u, q.y1 - q.y0 + 20 * c.u, 14 * c.u); g.fill(); g.stroke();
+      for (let k = 0; k < c.cells.length; k++) { const i = k % NX, j = Math.floor(k / NX), x = q.x0 + i * q.cw, y = q.y0 + j * q.ch; if (c.cells[k] > 0) { c.cells[k] = Math.min(1, c.cells[k] + dt * 4); g.globalAlpha = c.cells[k]; g.fillStyle = '#e6c964'; rr(g, x + 2, y + 2, q.cw - 4, q.ch - 4, 8 * c.u); g.fill(); g.strokeStyle = '#c9a53c'; g.lineWidth = 2 * c.u; for (let n = 0; n < 5; n++) { const sx = x + q.cw * (.15 + .17 * n), sy = y + q.ch * (.25 + .12 * ((n * 7 + k) % 5)); g.beginPath(); g.moveTo(sx, sy); g.lineTo(sx + q.cw * .16, sy + q.ch * .12 * (n % 2 ? 1 : -1)); g.stroke() } g.globalAlpha = 1 }
+        else { g.strokeStyle = 'rgba(107,69,38,.35)'; g.setLineDash([6 * c.u, 6 * c.u]); g.lineWidth = 2 * c.u; rr(g, x + 5, y + 5, q.cw - 10, q.ch - 10, 8 * c.u); g.stroke(); g.setLineDash([]) } }
+      let hx = c.px * c.W, hy = c.py * c.H; if (c.idle > 5 && !c.won && !c.held) { const k = (c.demoT % 2.4) / 2.4; hx = q.x0 + (q.x1 - q.x0) * (k < .5 ? k * 2 : 2 - k * 2); hy = q.y0 + (q.y1 - q.y0) * (.25 + .5 * k); hand(g, hx, hy + 30 * c.u, c.u) }
+      g.save(); g.translate(hx, hy); g.rotate(.5); g.fillStyle = '#a5632f'; g.strokeStyle = '#5a3418'; g.lineWidth = 3 * c.u; rr(g, -6 * c.u, -120 * c.u, 12 * c.u, 120 * c.u, 6 * c.u); g.fill(); g.stroke(); rr(g, -34 * c.u, -6 * c.u, 68 * c.u, 14 * c.u, 5 * c.u); g.fill(); g.stroke(); for (let n = -2; n <= 2; n++) { rr(g, n * 14 * c.u - 3 * c.u, 6 * c.u, 6 * c.u, 20 * c.u, 3 * c.u); g.fill(); g.stroke() } g.restore();
+      const done = c.cells.filter(v => v > 0).length; text(g, done + ' / ' + c.cells.length, c.W / 2, c.H * .22, 22 * c.u, '#6b4a2a'); if (o.note) text(g, o.note, c.W / 2, c.H * .12, 22 * c.u, '#6b4a2a');
+    };
+  };
+  /* ---- POUR: hold to pour until the container is full to the line ---------------------------------------------- */
+  TYPES.pour = c => {
+    const o = c.opts, lo = o.lo || .78, hi = o.hi || .96; c.v = 0; c.held = false; c.tries = 0; c.tilt = 0;
+    const release = () => { if (!c.held || c.won) return; c.held = false; c.tries++; if (c.v >= lo) { c.star = c.tries === 1 && c.v <= hi; win(c, o.done || 'Fresh water!') } else { c.msgT = 1.6; S.sfx.nudge && S.sfx.nudge() } };
+    c.down = () => { if (!c.won) c.held = true }; c.up = release; c.move = () => { };
+    c.key = (k, down) => { if (k !== ' ' && k !== 'enter') return false; if (down) c.held = !c.won; else release(); return true };
+    c.pad = (ax, btn) => { if (btn === 'press') c.held = !c.won; if (btn === 'release') release() };
+    c.draw = (g, dt) => {
+      c.tilt += ((c.held ? 1 : 0) - c.tilt) * Math.min(1, dt * 8); if (c.held && !c.won) { c.v = Math.min(1, c.v + dt * .3); if (Math.random() < dt * 30) S.sfx.tick && 0; LLS.rumble(20, .3); if (c.v >= 1) { c.held = false; c.tries++; c.star = false; win(c, o.full || 'Full to the top!') } }
+      const tx = c.W * .5, tw = c.W * .5, ty = c.H * .58, th = c.H * .26, x0 = tx - tw / 2;
+      g.fillStyle = '#8a5a2b'; g.strokeStyle = '#5a3418'; g.lineWidth = 5 * c.u; g.beginPath(); g.moveTo(x0 - 14 * c.u, ty); g.lineTo(x0 + 10 * c.u, ty + th); g.lineTo(x0 + tw - 10 * c.u, ty + th); g.lineTo(x0 + tw + 14 * c.u, ty); g.closePath(); g.fill(); g.stroke();
+      const wy = ty + th - 8 * c.u - (th - 16 * c.u) * c.v; g.save(); g.beginPath(); g.moveTo(x0 - 6 * c.u, ty + 4 * c.u); g.lineTo(x0 + 14 * c.u, ty + th - 6 * c.u); g.lineTo(x0 + tw - 14 * c.u, ty + th - 6 * c.u); g.lineTo(x0 + tw + 6 * c.u, ty + 4 * c.u); g.closePath(); g.clip(); g.fillStyle = '#6cc5e8'; g.fillRect(x0 - 20 * c.u, wy, tw + 40 * c.u, th); g.fillStyle = 'rgba(255,255,255,.55)'; for (let i = 0; i < 6; i++)g.fillRect(x0 + ((i * 97 + c.t * 60) % tw), wy + 3 * c.u, 26 * c.u, 3 * c.u); g.restore();
+      const ly = ty + th - 8 * c.u - (th - 16 * c.u) * lo, hy2 = ty + th - 8 * c.u - (th - 16 * c.u) * hi; g.strokeStyle = '#d19a00'; g.setLineDash([10 * c.u, 8 * c.u]); g.lineWidth = 4 * c.u; g.beginPath(); g.moveTo(x0 - 30 * c.u, ly); g.lineTo(x0 + tw + 30 * c.u, ly); g.stroke(); g.setLineDash([]); star(g, x0 + tw + 52 * c.u, (ly + hy2) / 2, 16 * c.u, true);
+      const jx = tx - tw * .18, jy = c.H * .3; g.save(); g.translate(jx, jy); g.rotate(-.15 + c.tilt * 1.05); g.fillStyle = '#c98b4f'; g.strokeStyle = '#5a3418'; g.lineWidth = 4 * c.u; rr(g, -44 * c.u, -52 * c.u, 88 * c.u, 104 * c.u, 26 * c.u); g.fill(); g.stroke(); rr(g, -24 * c.u, -74 * c.u, 48 * c.u, 26 * c.u, 8 * c.u); g.fill(); g.stroke(); g.restore();
+      if (c.held && !c.won) { g.strokeStyle = '#6cc5e8'; g.lineWidth = 12 * c.u; g.lineCap = 'round'; g.beginPath(); g.moveTo(jx + 58 * c.u, jy + 6 * c.u); g.quadraticCurveTo(jx + 90 * c.u, jy + 40 * c.u, jx + 84 * c.u, wy); g.stroke(); g.lineCap = 'butt'; if (Math.random() < dt * 40) chips(c, jx + 84 * c.u, wy, 1, '#bfe9fa') }
+      if (c.msgT > 0) { c.msgT -= dt; text(g, o.more || 'A little more!', c.W / 2, c.H * .2, 28 * c.u, '#8a4b00') }
+      if (c.idle > 5 && !c.won && !c.held) { hand(g, c.W * .5, c.H * .5 + Math.sin(c.demoT * 3) * 6 * c.u, c.u); text(g, 'Press and hold', c.W / 2, c.H * .2, 26 * c.u, '#8a4b00') }
+      if (o.note) text(g, o.note, c.W / 2, c.H * .1, 22 * c.u, '#6b4a2a');
+    };
+  };
+
   function win(c, msg) { if (c.won) return; c.won = true; c.wonT = 0; c.msg = msg; S.sfx.win && S.sfx.win(c.star); if (S.say) S.say(msg) }
   let padBtn = false;
   function loop(ts) {
@@ -159,6 +202,9 @@ window.LLS = window.LLS || {};
       if (c.type === 'measure') { const x0 = c.W * .1, per = c.W * .8 / (c.opts.total || 6), ry = c.H * .52 - c.H * .2 * .78; if (quality === 'sloppy') await drag(x0 + c.v * per, ry, x0 + ((c.opts.target || 4) - 1.6) * per, ry, 10); await drag(x0 + c.v * per, ry, x0 + ((c.opts.target || 4) + (quality === 'sloppy' ? .3 : .03)) * per, ry, 14) }
       else if (c.type === 'saw') { const y = c.H * .5, a = quality === 'sloppy' ? .44 : .28, b = quality === 'sloppy' ? .56 : .72; ev('pointerdown', c.W * a, y); for (let k = 0; k < 80 && !c.won; k++) { const x0 = k % 2 ? b : a, x1 = k % 2 ? a : b; for (let i = 1; i <= 6; i++) { ev('pointermove', c.W * (x0 + (x1 - x0) * i / 6), y); await wait(4) } } ev('pointerup', c.W * .5, y) }
       else if (c.type === 'hammer') { for (let k = 0; k < 40 && !c.won; k++) { const i = c.pegs.findIndex(p => p.d < 1), x = c.W * .14 + c.W * .72 * (i + 1) / (c.pegs.length + 1), tip = c.H * .66 - c.H * .22 * (1 - c.pegs[i].d), lift = quality === 'sloppy' ? Math.max(c.H * .12, 44 * c.u) : c.H * .42; await drag(x, tip - lift, x, tip + 4, 8) } }
+      else if (c.type === 'spread') { const x0 = c.W * .14, x1 = c.W * .86, y0 = c.H * .3, y1 = c.H * .84, rows = 3; if (quality === 'sloppy') { await drag(x0 + 10, y0 + 10, x0 + (x1 - x0) * .3, y0 + 10, 6); await drag(x0 + 10, y0 + 10, x0 + (x1 - x0) * .3, y0 + 10, 6); await drag(x0 + 10, y0 + 10, x0 + (x1 - x0) * .3, y0 + 10, 6); await drag(x0 + 10, y0 + 10, x0 + (x1 - x0) * .3, y0 + 10, 6) }
+        ev('pointerdown', x0 + 8, y0 + (y1 - y0) / rows * .5); for (let j = 0; j < rows && !c.won; j++) { const y = y0 + (y1 - y0) / rows * (j + .5), a = j % 2 ? x1 - 8 : x0 + 8, b = j % 2 ? x0 + 8 : x1 - 8; for (let i = 0; i <= 14; i++) { ev('pointermove', a + (b - a) * i / 14, y); await wait(6) } } ev('pointerup', x0, y1) }
+      else if (c.type === 'pour') { const lo = c.opts.lo || .78; if (quality === 'sloppy') { ev('pointerdown', c.W / 2, c.H / 2); await wait(500); ev('pointerup', c.W / 2, c.H / 2); await wait(80) } ev('pointerdown', c.W / 2, c.H / 2); for (let k = 0; k < 400 && c.v < lo + .05 && !c.won; k++)await wait(20); ev('pointerup', c.W / 2, c.H / 2) }
       await wait(60); return !!c.won;
     }
   };

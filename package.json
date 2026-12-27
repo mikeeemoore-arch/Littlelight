@@ -1,6 +1,6 @@
 {
   "name": "little-light",
-  "version": "0.14.1",
+  "version": "0.15.0",
   "private": true,
   "description": "Little Light: a family-friendly third-person Bible adventure. Noah's Valley production slice.",
   "scripts": {
@@ -14,7 +14,10 @@
     "lods": "node tools/make_lods.mjs .",
     "build:modular": "python3 tools/build_modular.py",
     "test:modular": "node tests/m1.js dist-modular",
-    "serve": "python3 -m http.server -d dist-modular 8080"
+    "serve": "python3 -m http.server -d dist-modular 8080",
+    "test:n03": "node tests/n03.js",
+    "test:n03:modular": "node tests/n03.js dist-modular",
+    "m2:assets": "python3 tools/m2_assets.py"
   },
   "devDependencies": {
     "playwright-core": "1.49.0",

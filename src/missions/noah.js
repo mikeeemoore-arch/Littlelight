@@ -28,6 +28,26 @@ LLM.species = {
   sheep: { icon: '🐑', need: ['feed', 'pet'], food: 'clover', followGap: 1.8, calm: 'Sheep trust you once they are fed and petted.' },
   goat: { icon: '🐐', need: ['lure'], food: 'hay', followGap: 2.0, curious: true, calm: 'Goats follow anyone holding hay. They wander off to look at things, then come back.' },
   deer: { icon: '🦌', need: ['calm'], followGap: 5.5, shy: true, calm: 'Deer are shy. Walk up slowly and stay near until the hearts fill.' } };
+/* N03: three stalls to get ready. Each task is a thing to carry from beside the door to the stall with the matching picture, and
+   (for two of them) a hands-on activity once it is set down. `placed` is what stands in the stall before the activity, `result` after.
+   carryScale comes from the art pack's layout contract: the copy in the child's hands is smaller, the real thing keeps its size.
+   The food bin's goal does not name the stall: finding the matching picture is that task's activity. */
+LLM.n03 = [
+  { id: 'bed', pickup: 'n03_bedding', stall: 'sheep', who: '🐑', whoName: 'sheep', item: 'bedding_bundle', placed: 'bedding_bundle', result: 'bedding_mat', carryScale: 1, showStall: true,
+    icon: '🛏️', take: 'Pick up the bedding', takeHint: 'The bundle of bedding is beside the door. Press the gold button to pick it up.',
+    carry: 'Carry the bedding to the sheep stall 🐑', carryHint: 'Look for the sheep picture 🐑 above a gate. Walk in through the open gate.', wrong: 'The bedding is for the sheep 🐑.',
+    mini: 'spread', workIcon: '🧺', work: 'Spread the bedding', workHint: 'Stand by the bundle in the sheep stall and press the gold button. Slide your finger over the floor to rake the straw.',
+    miniOpts: { icon: '🧺', title: 'Rake the straw over the floor', done: 'Soft and cosy!' }, later: 'The bundle is waiting in the stall. Spread it when you are ready.', cheer: 'A soft bed for the sheep!' },
+  { id: 'water', pickup: 'n03_water', stall: 'goat', who: '🐐', whoName: 'goats', item: 'trough_empty', placed: 'trough_empty', result: 'trough_full', carryScale: 0.62, showStall: true,
+    icon: '💧', take: 'Pick up the water trough', takeHint: 'The empty trough is beside the door. Press the gold button to pick it up.',
+    carry: 'Carry the trough to the goat stall 🐐', carryHint: 'Look for the goat picture 🐐 above a gate. Walk in through the open gate.', wrong: 'The trough is for the goats 🐐.',
+    mini: 'pour', workIcon: '💧', work: 'Fill the trough', workHint: 'Stand by the trough in the goat stall and press the gold button. Press and hold to pour. Let go at the gold line.',
+    miniOpts: { icon: '💧', title: 'Hold to pour. Let go at the line.', done: 'Fresh, cool water!', full: 'Full to the top!' }, later: 'The trough is in its stall. Fill it when you are ready.', cheer: 'Fresh water for the goats!' },
+  { id: 'food', pickup: 'n03_food', stall: 'deer', who: '🦌', whoName: 'deer', item: 'food_bin_empty', placed: null, result: 'food_bin_empty', carryScale: 0.62, showStall: false,
+    icon: '🌾', take: 'Pick up the food bin', takeHint: 'The food bin is beside the door. Press the gold button to pick it up.',
+    carry: 'Find the stall that still needs a food bin', carryHint: 'Two stalls are ready. Which animal has nothing yet? Look at the pictures above the gates: the deer 🦌.', wrong: 'Which stall has no food bin yet?',
+    mini: null, cheer: 'Now the deer have a place for their food!' }
+];
 LLM.missions = {
   N01: { name: 'Meet Noah', page: 'Noah', steps: [
     { id: 'N01.clover', icon: '🍀', text: 'Pick some clover', at: c => c.CLOVER, done: c => c.G.n01.friend || c.P.carry === 'clover', hint: 'Walk to the green clover patch just ahead and press the gold button.' },
@@ -40,6 +60,12 @@ LLM.missions = {
     { id: 'N02.wood', icon: '🪵', text: c => c.P.carry === 'bundle' ? 'Set the wood down by the wall · ' + c.G.bundles.length + '/3' : 'Bring wood to the yard · ' + c.G.bundles.length + '/3', at: c => c.P.carry === 'bundle' ? c.DROP : c.nearestBundle(), done: c => c.G.bundles.length >= 3, hint: 'Three bundles of wood lie around the yard. Pick one up and carry it to the gold ring.' },
     { id: 'N02.build', icon: c => c.boardStep().icon, text: c => c.boardStep().text + ' · ' + c.G.slots.length + '/5', at: c => c.boardStep().at, done: c => c.G.slots.length >= 5, hint: c => c.boardStep().hint },
     { id: 'N02.show', icon: '⭐', text: 'Show Noah the finished wall', at: c => c.noah, done: c => c.G.insp, hint: 'Talk to Noah. He wants to see what you built.' }] },
+  // N03 happens inside the ark. `deck` says which deck a step is on (no deck = out in the valley); the game points the way there.
+  N03: { name: 'A Place for Everyone', page: 'A Place for Everyone', steps: [
+    { id: 'N03.enter', icon: '🚪', text: 'Go up the ramp and inside the ark', at: c => c.arkDoor(), done: c => c.G.n03.in || c.G.n03.done, hint: 'Walk up the long ramp onto the ark. Two lanterns and a door sign mark the way in.' },
+    { id: 'N03.meet', icon: '👋', text: 'Say hello to Shem', deck: 'animals', at: c => c.helper(), done: c => c.G.n03.meet || c.G.n03.done, hint: 'Shem is Noah\'s son. He is waiting just inside.' },
+    { id: 'N03.work', icon: c => c.n03Step().icon, text: c => c.n03Step().text, deck: 'animals', at: c => c.n03Step().at, ring: c => c.n03Step().ring, done: c => c.n03Ready() || c.G.n03.done, hint: c => c.n03Step().hint },
+    { id: 'N03.tell', icon: '⭐', text: 'Tell Shem the stalls are ready', deck: 'animals', at: c => c.helper(), done: c => c.G.n03.done, hint: 'Talk to Shem. He wants to see what you did.' }] },
   N04: { name: 'Two by Two', page: 'The Animals', steps: [
     { id: 'N04.sheep', icon: '🐑', text: c => c.animalStep('sheep').text, at: c => c.animalStep('sheep').at, done: c => c.pairIn('sheep'), hint: c => c.animalStep('sheep').hint },
     { id: 'N04.goat', icon: '🐐', text: c => c.animalStep('goat').text, at: c => c.animalStep('goat').at, done: c => c.pairIn('goat'), hint: c => c.animalStep('goat').hint },

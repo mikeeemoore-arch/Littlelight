@@ -40,7 +40,10 @@ T = os.path.join(R, 'node_modules/three')
 libs = [put(os.path.relpath(os.path.join(T, p), R), 'js/' + os.path.basename(p)) for p in ('build/three.min.js', 'examples/js/loaders/GLTFLoader.js', 'examples/js/utils/SkeletonUtils.js')]
 code = [put_text(rd('src/navigation.js'), 'js/navigation.js'), put_text(rd('src/environment-motion.js'), 'js/environment-motion.js'), put_text(rd('src/noah-polish.js'), 'js/noah-polish.js')]
 extra = [put_text(open(p, encoding='utf-8').read(), 'js/' + os.path.basename(os.path.dirname(p)) + '-' + os.path.basename(p)) for p in sorted(glob.glob(os.path.join(R, 'src/systems/*.js'))) + sorted(glob.glob(os.path.join(R, 'src/missions/*.js')))]
-game = put_text(rd('src/game.js'), 'js/game.js')
+import sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import m2_assets
+game_js = rd('src/game.js'); assert game_js.count('/*%%INTERIOR%%*/') == 1
+game = put_text(game_js.replace('/*%%INTERIOR%%*/', rd('src/interior.js')), 'js/game.js')
+manifest['LL_M2'] = {'layout': m2_assets.layout(), 'files': {n: url(put(os.path.relpath(pth, R), 'assets/m2/' + n + '.glb')) for n, pth in m2_assets.prepare().items()}}
 shell = rd('src/shell.html')
 a = shell.index('%%DATA%%'); b = shell.rindex('</script>') + len('</script>')
 boot = """<script>/* modular build: fetch the small data files, then run the same scripts the single-file build runs, in the same order */
