@@ -1,6 +1,6 @@
 # Status
 
-Build: **v0.11.2** (27 December 2026). Milestone: **M1, Noah playable slice** (N01, N02, N04) is implemented and passes its automated acceptance run. It has **not** been played on a real phone or tablet yet, so M1 is not signed off.
+Build: **v0.12** on branch `m1-noah-world-polish` (exterior world integration, awaiting Mike's review) (27 December 2026). Milestone: **M1, Noah playable slice** (N01, N02, N04) is implemented and passes its automated acceptance run. It has **not** been played on a real phone or tablet yet, so M1 is not signed off.
 
 Legend: **Verified** = implemented and passes its test · **Partial** = playable but short of the design · **Planned** = not started · **Blocked** = needs art or a decision.
 
