@@ -1,5 +1,5 @@
 "use strict";
-const $=id=>document.getElementById(id),VER='0.11.1',SAVE='little-light-save',TAU=Math.PI*2;
+const $=id=>document.getElementById(id),VER='0.11.2',SAVE='little-light-save',TAU=Math.PI*2;
 const rnd=(a,b)=>a+Math.random()*(b-a),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),hyp=Math.hypot;
 let seed=11;const R=()=>(seed=(seed*16807)%2147483647)/2147483647;
 
@@ -74,7 +74,9 @@ let camYaw=Math.PI,camPitch=.2;
 const animals=[],parts=[],lightObj=[],slotObj=[],doves=[],birds=[],clouds=[],tiles=[],trail=[],flies=[],motes=[];let trail0=0,pal=null,streak=0,streakT=0;
 const FLYPATH=[[[-25,79],[-15,55],[-4,43],[8,29],[14,12]],[[14,-26],[3,-29],[-10,-34]],[[-24,-36],[-40,-31],[-52,-27]],[[-28,52],[-48,44],[-64,38]],[[20,34],[36,42],[50,50]],[[24,-30],[38,-27],[50,-23]]];
 let noah,frameG,valleyOK=false,motion=null;const grassObj=[];
-function setGrass(on){G.grass=on?1:0;grassObj.forEach(o=>o.visible=on&&gq<3);$('bGrass').textContent=on?'🌿 Grass: on':'🌿 Grass: off (faster)'}
+// Trees and rocks show out to 150 m. Grass, flowers and bushes are too small to see far away, so their tiles switch off beyond 70 m.
+function showTiles(){const gr=G.grass!==0&&gq<3;for(const t of tiles){const dx=Math.max(t.x0-P.x,P.x-t.x1,0),dz=Math.max(t.z0-P.z,P.z-t.z1,0),d=hyp(dx,dz);t.near=d<150;t.o.visible=t.near;if(d<150)for(const o of t.small)o.visible=d<70&&(gr||/^bush/i.test(o.userData.mn))}}
+function setGrass(on){G.grass=on?1:0;showTiles();$('bGrass').textContent=on?'🌿 Grass: on':'🌿 Grass: off (faster)'}
 
 /* ================= build ================= */
 function buildWorld(){
@@ -200,12 +202,34 @@ function loop(A,name,ts){if(!A||A.once>0||!A.acts[name])return;const a=A.acts[na
 function once(A,name,ts){if(!A||!A.acts[name])return;const a=A.acts[name];if(A.cur&&A.cur!==name&&A.acts[A.cur])A.acts[A.cur].fadeOut(.12);a.timeScale=ts||1;a.reset().setLoop(THREE.LoopOnce,1);a.clampWhenFinished=true;a.fadeIn(.12).play();A.cur=name;A.once=a.getClip().duration/(ts||1)}
 function lambert(o){const m=o.material;let n=lambertCache.get(m);   // lighter material, same colours, textures and vertex colours
   if(!n){if(m.map)m.map.anisotropy=4;n=new THREE.MeshLambertMaterial({color:m.color,map:m.map||null,vertexColors:m.vertexColors,side:m.side,transparent:m.transparent,opacity:m.opacity});n.name=m.name;lambertCache.set(m,n)}o.material=n}
+// Two integration fixes for the delivered plants; no plants are added, moved sideways, resized or re-modelled.
+// 1) Rooting: a clump whose base is not on the ground is set onto the terrain height at its own spot.
+// 2) Shading: leaves and blades are flat cards, so with plain lighting every downward-facing card goes near-black.
+//    Their normals are leaned toward "up" so a plant is lit as one soft shape, the usual treatment for card foliage.
+const plantFix={moved:0,total:0,underwater:0},foliageMat=new Map();
+function rootPlants(root){const m=new THREE.Matrix4(),w=new THREE.Matrix4(),inv=new THREE.Matrix4(),v=new THREE.Vector3(),done=new Set();
+  root.updateMatrixWorld(true);
+  root.traverse(o=>{if(!o.isMesh)return;const mn=o.userData.mn||'';if(!/^(Bush_variant|Grass_variant|Wildflower_variant)/i.test(mn))return;
+    if(!foliageMat.has(o.material)){const f=o.material.clone();f.name=o.material.name;     // same colours; only the back of a leaf card is lit like its front instead of like a ceiling
+      f.onBeforeCompile=s=>{s.fragmentShader=s.fragmentShader.replace('#include <normal_fragment_begin>',THREE.ShaderChunk.normal_fragment_begin.replace('normal = normal * faceDirection;',''))};f.customProgramCacheKey=()=>'ll-foliage';foliageMat.set(o.material,f)}
+    o.material=foliageMat.get(o.material);
+    const geo=o.geometry;if(!done.has(geo)){done.add(geo);const n=geo.attributes.normal,out=new Float32Array(n.count*3),k=/^Grass/i.test(mn)?.15:.35;
+      for(let i=0;i<n.count;i++){v.fromBufferAttribute(n,i).normalize().multiplyScalar(k);v.y+=1;v.normalize();out[i*3]=v.x;out[i*3+1]=v.y;out[i*3+2]=v.z}
+      geo.setAttribute('normal',new THREE.BufferAttribute(out,3))}
+    if(!o.isInstancedMesh)return;inv.copy(o.matrixWorld).invert();let ch=false;
+    for(let i=0;i<o.count;i++){o.getMatrixAt(i,m);w.multiplyMatrices(o.matrixWorld,m);v.setFromMatrixPosition(w);const ty=terr(v.x,v.z);plantFix.total++;
+      if(ty<.16){plantFix.underwater++}
+      if(Math.abs(v.y-ty)>.02){w.elements[13]=ty-.01;m.multiplyMatrices(inv,w);o.setMatrixAt(i,m);ch=true;plantFix.moved++}}
+    if(ch)o.instanceMatrix.needsUpdate=true});
+}
 function loadModels(done){
   if(!THREE.GLTFLoader||!THREE.SkeletonUtils){done();return}const L=new THREE.GLTFLoader();
   const put=(holder,src,keep)=>{holder.children.forEach(c=>{if(!keep||!keep.includes(c))c.visible=false});holder.add(src)};
-  if(window.LL_VALLEY)L.parse(b64buf(window.LL_VALLEY),'',g=>{g.scene.traverse(o=>{if(o.isMesh){lambert(o);if(o.isInstancedMesh){o.computeBoundingSphere&&o.computeBoundingSphere();o.frustumCulled=false}}
-      const t=/^Nature_tile_(\d+)_(\d+)$/.exec(o.name);if(t){const x0=-125+ +t[1]*50,z1=100- +t[2]*50;tiles.push({o,x0,x1:x0+50,z0:z1-50,z1})}
-      if(/^(grass|flower)/i.test(o.name))grassObj.push(o)});
+  if(window.LL_VALLEY)L.parse(b64buf(window.LL_VALLEY),'',g=>{const J=g.parser.json,meshOf={};J.nodes.forEach(n=>{if(n.name&&n.mesh!=null){const m=J.meshes[n.mesh].name||'';meshOf[n.name]=m;meshOf[n.name.replace(/\s/g,'_').replace(/[\[\].:\/]/g,'')]=m}});g.scene.traverse(o=>{if(o.isMesh){lambert(o);if(o.isInstancedMesh){o.computeBoundingSphere&&o.computeBoundingSphere();o.frustumCulled=false}}
+      const t=!o.isMesh&&/^Nature_tile_(\d)_(\d)$/.exec(o.name);if(t){   // only the 20 tile groups; their child meshes carry the same name plus an index and must not be mistaken for tiles
+      const x0=-125+ +t[1]*50,z1=100- +t[2]*50;tiles.push({o,x0,x1:x0+50,z0:z1-50,z1,small:[],near:true,box:new THREE.Box3(new THREE.Vector3(x0-4,-4,z1-54),new THREE.Vector3(x0+54,24,z1+4))})}
+      if(o.isMesh){const mn=meshOf[o.name]||'';o.userData.mn=mn;if(/^(grass|wildflower|flower)/i.test(mn))grassObj.push(o);if(/^(grass|wildflower|bush)/i.test(mn)){const t=tiles.find(t=>t.o===o.parent);if(t)t.small.push(o)}}});   // the mesh name lives in the file's mesh table, not on the instanced object
+    rootPlants(g.scene);
     setGfx(G.gfx||'auto');
     try{motion=installValleyMotion(g,{THREE,mobile:true})}catch(e){console.warn('wind and water motion not installed:',e.message)}   // GPU-only sway and river flow
     scene.add(g.scene);setGrass(G.grass!==0);valleyOK=true;done()},e=>{console.warn('valley not loaded',e);done()});else done();
@@ -456,7 +480,7 @@ function update(dt){
   if(mcT>0&&(mcT-=dt)<=0)$('mc').classList.remove('on');
   if((chirpT-=dt)<=0){chirpT=rnd(2.5,7);sfx.chirp()}
   // ---- far nature tiles rest while they are out in the fog
-  if((visT-=dt)<=0){visT=.5;for(const t of tiles){const dx=Math.max(t.x0-P.x,P.x-t.x1,0),dz=Math.max(t.z0-P.z,P.z-t.z1,0);t.o.visible=hyp(dx,dz)<150}}
+  if((visT-=dt)<=0){visT=.5;showTiles()}
   // ---- particles and animation mixers
   for(let i=parts.length-1;i>=0;i--){const p=parts[i];p.life-=dt;p.vy+=p.gr*dt;p.s.position.x+=p.vx*dt;p.s.position.y+=p.vy*dt;p.s.position.z+=p.vz*dt;const k=clamp(p.life*2,0,1);p.s.scale.set(p.sz*k,p.sz*k,1);if(p.life<=0){scene.remove(p.s);parts.splice(i,1)}}
   for(let i=0;i<rigs.length;i++){const A=rigs[i];A.mixer.update(dt);if(A.once>0)A.once-=dt}
@@ -560,16 +584,18 @@ function camBlocked(cx,cy,cz,d){ // true when the camera would sit inside the ar
   if(cy<g+7)for(let i=0;i<CBU.length;i++){const c=CBU[i],dx=cx-c.x,dz=cz-c.z,co=Math.cos(c.yaw||0),si=Math.sin(c.yaw||0);if(Math.abs(co*dx-si*dz)<c.halfX+.7&&Math.abs(si*dx+co*dz)<c.halfZ+.7)return true}
   if(cy>g+2.3)for(let i=0;i<CT.length;i++){const c=CT[i],dx=cx-c.x,dz=cz-c.z;if(dx*dx+dz*dz<8.4)return true}
   return false}
+const _fr=new THREE.Frustum(),_pm=new THREE.Matrix4();
+function cullTiles(){camera.updateMatrixWorld();_pm.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse);_fr.setFromProjectionMatrix(_pm);for(const t of tiles)t.o.visible=t.near&&_fr.intersectsBox(t.box)}   // plant tiles behind or beside the camera are skipped
 function render(){
   const fx=Math.sin(camYaw),fz=Math.cos(camYaw),cp=Math.cos(camPitch),sp=Math.sin(camPitch);let d=5.8;
   const ty=P.y+1.0;let cx,cy,cz;
   for(let k=0;k<8;k++){cx=P.x-fx*cp*d;cz=P.z-fz*cp*d;cy=ty+sp*d+.35;if(!camBlocked(cx,cy,cz,d))break;d*=.74}
   const floorY=(P.fy>ARK.deckY-1.5?-99:terr(cx,cz))+.4;if(cy<floorY)cy=floorY;
-  camera.position.set(cx,cy,cz);camera.lookAt(P.x,ty,P.z);renderer.render(scene,camera);
+  camera.position.set(cx,cy,cz);camera.lookAt(P.x,ty,P.z);cullTiles();renderer.render(scene,camera);
 }
 let last=0,fpsN=0,fpsT=0,gq=0,gqLow=0,gqHigh=0,gqUps=0;
 const GQ=[1,.8,.64,.52];   // share of the device's full sharpness at each quality step
-function applyGQ(){const base=Math.min(devicePixelRatio||1,matchMedia('(pointer:coarse)').matches?1.5:2);renderer.setPixelRatio(Math.max(.6,base*GQ[gq]));onResize();grassObj.forEach(o=>o.visible=G.grass!==0&&gq<3)}
+function applyGQ(){const base=Math.min(devicePixelRatio||1,matchMedia('(pointer:coarse)').matches?1.5:2);renderer.setPixelRatio(Math.max(.6,base*GQ[gq]));onResize();showTiles()}
 function setGfx(m){G.gfx=m;gq=m==='low'?2:0;gqLow=gqHigh=gqUps=0;applyGQ();$('bGfx').textContent='✨ Graphics: '+m}
 function tick(t){requestAnimationFrame(tick);const raw=(t-last)/1000||0;last=t;
   if(motion&&!modal)motion.update(Math.min(raw,.1));
@@ -663,8 +689,8 @@ function start(d){
   const pb=$('bPlay'),label=pb.textContent;pb.disabled=true;pb.textContent='Loading the valley…';
   setTimeout(()=>loadModels(()=>{pb.disabled=false;pb.textContent=label;if(!valleyOK){const f=new THREE.Mesh(new THREE.PlaneGeometry(250,200),M(0x7fbf58));f.rotation.x=-Math.PI/2;f.position.y=1.2;scene.add(f);toast('The valley art did not load on this device.',true)}}),60);
   try{window.claude&&window.claude.hot&&window.claude.hot.snapshot(()=>G)}catch(e){}
-  window.__ll={get G(){return G},get loaded(){return modelsLoaded+(valleyOK?1:0)},P,animals,noah,doves,rigs,context,update,render,nextGoal,MISSIONS,replay,PICK,piles,setCarry,props,BUNDLES,DROP,ROPE,CPS,STAGE,STAGE_C,HERD,herdOf,applySave,motes,pics,takePics,devGo,devExit,get dev(){return !!dev},get gq(){return gq},NAV,AN,terr,LIGHTS,PEN,RPEN,CLOVER,BURROW,trail,cam:(y,p)=>{camYaw=y;if(p!=null)camPitch=p},keys,jump:()=>{jumpQ=true},info:()=>({calls:renderer.info.render.calls,tris:renderer.info.render.triangles,motion:motion&&motion.stats}),get motion(){return motion},
-    view:(px,py,pz,tx,ty,tz)=>{camera.position.set(px,py,pz);camera.lookAt(tx,ty,tz);renderer.render(scene,camera)}};
+  window.__ll={get G(){return G},plantFix,tiles,get scene(){return scene},get loaded(){return modelsLoaded+(valleyOK?1:0)},P,animals,noah,doves,rigs,context,update,render,nextGoal,MISSIONS,replay,PICK,piles,setCarry,props,BUNDLES,DROP,ROPE,CPS,STAGE,STAGE_C,HERD,herdOf,applySave,motes,pics,takePics,devGo,devExit,get dev(){return !!dev},get gq(){return gq},NAV,AN,terr,LIGHTS,PEN,RPEN,CLOVER,BURROW,trail,cam:(y,p)=>{camYaw=y;if(p!=null)camPitch=p},keys,jump:()=>{jumpQ=true},info:()=>({calls:renderer.info.render.calls,tris:renderer.info.render.triangles,motion:motion&&motion.stats}),get motion(){return motion},
+    view:(px,py,pz,tx,ty,tz)=>{camera.position.set(px,py,pz);camera.lookAt(tx,ty,tz);cullTiles();renderer.render(scene,camera)},motionStep:dt=>motion&&motion.update(dt)};
   if(!window.__LL_TEST)requestAnimationFrame(tick);
 }
 if(window.claude&&window.claude.hot&&window.claude.hot.ready)window.claude.hot.ready(start);else start((window.claude&&window.claude.hot&&window.claude.hot.data)||null);

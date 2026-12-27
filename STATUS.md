@@ -1,6 +1,6 @@
 # Status
 
-Build: **v0.11.1** (27 December 2026). Milestone: **M1, Noah playable slice** (N01, N02, N04) is implemented and passes its automated acceptance run. It has **not** been played on a real phone or tablet yet, so M1 is not signed off.
+Build: **v0.11.2** (27 December 2026). Milestone: **M1, Noah playable slice** (N01, N02, N04) is implemented and passes its automated acceptance run. It has **not** been played on a real phone or tablet yet, so M1 is not signed off.
 
 Legend: **Verified** = implemented and passes its test · **Partial** = playable but short of the design · **Planned** = not started · **Blocked** = needs art or a decision.
 
@@ -28,7 +28,8 @@ Eden, the Garden of Light hub and chapters 3 to 12: **Planned**.
 | Camera with collision | Partial | Pulls in for ark, houses, tree leaves; no fade of the character when very close |
 | Navigation and collision | Verified in test | Uses the art pack's navigation adapter |
 | Followers | Verified in test | Walk the player's trail, hurry when behind, recover if lost |
-| Wind and river motion | Verified compiling and moving in test | Not judged on a real device |
+| Environment | Corrected export integrated; rendered and inspected in headless test at five areas; **not yet seen on a real device** | One world file (the mobile export) is embedded for every device because the single-file play page has a 16 MB limit; the full-detail export is kept in `assets/world/source/` for the app build. Drawing load is up about 35 to 60 percent over v0.11.1 in test views because the valley's vegetation is now actually visible |
+| Wind and river motion | Verified moving, roots fixed, pauses with the game, in test | Not judged on a real device |
 | Missions | Partial | Stable IDs N01 / N02 / N04 and data tables for landmarks, bundles, staging spots and animals; completion rules are still functions in `game.js`, not the design's full event model |
 | Interaction | Partial | One context action chosen by distance; no registry with stable IDs |
 | Carrying | Verified in test and by screenshot | Authored PickUp, CarryIdle, CarryWalk, Place clips; the item rides between the two hand bones; no jumping with full hands; anything can be put down |

@@ -4,8 +4,8 @@
 // external textures, animation mixers, per-instance CPU updates or fetches.
 const WIND_CONFIG=Object.freeze({
   tree:    {amplitude:.29, frequency:.72, exponent:2.0},
-  bush:    {amplitude:.10, frequency:1.05, exponent:1.5},
-  grass:   {amplitude:.145,frequency:1.65, exponent:1.35},
+  bush:    {amplitude:.035,frequency:.83, exponent:1.5},
+  grass:   {amplitude:.025,frequency:1.35, exponent:1.35},
   flower:  {amplitude:.105,frequency:1.38, exponent:1.7}
 });
 
