@@ -1,0 +1,1754 @@
+{
+  "schema": "little-light-m2-assets-v1",
+  "files": [
+    {
+      "file": "characters/full/dove.glb",
+      "bytes": 134720,
+      "triangles": 2620,
+      "vertices": 1449,
+      "boundsMin": [
+        -0.475,
+        0.0052,
+        -0.2672
+      ],
+      "boundsMax": [
+        0.475,
+        0.377,
+        0.2237
+      ],
+      "nodes": 13,
+      "drawPrimitives": 1,
+      "skins": 1,
+      "clips": [
+        "Idle",
+        "Perch",
+        "Peck",
+        "Fly",
+        "Glide",
+        "Takeoff",
+        "Land"
+      ],
+      "sha256": "36aaca92888b6c02be4e05165ac5daba48c61efb6eb6c088690ec9879c6d20d1"
+    },
+    {
+      "file": "characters/full/ham.glb",
+      "bytes": 434396,
+      "triangles": 10948,
+      "vertices": 5644,
+      "boundsMin": [
+        -0.3304,
+        -0.001,
+        -0.1753
+      ],
+      "boundsMax": [
+        0.3297,
+        1.6864,
+        0.1887
+      ],
+      "nodes": 20,
+      "drawPrimitives": 1,
+      "skins": 1,
+      "clips": [
+        "Idle",
+        "Walk",
+        "Talk",
+        "Wave",
+        "Reach",
+        "Celebrate"
+      ],
+      "sha256": "1940cfaff6df3b9522d38b8e08d5f4b30f526ff2c23e229863b192cf6be5bc5f"
+    },
+    {
+      "file": "characters/full/ham_wife.glb",
+      "bytes": 408396,
+      "triangles": 10268,
+      "vertices": 5278,
+      "boundsMin": [
+        -0.3185,
+        -0.0009,
+        -0.1619
+      ],
+      "boundsMax": [
+        0.3178,
+        1.6198,
+        0.1818
+      ],
+      "nodes": 20,
+      "drawPrimitives": 1,
+      "skins": 1,
+      "clips": [
+        "Idle",
+        "Walk",
+        "Talk",
+        "Wave",
+        "Reach",
+        "Celebrate"
+      ],
+      "sha256": "9238c7e274adff7d8f82afa38050d20436d484026bf198fb09abab3d73ef5521"
+    },
+    {
+      "file": "characters/full/japheth.glb",
+      "bytes": 466120,
+      "triangles": 11808,
+      "vertices": 6086,
+      "boundsMin": [
+        -0.3483,
+        -0.001,
+        -0.1849
+      ],
+      "boundsMax": [
+        0.3476,
+        1.7778,
+        0.1989
+      ],
+      "nodes": 20,
+      "drawPrimitives": 1,
+      "skins": 1,
+      "clips": [
+        "Idle",
+        "Walk",
+        "Talk",
+        "Wave",
+        "Reach",
+        "Celebrate"
+      ],
+      "sha256": "eda92a4a0612d0a78ed3002a3ff7306c5a1fbe2cd0d0f375ae842853d0eb3c6b"
+    },
+    {
+      "file": "characters/full/japheth_wife.glb",
+      "bytes": 408392,
+      "triangles": 10268,
+      "vertices": 5278,
+      "boundsMin": [
+        -0.3205,
+        -0.0009,
+        -0.1629
+      ],
+      "boundsMax": [
+        0.3197,
+        1.6299,
+        0.183
+      ],
+      "nodes": 20,
+      "drawPrimitives": 1,
+      "skins": 1,
+      "clips": [
+        "Idle",
+        "Walk",
+        "Talk",
+        "Wave",
+        "Reach",
+        "Celebrate"
+      ],
+      "sha256": "11d0500d8aebff22c7552c9e6004495cd24e9de85ab771f4fd9c776cdc62a704"
+    },
+    {
+      "file": "characters/full/noahs_wife.glb",
+      "bytes": 408412,
+      "triangles": 10268,
+      "vertices": 5278,
+      "boundsMin": [
+        -0.3105,
+        -0.0009,
+        -0.1578
+      ],
+      "boundsMax": [
+        0.3098,
+        1.5793,
+        0.1773
+      ],
+      "nodes": 20,
+      "drawPrimitives": 1,
+      "skins": 1,
+      "clips": [
+        "Idle",
+        "Walk",
+        "Talk",
+        "Wave",
+        "Reach",
+        "Celebrate"
+      ],
+      "sha256": "5e1760c3721835636da516a4fedeb01a8839db726c8afa2ea6c6f6f42064dac4"
+    },
+    {
+      "file": "characters/full/raven.glb",
+      "bytes": 134724,
+      "triangles": 2620,
+      "vertices": 1449,
+      "boundsMin": [
+        -0.475,
+        0.0052,
+        -0.2672
+      ],
+      "boundsMax": [
+        0.475,
+        0.377,
+        0.2237
+      ],
+      "nodes": 13,
+      "drawPrimitives": 1,
+      "skins": 1,
+      "clips": [
+        "Idle",
+        "Perch",
+        "Peck",
+        "Fly",
+        "Glide",
+        "Takeoff",
+        "Land"
+      ],
+      "sha256": "0b439a8bde7b8028f9ab628ab1ddae0841b9b58767f881569a9d915592c3fc5c"
+    },
+    {
+      "file": "characters/full/shem.glb",
+      "bytes": 466100,
+      "triangles": 11808,
+      "vertices": 6086,
+      "boundsMin": [
+        -0.3424,
+        -0.001,
+        -0.1817
+      ],
+      "boundsMax": [
+        0.3416,
+        1.7473,
+        0.1955
+      ],
+      "nodes": 20,
+      "drawPrimitives": 1,
+      "skins": 1,
+      "clips": [
+        "Idle",
+        "Walk",
+        "Talk",
+        "Wave",
+        "Reach",
+        "Celebrate"
+      ],
+      "sha256": "76ec416bd5dc564b5ff88ea9f06e6da30246440cd2d8af5db7f58c029b1e1c59"
+    },
+    {
+      "file": "characters/full/shem_wife.glb",
+      "bytes": 408404,
+      "triangles": 10268,
+      "vertices": 5278,
+      "boundsMin": [
+        -0.3125,
+        -0.0009,
+        -0.1588
+      ],
+      "boundsMax": [
+        0.3118,
+        1.5894,
+        0.1784
+      ],
+      "nodes": 20,
+      "drawPrimitives": 1,
+      "skins": 1,
+      "clips": [
+        "Idle",
+        "Walk",
+        "Talk",
+        "Wave",
+        "Reach",
+        "Celebrate"
+      ],
+      "sha256": "8c5261e8f3abf611e8e469a04e3b8da4b9eac8272edd7f114b097f029e542153"
+    },
+    {
+      "file": "characters/mobile/dove.glb",
+      "bytes": 128880,
+      "triangles": 2488,
+      "vertices": 1365,
+      "boundsMin": [
+        -0.475,
+        0.0052,
+        -0.2672
+      ],
+      "boundsMax": [
+        0.475,
+        0.377,
+        0.2237
+      ],
+      "nodes": 13,
+      "drawPrimitives": 1,
+      "skins": 1,
+      "clips": [
+        "Idle",
+        "Perch",
+        "Peck",
+        "Fly",
+        "Glide",
+        "Takeoff",
+        "Land"
+      ],
+      "sha256": "2c6583e9fa3f39c949f5fedac5ab2c9c3c3480b159e9236b03bb093a89975b37"
+    },
+    {
+      "file": "characters/mobile/ham.glb",
+      "bytes": 219928,
+      "triangles": 5024,
+      "vertices": 2662,
+      "boundsMin": [
+        -0.3289,
+        -0.001,
+        -0.1573
+      ],
+      "boundsMax": [
+        0.3297,
+        1.6864,
+        0.1876
+      ],
+      "nodes": 20,
+      "drawPrimitives": 1,
+      "skins": 1,
+      "clips": [
+        "Idle",
+        "Walk",
+        "Talk",
+        "Wave",
+        "Reach",
+        "Celebrate"
+      ],
+      "sha256": "2005728b5124172485d9eea652c268fb4dc9113c8ee93866245af766a92576cd"
+    },
+    {
+      "file": "characters/mobile/ham_wife.glb",
+      "bytes": 226164,
+      "triangles": 5206,
+      "vertices": 2747,
+      "boundsMin": [
+        -0.317,
+        -0.0009,
+        -0.1571
+      ],
+      "boundsMax": [
+        0.3178,
+        1.6198,
+        0.1808
+      ],
+      "nodes": 20,
+      "drawPrimitives": 1,
+      "skins": 1,
+      "clips": [
+        "Idle",
+        "Walk",
+        "Talk",
+        "Wave",
+        "Reach",
+        "Celebrate"
+      ],
+      "sha256": "a8e89357b80f943596ba2254b6bafaefe246c3439d8c2d4eef5b81f1d333d95b"
+    },
+    {
+      "file": "characters/mobile/japheth.glb",
+      "bytes": 234304,
+      "triangles": 5402,
+      "vertices": 2863,
+      "boundsMin": [
+        -0.3467,
+        -0.001,
+        -0.1658
+      ],
+      "boundsMax": [
+        0.3476,
+        1.7778,
+        0.1977
+      ],
+      "nodes": 20,
+      "drawPrimitives": 1,
+      "skins": 1,
+      "clips": [
+        "Idle",
+        "Walk",
+        "Talk",
+        "Wave",
+        "Reach",
+        "Celebrate"
+      ],
+      "sha256": "c706596d339b0610b6418fa4fc65b2352651cc19123f10f74a4aa69bb61cc86c"
+    },
+    {
+      "file": "characters/mobile/japheth_wife.glb",
+      "bytes": 226156,
+      "triangles": 5206,
+      "vertices": 2747,
+      "boundsMin": [
+        -0.319,
+        -0.0009,
+        -0.1581
+      ],
+      "boundsMax": [
+        0.3197,
+        1.6299,
+        0.1819
+      ],
+      "nodes": 20,
+      "drawPrimitives": 1,
+      "skins": 1,
+      "clips": [
+        "Idle",
+        "Walk",
+        "Talk",
+        "Wave",
+        "Reach",
+        "Celebrate"
+      ],
+      "sha256": "89fb26357e60c7083674ecdd17b9756548d9ef712de2d00f12b9d5ae6d2defae"
+    },
+    {
+      "file": "characters/mobile/noahs_wife.glb",
+      "bytes": 226176,
+      "triangles": 5206,
+      "vertices": 2747,
+      "boundsMin": [
+        -0.3091,
+        -0.0009,
+        -0.1532
+      ],
+      "boundsMax": [
+        0.3098,
+        1.5793,
+        0.1763
+      ],
+      "nodes": 20,
+      "drawPrimitives": 1,
+      "skins": 1,
+      "clips": [
+        "Idle",
+        "Walk",
+        "Talk",
+        "Wave",
+        "Reach",
+        "Celebrate"
+      ],
+      "sha256": "2275450163fa93d713be9ae72d968f0e59a7c0d6441e483cbd271bd23ff9fef3"
+    },
+    {
+      "file": "characters/mobile/raven.glb",
+      "bytes": 128884,
+      "triangles": 2488,
+      "vertices": 1365,
+      "boundsMin": [
+        -0.475,
+        0.0052,
+        -0.2672
+      ],
+      "boundsMax": [
+        0.475,
+        0.377,
+        0.2237
+      ],
+      "nodes": 13,
+      "drawPrimitives": 1,
+      "skins": 1,
+      "clips": [
+        "Idle",
+        "Perch",
+        "Peck",
+        "Fly",
+        "Glide",
+        "Takeoff",
+        "Land"
+      ],
+      "sha256": "c467615b0f83ed4a04eca989d40f8cae4c8be4d6d8dcd9db127dfd66a149b7bb"
+    },
+    {
+      "file": "characters/mobile/shem.glb",
+      "bytes": 234284,
+      "triangles": 5402,
+      "vertices": 2863,
+      "boundsMin": [
+        -0.3408,
+        -0.001,
+        -0.163
+      ],
+      "boundsMax": [
+        0.3416,
+        1.7473,
+        0.1943
+      ],
+      "nodes": 20,
+      "drawPrimitives": 1,
+      "skins": 1,
+      "clips": [
+        "Idle",
+        "Walk",
+        "Talk",
+        "Wave",
+        "Reach",
+        "Celebrate"
+      ],
+      "sha256": "b7a9a6176f5eae268b417aed5db139b4ad72c94d7750b21b45478410a18c1bba"
+    },
+    {
+      "file": "characters/mobile/shem_wife.glb",
+      "bytes": 226172,
+      "triangles": 5206,
+      "vertices": 2747,
+      "boundsMin": [
+        -0.3111,
+        -0.0009,
+        -0.1541
+      ],
+      "boundsMax": [
+        0.3118,
+        1.5894,
+        0.1774
+      ],
+      "nodes": 20,
+      "drawPrimitives": 1,
+      "skins": 1,
+      "clips": [
+        "Idle",
+        "Walk",
+        "Talk",
+        "Wave",
+        "Reach",
+        "Celebrate"
+      ],
+      "sha256": "d53fdedbab9dc4bd8c17c488946529b61bc4f8b268e887472d0ab493d33adda1"
+    },
+    {
+      "file": "props/full/ark_miniature.glb",
+      "bytes": 6212,
+      "triangles": 152,
+      "vertices": 114,
+      "boundsMin": [
+        -0.6441,
+        -0.02,
+        -0.1745
+      ],
+      "boundsMax": [
+        0.6347,
+        0.455,
+        0.1696
+      ],
+      "nodes": 1,
+      "drawPrimitives": 1,
+      "skins": 0,
+      "clips": [],
+      "sha256": "91e345e83b77bce6b8f9229094fc229f9e0d15d8e8ba3c03432720654b599f54"
+    },
+    {
+      "file": "props/full/bedding_bundle.glb",
+      "bytes": 12484,
+      "triangles": 156,
+      "vertices": 288,
+      "boundsMin": [
+        -0.37,
+        0.0,
+        -0.259
+      ],
+      "boundsMax": [
+        0.37,
+        0.6245,
+        0.259
+      ],
+      "nodes": 1,
+      "drawPrimitives": 1,
+      "skins": 0,
+      "clips": [],
+      "sha256": "aed0c421f8ccb81101d8a7ba212091534d447f92c7cfd3abeda8aa4ad56ab8e5"
+    },
+    {
+      "file": "props/full/bedding_mat.glb",
+      "bytes": 20940,
+      "triangles": 297,
+      "vertices": 499,
+      "boundsMin": [
+        -0.8,
+        0.01,
+        -0.525
+      ],
+      "boundsMax": [
+        0.8,
+        0.2693,
+        0.525
+      ],
+      "nodes": 1,
+      "drawPrimitives": 1,
+      "skins": 0,
+      "clips": [],
+      "sha256": "ce2b6abe1cfeb587484bf440587d6f0ddd74816fe6ae776e0ed87fb75ba541c0"
+    },
+    {
+      "file": "props/full/folded_blanket.glb",
+      "bytes": 19920,
+      "triangles": 240,
+      "vertices": 480,
+      "boundsMin": [
+        -0.34,
+        0.0125,
+        -0.215
+      ],
+      "boundsMax": [
+        0.34,
+        0.3465,
+        0.2395
+      ],
+      "nodes": 1,
+      "drawPrimitives": 1,
+      "skins": 0,
+      "clips": [],
+      "sha256": "dfd6b98deb83f4c0c1768a54fc69d7b2fcc2571763fd60a09313edef901785cd"
+    },
+    {
+      "file": "props/full/food_bin_empty.glb",
+      "bytes": 9620,
+      "triangles": 108,
+      "vertices": 216,
+      "boundsMin": [
+        -0.47,
+        0.01,
+        -0.37
+      ],
+      "boundsMax": [
+        0.47,
+        0.555,
+        0.37
+      ],
+      "nodes": 1,
+      "drawPrimitives": 1,
+      "skins": 0,
+      "clips": [],
+      "sha256": "15fd20fbcc7addf2751df040af2d4e9c0375129bb3d60b0d50b1ddcd02ffa006"
+    },
+    {
+      "file": "props/full/food_bin_full.glb",
+      "bytes": 29904,
+      "triangles": 848,
+      "vertices": 656,
+      "boundsMin": [
+        -0.47,
+        0.01,
+        -0.37
+      ],
+      "boundsMax": [
+        0.47,
+        0.555,
+        0.37
+      ],
+      "nodes": 1,
+      "drawPrimitives": 1,
+      "skins": 0,
+      "clips": [],
+      "sha256": "3e13ad99144fdddd6900a4ab85bc6f782da0ee8555d74f166d1ac817de71a21d"
+    },
+    {
+      "file": "props/full/fruit_basket.glb",
+      "bytes": 34060,
+      "triangles": 1136,
+      "vertices": 724,
+      "boundsMin": [
+        -0.34,
+        0.0,
+        -0.34
+      ],
+      "boundsMax": [
+        0.34,
+        0.4013,
+        0.34
+      ],
+      "nodes": 1,
+      "drawPrimitives": 1,
+      "skins": 0,
+      "clips": [],
+      "sha256": "48d49a8bbae4b93986d91e1c97db3cf9d4618ce807be02bc58638f9b51ede9c9"
+    },
+    {
+      "file": "props/full/gate.glb",
+      "bytes": 8108,
+      "triangles": 104,
+      "vertices": 176,
+      "boundsMin": [
+        -0.1,
+        0.0,
+        -0.1
+      ],
+      "boundsMax": [
+        2.085,
+        1.0,
+        0.175
+      ],
+      "nodes": 1,
+      "drawPrimitives": 1,
+      "skins": 0,
+      "clips": [],
+      "sha256": "609367125d45f2a74ce949951b551c868cd9b64cb6fea0baaed8a257abb26919"
+    },
+    {
+      "file": "props/full/grain_bag.glb",
+      "bytes": 6764,
+      "triangles": 224,
+      "vertices": 118,
+      "boundsMin": [
+        -0.2352,
+        0.0,
+        -0.2062
+      ],
+      "boundsMax": [
+        0.2194,
+        0.58,
+        0.1904
+      ],
+      "nodes": 1,
+      "drawPrimitives": 1,
+      "skins": 0,
+      "clips": [],
+      "sha256": "e3dee5830c1b8c4a9d7edeffb8eb003eb1c5945cd2633105986679f4859e4d4d"
+    },
+    {
+      "file": "props/full/lantern.glb",
+      "bytes": 4124,
+      "triangles": 104,
+      "vertices": 65,
+      "boundsMin": [
+        -0.15,
+        0.0,
+        -0.1427
+      ],
+      "boundsMax": [
+        0.15,
+        0.2062,
+        0.1427
+      ],
+      "nodes": 1,
+      "drawPrimitives": 1,
+      "skins": 0,
+      "clips": [],
+      "sha256": "b2eadd98de319997c0ff2b178f25438921280aea51110328d318cde3995eb267"
+    },
+    {
+      "file": "props/full/ledger.glb",
+      "bytes": 7160,
+      "triangles": 186,
+      "vertices": 135,
+      "boundsMin": [
+        -0.355,
+        0.0125,
+        -0.24
+      ],
+      "boundsMax": [
+        0.355,
+        0.134,
+        0.24
+      ],
+      "nodes": 1,
+      "drawPrimitives": 1,
+      "skins": 0,
+      "clips": [],
+      "sha256": "5342e40ea3536ab6a32140c54ccc573400cc2575838939569a7ddf02010d93cb"
+    },
+    {
+      "file": "props/full/loose_basket.glb",
+      "bytes": 18148,
+      "triangles": 512,
+      "vertices": 386,
+      "boundsMin": [
+        -0.34,
+        0.0,
+        -0.34
+      ],
+      "boundsMax": [
+        0.34,
+        0.34,
+        0.34
+      ],
+      "nodes": 1,
+      "drawPrimitives": 1,
+      "skins": 0,
+      "clips": [],
+      "sha256": "a7c642b65f17bab4846b3f795075c27e75543ec91c4fda8f780f196376f5d162"
+    },
+    {
+      "file": "props/full/olive_branch.glb",
+      "bytes": 4356,
+      "triangles": 84,
+      "vertices": 74,
+      "boundsMin": [
+        -0.3345,
+        -0.0205,
+        -0.1649
+      ],
+      "boundsMax": [
+        0.3688,
+        0.1743,
+        0.1649
+      ],
+      "nodes": 1,
+      "drawPrimitives": 1,
+      "skins": 0,
+      "clips": [],
+      "sha256": "4f2ac0dcc3d431ce49fba27cd5cdb129f4a398bcc06d7caf07da67d0c1a2533f"
+    },
+    {
+      "file": "props/full/planting_soil.glb",
+      "bytes": 4332,
+      "triangles": 128,
+      "vertices": 66,
+      "boundsMin": [
+        -0.6015,
+        -0.025,
+        -0.5011
+      ],
+      "boundsMax": [
+        0.5593,
+        0.105,
+        0.4622
+      ],
+      "nodes": 1,
+      "drawPrimitives": 1,
+      "skins": 0,
+      "clips": [],
+      "sha256": "26dac1f683f22ab61fe420b08fafaad60e8c0e4f944c31614a0dc07611963245"
+    },
+    {
+      "file": "props/full/ramp_brace.glb",
+      "bytes": 3972,
+      "triangles": 36,
+      "vertices": 72,
+      "boundsMin": [
+        -0.65,
+        0.0,
+        -0.12
+      ],
+      "boundsMax": [
+        0.65,
+        0.22,
+        0.12
+      ],
+      "nodes": 1,
+      "drawPrimitives": 1,
+      "skins": 0,
+      "clips": [],
+      "sha256": "bf6da9b245c891f76c1444562875bdd436a847b7b3d9e45ee36a8981a156d3e6"
+    },
+    {
+      "file": "props/full/rope_coil.glb",
+      "bytes": 30596,
+      "triangles": 1210,
+      "vertices": 615,
+      "boundsMin": [
+        -0.2812,
+        0.0027,
+        -0.2767
+      ],
+      "boundsMax": [
+        0.388,
+        0.0602,
+        0.2779
+      ],
+      "nodes": 1,
+      "drawPrimitives": 1,
+      "skins": 0,
+      "clips": [],
+      "sha256": "11c8c18bfd5463e0f195a8621241db6142079612d61dcdb24d280325a1b78bde"
+    },
+    {
+      "file": "props/full/seedling.glb",
+      "bytes": 4132,
+      "triangles": 84,
+      "vertices": 68,
+      "boundsMin": [
+        -0.1774,
+        -0.0021,
+        -0.2042
+      ],
+      "boundsMax": [
+        0.2299,
+        0.5118,
+        0.1524
+      ],
+      "nodes": 1,
+      "drawPrimitives": 1,
+      "skins": 0,
+      "clips": [],
+      "sha256": "7afefc1372957ad653117e2b3c62553b3c16bfaa45a625de8e4f50683ad44749"
+    },
+    {
+      "file": "props/full/supply_crate.glb",
+      "bytes": 32088,
+      "triangles": 396,
+      "vertices": 792,
+      "boundsMin": [
+        -0.36,
+        -0.025,
+        -0.3814
+      ],
+      "boundsMax": [
+        0.36,
+        0.685,
+        0.3814
+      ],
+      "nodes": 1,
+      "drawPrimitives": 1,
+      "skins": 0,
+      "clips": [],
+      "sha256": "f8fcebc2cbd0b68872c008e985df7dc37e87eabf075c64b1cc906ab4fa94079d"
+    },
+    {
+      "file": "props/full/trough_empty.glb",
+      "bytes": 9600,
+      "triangles": 108,
+      "vertices": 216,
+      "boundsMin": [
+        -0.93,
+        0.0,
+        -0.415
+      ],
+      "boundsMax": [
+        0.93,
+        0.645,
+        0.415
+      ],
+      "nodes": 1,
+      "drawPrimitives": 1,
+      "skins": 0,
+      "clips": [],
+      "sha256": "ba4ded63fb9dc0bc8cf39552c6a7f706e60d49818fb0f86c850c790f0aff73fd"
+    },
+    {
+      "file": "props/full/trough_full.glb",
+      "bytes": 10536,
+      "triangles": 120,
+      "vertices": 240,
+      "boundsMin": [
+        -0.93,
+        0.0,
+        -0.415
+      ],
+      "boundsMax": [
+        0.93,
+        0.645,
+        0.415
+      ],
+      "nodes": 1,
+      "drawPrimitives": 1,
+      "skins": 0,
+      "clips": [],
+      "sha256": "545427e31789c5b5c8cc6e804c98affaff8d27bf75e6dd676cce2528d08a9038"
+    },
+    {
+      "file": "props/full/water_jug.glb",
+      "bytes": 13700,
+      "triangles": 492,
+      "vertices": 266,
+      "boundsMin": [
+        -0.28,
+        0.0,
+        -0.28
+      ],
+      "boundsMax": [
+        0.4028,
+        0.7589,
+        0.28
+      ],
+      "nodes": 1,
+      "drawPrimitives": 1,
+      "skins": 0,
+      "clips": [],
+      "sha256": "8c0323a2e0c162834800a032aa83c61861512520b2e27a266707f2f3da882558"
+    },
+    {
+      "file": "props/full/waterline_gauge.glb",
+      "bytes": 7736,
+      "triangles": 84,
+      "vertices": 168,
+      "boundsMin": [
+        -0.14,
+        0.0,
+        -0.06
+      ],
+      "boundsMax": [
+        0.14,
+        1.58,
+        0.082
+      ],
+      "nodes": 1,
+      "drawPrimitives": 1,
+      "skins": 0,
+      "clips": [],
+      "sha256": "ee1d8ae456bbc18b6e78bd7c9c6bb4226b2d505142680fd7dd3c04a5ed922dd3"
+    },
+    {
+      "file": "props/mobile/ark_miniature.glb",
+      "bytes": 6212,
+      "triangles": 152,
+      "vertices": 114,
+      "boundsMin": [
+        -0.6441,
+        -0.02,
+        -0.1745
+      ],
+      "boundsMax": [
+        0.6347,
+        0.455,
+        0.1696
+      ],
+      "nodes": 1,
+      "drawPrimitives": 1,
+      "skins": 0,
+      "clips": [],
+      "sha256": "91e345e83b77bce6b8f9229094fc229f9e0d15d8e8ba3c03432720654b599f54"
+    },
+    {
+      "file": "props/mobile/bedding_bundle.glb",
+      "bytes": 10108,
+      "triangles": 120,
+      "vertices": 228,
+      "boundsMin": [
+        -0.37,
+        0.0,
+        -0.259
+      ],
+      "boundsMax": [
+        0.37,
+        0.602,
+        0.259
+      ],
+      "nodes": 1,
+      "drawPrimitives": 1,
+      "skins": 0,
+      "clips": [],
+      "sha256": "dfe59186bdfc5bfe2f15e4768507bbbbab8ec3a35f19d0e00227a793e1f1e4b0"
+    },
+    {
+      "file": "props/mobile/bedding_mat.glb",
+      "bytes": 9648,
+      "triangles": 126,
+      "vertices": 214,
+      "boundsMin": [
+        -0.8,
+        0.01,
+        -0.525
+      ],
+      "boundsMax": [
+        0.8,
+        0.269,
+        0.525
+      ],
+      "nodes": 1,
+      "drawPrimitives": 1,
+      "skins": 0,
+      "clips": [],
+      "sha256": "a6499b81dd39b6169bcf37531506ebdea1e72363fc615db3d6ec50e4371c95ea"
+    },
+    {
+      "file": "props/mobile/folded_blanket.glb",
+      "bytes": 19920,
+      "triangles": 240,
+      "vertices": 480,
+      "boundsMin": [
+        -0.34,
+        0.0125,
+        -0.215
+      ],
+      "boundsMax": [
+        0.34,
+        0.3465,
+        0.2395
+      ],
+      "nodes": 1,
+      "drawPrimitives": 1,
+      "skins": 0,
+      "clips": [],
+      "sha256": "dfd6b98deb83f4c0c1768a54fc69d7b2fcc2571763fd60a09313edef901785cd"
+    },
+    {
+      "file": "props/mobile/food_bin_empty.glb",
+      "bytes": 9620,
+      "triangles": 108,
+      "vertices": 216,
+      "boundsMin": [
+        -0.47,
+        0.01,
+        -0.37
+      ],
+      "boundsMax": [
+        0.47,
+        0.555,
+        0.37
+      ],
+      "nodes": 1,
+      "drawPrimitives": 1,
+      "skins": 0,
+      "clips": [],
+      "sha256": "15fd20fbcc7addf2751df040af2d4e9c0375129bb3d60b0d50b1ddcd02ffa006"
+    },
+    {
+      "file": "props/mobile/food_bin_full.glb",
+      "bytes": 17996,
+      "triangles": 400,
+      "vertices": 400,
+      "boundsMin": [
+        -0.47,
+        0.01,
+        -0.37
+      ],
+      "boundsMax": [
+        0.47,
+        0.555,
+        0.37
+      ],
+      "nodes": 1,
+      "drawPrimitives": 1,
+      "skins": 0,
+      "clips": [],
+      "sha256": "f0e55b5d8505d7f06ec521b036d18f0e2789b5ab795e606b2819517abefe7f45"
+    },
+    {
+      "file": "props/mobile/fruit_basket.glb",
+      "bytes": 15628,
+      "triangles": 500,
+      "vertices": 318,
+      "boundsMin": [
+        -0.34,
+        0.0,
+        -0.3234
+      ],
+      "boundsMax": [
+        0.34,
+        0.4013,
+        0.3234
+      ],
+      "nodes": 1,
+      "drawPrimitives": 1,
+      "skins": 0,
+      "clips": [],
+      "sha256": "51f23542292a2fce3a8c082e1e9439307907ad21dc3682cd0e4ef9f740cc3b5b"
+    },
+    {
+      "file": "props/mobile/gate.glb",
+      "bytes": 8108,
+      "triangles": 104,
+      "vertices": 176,
+      "boundsMin": [
+        -0.1,
+        0.0,
+        -0.1
+      ],
+      "boundsMax": [
+        2.085,
+        1.0,
+        0.175
+      ],
+      "nodes": 1,
+      "drawPrimitives": 1,
+      "skins": 0,
+      "clips": [],
+      "sha256": "609367125d45f2a74ce949951b551c868cd9b64cb6fea0baaed8a257abb26919"
+    },
+    {
+      "file": "props/mobile/grain_bag.glb",
+      "bytes": 5608,
+      "triangles": 176,
+      "vertices": 94,
+      "boundsMin": [
+        -0.2352,
+        0.0,
+        -0.2023
+      ],
+      "boundsMax": [
+        0.2194,
+        0.58,
+        0.1916
+      ],
+      "nodes": 1,
+      "drawPrimitives": 1,
+      "skins": 0,
+      "clips": [],
+      "sha256": "00e1314770faea01687fe46e2470f11bba4b80495202b4e1873fc027efafa117"
+    },
+    {
+      "file": "props/mobile/lantern.glb",
+      "bytes": 4124,
+      "triangles": 104,
+      "vertices": 65,
+      "boundsMin": [
+        -0.15,
+        0.0,
+        -0.1427
+      ],
+      "boundsMax": [
+        0.15,
+        0.2062,
+        0.1427
+      ],
+      "nodes": 1,
+      "drawPrimitives": 1,
+      "skins": 0,
+      "clips": [],
+      "sha256": "b2eadd98de319997c0ff2b178f25438921280aea51110328d318cde3995eb267"
+    },
+    {
+      "file": "props/mobile/ledger.glb",
+      "bytes": 7160,
+      "triangles": 186,
+      "vertices": 135,
+      "boundsMin": [
+        -0.355,
+        0.0125,
+        -0.24
+      ],
+      "boundsMax": [
+        0.355,
+        0.134,
+        0.24
+      ],
+      "nodes": 1,
+      "drawPrimitives": 1,
+      "skins": 0,
+      "clips": [],
+      "sha256": "5342e40ea3536ab6a32140c54ccc573400cc2575838939569a7ddf02010d93cb"
+    },
+    {
+      "file": "props/mobile/loose_basket.glb",
+      "bytes": 9288,
+      "triangles": 260,
+      "vertices": 182,
+      "boundsMin": [
+        -0.34,
+        0.0,
+        -0.3234
+      ],
+      "boundsMax": [
+        0.34,
+        0.34,
+        0.3234
+      ],
+      "nodes": 1,
+      "drawPrimitives": 1,
+      "skins": 0,
+      "clips": [],
+      "sha256": "21bf0c0ce3b7f7ac7dc40878019b728c313cce2324e73e94812188dea8cd976c"
+    },
+    {
+      "file": "props/mobile/olive_branch.glb",
+      "bytes": 4356,
+      "triangles": 84,
+      "vertices": 74,
+      "boundsMin": [
+        -0.3345,
+        -0.0205,
+        -0.1649
+      ],
+      "boundsMax": [
+        0.3688,
+        0.1743,
+        0.1649
+      ],
+      "nodes": 1,
+      "drawPrimitives": 1,
+      "skins": 0,
+      "clips": [],
+      "sha256": "4f2ac0dcc3d431ce49fba27cd5cdb129f4a398bcc06d7caf07da67d0c1a2533f"
+    },
+    {
+      "file": "props/mobile/planting_soil.glb",
+      "bytes": 4332,
+      "triangles": 128,
+      "vertices": 66,
+      "boundsMin": [
+        -0.6015,
+        -0.025,
+        -0.5011
+      ],
+      "boundsMax": [
+        0.5593,
+        0.105,
+        0.4622
+      ],
+      "nodes": 1,
+      "drawPrimitives": 1,
+      "skins": 0,
+      "clips": [],
+      "sha256": "26dac1f683f22ab61fe420b08fafaad60e8c0e4f944c31614a0dc07611963245"
+    },
+    {
+      "file": "props/mobile/ramp_brace.glb",
+      "bytes": 3972,
+      "triangles": 36,
+      "vertices": 72,
+      "boundsMin": [
+        -0.65,
+        0.0,
+        -0.12
+      ],
+      "boundsMax": [
+        0.65,
+        0.22,
+        0.12
+      ],
+      "nodes": 1,
+      "drawPrimitives": 1,
+      "skins": 0,
+      "clips": [],
+      "sha256": "bf6da9b245c891f76c1444562875bdd436a847b7b3d9e45ee36a8981a156d3e6"
+    },
+    {
+      "file": "props/mobile/rope_coil.glb",
+      "bytes": 20992,
+      "triangles": 810,
+      "vertices": 415,
+      "boundsMin": [
+        -0.2769,
+        0.0027,
+        -0.2788
+      ],
+      "boundsMax": [
+        0.388,
+        0.0603,
+        0.2773
+      ],
+      "nodes": 1,
+      "drawPrimitives": 1,
+      "skins": 0,
+      "clips": [],
+      "sha256": "1b7128000a6a593dd3baa3946faf91dcf392143288b88ac74f8bedc99d7bfcce"
+    },
+    {
+      "file": "props/mobile/seedling.glb",
+      "bytes": 4132,
+      "triangles": 84,
+      "vertices": 68,
+      "boundsMin": [
+        -0.1774,
+        -0.0021,
+        -0.2042
+      ],
+      "boundsMax": [
+        0.2299,
+        0.5118,
+        0.1524
+      ],
+      "nodes": 1,
+      "drawPrimitives": 1,
+      "skins": 0,
+      "clips": [],
+      "sha256": "7afefc1372957ad653117e2b3c62553b3c16bfaa45a625de8e4f50683ad44749"
+    },
+    {
+      "file": "props/mobile/supply_crate.glb",
+      "bytes": 32088,
+      "triangles": 396,
+      "vertices": 792,
+      "boundsMin": [
+        -0.36,
+        -0.025,
+        -0.3814
+      ],
+      "boundsMax": [
+        0.36,
+        0.685,
+        0.3814
+      ],
+      "nodes": 1,
+      "drawPrimitives": 1,
+      "skins": 0,
+      "clips": [],
+      "sha256": "f8fcebc2cbd0b68872c008e985df7dc37e87eabf075c64b1cc906ab4fa94079d"
+    },
+    {
+      "file": "props/mobile/trough_empty.glb",
+      "bytes": 9600,
+      "triangles": 108,
+      "vertices": 216,
+      "boundsMin": [
+        -0.93,
+        0.0,
+        -0.415
+      ],
+      "boundsMax": [
+        0.93,
+        0.645,
+        0.415
+      ],
+      "nodes": 1,
+      "drawPrimitives": 1,
+      "skins": 0,
+      "clips": [],
+      "sha256": "ba4ded63fb9dc0bc8cf39552c6a7f706e60d49818fb0f86c850c790f0aff73fd"
+    },
+    {
+      "file": "props/mobile/trough_full.glb",
+      "bytes": 10536,
+      "triangles": 120,
+      "vertices": 240,
+      "boundsMin": [
+        -0.93,
+        0.0,
+        -0.415
+      ],
+      "boundsMax": [
+        0.93,
+        0.645,
+        0.415
+      ],
+      "nodes": 1,
+      "drawPrimitives": 1,
+      "skins": 0,
+      "clips": [],
+      "sha256": "545427e31789c5b5c8cc6e804c98affaff8d27bf75e6dd676cce2528d08a9038"
+    },
+    {
+      "file": "props/mobile/water_jug.glb",
+      "bytes": 9020,
+      "triangles": 306,
+      "vertices": 167,
+      "boundsMin": [
+        -0.28,
+        0.0,
+        -0.2663
+      ],
+      "boundsMax": [
+        0.3943,
+        0.751,
+        0.2663
+      ],
+      "nodes": 1,
+      "drawPrimitives": 1,
+      "skins": 0,
+      "clips": [],
+      "sha256": "88c90c0a1b6cf449a6f345eafee37cd47a1f82d6d823c9320ba77aa652f0df1b"
+    },
+    {
+      "file": "props/mobile/waterline_gauge.glb",
+      "bytes": 7736,
+      "triangles": 84,
+      "vertices": 168,
+      "boundsMin": [
+        -0.14,
+        0.0,
+        -0.06
+      ],
+      "boundsMax": [
+        0.14,
+        1.58,
+        0.082
+      ],
+      "nodes": 1,
+      "drawPrimitives": 1,
+      "skins": 0,
+      "clips": [],
+      "sha256": "ee1d8ae456bbc18b6e78bd7c9c6bb4226b2d505142680fd7dd3c04a5ed922dd3"
+    },
+    {
+      "file": "source/m1-hull-source.glb",
+      "bytes": 2342612,
+      "triangles": 64326,
+      "vertices": 54295,
+      "boundsMin": [
+        -68.7019,
+        0.0,
+        -11.5972
+      ],
+      "boundsMax": [
+        68.7112,
+        10.0067,
+        11.601
+      ],
+      "nodes": 2,
+      "drawPrimitives": 2,
+      "skins": 0,
+      "clips": [],
+      "sha256": "076e24c44e75abed9d5f1d95b7b828b5d52caccdf0fa3c6e7f79b704a4a8a013"
+    },
+    {
+      "file": "world/ark_animals.glb",
+      "bytes": 2207676,
+      "triangles": 30700,
+      "vertices": 55615,
+      "boundsMin": [
+        -52.125,
+        -0.17,
+        -9.12
+      ],
+      "boundsMax": [
+        52.125,
+        4.18,
+        9.12
+      ],
+      "nodes": 26,
+      "drawPrimitives": 26,
+      "skins": 0,
+      "clips": [],
+      "sha256": "894c3c7a5e1cd63b3600cbf7bde796bde6a2c87fe7dc924738372cca73deded9"
+    },
+    {
+      "file": "world/ark_animals_mobile.glb",
+      "bytes": 1318244,
+      "triangles": 18365,
+      "vertices": 32966,
+      "boundsMin": [
+        -52.125,
+        -0.17,
+        -9.12
+      ],
+      "boundsMax": [
+        52.125,
+        4.18,
+        9.12
+      ],
+      "nodes": 26,
+      "drawPrimitives": 26,
+      "skins": 0,
+      "clips": [],
+      "sha256": "191d3c129551aa95a12ce2a9e1c0c658877ae4c23a9fa94c48f55d84cd6cf2e7"
+    },
+    {
+      "file": "world/ark_completed_roof.glb",
+      "bytes": 324576,
+      "triangles": 6530,
+      "vertices": 7894,
+      "boundsMin": [
+        -63.0548,
+        9.715,
+        -10.6397
+      ],
+      "boundsMax": [
+        63.0316,
+        13.635,
+        10.6463
+      ],
+      "nodes": 1,
+      "drawPrimitives": 1,
+      "skins": 0,
+      "clips": [],
+      "sha256": "949563868c16cb2cd2fc26f54aab55a734f1f1ccc61f1b6038401fee0782325e"
+    },
+    {
+      "file": "world/ark_completed_roof_mobile.glb",
+      "bytes": 163008,
+      "triangles": 3266,
+      "vertices": 3950,
+      "boundsMin": [
+        -63.0548,
+        9.715,
+        -10.6397
+      ],
+      "boundsMax": [
+        63.029,
+        13.635,
+        10.6463
+      ],
+      "nodes": 1,
+      "drawPrimitives": 1,
+      "skins": 0,
+      "clips": [],
+      "sha256": "7dfd01860785ac8b8ae3717844aecd10d112c5126d7426576d1a8ceca7355355"
+    },
+    {
+      "file": "world/ark_family.glb",
+      "bytes": 2276716,
+      "triangles": 35728,
+      "vertices": 56696,
+      "boundsMin": [
+        -52.125,
+        -0.17,
+        -9.12
+      ],
+      "boundsMax": [
+        52.125,
+        4.18,
+        9.12
+      ],
+      "nodes": 26,
+      "drawPrimitives": 26,
+      "skins": 0,
+      "clips": [],
+      "sha256": "679c2e6cc5b899b98df8d4341d2e0b8037c26fe135f982be038bf17eaa75730d"
+    },
+    {
+      "file": "world/ark_family_mobile.glb",
+      "bytes": 1465360,
+      "triangles": 23224,
+      "vertices": 36244,
+      "boundsMin": [
+        -52.125,
+        -0.17,
+        -9.12
+      ],
+      "boundsMax": [
+        52.125,
+        4.18,
+        9.12
+      ],
+      "nodes": 26,
+      "drawPrimitives": 26,
+      "skins": 0,
+      "clips": [],
+      "sha256": "8acb797e42fbdf048505eed07eca444ca839c84c604108f92c1cebd2b0bcc387"
+    },
+    {
+      "file": "world/ark_observation.glb",
+      "bytes": 93640,
+      "triangles": 1260,
+      "vertices": 2337,
+      "boundsMin": [
+        -6.11,
+        -0.12,
+        -4.625
+      ],
+      "boundsMax": [
+        6.11,
+        3.97,
+        4.7
+      ],
+      "nodes": 2,
+      "drawPrimitives": 2,
+      "skins": 0,
+      "clips": [],
+      "sha256": "e0c5c36e7d31aaeaef95e72433afa49ef26a1d62f8b0558db25175309f51a692"
+    },
+    {
+      "file": "world/ark_observation_mobile.glb",
+      "bytes": 93640,
+      "triangles": 1260,
+      "vertices": 2337,
+      "boundsMin": [
+        -6.11,
+        -0.12,
+        -4.625
+      ],
+      "boundsMax": [
+        6.11,
+        3.97,
+        4.7
+      ],
+      "nodes": 2,
+      "drawPrimitives": 2,
+      "skins": 0,
+      "clips": [],
+      "sha256": "e0c5c36e7d31aaeaef95e72433afa49ef26a1d62f8b0558db25175309f51a692"
+    },
+    {
+      "file": "world/ark_supplies.glb",
+      "bytes": 2992060,
+      "triangles": 55563,
+      "vertices": 73258,
+      "boundsMin": [
+        -52.125,
+        -0.17,
+        -9.12
+      ],
+      "boundsMax": [
+        52.125,
+        4.18,
+        9.12
+      ],
+      "nodes": 26,
+      "drawPrimitives": 26,
+      "skins": 0,
+      "clips": [],
+      "sha256": "18cabb1c420229e9cb4eb07237bb06e5b5cafefbd33818f31e1a9c7b8239906b"
+    },
+    {
+      "file": "world/ark_supplies_mobile.glb",
+      "bytes": 1985968,
+      "triangles": 34579,
+      "vertices": 48810,
+      "boundsMin": [
+        -52.125,
+        -0.17,
+        -9.12
+      ],
+      "boundsMax": [
+        52.125,
+        4.18,
+        9.12
+      ],
+      "nodes": 26,
+      "drawPrimitives": 26,
+      "skins": 0,
+      "clips": [],
+      "sha256": "fad6cab177c501e65d829549b35a34def3792dbba2f1674b0c63049eb29ee824"
+    },
+    {
+      "file": "world/dry_land.glb",
+      "bytes": 5030280,
+      "triangles": 155780,
+      "vertices": 113256,
+      "boundsMin": [
+        -100.0,
+        -0.7,
+        -90.0
+      ],
+      "boundsMax": [
+        100.0,
+        10.465,
+        90.0
+      ],
+      "nodes": 23,
+      "drawPrimitives": 23,
+      "skins": 0,
+      "clips": [],
+      "sha256": "ba899455343a0050233f2fa3e2061ff3f7d065b3b4f1d8733113011ed228bdce"
+    },
+    {
+      "file": "world/dry_land_mobile.glb",
+      "bytes": 1887092,
+      "triangles": 62655,
+      "vertices": 41467,
+      "boundsMin": [
+        -100.0,
+        -0.7,
+        -90.0
+      ],
+      "boundsMax": [
+        100.0,
+        10.465,
+        90.0
+      ],
+      "nodes": 23,
+      "drawPrimitives": 23,
+      "skins": 0,
+      "clips": [],
+      "sha256": "720bd64c973ff478e7567df0c2af624e92940336c2be752dd9974b0dcbfd0d4f"
+    },
+    {
+      "file": "world/flood_sea.glb",
+      "bytes": 999528,
+      "triangles": 12800,
+      "vertices": 25600,
+      "boundsMin": [
+        -600.0,
+        0.0,
+        -600.0
+      ],
+      "boundsMax": [
+        600.0,
+        0.0,
+        600.0
+      ],
+      "nodes": 1,
+      "drawPrimitives": 1,
+      "skins": 0,
+      "clips": [],
+      "sha256": "0e60c840e5ab54520a323b11f04c583f4c642335def0e99ba3957e38c5a0fc0d"
+    },
+    {
+      "file": "world/flood_sea_mobile.glb",
+      "bytes": 250720,
+      "triangles": 3200,
+      "vertices": 6400,
+      "boundsMin": [
+        -600.0,
+        0.0,
+        -600.0
+      ],
+      "boundsMax": [
+        600.0,
+        0.0,
+        600.0
+      ],
+      "nodes": 1,
+      "drawPrimitives": 1,
+      "skins": 0,
+      "clips": [],
+      "sha256": "df95b8a5f7b36a674887ce1cebd1a1e50ad3a689b249e98ccfe32605f9725540"
+    }
+  ],
+  "glbCount": 77,
+  "sourceNotes": "Original procedural mesh geometry. Extracted M1 hull uses prior original world asset."
+}

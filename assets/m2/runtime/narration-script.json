@@ -1,0 +1,14 @@
+{
+  "style": "Warm, human, gentle storybook teacher. Not browser speech synthesis. Dry narration recorded to consistent loudness, child-friendly pacing; distinctly cast actors for dialogue after audition. All lines are original paraphrases or fictional activity instructions, not direct biblical quotes.",
+  "pages": [
+    {"id":"N01_page","source":"Genesis 6:9–22","text":"Long ago, Noah tried to live faithfully with God. People had filled the world with cruelty. God told Noah to make a great ark because a flood was coming. Noah listened and began to prepare."},
+    {"id":"N02_page","source":"Genesis 6:14–22","text":"The ark was enormous. God gave Noah instructions for its shape, its rooms and its decks. Noah worked faithfully, following what God had told him."},
+    {"id":"N03_page","source":"Genesis 6:19–21","text":"The ark needed room for Noah's family and living creatures. Noah made preparations for them, including food for the journey. In our adventure, we help make the animals comfortable."},
+    {"id":"N04_page","source":"Genesis 6:19–20; 7:2–3","text":"God told Noah to bring living creatures aboard to keep them alive. The Bible describes different numbers for different kinds of animals. Imagine the many sounds and shapes of those animals as Noah welcomed them aboard."},
+    {"id":"N05_page","source":"Genesis 6:21","text":"Noah was told to gather food for the journey. Preparing takes patience and teamwork. In our adventure, every basket and water jug has a place."},
+    {"id":"N06_page","source":"Genesis 7","text":"The rain came, and the flood covered the land. The Bible describes a terrible loss of life outside the ark. Noah, his family, and the animals aboard were kept safe. They waited while the waters covered the land."},
+    {"id":"N07_page","source":"Genesis 8:6–12","text":"Noah opened a window and sent out a raven. Later he sent a dove, but it came back because it could not find a place to rest. After waiting, he sent it again. This time it returned with a fresh olive leaf. Noah waited again. The dove went out and did not return. Noah knew the waters were going down."},
+    {"id":"N08_page","source":"Genesis 8:15–19; 9:8–17","text":"When it was time, Noah, his family and the animals came out of the ark. God made a covenant with Noah and every living creature. The rainbow was a sign of that promise. In our adventure, we plant a little seedling to remember hope and new beginnings."}
+  ],
+  "note": "Voice files intentionally not included; use approved narrator voice and pre-render each page. Do not ship robotic fallback by default. Never block mission progression on audio. Captions and audio replay always available. Sensitive flood narration has an optional parent-controlled skip with summary."
+}

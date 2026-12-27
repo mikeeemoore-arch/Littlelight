@@ -1,0 +1,2922 @@
+{
+  "schema": "little-light-m2-layout-v1",
+  "units": "meters",
+  "coordinateSystem": "right handed glTF +Y up +Z forward",
+  "decks": {
+    "supplies": {
+      "bounds": [
+        -51.5,
+        51.5,
+        -8.7,
+        8.7
+      ],
+      "floorY": 0,
+      "wallHeight": 4.1,
+      "colliders": [
+        {
+          "id": "end-52",
+          "x": -52,
+          "z": 0,
+          "halfX": 0.125,
+          "halfZ": 9.0,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "end52",
+          "x": 52,
+          "z": 0,
+          "halfX": 0.125,
+          "halfZ": 9.0,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "wall-1",
+          "x": 0,
+          "z": -9,
+          "halfX": 52.0,
+          "halfZ": 0.115,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "wall1",
+          "x": 0,
+          "z": 9,
+          "halfX": 52.0,
+          "halfZ": 0.115,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "column_0_-8.65",
+          "x": -51.85,
+          "z": -8.65,
+          "halfX": 0.21,
+          "halfZ": 0.21,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "column_0_-3.33",
+          "x": -51.85,
+          "z": -3.33,
+          "halfX": 0.21,
+          "halfZ": 0.21,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "column_0_8.65",
+          "x": -51.85,
+          "z": 8.65,
+          "halfX": 0.21,
+          "halfZ": 0.21,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "column_0_3.33",
+          "x": -51.85,
+          "z": 3.33,
+          "halfX": 0.21,
+          "halfZ": 0.21,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "column_1_-8.65",
+          "x": -38.85,
+          "z": -8.65,
+          "halfX": 0.21,
+          "halfZ": 0.21,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "column_1_-3.33",
+          "x": -38.85,
+          "z": -3.33,
+          "halfX": 0.21,
+          "halfZ": 0.21,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "column_1_8.65",
+          "x": -38.85,
+          "z": 8.65,
+          "halfX": 0.21,
+          "halfZ": 0.21,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "column_1_3.33",
+          "x": -38.85,
+          "z": 3.33,
+          "halfX": 0.21,
+          "halfZ": 0.21,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "column_2_-8.65",
+          "x": -25.85,
+          "z": -8.65,
+          "halfX": 0.21,
+          "halfZ": 0.21,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "column_2_-3.33",
+          "x": -25.85,
+          "z": -3.33,
+          "halfX": 0.21,
+          "halfZ": 0.21,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "column_2_8.65",
+          "x": -25.85,
+          "z": 8.65,
+          "halfX": 0.21,
+          "halfZ": 0.21,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "column_2_3.33",
+          "x": -25.85,
+          "z": 3.33,
+          "halfX": 0.21,
+          "halfZ": 0.21,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "column_3_-8.65",
+          "x": -12.85,
+          "z": -8.65,
+          "halfX": 0.21,
+          "halfZ": 0.21,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "column_3_-3.33",
+          "x": -12.85,
+          "z": -3.33,
+          "halfX": 0.21,
+          "halfZ": 0.21,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "column_3_8.65",
+          "x": -12.85,
+          "z": 8.65,
+          "halfX": 0.21,
+          "halfZ": 0.21,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "column_3_3.33",
+          "x": -12.85,
+          "z": 3.33,
+          "halfX": 0.21,
+          "halfZ": 0.21,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "column_4_-8.65",
+          "x": 0.15000000000000036,
+          "z": -8.65,
+          "halfX": 0.21,
+          "halfZ": 0.21,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "column_4_-3.33",
+          "x": 0.15000000000000036,
+          "z": -3.33,
+          "halfX": 0.21,
+          "halfZ": 0.21,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "column_4_8.65",
+          "x": 0.15000000000000036,
+          "z": 8.65,
+          "halfX": 0.21,
+          "halfZ": 0.21,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "column_4_3.33",
+          "x": 0.15000000000000036,
+          "z": 3.33,
+          "halfX": 0.21,
+          "halfZ": 0.21,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "column_5_-8.65",
+          "x": 13.15,
+          "z": -8.65,
+          "halfX": 0.21,
+          "halfZ": 0.21,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "column_5_-3.33",
+          "x": 13.15,
+          "z": -3.33,
+          "halfX": 0.21,
+          "halfZ": 0.21,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "column_5_8.65",
+          "x": 13.15,
+          "z": 8.65,
+          "halfX": 0.21,
+          "halfZ": 0.21,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "column_5_3.33",
+          "x": 13.15,
+          "z": 3.33,
+          "halfX": 0.21,
+          "halfZ": 0.21,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "column_6_-8.65",
+          "x": 26.15,
+          "z": -8.65,
+          "halfX": 0.21,
+          "halfZ": 0.21,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "column_6_-3.33",
+          "x": 26.15,
+          "z": -3.33,
+          "halfX": 0.21,
+          "halfZ": 0.21,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "column_6_8.65",
+          "x": 26.15,
+          "z": 8.65,
+          "halfX": 0.21,
+          "halfZ": 0.21,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "column_6_3.33",
+          "x": 26.15,
+          "z": 3.33,
+          "halfX": 0.21,
+          "halfZ": 0.21,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "column_7_-8.65",
+          "x": 39.15,
+          "z": -8.65,
+          "halfX": 0.21,
+          "halfZ": 0.21,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "column_7_-3.33",
+          "x": 39.15,
+          "z": -3.33,
+          "halfX": 0.21,
+          "halfZ": 0.21,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "column_7_8.65",
+          "x": 39.15,
+          "z": 8.65,
+          "halfX": 0.21,
+          "halfZ": 0.21,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "column_7_3.33",
+          "x": 39.15,
+          "z": 3.33,
+          "halfX": 0.21,
+          "halfZ": 0.21,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "shelf_-1_0",
+          "x": -39,
+          "z": -7.3,
+          "halfX": 2.625,
+          "halfZ": 0.7,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "shelf_-1_1",
+          "x": -26,
+          "z": -7.3,
+          "halfX": 2.625,
+          "halfZ": 0.7,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "shelf_-1_2",
+          "x": -13,
+          "z": -7.3,
+          "halfX": 2.625,
+          "halfZ": 0.7,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "shelf_-1_3",
+          "x": 0,
+          "z": -7.3,
+          "halfX": 2.625,
+          "halfZ": 0.7,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "shelf_-1_4",
+          "x": 13,
+          "z": -7.3,
+          "halfX": 2.625,
+          "halfZ": 0.7,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "shelf_-1_5",
+          "x": 26,
+          "z": -7.3,
+          "halfX": 2.625,
+          "halfZ": 0.7,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "shelf_-1_6",
+          "x": 39,
+          "z": -7.3,
+          "halfX": 2.625,
+          "halfZ": 0.7,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "shelf_1_0",
+          "x": -39,
+          "z": 7.3,
+          "halfX": 2.625,
+          "halfZ": 0.7,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "shelf_1_1",
+          "x": -26,
+          "z": 7.3,
+          "halfX": 2.625,
+          "halfZ": 0.7,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "shelf_1_2",
+          "x": -13,
+          "z": 7.3,
+          "halfX": 2.625,
+          "halfZ": 0.7,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "shelf_1_3",
+          "x": 0,
+          "z": 7.3,
+          "halfX": 2.625,
+          "halfZ": 0.7,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "shelf_1_4",
+          "x": 13,
+          "z": 7.3,
+          "halfX": 2.625,
+          "halfZ": 0.7,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "shelf_1_5",
+          "x": 26,
+          "z": 7.3,
+          "halfX": 2.625,
+          "halfZ": 0.7,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "shelf_1_6",
+          "x": 39,
+          "z": 7.3,
+          "halfX": 2.625,
+          "halfZ": 0.7,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "grain_source_table",
+          "x": -12,
+          "z": -4.9,
+          "halfX": 1.6,
+          "halfZ": 0.575,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "fruit_source_table",
+          "x": 0,
+          "z": -4.9,
+          "halfX": 1.6,
+          "halfZ": 0.575,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "water_source_table",
+          "x": 12,
+          "z": -4.9,
+          "halfX": 1.6,
+          "halfZ": 0.575,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "ledger_table",
+          "x": 0,
+          "z": 3.7,
+          "halfX": 1.3,
+          "halfZ": 0.5,
+          "type": "box",
+          "yaw": 0
+        }
+      ],
+      "anchors": {
+        "entry": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "exit": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "to_supplies": {
+          "x": -7,
+          "y": 0,
+          "z": 0,
+          "portal": "supplies"
+        },
+        "to_animals": {
+          "x": 0,
+          "y": 0,
+          "z": -1.65,
+          "portal": "animals"
+        },
+        "to_family": {
+          "x": 7,
+          "y": 0,
+          "z": 0,
+          "portal": "family"
+        },
+        "grain_pickup": {
+          "x": -12,
+          "y": 0,
+          "z": -3.8
+        },
+        "grain_storage": {
+          "x": -12,
+          "y": 0,
+          "z": 5.7
+        },
+        "grain_socket_1": {
+          "x": -12.65,
+          "y": 0.99,
+          "z": 7.3,
+          "kind": "grain"
+        },
+        "grain_socket_2": {
+          "x": -11.35,
+          "y": 0.99,
+          "z": 7.3,
+          "kind": "grain"
+        },
+        "fruit_pickup": {
+          "x": 0,
+          "y": 0,
+          "z": -3.8
+        },
+        "fruit_storage": {
+          "x": 0,
+          "y": 0,
+          "z": 5.7
+        },
+        "fruit_socket_1": {
+          "x": -0.65,
+          "y": 0.99,
+          "z": 7.3,
+          "kind": "fruit"
+        },
+        "fruit_socket_2": {
+          "x": 0.65,
+          "y": 0.99,
+          "z": 7.3,
+          "kind": "fruit"
+        },
+        "water_pickup": {
+          "x": 12,
+          "y": 0,
+          "z": -3.8
+        },
+        "water_storage": {
+          "x": 12,
+          "y": 0,
+          "z": 5.7
+        },
+        "water_socket_1": {
+          "x": 11.35,
+          "y": 0.99,
+          "z": 7.3,
+          "kind": "water"
+        },
+        "water_socket_2": {
+          "x": 12.65,
+          "y": 0.99,
+          "z": 7.3,
+          "kind": "water"
+        },
+        "ledger_interact": {
+          "x": 0,
+          "y": 0,
+          "z": 2.85
+        },
+        "family_helper": {
+          "x": -3,
+          "y": 0,
+          "z": 1.5
+        }
+      },
+      "placements": [
+        {
+          "id": "n05_grain_1",
+          "prop": "grain_bag",
+          "x": -12.65,
+          "y": 0.53,
+          "z": -4.9,
+          "yaw": 0,
+          "objective": "N05",
+          "initial": "pickup"
+        },
+        {
+          "id": "n05_grain_2",
+          "prop": "grain_bag",
+          "x": -11.35,
+          "y": 0.53,
+          "z": -4.9,
+          "yaw": 0,
+          "objective": "N05",
+          "initial": "pickup"
+        },
+        {
+          "id": "n05_fruit_1",
+          "prop": "fruit_basket",
+          "x": -0.65,
+          "y": 0.53,
+          "z": -4.9,
+          "yaw": 0,
+          "objective": "N05",
+          "initial": "pickup"
+        },
+        {
+          "id": "n05_fruit_2",
+          "prop": "fruit_basket",
+          "x": 0.65,
+          "y": 0.53,
+          "z": -4.9,
+          "yaw": 0,
+          "objective": "N05",
+          "initial": "pickup"
+        },
+        {
+          "id": "n05_water_1",
+          "prop": "water_jug",
+          "x": 11.35,
+          "y": 0.53,
+          "z": -4.9,
+          "yaw": 0,
+          "objective": "N05",
+          "initial": "pickup"
+        },
+        {
+          "id": "n05_water_2",
+          "prop": "water_jug",
+          "x": 12.65,
+          "y": 0.53,
+          "z": -4.9,
+          "yaw": 0,
+          "objective": "N05",
+          "initial": "pickup"
+        },
+        {
+          "id": "ledger",
+          "prop": "ledger",
+          "x": 0,
+          "y": 1.03,
+          "z": 3.75,
+          "yaw": 0
+        }
+      ],
+      "gates": [],
+      "lights": [
+        {
+          "x": -45.5,
+          "y": 2.77,
+          "z": -8.46,
+          "color": "#ffd5a0",
+          "intensity": 16,
+          "distance": 11
+        },
+        {
+          "x": -45.5,
+          "y": 2.77,
+          "z": 8.46,
+          "color": "#ffd5a0",
+          "intensity": 16,
+          "distance": 11
+        },
+        {
+          "x": -32.5,
+          "y": 2.77,
+          "z": -8.46,
+          "color": "#ffd5a0",
+          "intensity": 16,
+          "distance": 11
+        },
+        {
+          "x": -32.5,
+          "y": 2.77,
+          "z": 8.46,
+          "color": "#ffd5a0",
+          "intensity": 16,
+          "distance": 11
+        },
+        {
+          "x": -19.5,
+          "y": 2.77,
+          "z": -8.46,
+          "color": "#ffd5a0",
+          "intensity": 16,
+          "distance": 11
+        },
+        {
+          "x": -19.5,
+          "y": 2.77,
+          "z": 8.46,
+          "color": "#ffd5a0",
+          "intensity": 16,
+          "distance": 11
+        },
+        {
+          "x": -6.5,
+          "y": 2.77,
+          "z": -8.46,
+          "color": "#ffd5a0",
+          "intensity": 16,
+          "distance": 11
+        },
+        {
+          "x": -6.5,
+          "y": 2.77,
+          "z": 8.46,
+          "color": "#ffd5a0",
+          "intensity": 16,
+          "distance": 11
+        },
+        {
+          "x": 6.5,
+          "y": 2.77,
+          "z": -8.46,
+          "color": "#ffd5a0",
+          "intensity": 16,
+          "distance": 11
+        },
+        {
+          "x": 6.5,
+          "y": 2.77,
+          "z": 8.46,
+          "color": "#ffd5a0",
+          "intensity": 16,
+          "distance": 11
+        },
+        {
+          "x": 19.5,
+          "y": 2.77,
+          "z": -8.46,
+          "color": "#ffd5a0",
+          "intensity": 16,
+          "distance": 11
+        },
+        {
+          "x": 19.5,
+          "y": 2.77,
+          "z": 8.46,
+          "color": "#ffd5a0",
+          "intensity": 16,
+          "distance": 11
+        },
+        {
+          "x": 32.5,
+          "y": 2.77,
+          "z": -8.46,
+          "color": "#ffd5a0",
+          "intensity": 16,
+          "distance": 11
+        },
+        {
+          "x": 32.5,
+          "y": 2.77,
+          "z": 8.46,
+          "color": "#ffd5a0",
+          "intensity": 16,
+          "distance": 11
+        },
+        {
+          "x": 45.5,
+          "y": 2.77,
+          "z": -8.46,
+          "color": "#ffd5a0",
+          "intensity": 16,
+          "distance": 11
+        },
+        {
+          "x": 45.5,
+          "y": 2.77,
+          "z": 8.46,
+          "color": "#ffd5a0",
+          "intensity": 16,
+          "distance": 11
+        }
+      ],
+      "roofNodes": [
+        "supplies_ceiling_0",
+        "supplies_ceiling_1",
+        "supplies_ceiling_2",
+        "supplies_ceiling_3",
+        "supplies_ceiling_4",
+        "supplies_ceiling_5",
+        "supplies_ceiling_6",
+        "supplies_ceiling_7"
+      ]
+    },
+    "animals": {
+      "bounds": [
+        -51.5,
+        51.5,
+        -8.7,
+        8.7
+      ],
+      "floorY": 0,
+      "wallHeight": 4.1,
+      "colliders": [
+        {
+          "id": "end-52",
+          "x": -52,
+          "z": 0,
+          "halfX": 0.125,
+          "halfZ": 9.0,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "end52",
+          "x": 52,
+          "z": 0,
+          "halfX": 0.125,
+          "halfZ": 9.0,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "wall-1",
+          "x": 0,
+          "z": -9,
+          "halfX": 52.0,
+          "halfZ": 0.115,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "wall1",
+          "x": 0,
+          "z": 9,
+          "halfX": 52.0,
+          "halfZ": 0.115,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "column_0_-8.65",
+          "x": -51.85,
+          "z": -8.65,
+          "halfX": 0.21,
+          "halfZ": 0.21,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "column_0_8.65",
+          "x": -51.85,
+          "z": 8.65,
+          "halfX": 0.21,
+          "halfZ": 0.21,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "column_1_-8.65",
+          "x": -38.85,
+          "z": -8.65,
+          "halfX": 0.21,
+          "halfZ": 0.21,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "column_1_8.65",
+          "x": -38.85,
+          "z": 8.65,
+          "halfX": 0.21,
+          "halfZ": 0.21,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "column_2_-8.65",
+          "x": -25.85,
+          "z": -8.65,
+          "halfX": 0.21,
+          "halfZ": 0.21,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "column_2_8.65",
+          "x": -25.85,
+          "z": 8.65,
+          "halfX": 0.21,
+          "halfZ": 0.21,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "column_3_-8.65",
+          "x": -12.85,
+          "z": -8.65,
+          "halfX": 0.21,
+          "halfZ": 0.21,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "column_3_8.65",
+          "x": -12.85,
+          "z": 8.65,
+          "halfX": 0.21,
+          "halfZ": 0.21,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "column_4_-8.65",
+          "x": 0.15000000000000036,
+          "z": -8.65,
+          "halfX": 0.21,
+          "halfZ": 0.21,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "column_4_8.65",
+          "x": 0.15000000000000036,
+          "z": 8.65,
+          "halfX": 0.21,
+          "halfZ": 0.21,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "column_5_-8.65",
+          "x": 13.15,
+          "z": -8.65,
+          "halfX": 0.21,
+          "halfZ": 0.21,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "column_5_8.65",
+          "x": 13.15,
+          "z": 8.65,
+          "halfX": 0.21,
+          "halfZ": 0.21,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "column_6_-8.65",
+          "x": 26.15,
+          "z": -8.65,
+          "halfX": 0.21,
+          "halfZ": 0.21,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "column_6_8.65",
+          "x": 26.15,
+          "z": 8.65,
+          "halfX": 0.21,
+          "halfZ": 0.21,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "column_7_-8.65",
+          "x": 39.15,
+          "z": -8.65,
+          "halfX": 0.21,
+          "halfZ": 0.21,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "column_7_8.65",
+          "x": 39.15,
+          "z": 8.65,
+          "halfX": 0.21,
+          "halfZ": 0.21,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "-1_0_side_-41.3",
+          "x": -41.3,
+          "z": -6.15,
+          "halfX": 0.11,
+          "halfZ": 2.725,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "-1_0_side_-30.7",
+          "x": -30.7,
+          "z": -6.15,
+          "halfX": 0.11,
+          "halfZ": 2.725,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "-1_0_front_-39.23",
+          "x": -39.23,
+          "z": -3.45,
+          "halfX": 2.125,
+          "halfZ": 0.1,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "-1_0_front_-32.77",
+          "x": -32.77,
+          "z": -3.45,
+          "halfX": 2.125,
+          "halfZ": 0.1,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "-1_0_water",
+          "x": -33,
+          "z": -8,
+          "halfX": 0.95,
+          "halfZ": 0.4,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "-1_1_side_-29.3",
+          "x": -29.3,
+          "z": -6.15,
+          "halfX": 0.11,
+          "halfZ": 2.725,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "-1_1_side_-18.7",
+          "x": -18.7,
+          "z": -6.15,
+          "halfX": 0.11,
+          "halfZ": 2.725,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "-1_1_front_-27.23",
+          "x": -27.23,
+          "z": -3.45,
+          "halfX": 2.125,
+          "halfZ": 0.1,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "-1_1_front_-20.77",
+          "x": -20.77,
+          "z": -3.45,
+          "halfX": 2.125,
+          "halfZ": 0.1,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "-1_1_water",
+          "x": -21,
+          "z": -8,
+          "halfX": 0.95,
+          "halfZ": 0.4,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "-1_2_side_-17.3",
+          "x": -17.3,
+          "z": -6.15,
+          "halfX": 0.11,
+          "halfZ": 2.725,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "-1_2_side_-6.7",
+          "x": -6.7,
+          "z": -6.15,
+          "halfX": 0.11,
+          "halfZ": 2.725,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "-1_2_front_-15.23",
+          "x": -15.23,
+          "z": -3.45,
+          "halfX": 2.125,
+          "halfZ": 0.1,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "-1_2_front_-8.77",
+          "x": -8.77,
+          "z": -3.45,
+          "halfX": 2.125,
+          "halfZ": 0.1,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "-1_2_water",
+          "x": -9,
+          "z": -8,
+          "halfX": 0.95,
+          "halfZ": 0.4,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "-1_3_side_-5.3",
+          "x": -5.3,
+          "z": -6.15,
+          "halfX": 0.11,
+          "halfZ": 2.725,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "-1_3_side_5.3",
+          "x": 5.3,
+          "z": -6.15,
+          "halfX": 0.11,
+          "halfZ": 2.725,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "-1_3_front_-3.23",
+          "x": -3.23,
+          "z": -3.45,
+          "halfX": 2.125,
+          "halfZ": 0.1,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "-1_3_front_3.23",
+          "x": 3.23,
+          "z": -3.45,
+          "halfX": 2.125,
+          "halfZ": 0.1,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "-1_3_water",
+          "x": 3,
+          "z": -8,
+          "halfX": 0.95,
+          "halfZ": 0.4,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "-1_4_side_6.7",
+          "x": 6.7,
+          "z": -6.15,
+          "halfX": 0.11,
+          "halfZ": 2.725,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "-1_4_side_17.3",
+          "x": 17.3,
+          "z": -6.15,
+          "halfX": 0.11,
+          "halfZ": 2.725,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "-1_4_front_8.77",
+          "x": 8.77,
+          "z": -3.45,
+          "halfX": 2.125,
+          "halfZ": 0.1,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "-1_4_front_15.23",
+          "x": 15.23,
+          "z": -3.45,
+          "halfX": 2.125,
+          "halfZ": 0.1,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "-1_4_water",
+          "x": 15,
+          "z": -8,
+          "halfX": 0.95,
+          "halfZ": 0.4,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "-1_5_side_18.7",
+          "x": 18.7,
+          "z": -6.15,
+          "halfX": 0.11,
+          "halfZ": 2.725,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "-1_5_side_29.3",
+          "x": 29.3,
+          "z": -6.15,
+          "halfX": 0.11,
+          "halfZ": 2.725,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "-1_5_front_20.77",
+          "x": 20.77,
+          "z": -3.45,
+          "halfX": 2.125,
+          "halfZ": 0.1,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "-1_5_front_27.23",
+          "x": 27.23,
+          "z": -3.45,
+          "halfX": 2.125,
+          "halfZ": 0.1,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "-1_5_water",
+          "x": 27,
+          "z": -8,
+          "halfX": 0.95,
+          "halfZ": 0.4,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "-1_6_side_30.7",
+          "x": 30.7,
+          "z": -6.15,
+          "halfX": 0.11,
+          "halfZ": 2.725,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "-1_6_side_41.3",
+          "x": 41.3,
+          "z": -6.15,
+          "halfX": 0.11,
+          "halfZ": 2.725,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "-1_6_front_32.77",
+          "x": 32.77,
+          "z": -3.45,
+          "halfX": 2.125,
+          "halfZ": 0.1,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "-1_6_front_39.23",
+          "x": 39.23,
+          "z": -3.45,
+          "halfX": 2.125,
+          "halfZ": 0.1,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "-1_6_water",
+          "x": 39,
+          "z": -8,
+          "halfX": 0.95,
+          "halfZ": 0.4,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "1_0_side_-41.3",
+          "x": -41.3,
+          "z": 6.15,
+          "halfX": 0.11,
+          "halfZ": 2.725,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "1_0_side_-30.7",
+          "x": -30.7,
+          "z": 6.15,
+          "halfX": 0.11,
+          "halfZ": 2.725,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "1_0_front_-39.23",
+          "x": -39.23,
+          "z": 3.45,
+          "halfX": 2.125,
+          "halfZ": 0.1,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "1_0_front_-32.77",
+          "x": -32.77,
+          "z": 3.45,
+          "halfX": 2.125,
+          "halfZ": 0.1,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "1_0_water",
+          "x": -33,
+          "z": 8,
+          "halfX": 0.95,
+          "halfZ": 0.4,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "1_1_side_-29.3",
+          "x": -29.3,
+          "z": 6.15,
+          "halfX": 0.11,
+          "halfZ": 2.725,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "1_1_side_-18.7",
+          "x": -18.7,
+          "z": 6.15,
+          "halfX": 0.11,
+          "halfZ": 2.725,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "1_1_front_-27.23",
+          "x": -27.23,
+          "z": 3.45,
+          "halfX": 2.125,
+          "halfZ": 0.1,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "1_1_front_-20.77",
+          "x": -20.77,
+          "z": 3.45,
+          "halfX": 2.125,
+          "halfZ": 0.1,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "1_1_water",
+          "x": -21,
+          "z": 8,
+          "halfX": 0.95,
+          "halfZ": 0.4,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "1_2_side_-17.3",
+          "x": -17.3,
+          "z": 6.15,
+          "halfX": 0.11,
+          "halfZ": 2.725,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "1_2_side_-6.7",
+          "x": -6.7,
+          "z": 6.15,
+          "halfX": 0.11,
+          "halfZ": 2.725,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "1_2_front_-15.23",
+          "x": -15.23,
+          "z": 3.45,
+          "halfX": 2.125,
+          "halfZ": 0.1,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "1_2_front_-8.77",
+          "x": -8.77,
+          "z": 3.45,
+          "halfX": 2.125,
+          "halfZ": 0.1,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "sheep_fixed_water",
+          "x": -15.5,
+          "z": 8.3,
+          "halfX": 0.95,
+          "halfZ": 0.4,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "sheep_fixed_food",
+          "x": -8.4,
+          "z": 8.1,
+          "halfX": 0.475,
+          "halfZ": 0.375,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "1_3_side_-5.3",
+          "x": -5.3,
+          "z": 6.15,
+          "halfX": 0.11,
+          "halfZ": 2.725,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "1_3_side_5.3",
+          "x": 5.3,
+          "z": 6.15,
+          "halfX": 0.11,
+          "halfZ": 2.725,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "1_3_front_-3.23",
+          "x": -3.23,
+          "z": 3.45,
+          "halfX": 2.125,
+          "halfZ": 0.1,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "1_3_front_3.23",
+          "x": 3.23,
+          "z": 3.45,
+          "halfX": 2.125,
+          "halfZ": 0.1,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "goat_fixed_food",
+          "x": 3.6,
+          "z": 8.1,
+          "halfX": 0.475,
+          "halfZ": 0.375,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "1_4_side_6.7",
+          "x": 6.7,
+          "z": 6.15,
+          "halfX": 0.11,
+          "halfZ": 2.725,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "1_4_side_17.3",
+          "x": 17.3,
+          "z": 6.15,
+          "halfX": 0.11,
+          "halfZ": 2.725,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "1_4_front_8.77",
+          "x": 8.77,
+          "z": 3.45,
+          "halfX": 2.125,
+          "halfZ": 0.1,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "1_4_front_15.23",
+          "x": 15.23,
+          "z": 3.45,
+          "halfX": 2.125,
+          "halfZ": 0.1,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "deer_fixed_water",
+          "x": 8.5,
+          "z": 8.3,
+          "halfX": 0.95,
+          "halfZ": 0.4,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "1_5_side_18.7",
+          "x": 18.7,
+          "z": 6.15,
+          "halfX": 0.11,
+          "halfZ": 2.725,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "1_5_side_29.3",
+          "x": 29.3,
+          "z": 6.15,
+          "halfX": 0.11,
+          "halfZ": 2.725,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "1_5_front_20.77",
+          "x": 20.77,
+          "z": 3.45,
+          "halfX": 2.125,
+          "halfZ": 0.1,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "1_5_front_27.23",
+          "x": 27.23,
+          "z": 3.45,
+          "halfX": 2.125,
+          "halfZ": 0.1,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "1_5_water",
+          "x": 27,
+          "z": 8,
+          "halfX": 0.95,
+          "halfZ": 0.4,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "1_6_side_30.7",
+          "x": 30.7,
+          "z": 6.15,
+          "halfX": 0.11,
+          "halfZ": 2.725,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "1_6_side_41.3",
+          "x": 41.3,
+          "z": 6.15,
+          "halfX": 0.11,
+          "halfZ": 2.725,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "1_6_front_32.77",
+          "x": 32.77,
+          "z": 3.45,
+          "halfX": 2.125,
+          "halfZ": 0.1,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "1_6_front_39.23",
+          "x": 39.23,
+          "z": 3.45,
+          "halfX": 2.125,
+          "halfZ": 0.1,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "1_6_water",
+          "x": 39,
+          "z": 8,
+          "halfX": 0.95,
+          "halfZ": 0.4,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "secure_rack",
+          "x": 20,
+          "z": -6.7,
+          "halfX": 2.625,
+          "halfZ": 0.7,
+          "type": "box",
+          "yaw": 0
+        }
+      ],
+      "anchors": {
+        "entry": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "exit": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "to_supplies": {
+          "x": -7,
+          "y": 0,
+          "z": 0,
+          "portal": "supplies"
+        },
+        "to_animals": {
+          "x": 0,
+          "y": 0,
+          "z": -1.65,
+          "portal": "animals"
+        },
+        "to_family": {
+          "x": 7,
+          "y": 0,
+          "z": 0,
+          "portal": "family"
+        },
+        "sheep_gate": {
+          "x": -12,
+          "y": 0,
+          "z": 2.5
+        },
+        "sheep_fixture": {
+          "x": -9.05,
+          "y": 0,
+          "z": 6.75,
+          "kind": "bedding"
+        },
+        "sheep_a": {
+          "x": -13.8,
+          "y": 0,
+          "z": 6.15
+        },
+        "sheep_b": {
+          "x": -11.8,
+          "y": 0,
+          "z": 7.65
+        },
+        "sheep_care": {
+          "x": -11.45,
+          "y": 0,
+          "z": 5.2
+        },
+        "sheep_fixture_interact": {
+          "x": -9.7,
+          "y": 0,
+          "z": 5.45
+        },
+        "goat_gate": {
+          "x": 0,
+          "y": 0,
+          "z": 2.5
+        },
+        "goat_fixture": {
+          "x": 2.95,
+          "y": 0,
+          "z": 6.75,
+          "kind": "water"
+        },
+        "goat_a": {
+          "x": -1.8,
+          "y": 0,
+          "z": 6.15
+        },
+        "goat_b": {
+          "x": 0.2,
+          "y": 0,
+          "z": 7.65
+        },
+        "goat_care": {
+          "x": 0.55,
+          "y": 0,
+          "z": 5.2
+        },
+        "goat_fixture_interact": {
+          "x": 2.3,
+          "y": 0,
+          "z": 5.45
+        },
+        "deer_gate": {
+          "x": 12,
+          "y": 0,
+          "z": 2.5
+        },
+        "deer_fixture": {
+          "x": 14.95,
+          "y": 0,
+          "z": 6.75,
+          "kind": "food"
+        },
+        "deer_a": {
+          "x": 10.2,
+          "y": 0,
+          "z": 6.15
+        },
+        "deer_b": {
+          "x": 12.2,
+          "y": 0,
+          "z": 7.65
+        },
+        "deer_care": {
+          "x": 12.55,
+          "y": 0,
+          "z": 5.2
+        },
+        "deer_fixture_interact": {
+          "x": 14.3,
+          "y": 0,
+          "z": 5.45
+        },
+        "family_helper": {
+          "x": -5,
+          "y": 0,
+          "z": 1.2
+        },
+        "secure_rack": {
+          "x": 19,
+          "y": 0,
+          "z": -2.1
+        },
+        "n06_basket_socket": {
+          "x": 20,
+          "y": 0.99,
+          "z": -6.0
+        },
+        "sheep_care_aisle": {
+          "x": -9.4,
+          "y": 0,
+          "z": 2.3
+        },
+        "goat_care_aisle": {
+          "x": 2.6,
+          "y": 0,
+          "z": 2.3
+        },
+        "deer_care_aisle": {
+          "x": 14.6,
+          "y": 0,
+          "z": 2.3
+        }
+      },
+      "placements": [
+        {
+          "id": "sheep_fixture_preview",
+          "prop": "bedding_mat",
+          "x": -9.05,
+          "y": 0,
+          "z": 6.75,
+          "yaw": 0,
+          "initial": "hidden",
+          "objective": "N03"
+        },
+        {
+          "id": "goat_fixture_preview",
+          "prop": "trough_empty",
+          "x": 2.95,
+          "y": 0,
+          "z": 6.75,
+          "yaw": 0,
+          "initial": "hidden",
+          "objective": "N03"
+        },
+        {
+          "id": "deer_fixture_preview",
+          "prop": "food_bin_empty",
+          "x": 14.95,
+          "y": 0,
+          "z": 6.75,
+          "yaw": 0,
+          "initial": "hidden",
+          "objective": "N03"
+        },
+        {
+          "id": "n03_bedding",
+          "prop": "bedding_bundle",
+          "x": -6,
+          "y": 0,
+          "z": -1.85,
+          "yaw": 0,
+          "objective": "N03",
+          "initial": "pickup",
+          "carryScale": 1.0
+        },
+        {
+          "id": "n03_water",
+          "prop": "trough_empty",
+          "x": 0,
+          "y": 0,
+          "z": -1.85,
+          "yaw": 0,
+          "objective": "N03",
+          "initial": "pickup",
+          "carryScale": 0.62
+        },
+        {
+          "id": "n03_food",
+          "prop": "food_bin_empty",
+          "x": 6,
+          "y": 0,
+          "z": -1.85,
+          "yaw": 0,
+          "objective": "N03",
+          "initial": "pickup",
+          "carryScale": 0.62
+        },
+        {
+          "id": "n06_loose_basket",
+          "prop": "loose_basket",
+          "x": 18,
+          "y": 0,
+          "z": -1.6,
+          "yaw": 0,
+          "objective": "N06"
+        }
+      ],
+      "gates": [
+        {
+          "id": "sheep_gate",
+          "prop": "gate",
+          "hinge": {
+            "x": -13.04,
+            "y": 0,
+            "z": 3.45
+          },
+          "closedYaw": 0,
+          "openYaw": -1.5707963267948966,
+          "width": 2.08,
+          "height": 1.0,
+          "initial": "open"
+        },
+        {
+          "id": "goat_gate",
+          "prop": "gate",
+          "hinge": {
+            "x": -1.04,
+            "y": 0,
+            "z": 3.45
+          },
+          "closedYaw": 0,
+          "openYaw": -1.5707963267948966,
+          "width": 2.08,
+          "height": 1.0,
+          "initial": "open"
+        },
+        {
+          "id": "deer_gate",
+          "prop": "gate",
+          "hinge": {
+            "x": 10.96,
+            "y": 0,
+            "z": 3.45
+          },
+          "closedYaw": 0,
+          "openYaw": -1.5707963267948966,
+          "width": 2.08,
+          "height": 1.0,
+          "initial": "open"
+        }
+      ],
+      "lights": [
+        {
+          "x": -45.5,
+          "y": 2.77,
+          "z": -8.46,
+          "color": "#ffd5a0",
+          "intensity": 16,
+          "distance": 11
+        },
+        {
+          "x": -45.5,
+          "y": 2.77,
+          "z": 8.46,
+          "color": "#ffd5a0",
+          "intensity": 16,
+          "distance": 11
+        },
+        {
+          "x": -32.5,
+          "y": 2.77,
+          "z": -8.46,
+          "color": "#ffd5a0",
+          "intensity": 16,
+          "distance": 11
+        },
+        {
+          "x": -32.5,
+          "y": 2.77,
+          "z": 8.46,
+          "color": "#ffd5a0",
+          "intensity": 16,
+          "distance": 11
+        },
+        {
+          "x": -19.5,
+          "y": 2.77,
+          "z": -8.46,
+          "color": "#ffd5a0",
+          "intensity": 16,
+          "distance": 11
+        },
+        {
+          "x": -19.5,
+          "y": 2.77,
+          "z": 8.46,
+          "color": "#ffd5a0",
+          "intensity": 16,
+          "distance": 11
+        },
+        {
+          "x": -6.5,
+          "y": 2.77,
+          "z": -8.46,
+          "color": "#ffd5a0",
+          "intensity": 16,
+          "distance": 11
+        },
+        {
+          "x": -6.5,
+          "y": 2.77,
+          "z": 8.46,
+          "color": "#ffd5a0",
+          "intensity": 16,
+          "distance": 11
+        },
+        {
+          "x": 6.5,
+          "y": 2.77,
+          "z": -8.46,
+          "color": "#ffd5a0",
+          "intensity": 16,
+          "distance": 11
+        },
+        {
+          "x": 6.5,
+          "y": 2.77,
+          "z": 8.46,
+          "color": "#ffd5a0",
+          "intensity": 16,
+          "distance": 11
+        },
+        {
+          "x": 19.5,
+          "y": 2.77,
+          "z": -8.46,
+          "color": "#ffd5a0",
+          "intensity": 16,
+          "distance": 11
+        },
+        {
+          "x": 19.5,
+          "y": 2.77,
+          "z": 8.46,
+          "color": "#ffd5a0",
+          "intensity": 16,
+          "distance": 11
+        },
+        {
+          "x": 32.5,
+          "y": 2.77,
+          "z": -8.46,
+          "color": "#ffd5a0",
+          "intensity": 16,
+          "distance": 11
+        },
+        {
+          "x": 32.5,
+          "y": 2.77,
+          "z": 8.46,
+          "color": "#ffd5a0",
+          "intensity": 16,
+          "distance": 11
+        },
+        {
+          "x": 45.5,
+          "y": 2.77,
+          "z": -8.46,
+          "color": "#ffd5a0",
+          "intensity": 16,
+          "distance": 11
+        },
+        {
+          "x": 45.5,
+          "y": 2.77,
+          "z": 8.46,
+          "color": "#ffd5a0",
+          "intensity": 16,
+          "distance": 11
+        }
+      ],
+      "roofNodes": [
+        "animals_ceiling_0",
+        "animals_ceiling_1",
+        "animals_ceiling_2",
+        "animals_ceiling_3",
+        "animals_ceiling_4",
+        "animals_ceiling_5",
+        "animals_ceiling_6",
+        "animals_ceiling_7"
+      ]
+    },
+    "family": {
+      "bounds": [
+        -51.5,
+        51.5,
+        -8.7,
+        8.7
+      ],
+      "floorY": 0,
+      "wallHeight": 4.1,
+      "colliders": [
+        {
+          "id": "end-52",
+          "x": -52,
+          "z": 0,
+          "halfX": 0.125,
+          "halfZ": 9.0,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "end52",
+          "x": 52,
+          "z": 0,
+          "halfX": 0.125,
+          "halfZ": 9.0,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "wall-1",
+          "x": 0,
+          "z": -9,
+          "halfX": 52.0,
+          "halfZ": 0.115,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "wall1",
+          "x": 0,
+          "z": 9,
+          "halfX": 52.0,
+          "halfZ": 0.115,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "column_0_-8.65",
+          "x": -51.85,
+          "z": -8.65,
+          "halfX": 0.21,
+          "halfZ": 0.21,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "column_0_-3.33",
+          "x": -51.85,
+          "z": -3.33,
+          "halfX": 0.21,
+          "halfZ": 0.21,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "column_0_8.65",
+          "x": -51.85,
+          "z": 8.65,
+          "halfX": 0.21,
+          "halfZ": 0.21,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "column_0_3.33",
+          "x": -51.85,
+          "z": 3.33,
+          "halfX": 0.21,
+          "halfZ": 0.21,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "column_1_-8.65",
+          "x": -38.85,
+          "z": -8.65,
+          "halfX": 0.21,
+          "halfZ": 0.21,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "column_1_-3.33",
+          "x": -38.85,
+          "z": -3.33,
+          "halfX": 0.21,
+          "halfZ": 0.21,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "column_1_8.65",
+          "x": -38.85,
+          "z": 8.65,
+          "halfX": 0.21,
+          "halfZ": 0.21,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "column_1_3.33",
+          "x": -38.85,
+          "z": 3.33,
+          "halfX": 0.21,
+          "halfZ": 0.21,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "column_2_-8.65",
+          "x": -25.85,
+          "z": -8.65,
+          "halfX": 0.21,
+          "halfZ": 0.21,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "column_2_-3.33",
+          "x": -25.85,
+          "z": -3.33,
+          "halfX": 0.21,
+          "halfZ": 0.21,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "column_2_8.65",
+          "x": -25.85,
+          "z": 8.65,
+          "halfX": 0.21,
+          "halfZ": 0.21,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "column_2_3.33",
+          "x": -25.85,
+          "z": 3.33,
+          "halfX": 0.21,
+          "halfZ": 0.21,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "column_3_-8.65",
+          "x": -12.85,
+          "z": -8.65,
+          "halfX": 0.21,
+          "halfZ": 0.21,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "column_3_-3.33",
+          "x": -12.85,
+          "z": -3.33,
+          "halfX": 0.21,
+          "halfZ": 0.21,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "column_3_8.65",
+          "x": -12.85,
+          "z": 8.65,
+          "halfX": 0.21,
+          "halfZ": 0.21,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "column_3_3.33",
+          "x": -12.85,
+          "z": 3.33,
+          "halfX": 0.21,
+          "halfZ": 0.21,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "column_4_-8.65",
+          "x": 0.15000000000000036,
+          "z": -8.65,
+          "halfX": 0.21,
+          "halfZ": 0.21,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "column_4_-3.33",
+          "x": 0.15000000000000036,
+          "z": -3.33,
+          "halfX": 0.21,
+          "halfZ": 0.21,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "column_4_8.65",
+          "x": 0.15000000000000036,
+          "z": 8.65,
+          "halfX": 0.21,
+          "halfZ": 0.21,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "column_4_3.33",
+          "x": 0.15000000000000036,
+          "z": 3.33,
+          "halfX": 0.21,
+          "halfZ": 0.21,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "column_5_-8.65",
+          "x": 13.15,
+          "z": -8.65,
+          "halfX": 0.21,
+          "halfZ": 0.21,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "column_5_-3.33",
+          "x": 13.15,
+          "z": -3.33,
+          "halfX": 0.21,
+          "halfZ": 0.21,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "column_5_8.65",
+          "x": 13.15,
+          "z": 8.65,
+          "halfX": 0.21,
+          "halfZ": 0.21,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "column_5_3.33",
+          "x": 13.15,
+          "z": 3.33,
+          "halfX": 0.21,
+          "halfZ": 0.21,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "column_6_-8.65",
+          "x": 26.15,
+          "z": -8.65,
+          "halfX": 0.21,
+          "halfZ": 0.21,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "column_6_-3.33",
+          "x": 26.15,
+          "z": -3.33,
+          "halfX": 0.21,
+          "halfZ": 0.21,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "column_6_8.65",
+          "x": 26.15,
+          "z": 8.65,
+          "halfX": 0.21,
+          "halfZ": 0.21,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "column_6_3.33",
+          "x": 26.15,
+          "z": 3.33,
+          "halfX": 0.21,
+          "halfZ": 0.21,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "column_7_-8.65",
+          "x": 39.15,
+          "z": -8.65,
+          "halfX": 0.21,
+          "halfZ": 0.21,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "column_7_-3.33",
+          "x": 39.15,
+          "z": -3.33,
+          "halfX": 0.21,
+          "halfZ": 0.21,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "column_7_8.65",
+          "x": 39.15,
+          "z": 8.65,
+          "halfX": 0.21,
+          "halfZ": 0.21,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "column_7_3.33",
+          "x": 39.15,
+          "z": 3.33,
+          "halfX": 0.21,
+          "halfZ": 0.21,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "bed_-1_0",
+          "x": -39,
+          "z": -6.8,
+          "halfX": 1.65,
+          "halfZ": 1.3,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "family_crate_-1_0",
+          "x": -36.65,
+          "z": -7.6,
+          "halfX": 0.475,
+          "halfZ": 0.375,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "bed_-1_1",
+          "x": -26,
+          "z": -6.8,
+          "halfX": 1.65,
+          "halfZ": 1.3,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "family_crate_-1_1",
+          "x": -23.65,
+          "z": -7.6,
+          "halfX": 0.475,
+          "halfZ": 0.375,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "bed_-1_2",
+          "x": -13,
+          "z": -6.8,
+          "halfX": 1.65,
+          "halfZ": 1.3,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "family_crate_-1_2",
+          "x": -10.65,
+          "z": -7.6,
+          "halfX": 0.475,
+          "halfZ": 0.375,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "bed_-1_3",
+          "x": 13,
+          "z": -6.8,
+          "halfX": 1.65,
+          "halfZ": 1.3,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "family_crate_-1_3",
+          "x": 15.35,
+          "z": -7.6,
+          "halfX": 0.475,
+          "halfZ": 0.375,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "bed_-1_4",
+          "x": 26,
+          "z": -6.8,
+          "halfX": 1.65,
+          "halfZ": 1.3,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "family_crate_-1_4",
+          "x": 28.35,
+          "z": -7.6,
+          "halfX": 0.475,
+          "halfZ": 0.375,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "bed_-1_5",
+          "x": 39,
+          "z": -6.8,
+          "halfX": 1.65,
+          "halfZ": 1.3,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "family_crate_-1_5",
+          "x": 41.35,
+          "z": -7.6,
+          "halfX": 0.475,
+          "halfZ": 0.375,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "bed_1_0",
+          "x": -39,
+          "z": 6.8,
+          "halfX": 1.65,
+          "halfZ": 1.3,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "family_crate_1_0",
+          "x": -36.65,
+          "z": 7.6,
+          "halfX": 0.475,
+          "halfZ": 0.375,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "bed_1_1",
+          "x": -26,
+          "z": 6.8,
+          "halfX": 1.65,
+          "halfZ": 1.3,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "family_crate_1_1",
+          "x": -23.65,
+          "z": 7.6,
+          "halfX": 0.475,
+          "halfZ": 0.375,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "bed_1_2",
+          "x": -13,
+          "z": 6.8,
+          "halfX": 1.65,
+          "halfZ": 1.3,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "family_crate_1_2",
+          "x": -10.65,
+          "z": 7.6,
+          "halfX": 0.475,
+          "halfZ": 0.375,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "bed_1_3",
+          "x": 13,
+          "z": 6.8,
+          "halfX": 1.65,
+          "halfZ": 1.3,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "family_crate_1_3",
+          "x": 15.35,
+          "z": 7.6,
+          "halfX": 0.475,
+          "halfZ": 0.375,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "bed_1_4",
+          "x": 26,
+          "z": 6.8,
+          "halfX": 1.65,
+          "halfZ": 1.3,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "family_crate_1_4",
+          "x": 28.35,
+          "z": 7.6,
+          "halfX": 0.475,
+          "halfZ": 0.375,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "bed_1_5",
+          "x": 39,
+          "z": 6.8,
+          "halfX": 1.65,
+          "halfZ": 1.3,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "family_crate_1_5",
+          "x": 41.35,
+          "z": 7.6,
+          "halfX": 0.475,
+          "halfZ": 0.375,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "family_table-1",
+          "x": 0,
+          "z": -6.1,
+          "halfX": 1.6,
+          "halfZ": 0.7,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "stool_-1_-2.2",
+          "x": -2.2,
+          "z": -4.8,
+          "halfX": 0.25,
+          "halfZ": 0.25,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "stool_-1_2.2",
+          "x": 2.2,
+          "z": -4.8,
+          "halfX": 0.25,
+          "halfZ": 0.25,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "family_table1",
+          "x": 0,
+          "z": 6.1,
+          "halfX": 1.6,
+          "halfZ": 0.7,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "stool_1_-2.2",
+          "x": -2.2,
+          "z": 4.8,
+          "halfX": 0.25,
+          "halfZ": 0.25,
+          "type": "box",
+          "yaw": 0
+        },
+        {
+          "id": "stool_1_2.2",
+          "x": 2.2,
+          "z": 4.8,
+          "halfX": 0.25,
+          "halfZ": 0.25,
+          "type": "box",
+          "yaw": 0
+        }
+      ],
+      "anchors": {
+        "entry": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "exit": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "to_supplies": {
+          "x": -7,
+          "y": 0,
+          "z": 0,
+          "portal": "supplies"
+        },
+        "to_animals": {
+          "x": 0,
+          "y": 0,
+          "z": -1.65,
+          "portal": "animals"
+        },
+        "to_family": {
+          "x": 7,
+          "y": 0,
+          "z": 0,
+          "portal": "family"
+        },
+        "npc_noah": {
+          "x": -7.0,
+          "y": 0,
+          "z": -1.8
+        },
+        "npc_noahs_wife": {
+          "x": -2.5,
+          "y": 0,
+          "z": -1.8
+        },
+        "npc_shem": {
+          "x": 2.0,
+          "y": 0,
+          "z": -1.8
+        },
+        "npc_shem_wife": {
+          "x": 6.5,
+          "y": 0,
+          "z": -1.8
+        },
+        "npc_ham": {
+          "x": -7.0,
+          "y": 0,
+          "z": 1.8
+        },
+        "npc_ham_wife": {
+          "x": -2.5,
+          "y": 0,
+          "z": 1.8
+        },
+        "npc_japheth": {
+          "x": 2.0,
+          "y": 0,
+          "z": 1.8
+        },
+        "npc_japheth_wife": {
+          "x": 6.5,
+          "y": 0,
+          "z": 1.8
+        },
+        "lookout_portal": {
+          "x": 0,
+          "y": 0,
+          "z": 2.2,
+          "portal": "observation"
+        }
+      },
+      "placements": [],
+      "gates": [],
+      "lights": [
+        {
+          "x": -45.5,
+          "y": 2.77,
+          "z": -8.46,
+          "color": "#ffd5a0",
+          "intensity": 16,
+          "distance": 11
+        },
+        {
+          "x": -45.5,
+          "y": 2.77,
+          "z": 8.46,
+          "color": "#ffd5a0",
+          "intensity": 16,
+          "distance": 11
+        },
+        {
+          "x": -32.5,
+          "y": 2.77,
+          "z": -8.46,
+          "color": "#ffd5a0",
+          "intensity": 16,
+          "distance": 11
+        },
+        {
+          "x": -32.5,
+          "y": 2.77,
+          "z": 8.46,
+          "color": "#ffd5a0",
+          "intensity": 16,
+          "distance": 11
+        },
+        {
+          "x": -19.5,
+          "y": 2.77,
+          "z": -8.46,
+          "color": "#ffd5a0",
+          "intensity": 16,
+          "distance": 11
+        },
+        {
+          "x": -19.5,
+          "y": 2.77,
+          "z": 8.46,
+          "color": "#ffd5a0",
+          "intensity": 16,
+          "distance": 11
+        },
+        {
+          "x": -6.5,
+          "y": 2.77,
+          "z": -8.46,
+          "color": "#ffd5a0",
+          "intensity": 16,
+          "distance": 11
+        },
+        {
+          "x": -6.5,
+          "y": 2.77,
+          "z": 8.46,
+          "color": "#ffd5a0",
+          "intensity": 16,
+          "distance": 11
+        },
+        {
+          "x": 6.5,
+          "y": 2.77,
+          "z": -8.46,
+          "color": "#ffd5a0",
+          "intensity": 16,
+          "distance": 11
+        },
+        {
+          "x": 6.5,
+          "y": 2.77,
+          "z": 8.46,
+          "color": "#ffd5a0",
+          "intensity": 16,
+          "distance": 11
+        },
+        {
+          "x": 19.5,
+          "y": 2.77,
+          "z": -8.46,
+          "color": "#ffd5a0",
+          "intensity": 16,
+          "distance": 11
+        },
+        {
+          "x": 19.5,
+          "y": 2.77,
+          "z": 8.46,
+          "color": "#ffd5a0",
+          "intensity": 16,
+          "distance": 11
+        },
+        {
+          "x": 32.5,
+          "y": 2.77,
+          "z": -8.46,
+          "color": "#ffd5a0",
+          "intensity": 16,
+          "distance": 11
+        },
+        {
+          "x": 32.5,
+          "y": 2.77,
+          "z": 8.46,
+          "color": "#ffd5a0",
+          "intensity": 16,
+          "distance": 11
+        },
+        {
+          "x": 45.5,
+          "y": 2.77,
+          "z": -8.46,
+          "color": "#ffd5a0",
+          "intensity": 16,
+          "distance": 11
+        },
+        {
+          "x": 45.5,
+          "y": 2.77,
+          "z": 8.46,
+          "color": "#ffd5a0",
+          "intensity": 16,
+          "distance": 11
+        }
+      ],
+      "roofNodes": [
+        "family_ceiling_0",
+        "family_ceiling_1",
+        "family_ceiling_2",
+        "family_ceiling_3",
+        "family_ceiling_4",
+        "family_ceiling_5",
+        "family_ceiling_6",
+        "family_ceiling_7"
+      ]
+    }
+  },
+  "props": [
+    "bedding_bundle",
+    "bedding_mat",
+    "water_jug",
+    "fruit_basket",
+    "grain_bag",
+    "loose_basket",
+    "supply_crate",
+    "rope_coil",
+    "lantern",
+    "folded_blanket",
+    "trough_empty",
+    "trough_full",
+    "food_bin_empty",
+    "food_bin_full",
+    "gate",
+    "olive_branch",
+    "seedling",
+    "planting_soil",
+    "ledger",
+    "waterline_gauge",
+    "ramp_brace",
+    "ark_miniature"
+  ],
+  "note": "Independent local deck scenes at y=0. Logical stairs via checkpoint portals, no physical overlap. Layout is creative interpretation, not an archaeological claim."
+}

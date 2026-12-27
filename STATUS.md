@@ -55,3 +55,9 @@ Eden, the Garden of Light hub and chapters 3 to 12: **Planned**.
 1. Integrate the M1 assets: explorer carry clips, goat and deer, measuring rope, wood bundles, mission anchors.
 2. Bring N01, N02 and N04 up to the design and re-verify, including save and reload at each stage.
 3. Split `game.js` into modules and move missions into data.
+
+## M2 (branch `m2-noah-complete`) — started 27 Dec 2026, M2-A step 1 only
+
+- Asset pack copied to `assets/m2/` unchanged. Pack validator: PASS (77 GLBs, 49 navigation anchor checks, mission references). Independent hash check against `asset-manifest.json`: 77 of 77 match, none missing.
+- Nothing from the pack is loaded by the game yet. No interiors, missions N03/N05–N08, weather, family or birds are implemented.
+- The contract says M2 branches from the *approved* M1 commit. M1 (v0.14-dev checkpoint 5be0a55) is not approved yet, so this branch will be moved onto the approved M1 commit before any game code is written on it.

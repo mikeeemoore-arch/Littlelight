@@ -1,0 +1,338 @@
+{
+  "glbFiles": 77,
+  "triangleTotalsByFile": {
+    "characters/full/dove.glb": 2620,
+    "characters/full/ham.glb": 10948,
+    "characters/full/ham_wife.glb": 10268,
+    "characters/full/japheth.glb": 11808,
+    "characters/full/japheth_wife.glb": 10268,
+    "characters/full/noahs_wife.glb": 10268,
+    "characters/full/raven.glb": 2620,
+    "characters/full/shem.glb": 11808,
+    "characters/full/shem_wife.glb": 10268,
+    "characters/mobile/dove.glb": 2488,
+    "characters/mobile/ham.glb": 5024,
+    "characters/mobile/ham_wife.glb": 5206,
+    "characters/mobile/japheth.glb": 5402,
+    "characters/mobile/japheth_wife.glb": 5206,
+    "characters/mobile/noahs_wife.glb": 5206,
+    "characters/mobile/raven.glb": 2488,
+    "characters/mobile/shem.glb": 5402,
+    "characters/mobile/shem_wife.glb": 5206,
+    "props/full/ark_miniature.glb": 152,
+    "props/full/bedding_bundle.glb": 156,
+    "props/full/bedding_mat.glb": 297,
+    "props/full/folded_blanket.glb": 240,
+    "props/full/food_bin_empty.glb": 108,
+    "props/full/food_bin_full.glb": 848,
+    "props/full/fruit_basket.glb": 1136,
+    "props/full/gate.glb": 104,
+    "props/full/grain_bag.glb": 224,
+    "props/full/lantern.glb": 104,
+    "props/full/ledger.glb": 186,
+    "props/full/loose_basket.glb": 512,
+    "props/full/olive_branch.glb": 84,
+    "props/full/planting_soil.glb": 128,
+    "props/full/ramp_brace.glb": 36,
+    "props/full/rope_coil.glb": 1210,
+    "props/full/seedling.glb": 84,
+    "props/full/supply_crate.glb": 396,
+    "props/full/trough_empty.glb": 108,
+    "props/full/trough_full.glb": 120,
+    "props/full/water_jug.glb": 492,
+    "props/full/waterline_gauge.glb": 84,
+    "props/mobile/ark_miniature.glb": 152,
+    "props/mobile/bedding_bundle.glb": 120,
+    "props/mobile/bedding_mat.glb": 126,
+    "props/mobile/folded_blanket.glb": 240,
+    "props/mobile/food_bin_empty.glb": 108,
+    "props/mobile/food_bin_full.glb": 400,
+    "props/mobile/fruit_basket.glb": 500,
+    "props/mobile/gate.glb": 104,
+    "props/mobile/grain_bag.glb": 176,
+    "props/mobile/lantern.glb": 104,
+    "props/mobile/ledger.glb": 186,
+    "props/mobile/loose_basket.glb": 260,
+    "props/mobile/olive_branch.glb": 84,
+    "props/mobile/planting_soil.glb": 128,
+    "props/mobile/ramp_brace.glb": 36,
+    "props/mobile/rope_coil.glb": 810,
+    "props/mobile/seedling.glb": 84,
+    "props/mobile/supply_crate.glb": 396,
+    "props/mobile/trough_empty.glb": 108,
+    "props/mobile/trough_full.glb": 120,
+    "props/mobile/water_jug.glb": 306,
+    "props/mobile/waterline_gauge.glb": 84,
+    "source/m1-hull-source.glb": 64326,
+    "world/ark_animals.glb": 30700,
+    "world/ark_animals_mobile.glb": 18365,
+    "world/ark_completed_roof.glb": 6530,
+    "world/ark_completed_roof_mobile.glb": 3266,
+    "world/ark_family.glb": 35728,
+    "world/ark_family_mobile.glb": 23224,
+    "world/ark_observation.glb": 1260,
+    "world/ark_observation_mobile.glb": 1260,
+    "world/ark_supplies.glb": 55563,
+    "world/ark_supplies_mobile.glb": 34579,
+    "world/dry_land.glb": 155780,
+    "world/dry_land_mobile.glb": 62655,
+    "world/flood_sea.glb": 12800,
+    "world/flood_sea_mobile.glb": 3200
+  },
+  "staticAnchorReachability": {
+    "passed": 49,
+    "total": 49,
+    "checks": [
+      {
+        "deck": "animals",
+        "anchor": "entry",
+        "pass": true
+      },
+      {
+        "deck": "animals",
+        "anchor": "exit",
+        "pass": true
+      },
+      {
+        "deck": "animals",
+        "anchor": "to_supplies",
+        "pass": true
+      },
+      {
+        "deck": "animals",
+        "anchor": "to_family",
+        "pass": true
+      },
+      {
+        "deck": "animals",
+        "anchor": "family_helper",
+        "pass": true
+      },
+      {
+        "deck": "animals",
+        "anchor": "secure_rack",
+        "pass": true
+      },
+      {
+        "deck": "animals",
+        "anchor": "sheep_gate",
+        "pass": true
+      },
+      {
+        "deck": "animals",
+        "anchor": "sheep_fixture_interact",
+        "pass": true
+      },
+      {
+        "deck": "animals",
+        "anchor": "sheep_care",
+        "pass": true
+      },
+      {
+        "deck": "animals",
+        "anchor": "sheep_care_aisle",
+        "pass": true
+      },
+      {
+        "deck": "animals",
+        "anchor": "sheep_a",
+        "pass": true
+      },
+      {
+        "deck": "animals",
+        "anchor": "sheep_b",
+        "pass": true
+      },
+      {
+        "deck": "animals",
+        "anchor": "goat_gate",
+        "pass": true
+      },
+      {
+        "deck": "animals",
+        "anchor": "goat_fixture_interact",
+        "pass": true
+      },
+      {
+        "deck": "animals",
+        "anchor": "goat_care",
+        "pass": true
+      },
+      {
+        "deck": "animals",
+        "anchor": "goat_care_aisle",
+        "pass": true
+      },
+      {
+        "deck": "animals",
+        "anchor": "goat_a",
+        "pass": true
+      },
+      {
+        "deck": "animals",
+        "anchor": "goat_b",
+        "pass": true
+      },
+      {
+        "deck": "animals",
+        "anchor": "deer_gate",
+        "pass": true
+      },
+      {
+        "deck": "animals",
+        "anchor": "deer_fixture_interact",
+        "pass": true
+      },
+      {
+        "deck": "animals",
+        "anchor": "deer_care",
+        "pass": true
+      },
+      {
+        "deck": "animals",
+        "anchor": "deer_care_aisle",
+        "pass": true
+      },
+      {
+        "deck": "animals",
+        "anchor": "deer_a",
+        "pass": true
+      },
+      {
+        "deck": "animals",
+        "anchor": "deer_b",
+        "pass": true
+      },
+      {
+        "deck": "supplies",
+        "anchor": "entry",
+        "pass": true
+      },
+      {
+        "deck": "supplies",
+        "anchor": "exit",
+        "pass": true
+      },
+      {
+        "deck": "supplies",
+        "anchor": "to_animals",
+        "pass": true
+      },
+      {
+        "deck": "supplies",
+        "anchor": "to_family",
+        "pass": true
+      },
+      {
+        "deck": "supplies",
+        "anchor": "ledger_interact",
+        "pass": true
+      },
+      {
+        "deck": "supplies",
+        "anchor": "family_helper",
+        "pass": true
+      },
+      {
+        "deck": "supplies",
+        "anchor": "grain_pickup",
+        "pass": true
+      },
+      {
+        "deck": "supplies",
+        "anchor": "grain_storage",
+        "pass": true
+      },
+      {
+        "deck": "supplies",
+        "anchor": "fruit_pickup",
+        "pass": true
+      },
+      {
+        "deck": "supplies",
+        "anchor": "fruit_storage",
+        "pass": true
+      },
+      {
+        "deck": "supplies",
+        "anchor": "water_pickup",
+        "pass": true
+      },
+      {
+        "deck": "supplies",
+        "anchor": "water_storage",
+        "pass": true
+      },
+      {
+        "deck": "family",
+        "anchor": "entry",
+        "pass": true
+      },
+      {
+        "deck": "family",
+        "anchor": "exit",
+        "pass": true
+      },
+      {
+        "deck": "family",
+        "anchor": "to_animals",
+        "pass": true
+      },
+      {
+        "deck": "family",
+        "anchor": "to_supplies",
+        "pass": true
+      },
+      {
+        "deck": "family",
+        "anchor": "lookout_portal",
+        "pass": true
+      },
+      {
+        "deck": "family",
+        "anchor": "npc_noah",
+        "pass": true
+      },
+      {
+        "deck": "family",
+        "anchor": "npc_noahs_wife",
+        "pass": true
+      },
+      {
+        "deck": "family",
+        "anchor": "npc_shem",
+        "pass": true
+      },
+      {
+        "deck": "family",
+        "anchor": "npc_shem_wife",
+        "pass": true
+      },
+      {
+        "deck": "family",
+        "anchor": "npc_ham",
+        "pass": true
+      },
+      {
+        "deck": "family",
+        "anchor": "npc_ham_wife",
+        "pass": true
+      },
+      {
+        "deck": "family",
+        "anchor": "npc_japheth",
+        "pass": true
+      },
+      {
+        "deck": "family",
+        "anchor": "npc_japheth_wife",
+        "pass": true
+      }
+    ]
+  },
+  "limitations": [
+    "Static 0.25m 2D raster check; not a live game physics/animal pathfinding test.",
+    "No real device benchmark.",
+    "No gameplay state or shader runtime verification yet."
+  ]
+}
