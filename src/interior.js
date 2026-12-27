@@ -50,18 +50,18 @@ function inDropDeck(){if(!IN)return;if(helper&&helper.g.parent)helper.g.parent.r
   if(IN.root)IN.root.traverse(o=>{if(o.isMesh){o.geometry.dispose();if(o.material&&o.material!==inLampMat)o.material.dispose()}});(IN.signs||[]).forEach(s=>{s.material.map.dispose();s.material.dispose()});delete inGltf[IN.file]}   // the deck's meshes are released; props and the helper are tiny and stay ready
 // ---- going in, between decks, and out
 function inEnter(deck,at,instant){if(!M2||inBusy||!M2D[deck])return Promise.resolve(false);inBusy=true;const file=inDeckFile(deck),D=M2D[deck];
-  if(P.carry){setCarry(null);if(IN)toast('That stays on this deck.',true)}
+  AUD.stopVoice();if(P.carry){setCarry(null);if(IN)toast('That stays on this deck.',true)}
   return (instant?Promise.resolve():inFadeTo(1,IN?'':'Into the ark…')).then(()=>m2Load(file)).then(g=>{inEnsureScene();
     if(IN)inDropDeck();else{scene.remove(P.g);inScene.add(P.g)}
     const group=new THREE.Group(),root=g.scene;root.traverse(o=>{if(!o.isMesh)return;if(/_lamps_/.test(o.name))o.material=inLampMat;else lambert(o);o.castShadow=false;o.receiveShadow=false});group.add(root);inScene.add(group);
     IN={deck,D,group,root,file,cols:[],objs:{},lampT:0,ringT:0};inPopulate();
     let x=at&&at.x!=null?at.x:D.anchors.entry.x,z=at&&at.z!=null?at.z:D.anchors.entry.z;if(!inFree(x,z)){let ok=false;for(let r=.4;!ok&&r<4;r+=.4)for(let k=0;k<10&&!ok;k++){const qx=x+Math.sin(k*TAU/10)*r,qz=z+Math.cos(k*TAU/10)*r;if(inFree(qx,qz)){x=qx;z=qz;ok=true}}if(!ok){x=D.anchors.entry.x;z=D.anchors.entry.z}}
     P.x=x;P.z=z;P.fy=D.floorY;P.y=P.fy;P.jo=0;P.vx=P.vz=0;P.vy=0;P.onG=true;P.act=null;if(at&&at.face!=null){P.face=at.face;camYaw=at.face}P.g.position.set(P.x,P.y,P.z);shadowM.visible=true;
-    if(!G.n03.in){G.n03.in=1}inBusy=false;inLamps();save();if(deck!=='animals'&&!instant)toast('The '+DECK_NAME[deck]+'.',true);return inFadeTo(0).then(()=>true)})
+    if(!G.n03.in){G.n03.in=1}inBusy=false;inLamps();save();ambUpdate();if(deck!=='animals'&&!instant)toast('The '+DECK_NAME[deck]+'.',true);return inFadeTo(0).then(()=>true)})
    .catch(e=>{console.warn('interior not loaded:',e&&e.message||e);inBusy=false;inFadeTo(0);toast('The inside of the ark could not be loaded. Please check the connection and try again.',true);return false})}
 function inExitNow(){if(!IN)return;inDropDeck();inScene.remove(P.g);scene.add(P.g);IN=null;if(P.carry==='item')setCarry(null);inRing.visible=false;
   const s=NAV.canStand(ENTR.ox,ENTR.oz,ARK.deckY+1)||{y:ARK.deckY};P.x=ENTR.ox;P.z=ENTR.oz;P.fy=s.y;P.y=P.fy;P.jo=0;P.vx=P.vz=0;P.vy=0;P.onG=true;P.act=null;P.face=0;camYaw=0;P.g.position.set(P.x,P.y,P.z);trail.length=0;trail0=0;setShadows();showTiles()}
-function inLeave(){if(!IN||inBusy)return;inBusy=true;inFadeTo(1,'').then(()=>{inExitNow();G.in=null;inBusy=false;save();inFadeTo(0)})}
+function inLeave(){if(!IN||inBusy)return;inBusy=true;AUD.stopVoice();inFadeTo(1,'').then(()=>{inExitNow();G.in=null;inBusy=false;save();ambUpdate();inFadeTo(0)})}
 // ---- every frame while inside
 function inLamps(){const L=IN.D.lights.map(l=>({l,d:hyp(l.x-P.x,l.z-P.z)})).sort((a,b)=>a.d-b.d);for(let i=0;i<inLights.length;i++){const q=L[i];if(q){inLights[i].position.set(q.l.x,q.l.y-.25,q.l.z*.93);inLights[i].visible=true}else inLights[i].visible=false}}
 function updInterior(dt){

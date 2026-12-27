@@ -43,6 +43,10 @@ extra = [put_text(open(p, encoding='utf-8').read(), 'js/' + os.path.basename(os.
 import sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import m2_assets
 game_js = rd('src/game.js'); assert game_js.count('/*%%INTERIOR%%*/') == 1
 game = put_text(game_js.replace('/*%%INTERIOR%%*/', rd('src/interior.js')), 'js/game.js')
+import audio_assets
+aud_cfg, _ = audio_assets.config('assets/audio/')
+for rel, pth in audio_assets.files().items(): put(os.path.relpath(pth, R), 'assets/audio/' + rel)
+manifest['LL_AUDIO'] = aud_cfg
 manifest['LL_M2'] = {'layout': m2_assets.layout(), 'files': {n: url(put(os.path.relpath(pth, R), 'assets/m2/' + n + '.glb')) for n, pth in m2_assets.prepare().items()}}
 shell = rd('src/shell.html')
 a = shell.index('%%DATA%%'); b = shell.rindex('</script>') + len('</script>')

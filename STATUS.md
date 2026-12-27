@@ -1,10 +1,12 @@
 # Status
 
+**This branch (`audio-pack-01`) is v0.15.0-audio: the v0.15.0 build below plus Audio Pack 01. See `docs/AUDIO-INTEGRATION-REPORT.md`. No one has listened to it yet.**
+
 Build: **v0.15.0** on branch `m2a-v0.15` (M2-A: the ark interior and N03 "A Place for Everyone"). **Awaiting review by Mike and ChatGPT.** M2-B and later are not started.
 
 Kept untouched as fallbacks: **v0.14.1** (`baseline/v0.14.1-approved`, approved by Mike on his Duo), the v0.14 checkpoint, and **v0.13.2** (also the public "Little Light" page).
 
-All test results below come from headless Chrome with software rendering. Nobody has yet played v0.15 by hand or on a phone. The narration is still the browser voice in this build (audio is a separate branch).
+All test results below come from headless Chrome with software rendering. Nobody has yet played v0.15 by hand or on a phone. 
 
 Legend: **Verified** = implemented and passes its test · **Partial** = playable but short of the design · **Planned** = not started · **Blocked** = needs art or a decision.
 

@@ -14,7 +14,8 @@ await p.addInitScript(()=>{window.__LL_TEST=1});
 const lib=n=>fs.readFileSync(path.resolve(__dirname,'../node_modules/three/'+n));
 await p.route('**/*',r=>{const u=r.request().url();if(u.includes('cdn.jsdelivr')&&u.includes('three.min.js'))return r.fulfill({body:lib('build/three.min.js'),contentType:'application/javascript'});if(u.includes('cdn.jsdelivr')&&u.includes('GLTFLoader.js'))return r.fulfill({body:lib('examples/js/loaders/GLTFLoader.js'),contentType:'application/javascript'});if(u.includes('cdn.jsdelivr')&&u.includes('SkeletonUtils.js'))return r.fulfill({body:lib('examples/js/utils/SkeletonUtils.js'),contentType:'application/javascript'});if(u.startsWith('http://localhost:8769'))return r.continue();return r.abort()});
 const ev=(f,a)=>p.evaluate(f,a);let sim=0;
-const open=async()=>{await p.goto('http://localhost:8769/index.html');await p.waitForFunction(()=>window.__ll&&window.__ll.loaded>=7,null,{timeout:120000}).catch(()=>{});await p.waitForTimeout(700);await p.click('#bPlay');await ev(()=>{for(let i=0;i<10;i++)window.__ll.update(1/30)})};
+const alog=[];const grab=async()=>{try{alog.push(...await p.evaluate(()=>window.LLS.audio.log))}catch(e){}};   // every line the game tried to speak, for the audio coverage report
+const open=async()=>{await grab();await p.goto('http://localhost:8769/index.html');await p.waitForFunction(()=>window.__ll&&window.__ll.loaded>=7,null,{timeout:120000}).catch(()=>{});await p.waitForTimeout(700);await p.click('#bPlay');await ev(()=>{for(let i=0;i<10;i++)window.__ll.update(1/30)})};
 const step=n=>{sim+=n/30;return ev(n=>{for(let i=0;i<n;i++)window.__ll.update(1/30)},n)};
 const G=()=>ev(()=>JSON.parse(JSON.stringify(window.__ll.G)));
 const goal=()=>ev(()=>{const g=window.__ll.nextGoal();return g.id+' | '+g.icon+' '+g.t});const goalAt=()=>ev(()=>{const g=window.__ll.nextGoal();return[g.x,g.z]});
@@ -183,6 +184,7 @@ const old=async(s)=>{await ev(s=>localStorage.setItem('little-light-save',JSON.s
 {const g=await old({v:4,talk:1,n01:{cp:['N01_junction','N01_bridge','N01_yard'],give:1,friend:1},bundles:['wood_01','wood_02','wood_03'],slots:[0,1,2,3,4],insp:1,n02:{prep:[3,3,3,3,3],loose:-1,onArk:0},trust:{},deerT:0,stars:{},pairs:{sheep:[0,0],goat:[0,0],deer:[0,0]},deer:0,mdone:['N01'],mshown:['N01']});
  const at=await ev(()=>{const L=window.__ll;return L.slotObj.every((s,i)=>Math.hypot(s.piece.position.x-L.arkSpot(i).x,s.piece.position.y-L.arkSpot(i).y,s.piece.position.z-L.arkSpot(i).z)<.05)});
  ok('a v0.14 checkpoint save closed between the inspection and the wall lifting off is repaired: wall on the ark, N02 complete, N03 next',g.n02.onArk===1&&at&&g.mdone.includes('N02')&&/^N03\.enter/.test(await goal()),[g.mdone,await goal()])}
+await grab();fs.writeFileSync(path.join(out,'audio-log-m1.json'),JSON.stringify(alog));
 console.log('console problems during the run:',errs.length?errs:'none');if(errs.length)fails++;
 console.log(fails?('FAILED: '+fails):'ALL PASSED');await b.close();srv.close();process.exit(fails?1:0);
 })().catch(e=>{console.error('TEST CRASH',e.message);process.exit(2)});

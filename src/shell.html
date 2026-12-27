@@ -86,6 +86,7 @@ button.mini{font-size:15px;padding:4px 12px;box-shadow:0 3px 0 var(--ink)}button
 #stick{width:112px;height:112px;border-radius:50%;border:4px solid rgba(255,255,255,.85);background:rgba(255,255,255,.2);pointer-events:none}
 #knob{position:absolute;left:50%;top:50%;width:48px;height:48px;margin:-24px;border-radius:50%;background:#fff;border:3px solid var(--ink)}
 #fps{left:max(4px,env(safe-area-inset-left));bottom:0;padding:8px 6px 5px;font-size:11px;font-weight:800;color:#fff;text-shadow:0 1px 0 #000;opacity:.75}
+.vols{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px 16px;margin:4px 0 6px}.vols label{display:flex;flex-direction:column;font-weight:800;font-size:14px;gap:2px}.vols input{width:100%;height:30px;accent-color:#d98a1c}.vols .off{opacity:.5}
 @media (max-height:480px){#cap{bottom:96px}#toast{top:56px}#arrow{top:54px}}
 @media (orientation:portrait) and (max-width:560px){#act{bottom:calc(max(24px,env(safe-area-inset-bottom)) + 172px);width:max-content;max-width:92vw;white-space:normal;text-align:center}#cap{bottom:calc(max(24px,env(safe-area-inset-bottom)) + 244px)}}   /* narrow upright phone: the gold button sits above the jump and run buttons instead of beside them */
 </style>
@@ -96,7 +97,7 @@ button.mini{font-size:15px;padding:4px 12px;box-shadow:0 3px 0 var(--ink)}button
 <div class="screen on" id="title">
   <h1>LITTLE LIGHT<small>Noah's Valley</small></h1>
   <div class="row"><button id="bPlay" style="font-size:30px;padding:13px 36px">▶ Play</button></div>
-  <div class="row"><button class="plain" id="bVoice0">🔈 Read to me: off</button><button class="plain" id="bGrown">For grown-ups</button></div>
+  <div class="row"><button class="plain" id="bVoice0">🗣️ Voices: on</button><button class="plain" id="bGrown">For grown-ups</button></div>
   <div class="tip">Left thumb walks · drag the right side to look · turn your phone sideways for the best view</div>
   <div class="tip" style="opacity:.8" id="verTitle">Test build <span class="ver"></span></div>
 </div>
@@ -116,7 +117,9 @@ button.mini{font-size:15px;padding:4px 12px;box-shadow:0 3px 0 var(--ink)}button
 
 <div class="screen" id="pause"><div class="panel">
   <h2>Paused</h2>
-  <div class="row" style="justify-content:flex-start"><button id="bResume">▶ Keep playing</button><button class="plain" id="bSound">🔊 Sound: on</button><button class="plain" id="bVoice1">🔈 Read to me: off</button><button class="plain" id="bGrass">🌿 Grass: on</button><button class="plain" id="bSens">🎥 Camera: normal</button><button class="plain" id="bGfx">✨ Graphics: auto</button></div>
+  <div class="row" style="justify-content:flex-start"><button id="bResume">▶ Keep playing</button><button class="plain" id="bSound">🔊 Sound: on</button><button class="plain" id="bVoice1">🗣️ Voices: on</button><button class="plain" id="bGrass">🌿 Grass: on</button><button class="plain" id="bSens">🎥 Camera: normal</button><button class="plain" id="bGfx">✨ Graphics: auto</button></div>
+  <h3>Volume</h3>
+  <div class="vols"><label>🗣️ Voices<input type="range" id="vVoice" min="0" max="100" step="5"></label><label>🔔 Sounds<input type="range" id="vSfx" min="0" max="100" step="5"></label><label>🌿 Valley and ark<input type="range" id="vAmb" min="0" max="100" step="5"></label><label class="off">🎵 Music (none yet)<input type="range" id="vMusic" min="0" max="100" step="5" disabled></label></div>
   <h3>How to play</h3>
   <div class="small"><b>Touch:</b> left thumb moves, drag the right side to look, Jump button, 🏃 run on or off, gold button to do things.<br><b>Keyboard:</b> WASD or arrows, drag the mouse to look, Space jumps, E does things, Shift runs, Tab opens the book, M opens the map, Esc pauses.<br><b>Controller:</b> left stick moves, right stick looks, ✕ (bottom button) jumps, ▢ (left button) does things, hold R2 or click the left stick to run, Options pauses.</div>
   <div class="row" style="justify-content:flex-start;margin-top:12px"><button class="plain" id="bGrown2">For grown-ups</button><button class="warn" id="bReset">Start over</button></div>

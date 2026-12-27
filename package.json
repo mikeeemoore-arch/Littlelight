@@ -1,6 +1,6 @@
 {
   "name": "little-light",
-  "version": "0.15.0",
+  "version": "0.15.0-audio",
   "private": true,
   "description": "Little Light: a family-friendly third-person Bible adventure. Noah's Valley production slice.",
   "scripts": {
@@ -17,7 +17,9 @@
     "serve": "python3 -m http.server -d dist-modular 8080",
     "test:n03": "node tests/n03.js",
     "test:n03:modular": "node tests/n03.js dist-modular",
-    "m2:assets": "python3 tools/m2_assets.py"
+    "m2:assets": "python3 tools/m2_assets.py",
+    "test:audio": "node tests/audio.js",
+    "audio:assets": "python3 tools/audio_assets.py"
   },
   "devDependencies": {
     "playwright-core": "1.49.0",

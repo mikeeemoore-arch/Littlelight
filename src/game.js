@@ -1,40 +1,48 @@
 "use strict";
-const $=id=>document.getElementById(id),VER='0.15.0',SAVE='little-light-save',TAU=Math.PI*2;
+const $=id=>document.getElementById(id),VER='0.15.0-audio',SAVE='little-light-save',TAU=Math.PI*2;
 const rnd=(a,b)=>a+Math.random()*(b-a),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),hyp=Math.hypot;
 let seed=11;const R=()=>(seed=(seed*16807)%2147483647)/2147483647;
 
 /* ================= save ================= */
 // v4: the world is now the big open valley, so older saves start fresh at the new spawn.
-function fresh(){const s=window.LL_WORLD.anchors.spawn;return{v:4,lights:[],slots:[],sheep:[0,0,0],rab:[0,0],friend:0,talk:0,deck:0,cheer:0,seen:0,px:s.x,pz:s.z,py:s.y,voice:0,sound:1,grass:1,sens:1,mdone:[],mshown:[],flies:[],met:{},gfx:'auto',n01:{cp:[],give:0,friend:0},bundles:[],insp:0,pairs:{sheep:[0,0],goat:[0,0],deer:[0,0]},deer:0,n02:{prep:[0,0,0,0,0],loose:-1,onArk:0},trust:{},deerT:0,stars:{},n03:{in:0,meet:0,bed:0,water:0,food:0,done:0},n04old:0,in:null}}
-function load(){try{const d=JSON.parse(localStorage.getItem(SAVE));if(d&&d.v===4&&Array.isArray(d.lights)&&Array.isArray(d.slots)&&Array.isArray(d.sheep)&&Array.isArray(d.rab)){const s=Object.assign(fresh(),d);if(!d.n01)s.legacy=1;if(!d.n02)s.pre14=1;if(!d.n03)s.pre15=1;return s}}catch(e){}return null}
+function fresh(){const s=window.LL_WORLD.anchors.spawn;return{v:4,lights:[],slots:[],sheep:[0,0,0],rab:[0,0],friend:0,talk:0,deck:0,cheer:0,seen:0,px:s.x,pz:s.z,py:s.y,voice:1,sound:1,aud:{voice:.85,sfx:.7,amb:.45,music:.3},grass:1,sens:1,mdone:[],mshown:[],flies:[],met:{},gfx:'auto',n01:{cp:[],give:0,friend:0},bundles:[],insp:0,pairs:{sheep:[0,0],goat:[0,0],deer:[0,0]},deer:0,n02:{prep:[0,0,0,0,0],loose:-1,onArk:0},trust:{},deerT:0,stars:{},n03:{in:0,meet:0,bed:0,water:0,food:0,done:0},n04old:0,in:null}}
+function load(){try{const d=JSON.parse(localStorage.getItem(SAVE));if(d&&d.v===4&&Array.isArray(d.lights)&&Array.isArray(d.slots)&&Array.isArray(d.sheep)&&Array.isArray(d.rab)){const s=Object.assign(fresh(),d);if(!d.n01)s.legacy=1;if(!d.n02)s.pre14=1;if(!d.n03)s.pre15=1;if(!d.aud){s.preAud=1;s.aud={voice:.85,sfx:.7,amb:.45,music:.3}}return s}}catch(e){}return null}
 let G=fresh();
 let dev=null;   // test mode: while it is on, nothing is saved
 function save(){if(dev)return;if(IN)G.in={d:IN.deck,x:+P.x.toFixed(2),z:+P.z.toFixed(2)};else{G.in=null;G.px=+P.x.toFixed(2);G.pz=+P.z.toFixed(2);G.py=+P.fy.toFixed(2)}   // inside the ark the valley position is left alone: it is where you will come out
   try{localStorage.setItem(SAVE,JSON.stringify(G))}catch(e){}}
 
-/* ================= sound and voice ================= */
-let AC=null;
-function tone(f,d,type,vol,f2,delay){if(!G.sound)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const t=AC.currentTime+(delay||0),o=AC.createOscillator(),g=AC.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(vol||.1,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d+.02)}catch(e){}}
+/* ================= sound and voice =================
+   Every sound is a recording from the audio pack, played through LLS.audio (src/systems/audio.js). There is no synthesised speech
+   and no generated tone left in the game: a line or an event with no recording is simply quiet, and captions always show. */
+const AUD=LLS.audio.init(window.LL_AUDIO||{base:'',entries:{},text:{},slices:{},roads:[]}),AUDVOL={voice:.85,sfx:.7,amb:.45,music:.3};
+const dPl=(x,z)=>hyp(x-P.x,z-P.z);
 const sfx={
- jump:()=>tone(340,.16,'sine',.08,620),land:()=>tone(120,.08,'sine',.07,70),
- pick:()=>tone(420,.09,'triangle',.1,560),thunk:()=>{tone(150,.14,'square',.1,70);tone(90,.2,'sine',.12,50)},
- nope:()=>tone(220,.2,'sine',.09,160),
- chime:n=>{const b=520*Math.pow(1.06,n||0);tone(b,.18,'triangle',.11);tone(b*1.5,.3,'triangle',.1,0,.1)},
- baa:()=>{tone(330,.22,'sawtooth',.05,290);tone(300,.3,'sawtooth',.05,250,.2)},bleat:()=>{tone(520,.16,'sawtooth',.045,470);tone(500,.22,'sawtooth',.045,430,.14)},
- squeak:()=>tone(900,.1,'sine',.06,1300),coo:()=>{tone(430,.18,'sine',.07,380);tone(400,.28,'sine',.07,340,.2)},
- flap:()=>{for(let i=0;i<4;i++)tone(180,.05,'triangle',.05,120,i*.07)},
- fanfare:()=>[523,659,784,1047].forEach((f,i)=>tone(f,.3,'triangle',.11,0,i*.13)),
- chirp:()=>{const f=rnd(1800,2600);tone(f,.07,'sine',.025,f*1.3);tone(f*1.1,.09,'sine',.025,f*.9,.1)}
+ jump:()=>{},land:()=>footstep(.28),                                      // the pack has no jump sound by design; landing is one quiet step
+ pick:()=>AUD.sfx('pickup',{gain:.7}),thunk:()=>AUD.sfx('place.wood',{gain:.8}),
+ nope:()=>AUD.sfx('nudge',{gain:.45,cool:.5}),
+ chime:n=>AUD.sfx('discovery',{gain:.42,cool:.7,rate:1+Math.min(8,n||0)*.025}),
+ baa:a=>AUD.sfx('sheep',{gain:.6,cool:1.2,dist:a?dPl(a.x,a.z):0,reach:26}),bleat:a=>AUD.sfx('goat',{gain:.6,cool:1.2,dist:a?dPl(a.x,a.z):0,reach:26}),
+ squeak:a=>AUD.sfx('rabbit',{gain:.9,cool:1.5,dist:a?dPl(a.x,a.z):0,reach:12}),coo:d=>AUD.sfx('dove',{gain:.7,cool:3,dist:d?dPl(d.hx,d.hz):0,reach:16}),
+ flap:d=>AUD.sfx('wings',{gain:.5,cool:1.5,dist:d?dPl(d.hx,d.hz):0,reach:20}),
+ fanfare:()=>AUD.sfx('task.complete',{gain:.75,cool:1.5}),
+ chirp:()=>AUD.sfx('songbird',{gain:.22,cool:6}),
+ deer:a=>AUD.sfx('deer',{gain:.5,cool:4,dist:a?dPl(a.x,a.z):0,reach:18}),tap:()=>AUD.sfx('ui.tap',{gain:.5}),hint:()=>AUD.sfx('hint',{gain:.4,cool:.5}),star:()=>AUD.sfx('star',{gain:.6,cool:1})
 };
-let amb=null;
-function ambStart(){if(amb||!G.sound)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const n=AC.sampleRate*2,buf=AC.createBuffer(1,n,AC.sampleRate),d=buf.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;
-  const mk=(type,f,q)=>{const s=AC.createBufferSource();s.buffer=buf;s.loop=true;const fl=AC.createBiquadFilter();fl.type=type;fl.frequency.value=f;fl.Q.value=q;const gn=AC.createGain();gn.gain.value=0;s.connect(fl);fl.connect(gn);gn.connect(AC.destination);s.start();return gn};
-  amb={river:mk('bandpass',900,.6),wind:mk('lowpass',320,.3)}}catch(e){}}
-function ambUpdate(){if(!amb)return;const cl=W.water.centerline,i=clamp(Math.round(P.x-W.bounds.xMin),0,cl.length-1),dz=Math.abs(P.z-cl[i][1]);
-  const t=AC.currentTime,on=G.sound&&playing&&!modal;amb.river.gain.setTargetAtTime(on?clamp(1-dz/28,0,1)*.05:0,t,.3);amb.wind.gain.setTargetAtTime(on?.012+Math.sin(tNow*.36)*.006:0,t,.5)}
-function say(t){if(!G.voice)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/[^\w\s.,!?'’:;-]/g,''));u.rate=.95;speechSynthesis.speak(u)}catch(e){}}
-function setVoice(on){G.voice=on?1:0;const t=on?'🔊 Read to me: on':'🔈 Read to me: off';$('bVoice0').textContent=t;$('bVoice1').textContent=t;if(!on)try{speechSynthesis.cancel()}catch(e){}}
-function setSound(on){G.sound=on?1:0;$('bSound').textContent=on?'🔊 Sound: on':'🔇 Sound: off'}
+// Footsteps: one recorded step for each stride actually walked, chosen by what is under the feet. Never while in the air.
+let stepAcc=0;const ROADS=(window.LL_AUDIO&&window.LL_AUDIO.roads)||[];
+function onRoad(x,z){for(const r of ROADS)for(let i=1;i<r.length;i++){const ax=r[i-1][0],az=r[i-1][1],bx=r[i][0]-ax,bz=r[i][1]-az,L=bx*bx+bz*bz||1,t=clamp(((x-ax)*bx+(z-az)*bz)/L,0,1);if(hyp(x-ax-bx*t,z-az-bz*t)<1.9)return true}return false}
+function surfaceKind(){if(IN)return'wood';const k=NAV.surfaceAt(P.x,P.z,P.fy+.2).kind;return k==='bridge'||k==='ramp'||k==='deck'?'wood':onRoad(P.x,P.z)?'dirt':'grass'}
+function footstep(g){AUD.sfx('footstep.'+surfaceKind(),{gain:g,cool:.16,rate:.94+Math.random()*.12})}
+// Ambience: a valley bed, the river by how near it is, and the ark's own bed inside. Beds cross-fade; nothing plays on the title screen.
+function ambStart(){AUD.unlock();applyAudio();AUD.preload(['footstep.grass','footstep.dirt','footstep.wood','pickup','place.wood','discovery','task.complete','nudge','hint','amb_valley','amb_river'].concat(G.talk?[]:['N01.hello','N01.ark','N01.menu']))}
+function ambUpdate(){if(!playing)return AUD.ambience({});if(IN)return AUD.ambience({amb_ark:.9});const cl=W.water.centerline,i=clamp(Math.round(P.x-W.bounds.xMin),0,cl.length-1),dz=Math.abs(P.z-cl[i][1]);
+  AUD.ambience({amb_valley:P.fy>ARK.deckY-1?.55:.8,amb_river:Math.pow(clamp(1-dz/30,0,1),1.5)})}
+function applyAudio(){if(!G.aud||typeof G.aud!=='object')G.aud=Object.assign({},AUDVOL);for(const k in AUDVOL)if(typeof G.aud[k]!=='number')G.aud[k]=AUDVOL[k];AUD.settings({on:!!G.sound,speak:!!G.voice,vol:G.aud})}
+/* say(text, who, importance, more): plays the recording of exactly this line by this speaker, if there is one. Returns {id,dur} or null. */
+function say(t,who,prio,more){return AUD.say(who||'Storyteller',t,Object.assign({prio:prio||0},more||{}))}
+function setVoice(on){G.voice=on?1:0;const t=on?'🗣️ Voices: on':'🗣️ Voices: off';$('bVoice0').textContent=t;$('bVoice1').textContent=t;applyAudio()}
+function setSound(on){G.sound=on?1:0;$('bSound').textContent=on?'🔊 Sound: on':'🔇 Sound: off';applyAudio()}
 
 /* ================= three helpers ================= */
 let renderer,scene,camera;
@@ -405,7 +413,7 @@ let toastT=0,capQ=[],capT=0,hintT=0,modal=false,playing=false;
 function toast(t,quiet){$('toast').textContent=t;$('toast').classList.add('on');toastT=4.5;if(!quiet)say(t)}
 let capNoah=false,dlgK=0,dlgSide=0;
 function cap(who,lines){capNoah=who==='Noah';capQ=lines.map(t=>({who,t}));nextCap()}
-function nextCap(){const c=capQ.shift();if(!c){$('cap').classList.remove('on');capT=0;return}$('capWho').textContent=c.who;$('capText').textContent=c.t;$('cap').classList.add('on');capT=Math.max(4.5,c.t.length*.085);say(c.t)}
+function nextCap(){const c=capQ.shift();if(!c){$('cap').classList.remove('on');capT=0;AUD.stopVoice(3);return}$('capWho').textContent=c.who;$('capText').textContent=c.t;$('cap').classList.add('on');const v=say(c.t,c.who,3);capT=Math.max(4.5,c.t.length*.085,v?v.dur+.4:0)}   // a recorded line is never cut short by the caption timer; with no recording the caption keeps its reading time
 function newPage(name){toast('📖 New storybook page: '+name);$('bBook').classList.add('new');sfx.chime(4)}
 const PAGES=[
  {n:'Noah',has:()=>!!(G.talk&&G.n01.give),how:'Meet Noah and bring him his measuring rope.',t:['Long ago there lived a man named Noah. Noah was a good man, and he walked with God.','The world had gone wrong. People were hurting each other, and it made God very sad.','God told Noah that a great flood was coming, and to build an ark. An ark is a giant boat. It would keep Noah, his family and the animals safe.'],v:'Genesis 6:9, 6:11–14, 6:17–18'},
@@ -415,13 +423,16 @@ const PAGES=[
 ];
 let bookTab='story',bookPage=0;
 const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
-function drawBook(tab){if(tab)bookTab=tab;takePics();const body=$('bookBody');body.innerHTML='';
+const BOOKCUE={'Noah':'book.noah','The Ark':'book.ark','The Animals':'book.animals'};   // pages with an approved recording; others show their text only
+AUD.onVoiceEnd=()=>{const b=$('bListen');if(b&&!b.disabled)b.textContent='🔊 Listen'};
+function drawBook(tab){if(tab)bookTab=tab;AUD.stopVoice();takePics();const body=$('bookBody');body.innerHTML='';
   document.querySelectorAll('#bookTabs button').forEach(b=>b.classList.toggle('sel',b.dataset.t===bookTab));
   if(bookTab==='story'){const p=PAGES[bookPage],open=p.has(),leaf=el('div','leaf');
     const pic=el('div','pic'+(open?'':' lockpic'));if(open&&pics[p.n]){const im=el('img');im.src=pics[p.n];im.alt='A picture from the valley: '+p.n;pic.appendChild(im)}else pic.appendChild(el('span','',open?'':'?'));leaf.appendChild(pic);
     leaf.appendChild(el('div','pgn','Page '+(bookPage+1)+' of '+PAGES.length));leaf.appendChild(el('h3','ptitle',open?p.n:'A page still to find'));
     if(open){p.t.forEach((t,i)=>leaf.appendChild(el('p',i?'':'dc',t)));const row=el('div','prow');row.appendChild(el('span','verse',p.v));
-      const b=el('button','plain mini','🔊 Listen');b.onclick=()=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(p.t.join(' '));u.rate=.95;speechSynthesis.speak(u)}catch(e){}};row.appendChild(b);leaf.appendChild(row)}
+      const cue=BOOKCUE[p.n],b=el('button','plain mini',cue&&AUD.has(cue)?'🔊 Listen':'🔇 No recording yet');b.id='bListen';if(!cue||!AUD.has(cue))b.disabled=true;
+      b.onclick=()=>{if(AUD.speaking===cue){AUD.stopVoice();return}AUD.unlock();const v=say(p.t.join(' '),'Storyteller',2,{id:cue,explicit:true});if(v)b.textContent='⏹ Stop'};row.appendChild(b);leaf.appendChild(row)}
     else leaf.appendChild(el('p','','To open this page: '+p.how));
     body.appendChild(leaf);
     const nav=el('div','pager'),pv=el('button','plain mini','◀'),nx=el('button','plain mini','▶'),dots=el('span','dots',PAGES.map((q,i)=>i===bookPage?'●':'○').join(' '));
@@ -443,8 +454,8 @@ function drawBook(tab){if(tab)bookTab=tab;takePics();const body=$('bookBody');bo
     body.appendChild(el('h3','ptitle','Animal journal'));
     [['sheep','🐑','Sheep','Soft and woolly. They love clover and follow whoever has some.'],['goat','🐐','Goat','Curious and playful. Pet one and they follow, as long as you walk calmly.'],['deer','🦌','Deer','Very shy. Stand still and let them decide to trust you.'],['rabbit','🐇','Rabbit','Shy and quick. Stand very still and they will come to trust you.'],['dove','🕊️','Dove','Gentle birds that flutter away when you come close.'],['butterfly','🦋','Butterfly','They dance over the flowers all across the valley.']].forEach(a=>{const ok=G.met[a[0]],c=el('div','mcard'+(ok?' done':' soon'));c.appendChild(el('div','mnum',ok?a[1]:'?'));const d=el('div','mtxt');d.appendChild(el('b','',ok?a[2]:'? ? ?'));d.appendChild(el('div','',ok?a[3]:'Not met yet.'));c.appendChild(d);body.appendChild(c)})}
 }
-function openScreen(id){modal=true;joy.id=null;joy.x=joy.y=0;$('stick').classList.remove('on');$(id).classList.add('on')}
-function closeScreen(id){$(id).classList.remove('on');modal=['book','pause','grown','confirm','dev'].some(s=>$(s).classList.contains('on'))}
+function openScreen(id){if(id==='pause')AUD.pause();else AUD.stopVoice();modal=true;joy.id=null;joy.x=joy.y=0;$('stick').classList.remove('on');$(id).classList.add('on')}
+function closeScreen(id){if(id==='pause')AUD.resume();$(id).classList.remove('on');modal=['book','pause','grown','confirm','dev'].some(s=>$(s).classList.contains('on'))}
 
 /* ================= missions =================
    Only missions that are really built can be played. The rest are listed honestly as not built yet. */
@@ -480,8 +491,8 @@ const MISSIONS=[
  {n:'Supplies for the Voyage',d:'Not built yet.'},{n:'Safe Inside',d:'Not built yet.'},{n:'Looking for Land',d:'Not built yet.'},{n:'The Rainbow Promise',d:'Not built yet.'}];
 let mcT=0;
 function checkMissions(){if(capT>0||mcT>0)return;for(const m of MISSIONS){if(m.done&&m.done()&&!G.mshown.includes(m.id)){G.mshown.push(m.id);if(!G.mdone.includes(m.id))G.mdone.push(m.id);save();
-  $('mcName').textContent=m.n;$('mcSub').textContent='📖 New storybook page: '+m.page;$('mc').classList.add('on');mcT=5;sfx.fanfare();puff('spark',P.x,P.y+1.8,P.z,14,1.8,1.8,.4);$('bBook').classList.add('new');say('Mission complete! '+m.n);break}}}
-function replay(id){if(dev)return toast('Leave test mode first.');if(id==='N01'){G.talk=0;G.n01={cp:[],give:0,friend:0}}if(id==='N02'){G.slots=[];G.bundles=[];G.insp=0;G.n02={prep:[0,0,0,0,0],loose:-1,onArk:0}}if(id==='N03'){G.n04old=n04Open()?1:0;G.n03={in:0,meet:0,bed:0,water:0,food:0,done:0}}if(id==='N04'){G.pairs={sheep:[0,0],goat:[0,0],deer:[0,0]};G.deer=0;G.deerT=0;G.trust={}}G.cheer=0;G.mshown=G.mshown.filter(x=>x!==id);save();applySave();closeScreen('book');toast('Playing "'+MISSIONS.find(m=>m.id===id).n+'" again!')}
+  $('mcName').textContent=m.n;$('mcSub').textContent='📖 New storybook page: '+m.page;$('mc').classList.add('on');mcT=5;sfx.fanfare();puff('spark',P.x,P.y+1.8,P.z,14,1.8,1.8,.4);$('bBook').classList.add('new');say('Mission complete! '+m.n+'.','Storyteller',2);break}}}
+function replay(id){if(dev)return toast('Leave test mode first.');AUD.stopVoice();if(id==='N01'){G.talk=0;G.n01={cp:[],give:0,friend:0}}if(id==='N02'){G.slots=[];G.bundles=[];G.insp=0;G.n02={prep:[0,0,0,0,0],loose:-1,onArk:0}}if(id==='N03'){G.n04old=n04Open()?1:0;G.n03={in:0,meet:0,bed:0,water:0,food:0,done:0}}if(id==='N04'){G.pairs={sheep:[0,0],goat:[0,0],deer:[0,0]};G.deer=0;G.deerT=0;G.trust={}}G.cheer=0;G.mshown=G.mshown.filter(x=>x!==id);save();applySave();closeScreen('book');toast('Playing "'+MISSIONS.find(m=>m.id===id).n+'" again!')}
 
 /* ================= goals and actions ================= */
 const dP=(o)=>hyp(P.x-o.x,P.z-o.z);
@@ -501,9 +512,9 @@ function setCarry(c,id){P.carry=c;P.carryId=c?(id==null?null:id):null;P.hTall.vi
   if(c==='item'){const t=N3.find(q=>q.id===id),hold=P.hItem;while(hold.children.length)hold.remove(hold.children[0]);m2Prop(t.item).then(o=>{if(P.carry!=='item'||P.carryId!==id)return;o.scale.setScalar(t.carryScale);o.position.set(0,-.2*t.carryScale,0);hold.add(o)})}   // only the copy in the hands is made smaller; the thing itself keeps its real size
   showPiles();showProps();inShowN03()}
 // ---- activities: one place opens any hands-on activity, pauses the valley, and hands back what happened
-const miniEnv={sfx:{tick:()=>tone(880,.04,'sine',.05),nudge:()=>sfx.nope(),saw:d=>tone(d>0?210:170,.16,'sawtooth',.05,d>0?150:120),hit:done=>{sfx.thunk();if(done)sfx.chime(3)},win:star=>{sfx.fanfare();if(star)sfx.chime(7)}},say:t=>say(t)};
+const miniEnv={sfx:{tick:()=>AUD.sfx('rope',{gain:.5,cool:.3}),nudge:()=>sfx.nope(),saw:()=>AUD.sfx('saw',{gain:.6,cool:.24}),hit:done=>{AUD.sfx('hammer',{gain:.8,cool:.1});if(done)sfx.chime(3)},win:star=>{if(star)sfx.star();else sfx.fanfare()}},say:t=>say(t,'Storyteller',1)};
 function activity(type,opts,starId){modal=true;joy.id=null;joy.x=joy.y=0;$('stick').classList.remove('on');return LLS.mini.open(type,opts,miniEnv).then(r=>{modal=false;if(r.done&&r.star&&starId&&!G.stars[starId]){G.stars[starId]=1;toast('⭐ Careful work! A gold star.',true)}return r})}
-const stepHint=()=>{const s=nextGoal();hintT=8;if(s.hint){toast('💡 '+s.hint,true);say(s.hint)}tone(600,.08,'sine',.07)};
+const stepHint=()=>{const s=nextGoal();hintT=8;if(s.hint){toast('💡 '+s.hint,true);say(s.hint,'Storyteller',1,{explicit:true})}sfx.hint()};   // a hint the child asked for is spoken even when automatic voices are off
 function measureWithNoah(){startAct('Place',1.6,.52,()=>{setCarry(null);props.rope.userData.loose=false;props.rope.position.set(ROPE_REST.x,PICK.tall.top+.03,ROPE_REST.z);props.rope.visible=true;
   activity('measure',{target:4,total:6,unit:'cubit',icon:'📏',title:'Pull the rope to the gold flag',note:'A cubit is from your elbow to your fingertips.'},'N01.measure').then(r=>{
     if(!r.done){setCarry('rope');return toast('The rope is still in your hands. Try again when you like.',true)}
@@ -527,7 +538,7 @@ let wallT=0;   // seconds until the inspected wall lifts off (game time, so paus
 function wallJoinsArk(){if(!G.insp||!G.n02.onArk)return;slotObj.forEach((so,i)=>{if(so.ark<1)so.ark=0.001});sfx.fanfare();toast('⛵ The door wall is part of the ark now!');say('The door wall is part of the ark now!')}
 function talk(){
   noah.wave=1.6;once(noah.rig,'Wave');if(!twoHand())once(P.rig,'Wave');P.face=Math.atan2(noah.x-P.x,noah.z-P.z);const sl=G.slots.length,nb=G.bundles.length;
-  if(!G.talk){modal=true;joy.id=null;joy.x=joy.y=0;$('stick').classList.remove('on');LLS.talk.run(LLM.talks.noahHello,{say:t=>say(t),onNode:()=>{noah.wave=1.2}}).then(seen=>{modal=false;G.talk=1;G.n01.asked=seen.filter(n=>n==='why'||n==='big');CPS.forEach(c=>{if(!G.n01.cp.includes(c.id))G.n01.cp.push(c.id)});save();showProps()})}
+  if(!G.talk){modal=true;joy.id=null;joy.x=joy.y=0;$('stick').classList.remove('on');LLS.talk.run(LLM.talks.noahHello,{say:(t,who,node)=>say(t,who||'Noah',3,{id:'N01.'+node}),onNode:()=>{noah.wave=1.2}}).then(seen=>{AUD.stopVoice(3);modal=false;G.talk=1;G.n01.asked=seen.filter(n=>n==='why'||n==='big');CPS.forEach(c=>{if(!G.n01.cp.includes(c.id))G.n01.cp.push(c.id)});save();showProps()})}
   else if(!G.n01.give)cap('Noah',[P.carry==='rope'?'Bring the rope to my bench, just there under the roof.':'My measuring rope is on the other bench, just over there.']);
   else if(nb<3)cap('Noah',['We need wood. Three bundles lie around the yard. Set them down by the wall.']);
   else if(sl<5){const B=CTX.board();cap('Noah',[B?B.say:'Nearly there!'])}
@@ -539,7 +550,7 @@ function talk(){
 }
 const NAMES={sheep:'Sheep',goat:'Goat',deer:'Deer',rabbit:'Rabbit',dove:'Dove',butterfly:'Butterfly'};
 function met(k){if(G.met[k])return;G.met[k]=1;save();toast('🔎 New in your animal journal: '+NAMES[k]);sfx.chime(6);$('bBook').classList.add('new')}
-function voice(a){if(a.kind==='sheep')sfx.baa();else if(a.kind==='goat')sfx.bleat();else if(a.kind==='rabbit')sfx.squeak()}
+function voice(a){if(a.kind==='sheep')sfx.baa(a);else if(a.kind==='goat')sfx.bleat(a);else if(a.kind==='rabbit')sfx.squeak(a);else if(a.kind==='deer')sfx.deer(a)}
 function petAnimal(a){met(a.kind);
   a.hop=.5;once(P.rig,'Pet');P.face=Math.atan2(a.x-P.x,a.z-P.z);voice(a);
   if(a.kind==='sheep'){const was=G.trust[a.id]||0,feed=P.carry==='clover'&&!(was&1);let t=was|(feed?1:2);if(a.id)G.trust[a.id]=t;
@@ -619,6 +630,7 @@ function update(dt){
   if(hyp(P.vx,P.vz)>.05){const f=IN?inMove(P,P.vx*dt,P.vz*dt):NAV.moveGrounded({x:P.x,y:P.fy,z:P.z},P.vx*dt,P.vz*dt);
     P.spd=hyp(f.x-P.x,f.z-P.z)/dt;P.x=f.x;P.z=f.z;P.fy=f.y;if(P.spd<hyp(P.vx,P.vz)*.5){P.vx*=.5;P.vz*=.5}       // bumped into something
     if(m>.14)P.face=turn(P.face,Math.atan2(wx,wz),dt*11);moving=P.spd>.45;P.walk+=dt*(run?15:11);
+    if(moving&&P.onG){stepAcc+=P.spd*dt;const stride=P.spd>4.4?1.35:.82;if(stepAcc>=stride){stepAcc=0;footstep(P.spd>4.4?.42:.3)}}
     const lt=trail[trail.length-1];if(!IN&&(!lt||hyp(P.x-lt.x,P.z-lt.z)>.8)){trail.push({x:P.x,z:P.z,y:P.fy});if(trail.length>700){trail.shift();trail0++}}
   }else{P.spd=0;P.vx=P.vz=0}
   if(jumpQ&&P.onG&&!two){P.vy=5.8;P.onG=false;sfx.jump();once(P.rig,'Jump',1.1);puff('dust',P.x,P.fy+.08,P.z,3,.6,.5,.2)}jumpQ=false;
@@ -681,7 +693,7 @@ function updCommon(dt){
   if((saveT+=dt)>5){saveT=0;save()}
   ctx=context();
   if((hudT-=dt)<=0){hudT=.2;const lab=ctx?ctx.label:'';const a=$('act');if(a.textContent!==lab)a.textContent=lab;a.classList.toggle('on',!!lab);
-    checkMissions();if(!IN)ambUpdate();const g=nextGoal();const ge=$('goal');const gt=(g.icon||'🧭')+' '+g.t;if(ge.textContent!==gt)ge.textContent=gt;LLS.hints.tick(g.id,.25);ge.classList.toggle('nudge',LLS.hints.shouldNudge(40));$('lights').textContent='✨ '+G.lights.length+'/8'}
+    checkMissions();ambUpdate();const g=nextGoal();const ge=$('goal');const gt=(g.icon||'🧭')+' '+g.t;if(ge.textContent!==gt)ge.textContent=gt;LLS.hints.tick(g.id,.25);ge.classList.toggle('nudge',LLS.hints.shouldNudge(40));$('lights').textContent='✨ '+G.lights.length+'/8'}
   {const g=nextGoal(),far=hyp(g.x-P.x,g.z-P.z);if(hintT>0)hintT-=dt;const on=far>(hintT>0?3:14);$('arrow').classList.toggle('on',on);if(on)$('arrow').style.transform='rotate('+(-(Math.atan2(g.x-P.x,g.z-P.z)-camYaw))+'rad)'}   // the valley is big, so the arrow stays up when the next thing is far away
 }
 function walkTo(a,tx,tz,sp,dt){const dx=tx-a.x,dz=tz-a.z,L=hyp(dx,dz);if(L<.2)return 0;const f=NAV.moveGrounded({x:a.x,y:a.y,z:a.z},dx/L*sp*dt,dz/L*sp*dt),mv=hyp(f.x-a.x,f.z-a.z)/dt;a.x=f.x;a.z=f.z;a.y=f.y;a.yaw=turn(a.yaw,Math.atan2(dx,dz),dt*8);return mv}
@@ -870,6 +882,7 @@ function migrate(){ // a save from before v0.11 keeps everything it earned and g
 }
 function applySave(){
   migrate();migrate014();migrate015();
+  if(G.preAud){delete G.preAud;G.voice=1}   // the old switch turned a robot voice on (it was off unless chosen). The robot voice is gone; recorded voices start on, and Sound on/off is kept exactly as it was
   let s=NAV.canStand(G.px,G.pz,G.py);for(let r=.4;!s&&r<=6;r+=.4)for(let k=0;k<12&&!s;k++){const x=G.px+Math.sin(k*TAU/12)*r,z=G.pz+Math.cos(k*TAU/12)*r,q=NAV.canStand(x,z,G.py);if(q){s=q;G.px=x;G.pz=z}}   // saved right up against something: step to the nearest free spot instead of going back to the start
   if(!s){const a=AN.spawn;G.px=a.x;G.pz=a.z;G.py=a.y;s=NAV.canStand(a.x,a.z,a.y)||{y:a.y}}   // a bad old position goes back to the start
   if(IN)inExitNow();
@@ -885,7 +898,7 @@ function applySave(){
     else{a.x=a.ox;a.z=a.oz}
     a.y=((a.kind==='rabbit'&&!a.amb&&G.friend)||(a.kind==='deer'&&G.deerT>=1&&G.insp))&&!a.home?P.fy:terr(a.x,a.z);a.g.position.set(a.x,a.y,a.z)});
   noah.g.position.set(noah.x,terr(noah.x,noah.z),noah.z);
-  P.vx=P.vz=0;rabCalm=0;deerCalm=0;setVoice(!!G.voice);setSound(!!G.sound);setSens(G.sens||1);
+  P.vx=P.vz=0;rabCalm=0;deerCalm=0;applyAudio();setVoice(!!G.voice);setSound(!!G.sound);showVol();setSens(G.sens||1);
   if(G.in&&M2&&M2D[G.in.d])inEnter(G.in.d,{x:G.in.x,z:G.in.z},true);   // the game was left inside the ark: go straight back to that deck and spot
 }
 /* ================= test mode (for the people making the game) =================
@@ -908,7 +921,7 @@ const DEVS=[['N01: fresh start in the meadow',s=>{s.talk=0;s.n01={cp:[],give:0,f
  ['N03: stalls ready, tell Shem',s=>{DONE2(s);s.n03={in:1,meet:1,bed:2,water:2,food:2,done:0};s.mdone=['N01','N02'];door(s);s.in={d:'animals',x:-4,z:0}}],
  ['Inside: supplies deck',s=>{door(s);s.in={d:'supplies',x:0,z:0}}],['Inside: family deck',s=>{door(s);s.in={d:'family',x:0,z:0}}]];
 function devGo(i){if(!dev)dev={real:JSON.stringify(G)};const s=JSON.parse(dev.real);s.cheer=0;s.in=null;if(!s.n03)s.n03=N3NEW();DEVS[i][1](s);s.mshown=MISSIONS.filter(m=>m.id).map(m=>m.id).filter(id=>{const keep=G;G=s;const d=MISSIONS.find(m=>m.id===id).done();G=keep;return d});s.mdone=[...new Set([...(s.mdone||[]),...s.mshown])];G=s;applySave();capQ=[];nextCap();$('dev').classList.remove('on');modal=false;toast('Test mode: '+DEVS[i][0],true)}
-function devExit(){devFast=false;window.__GQ=devWas?devWas.gq:null;if(devHud){devHud=false;$('devHud').style.display='none'}if(dev){G=JSON.parse(dev.real);dev=null;applySave()}if(devWas){G.gfx=devWas.gfx;G.grass=devWas.grass;devWas=null}setGfx(G.gfx||'auto');setGrass(G.grass!==0);   // forced quality step, live numbers, fast walking and any graphics change made in the panel are all undone
+function devExit(){AUD.stopVoice();devFast=false;window.__GQ=devWas?devWas.gq:null;if(devHud){devHud=false;$('devHud').style.display='none'}if(dev){G=JSON.parse(dev.real);dev=null;applySave()}if(devWas){G.gfx=devWas.gfx;G.grass=devWas.grass;devWas=null}setGfx(G.gfx||'auto');setGrass(G.grass!==0);   // forced quality step, live numbers, fast walking and any graphics change made in the panel are all undone
   $('dev').classList.remove('on');modal=['book','pause','grown','confirm'].some(s=>$(s).classList.contains('on'));toast('Back to your real game.',true)}
 const LOCS=[['Starting meadow',-25,81,Math.PI],['Clover patch and sheep',-15,77,Math.PI*.8],['Village square and well',-64,36,Math.PI*.35],['Market stalls',-72,44,Math.PI*.6],['Village homes (east)',-52,45,Math.PI*.5],['Orchard',-97,72,Math.PI*.3],['Forest',62,44,Math.PI*.9],['Forest road, log stack',74,52,-Math.PI*.3],['River bank',24,3,-Math.PI*.45],['Main bridge',14,5,Math.PI],['Village bridge',-82,13,Math.PI],['Noah\'s workshop',-20,-45,Math.PI*.9],['Ark ramp',9,-27,Math.PI],['Animal gathering area',21,-23,Math.PI*.75],['Old sheep pen',-58,-21,Math.PI],['Ark deck',0,-71,Math.PI/2]];
 let devWas=null,devHud=false,devFast=false,frameMs=[],lastCalls=0,lastTris=0;
@@ -937,20 +950,23 @@ let devTaps=0,devTapT=0;$('fps').onclick=()=>{const n=performance.now();devTaps=
 
 function play(){if(/dev/i.test(location.hash+location.search))setTimeout(devOpen,400);$('title').classList.remove('on');playing=true;modal=false;['goal','lights','bBook','bPause','jump','sprint','fps'].forEach(id=>$(id).classList.add('on'));
   if(!G.seen){G.seen=1;toast('Look around! The ark is far ahead, and the meadow is full of life.',true)}}
-$('bPlay').onclick=()=>{tone(520,.1,'triangle',.1);ambStart();play()};
+$('bPlay').onclick=()=>{ambStart();sfx.tap();play()};
 $('act').onclick=()=>{if(ctx&&!modal)ctx.fn()};
 $('jump').addEventListener('pointerdown',e=>{e.preventDefault();jumpQ=true});
 $('sprint').onclick=toggleSprint;
 $('goal').onclick=()=>{LLS.hints.since=0;stepHint()};
 $('cap').onclick=nextCap;
-$('bBook').onclick=()=>{$('bBook').classList.remove('new');openScreen('book');drawBook()};document.querySelectorAll('#bookTabs button').forEach(b=>b.onclick=()=>drawBook(b.dataset.t));$('bGfx').onclick=()=>{setGfx({auto:'high',high:'low',low:'auto'}[G.gfx]||'auto');save()};$('bBookBack').onclick=()=>{try{speechSynthesis.cancel()}catch(e){}closeScreen('book')};
+$('bBook').onclick=()=>{$('bBook').classList.remove('new');openScreen('book');drawBook()};document.querySelectorAll('#bookTabs button').forEach(b=>b.onclick=()=>drawBook(b.dataset.t));$('bGfx').onclick=()=>{setGfx({auto:'high',high:'low',low:'auto'}[G.gfx]||'auto');save()};$('bBookBack').onclick=()=>{AUD.stopVoice();closeScreen('book')};
 $('bPause').onclick=()=>{save();openScreen('pause')};$('bResume').onclick=()=>closeScreen('pause');
-$('bSound').onclick=()=>{setSound(!G.sound);if(G.sound)ambStart();save()};const SENS=[[.6,'slow'],[1,'normal'],[1.5,'fast']];function setSens(v){G.sens=v;$('bSens').textContent='🎥 Camera: '+(SENS.find(s=>s[0]===v)||SENS[1])[1]}
+$('bSound').onclick=()=>{setSound(!G.sound);if(G.sound)ambStart();save()};
+[['vVoice','voice'],['vSfx','sfx'],['vAmb','amb'],['vMusic','music']].forEach(([id,k])=>{const e=$(id);if(!e)return;e.oninput=()=>{G.aud[k]=+e.value/100;applyAudio()};e.onchange=()=>{save();if(k==='sfx'){AUD.resume();sfx.tap();if($('pause').classList.contains('on'))setTimeout(()=>AUD.pause(),400)}}});   // moving the effects slider lets you hear the new level
+function showVol(){[['vVoice','voice'],['vSfx','sfx'],['vAmb','amb'],['vMusic','music']].forEach(([id,k])=>{const e=$(id);if(e)e.value=Math.round((G.aud&&G.aud[k]!=null?G.aud[k]:AUDVOL[k])*100)})}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible')AUD.pause();else if(!$('pause').classList.contains('on'))AUD.resume()});const SENS=[[.6,'slow'],[1,'normal'],[1.5,'fast']];function setSens(v){G.sens=v;$('bSens').textContent='🎥 Camera: '+(SENS.find(s=>s[0]===v)||SENS[1])[1]}
 $('bSens').onclick=()=>{const i=SENS.findIndex(s=>s[0]===G.sens);setSens(SENS[(i+1)%3][0]);save()};$('mc').onclick=()=>{mcT=0;$('mc').classList.remove('on')};$('bGrass').onclick=()=>{setGrass(G.grass===0);save()};
 $('bVoice0').onclick=()=>setVoice(!G.voice);$('bVoice1').onclick=()=>{setVoice(!G.voice);save()};
 $('bGrown').onclick=()=>$('grown').classList.add('on');$('bGrown2').onclick=()=>$('grown').classList.add('on');$('bGrownBack').onclick=()=>$('grown').classList.remove('on');
 $('bReset').onclick=()=>$('confirm').classList.add('on');$('bNo').onclick=()=>$('confirm').classList.remove('on');
-$('bYes').onclick=()=>{if(dev){dev=null}const v=G.voice,s=G.sound,gr=G.grass,se=G.sens,gf=G.gfx;G=fresh();G.voice=v;G.sound=s;G.grass=gr;G.sens=se;G.gfx=gf;G.seen=1;camYaw=Math.PI;P.face=Math.PI;applySave();setGrass(gr!==0);try{localStorage.removeItem(SAVE)}catch(e){}$('confirm').classList.remove('on');closeScreen('pause');capQ=[];nextCap();toast('Fresh start!')};
+$('bYes').onclick=()=>{AUD.stopVoice();if(dev){dev=null}const v=G.voice,s=G.sound,gr=G.grass,se=G.sens,gf=G.gfx;G=fresh();G.voice=v;G.sound=s;G.grass=gr;G.sens=se;G.gfx=gf;G.seen=1;camYaw=Math.PI;P.face=Math.PI;applySave();setGrass(gr!==0);try{localStorage.removeItem(SAVE)}catch(e){}$('confirm').classList.remove('on');closeScreen('pause');capQ=[];nextCap();toast('Fresh start!')};
 
 function start(d){document.querySelectorAll('.ver').forEach(e=>e.textContent='v'+VER);{let n=0,t0=0;const v=$('verTitle');if(v)v.onclick=()=>{const t=performance.now();n=t-t0<1500?n+1:1;t0=t;if(n>=5){n=0;location.hash='dev';v.textContent='Test build v'+VER+' · test mode will open when you press Play'}}}
   
@@ -962,7 +978,7 @@ function start(d){document.querySelectorAll('.ver').forEach(e=>e.textContent='v'
   const pb=$('bPlay'),label=pb.textContent;pb.disabled=true;pb.textContent='Loading the valley…';
   setTimeout(()=>loadModels(()=>{pb.disabled=false;pb.textContent=label;if(!valleyOK){const f=new THREE.Mesh(new THREE.PlaneGeometry(250,200),M(0x7fbf58));f.rotation.x=-Math.PI/2;f.position.y=1.2;scene.add(f);toast('The valley art did not load on this device.',true)}}),60);
   try{window.claude&&window.claude.hot&&window.claude.hot.snapshot(()=>G)}catch(e){}
-  window.__ll={get renderer(){return renderer},setGfx,get pics(){return pics},get IN(){return IN},get inBusy(){return inBusy},inEnter,inLeave,inFree,inHit,M2D,N3,ENTR,get helper(){return helper},get inScene(){return inScene},goalRaw,n04Open,get camera(){return camera},camBlocked,get dlgK(){return dlgK},get wallT(){return wallT},get G(){return G},CTX,HAY,get modal(){return modal},arkSpot,slotObj,get hullZ(){return hullZ},gqNow:()=>gq,worldStats,lodCheck,kitVeg,farSwap,smallThings,cells,terrLod,devTeleport,devOpen,devStats,LOCS,PROFILE,get SOFT(){return SOFT},DEVS,plantFix,tiles,get scene(){return scene},get loaded(){return modelsLoaded+(valleyOK?1:0)},P,animals,noah,doves,rigs,context,update,render,nextGoal,MISSIONS,replay,PICK,piles,setCarry,props,BUNDLES,DROP,ROPE,CPS,STAGE,STAGE_C,HERD,herdOf,applySave,motes,pics,takePics,devGo,devExit,get dev(){return !!dev},get gq(){return gq},NAV,AN,terr,LIGHTS,PEN,RPEN,CLOVER,BURROW,trail,cam:(y,p)=>{camYaw=y;if(p!=null)camPitch=p},keys,jump:()=>{jumpQ=true},info:()=>({calls:renderer.info.render.calls,tris:renderer.info.render.triangles,motion:motion&&motion.stats}),get motion(){return motion},
+  window.__ll={AUD,surfaceKind,sfx,toast,cap,setVoice,get capT(){return capT},get renderer(){return renderer},setGfx,get pics(){return pics},get IN(){return IN},get inBusy(){return inBusy},inEnter,inLeave,inFree,inHit,M2D,N3,ENTR,get helper(){return helper},get inScene(){return inScene},goalRaw,n04Open,get camera(){return camera},camBlocked,get dlgK(){return dlgK},get wallT(){return wallT},get G(){return G},CTX,HAY,get modal(){return modal},arkSpot,slotObj,get hullZ(){return hullZ},gqNow:()=>gq,worldStats,lodCheck,kitVeg,farSwap,smallThings,cells,terrLod,devTeleport,devOpen,devStats,LOCS,PROFILE,get SOFT(){return SOFT},DEVS,plantFix,tiles,get scene(){return scene},get loaded(){return modelsLoaded+(valleyOK?1:0)},P,animals,noah,doves,rigs,context,update,render,nextGoal,MISSIONS,replay,PICK,piles,setCarry,props,BUNDLES,DROP,ROPE,CPS,STAGE,STAGE_C,HERD,herdOf,applySave,motes,pics,takePics,devGo,devExit,get dev(){return !!dev},get gq(){return gq},NAV,AN,terr,LIGHTS,PEN,RPEN,CLOVER,BURROW,trail,cam:(y,p)=>{camYaw=y;if(p!=null)camPitch=p},keys,jump:()=>{jumpQ=true},info:()=>({calls:renderer.info.render.calls,tris:renderer.info.render.triangles,motion:motion&&motion.stats}),get motion(){return motion},
     view:(px,py,pz,tx,ty,tz)=>{camera.position.set(px,py,pz);camera.lookAt(tx,ty,tz);cullTiles();renderer.render(scene,camera)},motionStep:dt=>motion&&motion.update(dt),groundChunks:()=>groundFx&&groundFx.chunks,dressObj,DRESS,get shadowsOn(){return shadowsOn}};
   if(!window.__LL_TEST)requestAnimationFrame(tick);
 }

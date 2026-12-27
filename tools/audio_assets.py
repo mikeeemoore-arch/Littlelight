@@ -1,0 +1,45 @@
+#!/usr/bin/env python3
+"""Prepares Audio Pack 01 for the game (used by both build scripts).
+
+assets/audio/ is the pack exactly as delivered (hashes match its manifest). This tool decides what ships and writes the small
+config the game reads. It ships only cues that are recorded AND not marked draft_script, so draft M2 lines cannot be played by accident.
+Ambience for scenes that do not exist yet (rain, flood water) is not shipped either.
+
+    python3 tools/audio_assets.py            list what ships
+    python3 tools/audio_assets.py --measure  print where the loud parts of each effect file are (how assets/audio/slices.json was made)"""
+import json, os, sys
+R = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); SRC = os.path.join(R, 'assets/audio')
+NOT_YET = {'amb_rain', 'amb_flood_water'}          # their scenes are later missions
+
+def config(base):
+    m = json.load(open(os.path.join(SRC, 'manifest.json'))); ent = {}; skipped = []
+    for k, e in m['entries'].items():
+        if not e.get('path') or e.get('status') != 'draft_recorded': skipped.append((k, 'no recording')); continue
+        if e.get('draft_script') or k.startswith('draft.'): skipped.append((k, 'draft script, not approved')); continue
+        if k in NOT_YET: skipped.append((k, 'scene not built yet')); continue
+        ent[k] = {'t': e['type'], 'p': e['path'], 'd': e.get('duration') or 0}
+        if e.get('speaker'): ent[k]['w'] = e['speaker']
+    text = {k: v for k, v in m['exactTextIndex'].items() if v in ent}
+    sl = json.load(open(os.path.join(SRC, 'slices.json'))); sl.pop('_note', None)
+    w = json.load(open(os.path.join(R, 'assets/world/world-placement.json')))
+    return {'base': base, 'entries': ent, 'text': text, 'slices': {k: v for k, v in sl.items() if k in ent}, 'roads': w.get('roads', [])}, skipped
+
+def files():
+    """relative path -> absolute path of every audio file that ships"""
+    c, _ = config(''); return {e['p']: os.path.join(SRC, e['p']) for e in c['entries'].values()}
+
+if __name__ == '__main__':
+    if '--measure' in sys.argv:
+        import wave, numpy as np
+        for name in sorted(os.listdir(os.path.join(SRC, 'sfx'))):
+            w = wave.open(os.path.join(SRC, 'sfx', name)); sr = w.getframerate(); a = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype(np.float32) / 32768
+            win = int(sr * .01); env = np.sqrt(np.convolve(a * a, np.ones(win) / win, 'same')); thr = max(env.max() * .12, 1e-4); on = env > thr; segs = []; i = 0
+            while i < len(a):
+                if on[i]:
+                    j = i; gap = 0
+                    while j < len(a) and gap < int(sr * .06): gap = 0 if on[j] else gap + 1; j += 1
+                    segs.append((round(i / sr, 3), round((j - gap) / sr, 3))); i = j
+                else: i += 1
+            print(name, round(len(a) / sr, 2), 's', segs)
+    else:
+        c, skipped = config('audio/'); f = files(); print(len(c['entries']), 'cues ship in', len(f), 'files,', round(sum(os.path.getsize(p) for p in f.values()) / 1e6, 2), 'MB'); print('not shipped:', skipped)
