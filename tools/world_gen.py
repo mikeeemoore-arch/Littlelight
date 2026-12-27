@@ -282,6 +282,8 @@ def gen_dressing(scatter):
     # starting meadow: a resting spot beside the road
     put('meadow', 'prop_11_low_stool', -20.9, 80.6, .3, .28); put('meadow', 'prop_02_clay_water_jug', -20.3, 81.4, .5, .3); put('meadow', 'prop_19_woven_mat', -19.9, 79.7, .4, 0, .01); put('meadow', 'prop_05_woven_basket', -19.2, 80.9, 1.2, .32)
     put('meadow', 'prop_18_hay_bundle', -10.6, 74.4, .5, .42); put('meadow', 'prop_21_short_fence', -29.9, 79.6, 1.5708, [.12, 1.1]); put('meadow', 'prop_21_short_fence', -29.9, 77.3, 1.5708, [.12, 1.1])
+    # hay for the goats, beside their meadow by the river (N04)
+    put('goat meadow', 'prop_18_hay_bundle', 31.4, 17.6, .5, .42); put('goat meadow', 'prop_18_hay_bundle', 32.3, 18.4, 1.9, .42)
     # bridges
     put('main bridge', 'prop_10_wooden_barrel', 17.3, 3.0, 0, .42); put('main bridge', 'prop_09_wooden_crate', 18.2, 2.2, .5, .45); put('main bridge', 'prop_01_clay_amphora', 10.6, -19.6, 0, .36); put('main bridge', 'prop_07_grain_sacks', 17.6, -19.9, .8, .5)
     put('village bridge', 'prop_02_clay_water_jug', -78.6, 12.6, 0, .3); put('village bridge', 'prop_04_stacked_baskets', -85.4, 12.8, 0, .4); put('village bridge', 'prop_09_wooden_crate', -78.5, -11.4, .4, .45)

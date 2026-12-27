@@ -16,12 +16,17 @@ w['water']['centerline'] = [[round(v, 2) for v in p] for p in w['water']['center
 for k in ('roads', 'zones', 'notes'): w.pop(k, None)
 
 dress = json.loads(rd('assets/world/dressing.json'))   # written by tools/world_gen.py
-shell = rd('src/shell.html').replace('%%GAME%%', rd('src/game.js')).replace('%%NAV%%', rd('src/navigation.js')).replace('%%MOTION%%', rd('src/environment-motion.js')).replace('%%POLISH%%', rd('src/noah-polish.js'))
+def ground_jpeg():
+    """the fine ground-detail texture, re-encoded as a high-quality JPEG for the single-file page only (the page has a 16 MiB ceiling); the modular build ships the original PNG"""
+    import io
+    from PIL import Image
+    o = io.BytesIO(); Image.open(os.path.join(R, 'assets/world/ground-detail-rgb.png')).convert('RGB').save(o, 'JPEG', quality=92); return base64.b64encode(o.getvalue()).decode()
+shell = rd('src/shell.html').replace('%%GAME%%', rd('src/game.js')).replace('%%NAV%%', rd('src/navigation.js')).replace('%%MOTION%%', rd('src/environment-motion.js')).replace('%%POLISH%%', rd('src/noah-polish.js')).replace('%%SYSTEMS%%', '\n'.join(rd(os.path.relpath(p, R)) for p in sorted(__import__('glob').glob(os.path.join(R, 'src/systems/*.js'))) + sorted(__import__('glob').glob(os.path.join(R, 'src/missions/*.js')))))
 data = ("<script>/* embedded game data: the world placement file, the valley scene, and the four rigged characters */\n"
         "window.LL_WORLD=" + json.dumps(w, separators=(',', ':')) + ";\n"
         "window.LL_VALLEY=\"" + b64('assets/world/noahs-valley-world-mobile.slim.glb') + "\";\n"
         "window.LL_MODELS={" + ",".join(f'{n}:"{b64("assets/models/" + n + ".glb")}"' for n in ['explorer', 'noah', 'sheep', 'rabbit', 'goat', 'deer']) + "};\n"
-        "window.LL_GROUND=\"data:image/png;base64," + b64('assets/world/ground-detail-rgb.png') + "\";\n"
+        "window.LL_GROUND=\"data:image/jpeg;base64," + ground_jpeg() + "\";\n"
         "window.LL_KIT={" + ",".join(f'{m}:"{b64("assets/kit91/mobile/" + m.split("_")[0] + "/" + m + ".glb")}"' for m in sorted({d[0] for d in dress} | {'tree_02_olive_ancient', 'tree_10_cypress_young', 'tree_12_juniper', 'grass_06_dry_foxtail', 'grass_08_damp_meadow'})) + "};\n"
         "window.LL_DRESS=" + json.dumps(dress, separators=(',', ':')) + ";\n"
         "window.LL_SCATTER=" + rd('assets/world/scatter.json') + ";\n"

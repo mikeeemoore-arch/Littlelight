@@ -39,7 +39,7 @@ data = {'LL_WORLD': put_text(json.dumps(w, separators=(',', ':')), 'data/world.j
 T = os.path.join(R, 'node_modules/three')
 libs = [put(os.path.relpath(os.path.join(T, p), R), 'js/' + os.path.basename(p)) for p in ('build/three.min.js', 'examples/js/loaders/GLTFLoader.js', 'examples/js/utils/SkeletonUtils.js')]
 code = [put_text(rd('src/navigation.js'), 'js/navigation.js'), put_text(rd('src/environment-motion.js'), 'js/environment-motion.js'), put_text(rd('src/noah-polish.js'), 'js/noah-polish.js')]
-extra = [put_text(rd(p), 'js/' + os.path.basename(p)) for p in sorted(glob.glob(os.path.join(R, 'src/systems/*.js')))] if os.path.isdir(os.path.join(R, 'src/systems')) else []
+extra = [put_text(open(p, encoding='utf-8').read(), 'js/' + os.path.basename(os.path.dirname(p)) + '-' + os.path.basename(p)) for p in sorted(glob.glob(os.path.join(R, 'src/systems/*.js'))) + sorted(glob.glob(os.path.join(R, 'src/missions/*.js')))]
 game = put_text(rd('src/game.js'), 'js/game.js')
 shell = rd('src/shell.html')
 a = shell.index('%%DATA%%'); b = shell.rindex('</script>') + len('</script>')

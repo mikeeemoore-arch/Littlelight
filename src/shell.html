@@ -63,6 +63,7 @@ button.mini{font-size:15px;padding:4px 12px;box-shadow:0 3px 0 var(--ink)}button
 .pin.goalpin{width:26px;height:26px;border:3px solid var(--sun);border-radius:50%;box-shadow:0 0 0 2px var(--ink),inset 0 0 0 2px var(--ink);animation:pulse 1s infinite}
 .north{position:absolute;right:6px;top:4px;font:800 13px "Baloo 2",sans-serif;color:#fff;text-shadow:0 1px 0 #2b2433,0 0 3px #2b2433}
 .hud{position:fixed;display:none;z-index:3}.hud.on{display:block}
+#goal.nudge{animation:nudge 1.6s ease-in-out infinite}@keyframes nudge{0%,100%{box-shadow:0 0 0 0 rgba(255,210,58,0)}50%{box-shadow:0 0 0 7px rgba(255,210,58,.75)}}
 #goal{top:max(8px,env(safe-area-inset-top));left:max(8px,env(safe-area-inset-left));max-width:min(calc(100vw - 132px),440px);background:var(--cream);color:var(--ink);font-size:15px;line-height:1.2;text-align:left;padding:6px 12px;border-radius:14px;box-shadow:0 3px 0 rgba(0,0,0,.3)}
 #lights{top:calc(max(8px,env(safe-area-inset-top)) + 56px);right:max(8px,env(safe-area-inset-right));background:var(--ink);color:#fff;font-weight:800;font-size:15px;border-radius:12px;padding:6px 10px}
 .side{top:max(8px,env(safe-area-inset-top));width:48px;height:48px;padding:0;font-size:22px;border-radius:14px;background:#fff;color:var(--ink);box-shadow:0 3px 0 var(--ink)}
@@ -163,6 +164,9 @@ button.mini{font-size:15px;padding:4px 12px;box-shadow:0 3px 0 var(--ink)}button
 </script>
 <script>
 %%POLISH%%
+</script>
+<script>
+%%SYSTEMS%%
 </script>
 <script>
 %%GAME%%</script>
