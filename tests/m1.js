@@ -31,6 +31,11 @@ const near=async(k,i=0)=>{for(let t=0;t<8;t++){const q=await ev(([k,i])=>{const 
 const waitMini=async(type)=>{await p.waitForFunction(t=>window.LLS.mini.active===t,type,{timeout:8000})};
 const mini=async(type,quality)=>{tr('mini '+type);await waitMini(type);await p.screenshot({path:path.join(out,'m1_activity_'+type+'.jpg'),type:'jpeg',quality:82});const won=await ev(q=>window.LLS.mini.testSolve(q),quality||'careful');await p.waitForFunction(()=>!window.LLS.mini.active,null,{timeout:8000});await step(6);return won};
 const later=async(type)=>{await waitMini(type);await p.click('#miniLater');await p.waitForFunction(()=>!window.LLS.mini.active);await step(6)};
+// where the two figures land on screen (-1..1; y up) and whether the camera has a clear view
+const framedInfo=()=>ev(()=>{const L=window.__ll,c=L.camera,P=L.P,n=L.noah;L.render();const pr=(x,y,z)=>{const v=new THREE.Vector3(x,y,z).project(c);return[+v.x.toFixed(2),+v.y.toFixed(2),+v.z.toFixed(3)]};
+ const cp=c.position,mid=[(P.x+n.x)/2,(P.y+n.g.position.y)/2+1.1,(P.z+n.z)/2];let clear=!L.camBlocked(cp.x,cp.y,cp.z,3);for(let i=1;i<6;i++){const k=i/6;if(L.camBlocked(cp.x+(mid[0]-cp.x)*k,cp.y+(mid[1]-cp.y)*k,cp.z+(mid[2]-cp.z)*k,1))clear=false}
+ const fwd=new THREE.Vector3();c.getWorldDirection(fwd);return{k:+L.dlgK.toFixed(2),childHead:pr(P.x,P.y+1.25,P.z),childFeet:pr(P.x,P.y,P.z),noahHead:pr(n.x,n.g.position.y+1.75,n.z),noahFeet:pr(n.x,n.g.position.y,n.z),clear,lookUp:+fwd.y.toFixed(2),aboveGround:+(cp.y-L.terr(cp.x,cp.z)).toFixed(2)}});
+const framed=async()=>{const f=await framedInfo();const pts=[f.childHead,f.childFeet,f.noahHead,f.noahFeet];return f.k>=.99&&f.clear&&f.lookUp<0&&f.aboveGround>.5&&pts.every(q=>Math.abs(q[0])<.92&&q[1]<.95&&q[2]<1)&&f.childFeet[1]>-.2&&f.noahFeet[1]>-.2};   // feet above the speech box (which covers the lower part of the screen)
 const ROAD=[[-20,55],[-4,43],[8,29],[14,10],[14,1],[14,-17],[14,-25]];
 
 // ================= fresh start =================
@@ -52,7 +57,7 @@ const toNoah=async()=>{for(let t=0;t<6;t++){const q=await ev(()=>[window.__ll.no
 await route([[3,-30],[-12,-38]],true);await toNoah();await act('Talk',6);
 ok('meeting Noah opens a conversation with choices',await ev(()=>window.LLS.talk.active&&window.__ll.modal));
 {const said=[];const tap=async(l)=>{said.push(await ev(()=>window.LLS.talk.text));await ev(l=>window.LLS.talk.testAnswer(l),l);await p.waitForTimeout(60)};
- await tap('Hi Noah');await tap();const opts=await ev(()=>window.LLS.talk.options);await p.screenshot({path:path.join(out,'m1_n01_conversation.jpg'),type:'jpeg',quality:82});
+ await tap('Hi Noah');await tap();const opts=await ev(()=>window.LLS.talk.options);await step(40);ok('conversation camera: the child and Noah are both in the picture, above the speech box, nothing in the way',await framed(),await framedInfo());await ev(()=>window.__ll.render());await p.screenshot({path:path.join(out,'m1_n01_conversation.jpg'),type:'jpeg',quality:82});
  await tap('Why?');await tap();await tap('How big?');await tap();ok('a question that was asked is not offered again',(await ev(()=>window.LLS.talk.options)).join()==='Can I help?',await ev(()=>window.LLS.talk.options));
  await tap('Can I help?');await tap();await p.waitForTimeout(100);const all=said.join(' | ');
  ok('three choices; answers give the Genesis premise in short lines',opts.join()==='Why?,How big?,Can I help?'&&/flood/.test(all)&&/300 cubits/.test(all)&&/family and the animals/.test(all)&&said.every(s=>s.length<110),all)}
@@ -98,8 +103,9 @@ ok('first beam is measured to a different length',/📏 Measure the board · 3\/
 await bench('beam');await act('Measure the board',4);await mini('measure');await act('Saw the board',4);await mini('saw');await act('Take the beam');await wall();await act('Fit it in');await mini('hammer');
 await bench('beam');await act('Take the beam');await wall();await act('Fit it in');await mini('hammer');await caps();
 {const g=await G();ok('wall 5/5; N02 waits for Noah to see it',g.slots.length===5&&!g.mdone.includes('N02')&&/^N02\.show/.test(await goal()),await goal())}
-await toNoah();await act('Talk');await shot(Math.PI*1.1,.16,'n02_inspect');for(let k=0;k<3;k++){await p.click('#cap',{timeout:300}).catch(()=>{});await step(3)}
-await p.waitForTimeout(2900);await step(110);
+await toNoah();await act('Talk',30);{const sv=await ev(()=>JSON.parse(localStorage.getItem('little-light-save')));ok('the moment Noah approves the wall, the save already says it is on the ark (leaving now cannot lose it)',sv.insp===1&&sv.n02.onArk===1&&await ev(()=>window.__ll.wallT>0))}
+ok('captions from Noah also use the two-person camera',await framed(),await framedInfo());await ev(()=>window.__ll.render());await p.screenshot({path:path.join(out,'m1_n02_inspect.jpg'),type:'jpeg',quality:82});for(let k=0;k<3;k++){await p.click('#cap',{timeout:300}).catch(()=>{});await step(3)}
+await step(190);
 {const g=await G(),at=await ev(()=>{const L=window.__ll;return L.slotObj.map((s,i)=>Math.hypot(s.piece.position.x-L.arkSpot(i).x,s.piece.position.y-L.arkSpot(i).y,s.piece.position.z-L.arkSpot(i).z)<.05)});
  ok('after the inspection the finished wall travels onto the side of the ark',g.insp===1&&g.n02.onArk===1&&at.every(Boolean),await ev(()=>+window.__ll.hullZ.toFixed(2)));await ev(()=>window.__ll.view(-12,9,-40,-18,6,-58));await p.screenshot({path:path.join(out,'m1_n02_wall_on_ark.jpg'),type:'jpeg',quality:82})}
 ok('N02 complete',(await G()).mdone.includes('N02'));await caps();
@@ -134,13 +140,14 @@ ok('goal: approach the deer slowly',/^N04\.deer \| 🦌 Walk slowly up to the de
  const r=await ev(([x,z])=>{const L=window.__ll,a=L.herdOf('deer')[0];return{moved:+Math.hypot(a.x-x,a.z-z).toFixed(1),fromHome:+Math.hypot(a.x-a.ox0,a.z-a.oz0).toFixed(1),trust:L.G.deerT}},q);
  ok('running at the deer startles them a few steps only (never far, never lost)',r.moved>1&&r.fromHome<15&&r.trust<1,r)}
 await step(120);{const q=await ev(()=>{const a=window.__ll.herdOf('deer')[0];return[a.x,a.z]});await tp(q[0]-10,q[1]+1);const t0=sim;let sp=0;
- for(let t=0;t<40&&(await G()).deerT<1;t++){const q2=await ev(()=>{const a=window.__ll.herdOf('deer')[0];return[a.x,a.z]});sp=Math.max(sp,await ev(([x,z])=>{const L=window.__ll,P=L.P;let m=0;L.cam(Math.atan2(x-P.x,z-P.z));L.keys.w=Math.hypot(x-P.x,z-P.z)>3;for(let k=0;k<30;k++){L.update(1/30);if(Math.hypot(x-P.x,z-P.z)<10)m=Math.max(m,P.spd)}L.keys.w=false;L.keys.shift=false;return m},q2));if(t===3)await shot(Math.atan2(1,0),.2,'n04_deer_approach')}
+ for(let t=0;t<40&&(await G()).deerT<1;t++){const q2=await ev(()=>{const a=window.__ll.herdOf('deer')[0];return[a.x,a.z]});sp=Math.max(sp,await ev(([x,z])=>{const L=window.__ll,P=L.P;let m=0;L.cam(Math.atan2(x-P.x,z-P.z));L.keys.w=Math.hypot(x-P.x,z-P.z)>3;for(let k=0;k<30;k++){const shy=L.G.deerT<1;L.update(1/30);if(shy&&L.G.deerT<1&&Math.hypot(x-P.x,z-P.z)<10)m=Math.max(m,P.spd)}L.keys.w=false;L.keys.shift=false;return m},q2));if(t===3)await shot(Math.atan2(1,0),.2,'n04_deer_approach')}
  ok('near the shy deer the child walks softly by default (running is still possible and startles them, as tested above)',sp>0&&sp<=1.7,+sp.toFixed(2));
  ok('staying near and gentle fills their trust; then both deer follow',(await G()).deerT>=1&&await ev(()=>window.__ll.herdOf('deer').every(a=>a.fol)),Math.round(sim-t0)+' s')}
 {const g0=await ev(()=>window.__ll.herdOf('deer')[0].gap);await route([[48,48],[30,38],[8,29],[14,10],[14,1],[14,-17],[14,-22],[17,-28.5]],true);const g1=await ev(()=>window.__ll.herdOf('deer')[0].gap);ok('the deer walk closer the longer they are with you',g1<g0,[+g0.toFixed(1),+g1.toFixed(1)])}
 await step(300);{const g=await G();ok('deer pair registered, N04 complete',g.pairs.deer.join()==='1,1'&&g.mdone.includes('N04'),g.pairs)}
 ok('mission card shows Two by Two',await p.textContent('#mcName')==='Two by Two');await ev(()=>window.__ll.view(17,7,-14,17,1,-29));await p.screenshot({path:path.join(out,'m1_n04_all_staged.jpg'),type:'jpeg',quality:82});await caps();
-await step(400);await open();{const g=await G();ok('reload after M1: three missions done, six animals home, wall on the ark, nothing duplicated',['N01','N02','N04'].every(i=>g.mdone.includes(i))&&g.mdone.length===3&&g.bundles.length===3&&g.n02.onArk===1&&await ev(()=>window.__ll.animals.filter(a=>a.id).every(a=>a.home)))}
+await step(400);await open();{const g=await G();ok('after a reload the wall sits against the real hull, not beside it',await ev(()=>{const L=window.__ll;return L.slotObj.every((s,i)=>Math.abs(s.piece.position.z-L.arkSpot(i).z)<.05)&&Math.abs(L.hullZ+58.6)>.01}),await ev(()=>+window.__ll.hullZ.toFixed(2)));
+ok('reload after M1: three missions done, six animals home, wall on the ark, nothing duplicated',['N01','N02','N04'].every(i=>g.mdone.includes(i))&&g.mdone.length===3&&g.bundles.length===3&&g.n02.onArk===1&&await ev(()=>window.__ll.animals.filter(a=>a.id).every(a=>a.home)))}
 ok('no step leaves the child without a goal (softlock check on the finished game)',/^free\./.test(await goal()),await goal());
 // storybook
 await ev(()=>document.getElementById('bBook').click());await p.waitForTimeout(300);await p.setViewportSize({width:390,height:800});await p.waitForTimeout(200);
@@ -162,6 +169,9 @@ const old=async(s)=>{await ev(s=>localStorage.setItem('little-light-save',JSON.s
  ok('half-built v0.13 save: two boards stay, third board is next, no lamb errand added',g.slots.join()==='0,1'&&g.n02.prep[0]===3&&g.n01.friend===1&&/^N02\.build \| 🤲 Carry the board to the wall · 2\/5/.test(await goal()),await goal())}
 {const g=await old({v:4,talk:1,n01:{cp:['N01_junction','N01_bridge','N01_yard'],give:1},bundles:['wood_01','wood_02','wood_03'],slots:[0,1,2,3,4],insp:1,pairs:{sheep:[1,1],goat:[1,1],deer:[1,1]},deer:1,mdone:['N01','N02','N04'],mshown:['N01','N02','N04']});
  ok('finished v0.13 save: everything stays finished',g.mdone.length===3&&g.n02.onArk===1&&g.deerT===1&&await ev(()=>window.__ll.animals.filter(a=>a.id).every(a=>a.home))&&/^free\./.test(await goal()),await goal())}
+{const g=await old({v:4,talk:1,n01:{cp:['N01_junction','N01_bridge','N01_yard'],give:1,friend:1},bundles:['wood_01','wood_02','wood_03'],slots:[0,1,2,3,4],insp:1,n02:{prep:[3,3,3,3,3],loose:-1,onArk:0},trust:{},deerT:0,stars:{},pairs:{sheep:[0,0],goat:[0,0],deer:[0,0]},deer:0,mdone:['N01'],mshown:['N01']});
+ const at=await ev(()=>{const L=window.__ll;return L.slotObj.every((s,i)=>Math.hypot(s.piece.position.x-L.arkSpot(i).x,s.piece.position.y-L.arkSpot(i).y,s.piece.position.z-L.arkSpot(i).z)<.05)});
+ ok('a v0.14 checkpoint save closed between the inspection and the wall lifting off is repaired: wall on the ark, N02 complete, N04 next',g.n02.onArk===1&&at&&g.mdone.includes('N02')&&/^N04\.sheep/.test(await goal()),[g.mdone,await goal()])}
 console.log('console problems during the run:',errs.length?errs:'none');if(errs.length)fails++;
 console.log(fails?('FAILED: '+fails):'ALL PASSED');await b.close();srv.close();process.exit(fails?1:0);
 })().catch(e=>{console.error('TEST CRASH',e.message);process.exit(2)});

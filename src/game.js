@@ -1,5 +1,5 @@
 "use strict";
-const $=id=>document.getElementById(id),VER='0.14',SAVE='little-light-save',TAU=Math.PI*2;
+const $=id=>document.getElementById(id),VER='0.14.1',SAVE='little-light-save',TAU=Math.PI*2;
 const rnd=(a,b)=>a+Math.random()*(b-a),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),hyp=Math.hypot;
 let seed=11;const R=()=>(seed=(seed*16807)%2147483647)/2147483647;
 
@@ -352,7 +352,7 @@ function loadModels(done){
       o.castShadow=true;o.receiveShadow=true});                       // ark, yard, village, bridges, door wall
     rootPlants(g.scene);
     try{const made=growWorld(g.scene);worldStats.added=made}catch(e){console.warn('extra ground cover not added:',e)}
-    try{let hull=null;g.scene.traverse(o=>{if(o.isMesh&&/^Ark_hull/.test(o.name))hull=o});if(hull){const rc=new THREE.Raycaster(new THREE.Vector3(FRAME.x,terr(FRAME.x,FRAME.z)+5,FRAME.z),new THREE.Vector3(0,0,-1),0,40),hit=rc.intersectObject(hull,false)[0];if(hit)hullZ=hit.point.z}}catch(e){}
+    try{let hull=null;g.scene.traverse(o=>{if(o.isMesh&&/^Ark_hull/.test(o.name))hull=o});if(hull){const rc=new THREE.Raycaster(new THREE.Vector3(FRAME.x,terr(FRAME.x,FRAME.z)+5,FRAME.z),new THREE.Vector3(0,0,-1),0,40),hit=rc.intersectObject(hull,false)[0];if(hit){hullZ=hit.point.z;if(typeof slotObj!=='undefined')slotObj.forEach((so,i)=>{if(so.ark>=1){const T=arkSpot(i);so.piece.position.set(T.x,T.y,T.z)}})}}}catch(e){}   // a wall already on the ark is set against the real hull once the hull has loaded
     try{buildTerrainLod(g.scene)}catch(e){console.warn('distant ground kept at full detail:',e.message)}
     // far versions of the big scenery: same place, same material, fewer triangles. The hills are always far away, so they always use theirs.
     for(const k of Object.keys(farGltf)){let full=null;const want=k.replace(/[^a-z0-9]/gi,'');g.scene.traverse(o=>{if(o.isMesh&&!full&&o.name.replace(/[^a-z0-9]/gi,'')===want)full=o});if(!full)continue;let far=null;farGltf[k].scene.traverse(o=>{if(o.isMesh&&!far)far=o});if(!far)continue;
@@ -401,7 +401,8 @@ function puff(kind,x,y,z,n,sp,up,size){for(let i=0;i<n;i++){const s=new THREE.Sp
 /* ================= UI bits ================= */
 let toastT=0,capQ=[],capT=0,hintT=0,modal=false,playing=false;
 function toast(t,quiet){$('toast').textContent=t;$('toast').classList.add('on');toastT=4.5;if(!quiet)say(t)}
-function cap(who,lines){capQ=lines.map(t=>({who,t}));nextCap()}
+let capNoah=false,dlgK=0,dlgSide=0;
+function cap(who,lines){capNoah=who==='Noah';capQ=lines.map(t=>({who,t}));nextCap()}
 function nextCap(){const c=capQ.shift();if(!c){$('cap').classList.remove('on');capT=0;return}$('capWho').textContent=c.who;$('capText').textContent=c.t;$('cap').classList.add('on');capT=Math.max(4.5,c.t.length*.085);say(c.t)}
 function newPage(name){toast('📖 New storybook page: '+name);$('bBook').classList.add('new');sfx.chime(4)}
 const PAGES=[
@@ -511,14 +512,16 @@ function fit(){
   const B=CTX.board(),i=B&&B.kind===P.carry?B.slot:SLOTS.findIndex((s,n)=>s.k===P.carry&&!G.slots.includes(n)&&G.n02.loose!==n);
   if(i<0){sfx.nope();return toast(P.carry==='tall'?'The tall boards are all in. Try a short beam.':'Both beams are in. Try a tall board.')}
   startAct('Place',1.6,.52,()=>fitNow(i),FRAME.x,FRAME.z)}
-function wallJoinsArk(){G.n02.onArk=1;save();slotObj.forEach((so,i)=>{so.ark=0.001});sfx.fanfare();toast('⛵ The door wall is part of the ark now!');say('The door wall is part of the ark now!')}
+let wallT=0;   // seconds until the inspected wall lifts off (game time, so pausing or leaving cannot lose it)
+function wallJoinsArk(){if(!G.insp||!G.n02.onArk)return;slotObj.forEach((so,i)=>{if(so.ark<1)so.ark=0.001});sfx.fanfare();toast('⛵ The door wall is part of the ark now!');say('The door wall is part of the ark now!')}
 function talk(){
   noah.wave=1.6;once(noah.rig,'Wave');if(!twoHand())once(P.rig,'Wave');P.face=Math.atan2(noah.x-P.x,noah.z-P.z);const sl=G.slots.length,nb=G.bundles.length;
   if(!G.talk){modal=true;joy.id=null;joy.x=joy.y=0;$('stick').classList.remove('on');LLS.talk.run(LLM.talks.noahHello,{say:t=>say(t),onNode:()=>{noah.wave=1.2}}).then(seen=>{modal=false;G.talk=1;G.n01.asked=seen.filter(n=>n==='why'||n==='big');CPS.forEach(c=>{if(!G.n01.cp.includes(c.id))G.n01.cp.push(c.id)});save();showProps()})}
   else if(!G.n01.give)cap('Noah',[P.carry==='rope'?'Bring the rope to my bench, just there under the roof.':'My measuring rope is on the other bench, just over there.']);
   else if(nb<3)cap('Noah',['We need wood. Three bundles lie around the yard. Set them down by the wall.']);
   else if(sl<5){const B=CTX.board();cap('Noah',[B?B.say:'Nearly there!'])}
-  else if(!G.insp){G.insp=1;save();noah.yaw=Math.atan2(FRAME.x-noah.x,FRAME.z-noah.z);once(noah.rig,'Reach',.9);cap('Noah',['Let me look… Straight and strong!','God said to put a door in the side of the ark. Watch: your wall will hold it!']);setTimeout(wallJoinsArk,2600);checkCheer()}
+  else if(!G.insp){G.insp=1;G.n02.onArk=1;save();   // both facts are saved together; the flight onto the ark is only the picture of it
+    noah.yaw=Math.atan2(FRAME.x-noah.x,FRAME.z-noah.z);once(noah.rig,'Reach',.9);cap('Noah',['Let me look… Straight and strong!','God said to put a door in the side of the ark. Watch: your wall will hold it!']);wallT=2.6;checkCheer()}
   else if(!animalsDone()){const k=PAIRS.find(p=>!pairIn(p));cap('Noah',[k==='sheep'?'God said the animals would come. Sheep trust a friend who feeds and pets them.':k==='goat'?'The goats by the river will follow a handful of hay.':'The deer in the forest are shy. Walk up slowly and stay near.'])}
   else cap('Noah',['Thank you, friend. We are doing just what God said.']);
 }
@@ -623,6 +626,8 @@ function update(dt){
   slotObj.forEach((so,i)=>{if(so.pulse>0){so.pulse=Math.max(0,so.pulse-dt*1.6);if(!so.fly&&!so.ark)so.piece.scale.setScalar(1+Math.sin(so.pulse*9)*.06*Math.min(1,so.pulse))}
     if(so.ark>0&&so.ark<1){so.ark=Math.min(1,so.ark+dt/2.6);const k=so.ark,e=k*k*(3-2*k),s=SLOTS[i],T=arkSpot(i);so.piece.position.set(s.x+(T.x-s.x)*e,s.y+.08+(T.y-s.y-.08)*e+Math.sin(k*Math.PI)*2.2,s.z+(T.z-s.z)*e);if(Math.random()<dt*14)puff('spark',frameG.position.x+so.piece.position.x,frameG.position.y+so.piece.position.y,frameG.position.z+so.piece.position.z,1,.4,.6,.25);
       if(so.ark>=1){puff('spark',frameG.position.x+T.x,frameG.position.y+T.y,frameG.position.z+T.z,8,1.2,1.2,.4);if(i===0){sfx.thunk();sfx.chime(7)}}}});
+  if(wallT>0&&(wallT-=dt)<=0)wallJoinsArk();
+  {const want=noah&&(LLS.talk.active||(capNoah&&capT>0&&hyp(P.x-noah.x,P.z-noah.z)<6&&P.spd<.3));if(!want)capNoah=false;dlgK=clamp(dlgK+(want?dt*2.2:-dt*3),0,1)}
   {const dl=herdOf('deer')[0];nearShy=!!(G.insp&&G.deerT<1&&dl&&!dl.home&&hyp(P.x-dl.x,P.z-dl.z)<11);if(nearShy&&!shyTold){shyTold=true;toast('🤫 Shh… walk softly. Do not run.',true)}}
   updAnimals(dt);updNoah(dt);
   // ---- doves, birds, clouds
@@ -760,6 +765,7 @@ function camBlocked(cx,cy,cz,d){ // true when the camera would sit inside the ar
   if(cy<g+7)for(let i=0;i<CBU.length;i++){const c=CBU[i],dx=cx-c.x,dz=cz-c.z,co=Math.cos(c.yaw||0),si=Math.sin(c.yaw||0);if(Math.abs(co*dx-si*dz)<c.halfX+.7&&Math.abs(si*dx+co*dz)<c.halfZ+.7)return true}
   if(cy>g+2.3)for(let i=0;i<CT.length;i++){const c=CT[i],dx=cx-c.x,dz=cz-c.z;if(dx*dx+dz*dz<8.4)return true}
   return false}
+function clearTo(x,y,z,tx,ty2,tz){for(let i=1;i<6;i++){const k=i/6;if(camBlocked(x+(tx-x)*k,y+(ty2-y)*k,z+(tz-z)*k,1))return false}return true}   // nothing solid between the camera and the two friends
 const _fr=new THREE.Frustum(),_pm=new THREE.Matrix4(),_sp=new THREE.Sphere(new THREE.Vector3(),2.2);
 function cullTiles(){camera.updateMatrixWorld();_pm.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse);_fr.setFromProjectionMatrix(_pm);for(const t of tiles)t.o.visible=t.near&&_fr.intersectsBox(t.box);for(const c of cells)c.o.visible=c.near&&_fr.intersectsBox(c.box);
   for(const a of animals){if(!a.g.visible){a.g.userData.off=true;continue}_sp.center.set(a.x,a.y+.6,a.z);const on=_fr.intersectsSphere(_sp);a.g.userData.off=!on;if(!on&&!a.fol)a.g.visible=false}
@@ -769,7 +775,15 @@ function render(){
   const ty=P.y+1.0;let cx,cy,cz;
   for(let k=0;k<8;k++){cx=P.x-fx*cp*d;cz=P.z-fz*cp*d;cy=ty+sp*d+.35;if(!camBlocked(cx,cy,cz,d))break;d*=.74}
   const floorY=(P.fy>ARK.deckY-1.5?-99:terr(cx,cz))+.4;if(cy<floorY)cy=floorY;
-  camera.position.set(cx,cy,cz);camera.lookAt(P.x,ty,P.z);cullTiles();if(daylight){daylight.update(camera.position);if(shadowsOn){const sh=daylight.sun.shadow;sh.autoUpdate=false;sh.needsUpdate=(shadowTick=1-shadowTick)===0}}renderer.render(scene,camera);   // the shadow picture is redrawn every second frame
+  let lx=P.x,ly=ty,lz=P.z;
+  if(dlgK>0&&noah){ // conversation: stand to one side so the child and Noah are both in the picture, above the speech box
+    const mx=(P.x+noah.x)/2,mz=(P.z+noah.z)/2,my=(P.y+noah.g.position.y)/2,ax=noah.x-P.x,az=noah.z-P.z,al=Math.max(.01,hyp(ax,az)),nx=az/al,nz=-ax/al;
+    const spot=(side,dd,h)=>{const x=mx+nx*side*dd-ax/al*.6,z=mz+nz*side*dd-az/al*.6,y=Math.max(my+h,terr(x,z)+.9);return camBlocked(x,y,z,dd)||!clearTo(x,y,z,mx,my+1.1,mz)?null:[x,y,z]};
+    let best=null;if(!dlgSide)dlgSide=(Math.sin(camYaw)*nx+Math.cos(camYaw)*nz)<0?1:-1;   // start on the side the camera is already on
+    for(const sd of [dlgSide,-dlgSide]){for(const dd of [Math.max(4.2,al*1.5),3.6,3,2.4]){for(const h of [1.9,2.6]){best=spot(sd,dd,h);if(best)break}if(best)break}if(best){dlgSide=sd;break}}
+    if(best){const k=dlgK*dlgK*(3-2*dlgK);cx+=(best[0]-cx)*k;cy+=(best[1]-cy)*k;cz+=(best[2]-cz)*k;lx+=(mx-lx)*k;ly+=(my+.45-ly)*k;lz+=(mz-lz)*k}}   // looking low puts both figures in the upper half, clear of the speech box
+  else dlgSide=0;
+  camera.position.set(cx,cy,cz);camera.lookAt(lx,ly,lz);cullTiles();if(daylight){daylight.update(camera.position);if(shadowsOn){const sh=daylight.sun.shadow;sh.autoUpdate=false;sh.needsUpdate=(shadowTick=1-shadowTick)===0}}renderer.render(scene,camera);   // the shadow picture is redrawn every second frame
 }
 let last=0,fpsN=0,fpsT=0,gq=0,gqLow=0,gqHigh=0,gqUps=0,gqWarm=0,gqCeil=0,gqUpT=-99;
 const GQ=[1,.8,.64,.5];   // share of the device's full sharpness at each quality step
@@ -819,6 +833,7 @@ function takePics(){if(pics.map||!valleyOK)return;try{
 
 /* ================= screens ================= */
 function migrate014(){ // saves from v0.11 to v0.13 gain the v0.14 fields without losing a thing
+  if(G.insp&&G.n02&&!G.n02.onArk)G.n02.onArk=1;                                                          // v0.14 checkpoint saves closed in the 2.6 s between the inspection and the wall lifting off
   if(!G.pre14)return;delete G.pre14;                                                                     // set by load() for a save written before v0.14
   G.n01.friend=(G.talk||G.n01.cp.length||G.mdone.length)?1:0;                       // anyone already past the meadow is not sent back to feed the lamb
   G.n02={prep:[0,0,0,0,0],loose:-1,onArk:G.insp?1:0};G.slots.forEach(i=>G.n02.prep[i]=3);
@@ -840,6 +855,7 @@ function applySave(){
   BUNDLES.forEach((b,i)=>props.bundles[i].position.set(b.x,terr(b.x,b.z)+.12,b.z));                       // a bundle or rope dropped somewhere returns to where it was found
   setCarry(null);P.g.position.set(P.x,P.y,P.z);trail.length=0;trail0=0;
   lightObj.forEach((g,i)=>g.visible=!G.lights.includes(i));
+  wallT=0;capNoah=false;dlgK=0;
   motes.forEach((f,i)=>f.s.visible=!G.flies.includes(i));pal.visible=false;slotObj.forEach((so,i)=>{const on=G.slots.includes(i)||G.n02.loose===i;so.ghost.visible=!on;so.piece.visible=on;so.fly=0;so.pulse=0;so.ark=G.n02.onArk&&G.slots.includes(i)?1:0;const T=so.ark?arkSpot(i):null;so.piece.position.set(T?T.x:SLOTS[i].x,T?T.y:SLOTS[i].y+.08,T?T.z:SLOTS[i].z);so.piece.scale.setScalar(1)});
   animals.forEach(a=>{a.g.visible=true;a.hide=0;a.fol=false;a.ti=null;a.flee=0;a.peek=null;a.come=0;a.folT=0;a.munch=0;a.ox0=a.ox0||a.ox;a.oz0=a.oz0||a.oz;
     if(a.pair){a.home=!!G.pairs[a.pair][a.m];if(a.home){const st=STAGE[a.pair][a.m];a.x=a.tx=st[0];a.z=a.tz=st[1]}else if(a.kind==='deer'&&G.deerT>=1&&G.insp){a.x=P.x;a.z=P.z;a.fol=true}else{a.x=a.ox0||(a.ox0=a.ox);a.z=a.oz0||(a.oz0=a.oz);a.ox=a.x;a.oz=a.z}}
@@ -917,7 +933,7 @@ function start(d){document.querySelectorAll('.ver').forEach(e=>e.textContent='v'
   const pb=$('bPlay'),label=pb.textContent;pb.disabled=true;pb.textContent='Loading the valley…';
   setTimeout(()=>loadModels(()=>{pb.disabled=false;pb.textContent=label;if(!valleyOK){const f=new THREE.Mesh(new THREE.PlaneGeometry(250,200),M(0x7fbf58));f.rotation.x=-Math.PI/2;f.position.y=1.2;scene.add(f);toast('The valley art did not load on this device.',true)}}),60);
   try{window.claude&&window.claude.hot&&window.claude.hot.snapshot(()=>G)}catch(e){}
-  window.__ll={get G(){return G},CTX,HAY,get modal(){return modal},arkSpot,slotObj,get hullZ(){return hullZ},gqNow:()=>gq,worldStats,lodCheck,kitVeg,farSwap,smallThings,cells,terrLod,devTeleport,devOpen,devStats,LOCS,PROFILE,get SOFT(){return SOFT},DEVS,plantFix,tiles,get scene(){return scene},get loaded(){return modelsLoaded+(valleyOK?1:0)},P,animals,noah,doves,rigs,context,update,render,nextGoal,MISSIONS,replay,PICK,piles,setCarry,props,BUNDLES,DROP,ROPE,CPS,STAGE,STAGE_C,HERD,herdOf,applySave,motes,pics,takePics,devGo,devExit,get dev(){return !!dev},get gq(){return gq},NAV,AN,terr,LIGHTS,PEN,RPEN,CLOVER,BURROW,trail,cam:(y,p)=>{camYaw=y;if(p!=null)camPitch=p},keys,jump:()=>{jumpQ=true},info:()=>({calls:renderer.info.render.calls,tris:renderer.info.render.triangles,motion:motion&&motion.stats}),get motion(){return motion},
+  window.__ll={get camera(){return camera},camBlocked,get dlgK(){return dlgK},get wallT(){return wallT},get G(){return G},CTX,HAY,get modal(){return modal},arkSpot,slotObj,get hullZ(){return hullZ},gqNow:()=>gq,worldStats,lodCheck,kitVeg,farSwap,smallThings,cells,terrLod,devTeleport,devOpen,devStats,LOCS,PROFILE,get SOFT(){return SOFT},DEVS,plantFix,tiles,get scene(){return scene},get loaded(){return modelsLoaded+(valleyOK?1:0)},P,animals,noah,doves,rigs,context,update,render,nextGoal,MISSIONS,replay,PICK,piles,setCarry,props,BUNDLES,DROP,ROPE,CPS,STAGE,STAGE_C,HERD,herdOf,applySave,motes,pics,takePics,devGo,devExit,get dev(){return !!dev},get gq(){return gq},NAV,AN,terr,LIGHTS,PEN,RPEN,CLOVER,BURROW,trail,cam:(y,p)=>{camYaw=y;if(p!=null)camPitch=p},keys,jump:()=>{jumpQ=true},info:()=>({calls:renderer.info.render.calls,tris:renderer.info.render.triangles,motion:motion&&motion.stats}),get motion(){return motion},
     view:(px,py,pz,tx,ty,tz)=>{camera.position.set(px,py,pz);camera.lookAt(tx,ty,tz);cullTiles();renderer.render(scene,camera)},motionStep:dt=>motion&&motion.update(dt),groundChunks:()=>groundFx&&groundFx.chunks,dressObj,DRESS,get shadowsOn(){return shadowsOn}};
   if(!window.__LL_TEST)requestAnimationFrame(tick);
 }

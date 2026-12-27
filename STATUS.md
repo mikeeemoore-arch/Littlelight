@@ -1,6 +1,10 @@
 # Status
 
-Build: **v0.13.2** on branch `v0.14-perf` (exterior world quality and performance; awaiting review by Mike and ChatGPT). M1 is not signed off; M2 not started.
+Build: **v0.14.1** on branch `v0.14.1` (M1 stabilisation: N01, N02, N04 gameplay). **Awaiting Mike's hands-on approval on a real device.** M1 is not signed off. M2 is not started in the game: the M2 asset pack sits unloaded on its own branch `m2-noah-complete` and nothing from it is imported or activated here.
+
+Fallbacks kept untouched: **v0.13.2** (`baseline/v0.13.2-performance`, also the public "Little Light" page) and the **v0.14 checkpoint** (`checkpoint/v0.14-dev-2026-12-27`, commit 5be0a55).
+
+All test results below come from headless Chrome with software rendering. v0.14 gameplay has not yet been played by a person or on a phone. The narration is still the browser voice; replacement narration is being produced by ChatGPT and is not part of this build.
 
 Legend: **Verified** = implemented and passes its test · **Partial** = playable but short of the design · **Planned** = not started · **Blocked** = needs art or a decision.
 
@@ -8,10 +12,10 @@ Legend: **Verified** = implemented and passes its test · **Partial** = playable
 
 | ID | Mission | Status | What exists | What is missing |
 |---|---|---|---|---|
-| N01 | Meet Noah | Verified in test; not yet device-tested | Three route landmarks (junction, stream bridge, work yard), Noah's greeting and the Genesis premise, rope fetched from the other workbench in the yard (authored PickUp clip) and placed on Noah's bench, mission card, storybook page. Reload mid-mission keeps landmarks; a carried rope returns to where it was found | No voice acting; landmarks are toasts, not illustrated markers |
-| N02 | Builder's Helper | Verified in test; not yet device-tested | Three unique bundles (`wood_01..03`) carried to the marked spot, then five boards from the benches into the door wall, then inspection with Noah. Authored CarryIdle / CarryWalk / Place clips. Reload never duplicates a bundle | Noah does not physically saw the bundles into boards (the boards appear on the benches) |
-| N03 | A Place for Everyone | Blocked | Nothing | Ark interior art |
-| N04 | Two by Two | Verified in test; not yet device-tested | Six animals with stable IDs (`N04-sheep-01/02`, `N04-goat-01/02`, `N04-deer-01/02`). Sheep follow clover; goats follow once petted but stop if you run; deer must be won by standing still and bolt if rushed. Each animal is counted only when it reaches the staging area by the ark itself; lost followers recover; reload never double-counts | Animals stage beside the ark and do not board (boarding needs the ark interior, N03). Escorting more than one species at once is possible but not required |
+| N01 | Meet Noah | Verified in test; not yet hands-on or device-tested | Pick clover and feed a lamb (first accomplishment in seconds), three route landmarks, choice conversation with Noah (Why? / How big? / Can I help?) with a two-person camera, rope fetched from the other workbench, measuring activity at Noah's bench. Hints on tapping the goal; "Later" leaves the activity without losing anything. | Mike's playtest; final narration audio |
+| N02 | Builder's Helper | Verified in test; not yet hands-on or device-tested | Three unique bundles (`wood_01..03`), then five boards with different steps (measure, saw, carry, fit, hammer pegs), inspection with Noah, then the wall moves onto the ark. Wall-on-ark is saved at the inspection itself and survives leaving at any moment. | Mike's playtest; touch feel of the three activities on a real phone |
+| N03 | A Place for Everyone | Planned (M2) | Nothing in the game | Art supplied in the M2 pack, not imported |
+| N04 | Two by Two | Verified in test; not yet hands-on or device-tested | Six animals with stable IDs (`N04-sheep-01/02`, `N04-goat-01/02`, `N04-deer-01/02`). Sheep: feed and pet for trust, then they follow. Goats: follow hay, wander off to look at things and return. Deer: slow approach fills trust; running startles them a few steps. Followers left behind or stuck are brought back. | Mike's playtest; deer trust speed (about 4 to 10 s) may need tuning |
 | N05 | Supplies for the Voyage | Planned | Nothing | Supply props, storage, gates |
 | N06 | Safe Inside | Blocked | Nothing | Interior, rain, flooded exterior |
 | N07 | Looking for Land | Blocked | Nothing | Interior, dove |
