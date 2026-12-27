@@ -223,6 +223,13 @@ def gen_scatter():
         if not ok_ground(x, z, road=5.0) or any(math.hypot(x - a, z - b) < r for a, b, r in glades): continue
         if any(math.hypot(x - a, z - b) < 3.4 for a, b in all_trees) or in_collider(x, z, .9, ('rock',)): continue
         trees.append([round(x, 2), round(z, 2), round(rng.uniform(.75, 1.25), 2), round(rng.uniform(0, 6.28), 2), rng.randrange(5)]); all_trees.append((x, z))
+    # a few ancient olives as landmarks outside the forest (kit tree_02, reserved in v0.13)
+    for zone, want in (('orchard', 2), ('meadow', 2), ('village', 1)):
+        Z = ZONES[zone]; got = 0; tries = 0
+        while got < want and tries < 800:
+            tries += 1; x, z = rng.uniform(Z['xMin'] + 4, Z['xMax'] - 4), rng.uniform(Z['zMin'] + 4, Z['zMax'] - 4)
+            if not ok_ground(x, z, road=6.5) or any(math.hypot(x - a, z - b) < 7 for a, b in all_trees) or in_collider(x, z, 3.5) or not clear_of_mission(x, z, 6): continue
+            trees.append([round(x, 2), round(z, 2), round(rng.uniform(.9, 1.1), 2), round(rng.uniform(0, 6.28), 2), 5]); all_trees.append((x, z)); got += 1
     forest_trees = [(x, z) for x, z in all_trees if F['xMin'] < x < F['xMax'] and F['zMin'] < z < F['zMax']]
     for x, z in forest_trees:
         for _ in range(rng.choice((1, 2, 2, 3))):
@@ -232,7 +239,7 @@ def gen_scatter():
             a = rng.uniform(0, 6.28); d = rng.uniform(1.6, 3); sx, sz = x + math.cos(a) * d, z + math.sin(a) * d
             if ok_ground(sx, sz, road=4.2) and not any(math.hypot(sx - a_, sz - b_) < r for a_, b_, r in glades): shrubs.append([round(sx, 2), round(sz, 2), round(rng.uniform(.8, 1.3), 2), round(rng.uniform(0, 6.28), 2), rng.randrange(6)])
     out = {'grass': grass, 'ferns': ferns, 'trees': trees, 'shrubs': shrubs,
-           'treeColliders': [{'id': f'forest_tree_{i}', 'type': 'circle', 'x': t[0], 'z': t[1], 'radius': round(.42 * t[2], 3), 'kind': 'tree'} for i, t in enumerate(trees)]}
+           'treeColliders': [{'id': f'forest_tree_{i}', 'type': 'circle', 'x': t[0], 'z': t[1], 'radius': round((.62 if t[4] == 5 else .3 if t[4] == 2 else .42) * t[2], 3), 'kind': 'tree'} for i, t in enumerate(trees)]}
     json.dump(out, open(os.path.join(R, 'assets/world/scatter.json'), 'w'), separators=(',', ':'))
     print('  ground cover: %d grass clusters, %d ferns, %d forest trees, %d shrubs' % (len(grass), len(ferns), len(trees), len(shrubs)))
     return out
@@ -280,6 +287,14 @@ def gen_dressing(scatter):
     put('village bridge', 'prop_02_clay_water_jug', -78.6, 12.6, 0, .3); put('village bridge', 'prop_04_stacked_baskets', -85.4, 12.8, 0, .4); put('village bridge', 'prop_09_wooden_crate', -78.5, -11.4, .4, .45)
     # forest: a woodcutter's stack beside the forest road
     put('forest', 'prop_13_log_stack', 77.6, 55.4, .0, [1.6, .6]); put('forest', 'prop_11_low_stool', 75.2, 55.8, .9, .28); put('forest', 'prop_05_woven_basket', 80.6, 54.2, .3, .32)
+    # the kit models that were still reserved in v0.13
+    put('ark ramp', 'prop_17_measuring_rope_coil', 14.9, -37.9, .4)
+    put('orchard', 'prop_22_market_canopy', -99.3, 72.4, .3)
+    put('animal area', 'prop_23_stone_well', 31.6, -22.4, .4, 1.25)
+    for x, z, t in ((18.9, 5.6, .3), (9.6, 4.9, 1.2), (17.9, -21.6, 2.0), (-78.9, 14.9, .6), (-85.6, -12.6, 1.7), (30.5, 6.9, 2.6)): put('riverbanks', 'rock_06_river_flatstone', x, z, t)
+    for x, z, t in ((-27.4, -53.6, .2), (-9.2, -50.2, 1.4), (19.6, -33.9, 2.2), (71.3, 53.6, .7), (-58.6, 30.6, 1.1)): put('paths and yard', 'rock_12_small_rubble', x, z, t)
+    for x, z, t in ((-33.5, 74.5, .5), (60.5, 31.5, 1.9), (-104.5, 68.5, 2.4)): put('landmarks', 'rock_01_sandstone_boulder', x, z, t, .7)
+    for x, z, t in ((-22.3, 78.6, .9), (-35.5, 15.4, .3), (84.9, 47.4, 1.6)): put('landmarks', 'rock_04_weathered_slab', x, z, t, .62)
     # validation: nothing on a road, inside something solid, in the water, or on a mission spot
     bad = []; extra = scatter['treeColliders']
     for d in D:

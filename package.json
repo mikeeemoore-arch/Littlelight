@@ -1,6 +1,6 @@
 {
   "name": "little-light",
-  "version": "0.13.0",
+  "version": "0.13.1",
   "private": true,
   "description": "Little Light: a family-friendly third-person Bible adventure. Noah's Valley production slice.",
   "scripts": {
@@ -8,7 +8,8 @@
     "test": "node tests/m1.js",
     "test:dev": "node tests/devpanel.js dist/index.html",
     "tour": "node tests/tour.js dist/index.html after",
-    "fps": "node tests/fps.js dist/index.html local auto"
+    "fps": "node tests/fps.js dist/index.html local auto",
+    "test:auto": "node tests/autoquality.js dist/index.html"
   },
   "devDependencies": {
     "playwright-core": "1.49.0",

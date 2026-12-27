@@ -22,7 +22,7 @@ data = ("<script>/* embedded game data: the world placement file, the valley sce
         "window.LL_VALLEY=\"" + b64('assets/world/noahs-valley-world-mobile.slim.glb') + "\";\n"
         "window.LL_MODELS={" + ",".join(f'{n}:"{b64("assets/models/" + n + ".glb")}"' for n in ['explorer', 'noah', 'sheep', 'rabbit', 'goat', 'deer']) + "};\n"
         "window.LL_GROUND=\"data:image/png;base64," + b64('assets/world/ground-detail-rgb.png') + "\";\n"
-        "window.LL_KIT={" + ",".join(f'{m}:"{b64("assets/kit91/mobile/prop/" + m + ".glb")}"' for m in sorted({d[0] for d in dress})) + "};\n"
+        "window.LL_KIT={" + ",".join(f'{m}:"{b64("assets/kit91/mobile/" + m.split("_")[0] + "/" + m + ".glb")}"' for m in sorted({d[0] for d in dress} | {'tree_02_olive_ancient', 'tree_10_cypress_young', 'tree_12_juniper', 'grass_06_dry_foxtail', 'grass_08_damp_meadow'})) + "};\n"
         "window.LL_DRESS=" + json.dumps(dress, separators=(',', ':')) + ";\n"
         "window.LL_SCATTER=" + rd('assets/world/scatter.json') + ";\n"
         "window.LL_BUSH=" + rd('assets/veg/bushes.json') + ";\n"
