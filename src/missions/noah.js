@@ -30,20 +30,20 @@ LLM.species = {
   deer: { icon: '🦌', need: ['calm'], followGap: 5.5, shy: true, calm: 'Deer are shy. Walk up slowly and stay near until the hearts fill.' } };
 /* N03: three stalls to get ready. Each task is a thing to carry from beside the door to the stall with the matching picture, and
    (for two of them) a hands-on activity once it is set down. `placed` is what stands in the stall before the activity, `result` after.
-   carryScale comes from the art pack's layout contract: the copy in the child's hands is smaller, the real thing keeps its size.
+   carryScale: the copy in the child's hands is smaller so the child stays in view (set after Mike's v0.15 review; the pack suggested 1.0 / 0.62 / 0.62). The real thing keeps its size.
    The food bin's goal does not name the stall: finding the matching picture is that task's activity. */
 LLM.n03 = [
-  { id: 'bed', pickup: 'n03_bedding', stall: 'sheep', who: '🐑', whoName: 'sheep', item: 'bedding_bundle', placed: 'bedding_bundle', result: 'bedding_mat', carryScale: 1, showStall: true,
+  { id: 'bed', pickup: 'n03_bedding', stall: 'sheep', who: '🐑', whoName: 'sheep', item: 'bedding_bundle', placed: 'bedding_bundle', result: 'bedding_mat', carryScale: 0.5, showStall: true,
     icon: '🛏️', take: 'Pick up the bedding', takeHint: 'The bundle of bedding is beside the door. Press the gold button to pick it up.',
     carry: 'Carry the bedding to the sheep stall 🐑', carryHint: 'Look for the sheep picture 🐑 above a gate. Walk in through the open gate.', wrong: 'The bedding is for the sheep 🐑.',
     mini: 'spread', workIcon: '🧺', work: 'Spread the bedding', workHint: 'Stand by the bundle in the sheep stall and press the gold button. Slide your finger over the floor to rake the straw.',
     miniOpts: { icon: '🧺', title: 'Rake the straw over the floor', done: 'Soft and cosy!' }, later: 'The bundle is waiting in the stall. Spread it when you are ready.', cheer: 'A soft bed for the sheep!' },
-  { id: 'water', pickup: 'n03_water', stall: 'goat', who: '🐐', whoName: 'goats', item: 'trough_empty', placed: 'trough_empty', result: 'trough_full', carryScale: 0.62, showStall: true,
+  { id: 'water', pickup: 'n03_water', stall: 'goat', who: '🐐', whoName: 'goats', item: 'trough_empty', placed: 'trough_empty', result: 'trough_full', carryScale: 0.5, showStall: true,
     icon: '💧', take: 'Pick up the water trough', takeHint: 'The empty trough is beside the door. Press the gold button to pick it up.',
     carry: 'Carry the trough to the goat stall 🐐', carryHint: 'Look for the goat picture 🐐 above a gate. Walk in through the open gate.', wrong: 'The trough is for the goats 🐐.',
     mini: 'pour', workIcon: '💧', work: 'Fill the trough', workHint: 'Stand by the trough in the goat stall and press the gold button. Press and hold to pour. Let go at the gold line.',
     miniOpts: { icon: '💧', title: 'Hold to pour. Let go at the line.', done: 'Fresh, cool water!', full: 'Full to the top!' }, later: 'The trough is in its stall. Fill it when you are ready.', cheer: 'Fresh water for the goats!' },
-  { id: 'food', pickup: 'n03_food', stall: 'deer', who: '🦌', whoName: 'deer', item: 'food_bin_empty', placed: null, result: 'food_bin_empty', carryScale: 0.62, showStall: false,
+  { id: 'food', pickup: 'n03_food', stall: 'deer', who: '🦌', whoName: 'deer', item: 'food_bin_empty', placed: null, result: 'food_bin_empty', carryScale: 0.52, showStall: false,
     icon: '🌾', take: 'Pick up the food bin', takeHint: 'The food bin is beside the door. Press the gold button to pick it up.',
     carry: 'Find the stall that still needs a food bin', carryHint: 'Two stalls are ready. Which animal has nothing yet? Look at the pictures above the gates: the deer 🦌.', wrong: 'Which stall has no food bin yet?',
     mini: null, cheer: 'Now the deer have a place for their food!' }

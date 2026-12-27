@@ -1,5 +1,5 @@
 "use strict";
-const $=id=>document.getElementById(id),VER='0.15.0',SAVE='little-light-save',TAU=Math.PI*2;
+const $=id=>document.getElementById(id),VER='0.15.1',SAVE='little-light-save',TAU=Math.PI*2;
 const rnd=(a,b)=>a+Math.random()*(b-a),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),hyp=Math.hypot;
 let seed=11;const R=()=>(seed=(seed*16807)%2147483647)/2147483647;
 
@@ -395,7 +395,7 @@ function startAct(clip,ts,at,fn,fx,fz){if(P.act)return;if(fx!=null)P.face=Math.a
 function stepAct(dt){const A=P.act;if(!A)return;A.t+=dt;if(!A.fired&&A.t>=A.dur*A.at){A.fired=true;A.fn()}if(A.t>=A.dur){P.act=null;if(P.rig)P.rig.once=0}}
 function carryPose(){const B=P.bones;if(!B||!P.carry)return;P.g.updateMatrixWorld(true);
   if(P.carry==='clover'||P.carry==='hay'){B.HandR.getWorldPosition(_e);P.b.worldToLocal(_e);P.held.position.set(_e.x,_e.y-.02,_e.z+.03);return}
-  B.HandL.getWorldPosition(_a);B.HandR.getWorldPosition(_b);_e.copy(_a).add(_b).multiplyScalar(.5);P.b.worldToLocal(_e);const bun=P.carry==='bundle',it=P.carry==='item';P.held.position.set(_e.x*.4,_e.y+(bun?-.13:it?-.08:.03),_e.z+(bun?.07:it?.16:.03))}
+  B.HandL.getWorldPosition(_a);B.HandR.getWorldPosition(_b);_e.copy(_a).add(_b).multiplyScalar(.5);P.b.worldToLocal(_e);const bun=P.carry==='bundle',it=P.carry==='item';P.held.position.set(_e.x*.4,_e.y+(bun?-.13:it?-.04:.03),_e.z+(bun?.07:it?.1:.03))}
 
 /* ================= particles ================= */
 function puff(kind,x,y,z,n,sp,up,size){for(let i=0;i<n;i++){const s=new THREE.Sprite(mat['p_'+kind]);const sz=(size||.3)*1.5*rnd(.7,1.2);s.scale.set(sz,sz,1);s.position.set(x+rnd(-.2,.2),y+rnd(-.15,.15),z+rnd(-.2,.2));(IN?inScene:scene).add(s);parts.push({s,vx:rnd(-sp,sp)*1.3,vy:up*1.3*rnd(.6,1.2),vz:rnd(-sp,sp)*1.3,life:rnd(.7,1.2),sz,gr:kind==='dust'?-5:0})}}
@@ -498,7 +498,7 @@ function nextGoal(){const g=goalRaw(),want=g.deck||null,here=IN?IN.deck:null;if(
   if(here){const A=IN.D.anchors,a=want?A['to_'+want]:A.exit;g.x=a.x;g.z=a.z;return g}
   const d=CTX.arkDoor();g.x=d.x;g.z=d.z;return g}
 function setCarry(c,id){P.carry=c;P.carryId=c?(id==null?null:id):null;P.hTall.visible=c==='tall';P.hBeam.visible=c==='beam';P.hClover.visible=c==='clover';if(P.hHay)P.hHay.visible=c==='hay';if(!P.hItem){P.hItem=new THREE.Group();P.held.add(P.hItem)}P.hItem.visible=c==='item';
-  if(c==='item'){const t=N3.find(q=>q.id===id),hold=P.hItem;while(hold.children.length)hold.remove(hold.children[0]);m2Prop(t.item).then(o=>{if(P.carry!=='item'||P.carryId!==id)return;o.scale.setScalar(t.carryScale);o.position.set(0,-.2*t.carryScale,0);hold.add(o)})}   // only the copy in the hands is made smaller; the thing itself keeps its real size
+  if(c==='item'){const t=N3.find(q=>q.id===id),hold=P.hItem;while(hold.children.length)hold.remove(hold.children[0]);m2Prop(t.item).then(o=>{if(P.carry!=='item'||P.carryId!==id)return;o.scale.setScalar(t.carryScale);o.position.set(0,-.2*t.carryScale,0);hold.add(o)}).catch(()=>{})}   // only the copy in the hands is made smaller; the thing itself keeps its real size
   showPiles();showProps();inShowN03()}
 // ---- activities: one place opens any hands-on activity, pauses the valley, and hands back what happened
 const miniEnv={sfx:{tick:()=>tone(880,.04,'sine',.05),nudge:()=>sfx.nope(),saw:d=>tone(d>0?210:170,.16,'sawtooth',.05,d>0?150:120),hit:done=>{sfx.thunk();if(done)sfx.chime(3)},win:star=>{sfx.fanfare();if(star)sfx.chime(7)}},say:t=>say(t)};
@@ -552,7 +552,8 @@ function pickUp(kind,id,x,z,then){startAct('PickUp',1.5,.48,()=>{setCarry(kind,i
 function putDown(){ // set a carried thing down where you stand. Boards go back to their pile.
   startAct('Place',1.6,.52,()=>{const k=P.carry,id=P.carryId,fx=P.x+Math.sin(P.face)*.7,fz=P.z+Math.cos(P.face)*.7,ok=NAV.canStand(fx,fz,P.fy);const x=ok?fx:P.x,z=ok?fz:P.z;
     if(k==='rope'){props.rope.userData.loose=true;props.rope.position.set(x,terr(x,z)+.04,z)}if(k==='bundle')props.bundles[id].position.set(x,terr(x,z)+.12,z);setCarry(null);sfx.land()})}
-function context(){
+function context(){const c=contextRaw();return c&&capT>0&&/^👋/.test(c.label)?null:c}   // while a caption is up, the "Talk to…" button is not offered again on top of it
+function contextRaw(){
   if(P.act||LLS.talk.active||LLS.mini.active||inBusy)return null;if(IN)return inContext();
   if(nearEntrance()&&!P.carry)return{label:'🚪 Go inside the ark',fn:()=>inEnter('animals',null)};
   const B=G.bundles.length>=3&&G.slots.length<5?CTX.board():null;
@@ -603,6 +604,7 @@ function pad(dt){let o={x:0,y:0};try{const gp=[...(navigator.getGamepads?navigat
   if(edge(0))jumpQ=true;if(edge(2)&&ctx)ctx.fn();if(edge(10))toggleSprint();if(edge(9))openScreen('pause')}catch(e){}return o}
 function toggleSprint(){P.sprint=!P.sprint;$('sprint').classList.toggle('onn',P.sprint)}
 
+function dlgStep(dt){const want=!IN&&noah&&(LLS.talk.active||(capNoah&&capT>0&&hyp(P.x-noah.x,P.z-noah.z)<6&&P.spd<.3));if(!want)capNoah=false;dlgK=clamp(dlgK+(want?dt*2.2:-dt*3),0,1)}   // called from update, and from the frame loop while a conversation holds the game still
 /*%%INTERIOR%%*/
 /* ================= update ================= */
 const turn=(a,b,k)=>{let d=((b-a+Math.PI)%TAU+TAU)%TAU-Math.PI;return a+d*(1-Math.exp(-k))};   // same turn speed at any frame rate
@@ -644,7 +646,7 @@ function updOutside(dt){updEntrance();
     if(so.ark>0&&so.ark<1){so.ark=Math.min(1,so.ark+dt/2.6);const k=so.ark,e=k*k*(3-2*k),s=SLOTS[i],T=arkSpot(i);so.piece.position.set(s.x+(T.x-s.x)*e,s.y+.08+(T.y-s.y-.08)*e+Math.sin(k*Math.PI)*2.2,s.z+(T.z-s.z)*e);if(Math.random()<dt*14)puff('spark',frameG.position.x+so.piece.position.x,frameG.position.y+so.piece.position.y,frameG.position.z+so.piece.position.z,1,.4,.6,.25);
       if(so.ark>=1){puff('spark',frameG.position.x+T.x,frameG.position.y+T.y,frameG.position.z+T.z,8,1.2,1.2,.4);if(i===0){sfx.thunk();sfx.chime(7)}}}});
   if(wallT>0&&(wallT-=dt)<=0)wallJoinsArk();
-  {const want=noah&&(LLS.talk.active||(capNoah&&capT>0&&hyp(P.x-noah.x,P.z-noah.z)<6&&P.spd<.3));if(!want)capNoah=false;dlgK=clamp(dlgK+(want?dt*2.2:-dt*3),0,1)}
+  dlgStep(dt);
   {const dl=herdOf('deer')[0];nearShy=!!(n04Open()&&G.deerT<1&&dl&&!dl.home&&hyp(P.x-dl.x,P.z-dl.z)<11);if(nearShy&&!shyTold){shyTold=true;toast('🤫 Shh… walk softly. Do not run.',true)}}
   updAnimals(dt);updNoah(dt);
   // ---- doves, birds, clouds
@@ -799,8 +801,10 @@ function render(){if(IN)return renderInside();
     const mx=(P.x+noah.x)/2,mz=(P.z+noah.z)/2,my=(P.y+noah.g.position.y)/2,ax=noah.x-P.x,az=noah.z-P.z,al=Math.max(.01,hyp(ax,az)),nx=az/al,nz=-ax/al;
     const spot=(side,dd,h)=>{const x=mx+nx*side*dd-ax/al*.6,z=mz+nz*side*dd-az/al*.6,y=Math.max(my+h,terr(x,z)+.9);return camBlocked(x,y,z,dd)||!clearTo(x,y,z,mx,my+1.1,mz)?null:[x,y,z]};
     let best=null;if(!dlgSide)dlgSide=(Math.sin(camYaw)*nx+Math.cos(camYaw)*nz)<0?1:-1;   // start on the side the camera is already on
-    for(const sd of [dlgSide,-dlgSide]){for(const dd of [Math.max(4.2,al*1.5),3.6,3,2.4]){for(const h of [1.9,2.6]){best=spot(sd,dd,h);if(best)break}if(best)break}if(best){dlgSide=sd;break}}
-    if(best){const k=dlgK*dlgK*(3-2*dlgK);cx+=(best[0]-cx)*k;cy+=(best[1]-cy)*k;cz+=(best[2]-cz)*k;lx+=(mx-lx)*k;ly+=(my+.45-ly)*k;lz+=(mz-lz)*k}}   // looking low puts both figures in the upper half, clear of the speech box
+    const wide=camera.aspect<1?clamp(.85/camera.aspect,1,1.8):1,base=Math.max(4.2,al*1.5)*wide;   // an upright phone sees a narrow slice, so the camera stands further back to keep both in
+    for(const sd of [dlgSide,-dlgSide]){for(const dd of [base,base*.82,3.6*wide,3*wide,2.4*wide]){for(const h of [1.9,2.6]){best=spot(sd,dd,h);if(best)break}if(best)break}if(best){dlgSide=sd;break}}
+    if(best){const k=dlgK*dlgK*(3-2*dlgK);cx+=(best[0]-cx)*k;cy+=(best[1]-cy)*k;cz+=(best[2]-cz)*k;const bx=LLS.talk.active?document.getElementById('talkBox'):$('cap'),bt=bx?bx.getBoundingClientRect().top:innerHeight*.6,yb=clamp(1-2*bt/innerHeight+.12,-.7,.25),dist=hyp(best[0]-mx,best[2]-mz),aim=my-yb*dist*Math.tan(camera.fov*Math.PI/360);   // aim so that their feet land just above the top edge of whichever speech box is showing
+      lx+=(mx-lx)*k;ly+=(aim-ly)*k;lz+=(mz-lz)*k}}
   else dlgSide=0;
   camera.position.set(cx,cy,cz);camera.lookAt(lx,ly,lz);cullTiles();if(daylight){daylight.update(camera.position);if(shadowsOn){const sh=daylight.sun.shadow;sh.autoUpdate=false;sh.needsUpdate=(shadowTick=1-shadowTick)===0}}renderer.render(scene,camera);   // the shadow picture is redrawn every second frame
 }
@@ -824,7 +828,9 @@ function setGfx(m){G.gfx=m;gq=window.__GQ!=null?window.__GQ:m==='low'?3:m==='aut
 function tick(t){requestAnimationFrame(tick);const raw=(t-last)/1000||0;last=t;
   if(motion&&!modal)motion.update(Math.min(raw,.1));
   if(playing&&!modal){let rem=Math.min(raw,.2);while(rem>1e-4){const h=Math.min(rem,1/30);update(h);rem-=h}}   // a slow frame is played as several small steps, so the game never runs in slow motion
-  else{const dt=Math.min(.05,raw);tNow+=dt*.3;clouds.forEach(c=>c.position.x+=dt*1.4);for(let i=0;i<rigs.length;i++)rigs[i].mixer.update(dt)}
+  else{const dt=Math.min(.05,raw);tNow+=dt*.3;if(playing&&LLS.talk.active)dlgStep(dt);if(modal){const a=$('act');if(a.classList.contains('on'))a.classList.remove('on')}   // nothing can be done with the gold button while a conversation, an activity or a screen is open, so it is not shown
+       // the choice conversation pauses the valley; the two-person camera must still move into place
+    clouds.forEach(c=>c.position.x+=dt*1.4);for(let i=0;i<rigs.length;i++)rigs[i].mixer.update(dt)}
   render();lastCalls=renderer.info.render.calls;lastTris=renderer.info.render.triangles;if(raw>0){frameMs.push(raw*1000);if(frameMs.length>120)frameMs.shift()}
   fpsN++;fpsT+=raw;if(fpsT>=.5){const f=fpsN/fpsT;fpsN=0;fpsT=0;if(devHud)$('devHud').textContent=devStats();if($('dev').classList.contains('on'))$('devStats').textContent=devStats();
     // Automatic quality. Mike's phone recording (27 Dec) showed a steady 60 fps device pushed to the lightest step by the hitch while the game was still loading,
@@ -840,7 +846,8 @@ function tick(t){requestAnimationFrame(tick);const raw=(t-last)/1000||0;last=t;
 function shoot(cam,w,h,keepFog){const rt=new THREE.WebGLRenderTarget(w,h);rt.texture.encoding=THREE.sRGBEncoding;const of=scene.fog,vis=tiles.map(t=>t.o.visible);if(!keepFog)scene.fog=null;tiles.forEach(t=>t.o.visible=true);
   renderer.setRenderTarget(rt);renderer.render(scene,cam);const buf=new Uint8Array(w*h*4);renderer.readRenderTargetPixels(rt,0,0,w,h,buf);renderer.setRenderTarget(null);scene.fog=of;tiles.forEach((t,i)=>t.o.visible=vis[i]);rt.dispose();
   const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d'),im=x.createImageData(w,h);for(let y=0;y<h;y++)im.data.set(buf.subarray((h-1-y)*w*4,(h-y)*w*4),y*w*4);for(let i=3;i<im.data.length;i+=4)im.data[i]=255;x.putImageData(im,0,0);return c.toDataURL('image/jpeg',.86)}
-const pics={};
+const pics={},PICKEY='little-light-pictures';try{const k=JSON.parse(localStorage.getItem(PICKEY)||'{}');for(const n in k)if(typeof k[n]==='string'&&k[n].slice(0,11)==='data:image/')pics[n]=k[n]}catch(e){}
+function keepPics(){try{localStorage.setItem(PICKEY,JSON.stringify({'A Place for Everyone':pics['A Place for Everyone']}))}catch(e){}}   // only pictures that cannot be taken again from the valley are stored (a few tens of kilobytes)
 function takePics(){if(pics.map||!valleyOK)return;try{
   const hidden=[P.g,...lightObj,...motes.map(m=>m.s),pal].map(o=>[o,o.visible]);hidden.forEach(h=>h[0].visible=false);animals.forEach(a=>a.g.visible=true);
   const B=W.bounds,oc=new THREE.OrthographicCamera(B.xMin,B.xMax,-B.zMin,-B.zMax,1,500);oc.position.set(0,220,0);oc.up.set(0,0,-1);oc.lookAt(0,0,0);const off=[...grassObj,...clouds,...birds.map(b=>b.g)].map(o=>[o,o.visible]);off.forEach(h=>h[0].visible=false);pics.map=shoot(oc,1000,800,false);off.forEach(h=>h[0].visible=h[1]);   // a clean map: no grass specks, clouds or birds
@@ -886,7 +893,7 @@ function applySave(){
     a.y=((a.kind==='rabbit'&&!a.amb&&G.friend)||(a.kind==='deer'&&G.deerT>=1&&G.insp))&&!a.home?P.fy:terr(a.x,a.z);a.g.position.set(a.x,a.y,a.z)});
   noah.g.position.set(noah.x,terr(noah.x,noah.z),noah.z);
   P.vx=P.vz=0;rabCalm=0;deerCalm=0;setVoice(!!G.voice);setSound(!!G.sound);setSens(G.sens||1);
-  if(G.in&&M2&&M2D[G.in.d])inEnter(G.in.d,{x:G.in.x,z:G.in.z},true);   // the game was left inside the ark: go straight back to that deck and spot
+  if(G.in&&M2&&M2D[G.in.d])inEnter(G.in.d,{x:G.in.x,z:G.in.z,face:camYaw,keepFace:1},true);   // the game was left inside the ark: go straight back to that deck and spot
 }
 /* ================= test mode (for the people making the game) =================
    Tap the version label five times. Your real game is set aside untouched and comes back when you leave. */
@@ -950,7 +957,7 @@ $('bSens').onclick=()=>{const i=SENS.findIndex(s=>s[0]===G.sens);setSens(SENS[(i
 $('bVoice0').onclick=()=>setVoice(!G.voice);$('bVoice1').onclick=()=>{setVoice(!G.voice);save()};
 $('bGrown').onclick=()=>$('grown').classList.add('on');$('bGrown2').onclick=()=>$('grown').classList.add('on');$('bGrownBack').onclick=()=>$('grown').classList.remove('on');
 $('bReset').onclick=()=>$('confirm').classList.add('on');$('bNo').onclick=()=>$('confirm').classList.remove('on');
-$('bYes').onclick=()=>{if(dev){dev=null}const v=G.voice,s=G.sound,gr=G.grass,se=G.sens,gf=G.gfx;G=fresh();G.voice=v;G.sound=s;G.grass=gr;G.sens=se;G.gfx=gf;G.seen=1;camYaw=Math.PI;P.face=Math.PI;applySave();setGrass(gr!==0);try{localStorage.removeItem(SAVE)}catch(e){}$('confirm').classList.remove('on');closeScreen('pause');capQ=[];nextCap();toast('Fresh start!')};
+$('bYes').onclick=()=>{if(dev){dev=null}const v=G.voice,s=G.sound,gr=G.grass,se=G.sens,gf=G.gfx;G=fresh();G.voice=v;G.sound=s;G.grass=gr;G.sens=se;G.gfx=gf;G.seen=1;camYaw=Math.PI;P.face=Math.PI;applySave();setGrass(gr!==0);try{localStorage.removeItem(SAVE);localStorage.removeItem(PICKEY)}catch(e){}delete pics['A Place for Everyone'];$('confirm').classList.remove('on');closeScreen('pause');capQ=[];nextCap();toast('Fresh start!')};
 
 function start(d){document.querySelectorAll('.ver').forEach(e=>e.textContent='v'+VER);{let n=0,t0=0;const v=$('verTitle');if(v)v.onclick=()=>{const t=performance.now();n=t-t0<1500?n+1:1;t0=t;if(n>=5){n=0;location.hash='dev';v.textContent='Test build v'+VER+' · test mode will open when you press Play'}}}
   
@@ -962,7 +969,7 @@ function start(d){document.querySelectorAll('.ver').forEach(e=>e.textContent='v'
   const pb=$('bPlay'),label=pb.textContent;pb.disabled=true;pb.textContent='Loading the valley…';
   setTimeout(()=>loadModels(()=>{pb.disabled=false;pb.textContent=label;if(!valleyOK){const f=new THREE.Mesh(new THREE.PlaneGeometry(250,200),M(0x7fbf58));f.rotation.x=-Math.PI/2;f.position.y=1.2;scene.add(f);toast('The valley art did not load on this device.',true)}}),60);
   try{window.claude&&window.claude.hot&&window.claude.hot.snapshot(()=>G)}catch(e){}
-  window.__ll={get renderer(){return renderer},setGfx,get pics(){return pics},get IN(){return IN},get inBusy(){return inBusy},inEnter,inLeave,inFree,inHit,M2D,N3,ENTR,get helper(){return helper},get inScene(){return inScene},goalRaw,n04Open,get camera(){return camera},camBlocked,get dlgK(){return dlgK},get wallT(){return wallT},get G(){return G},CTX,HAY,get modal(){return modal},arkSpot,slotObj,get hullZ(){return hullZ},gqNow:()=>gq,worldStats,lodCheck,kitVeg,farSwap,smallThings,cells,terrLod,devTeleport,devOpen,devStats,LOCS,PROFILE,get SOFT(){return SOFT},DEVS,plantFix,tiles,get scene(){return scene},get loaded(){return modelsLoaded+(valleyOK?1:0)},P,animals,noah,doves,rigs,context,update,render,nextGoal,MISSIONS,replay,PICK,piles,setCarry,props,BUNDLES,DROP,ROPE,CPS,STAGE,STAGE_C,HERD,herdOf,applySave,motes,pics,takePics,devGo,devExit,get dev(){return !!dev},get gq(){return gq},NAV,AN,terr,LIGHTS,PEN,RPEN,CLOVER,BURROW,trail,cam:(y,p)=>{camYaw=y;if(p!=null)camPitch=p},keys,jump:()=>{jumpQ=true},info:()=>({calls:renderer.info.render.calls,tris:renderer.info.render.triangles,motion:motion&&motion.stats}),get motion(){return motion},
+  window.__ll={get renderer(){return renderer},get dlgNow(){return dlgK},setGfx,get pics(){return pics},get IN(){return IN},get inBusy(){return inBusy},inEnter,inLeave,inFree,inHit,M2D,N3,ENTR,get helper(){return helper},get inScene(){return inScene},goalRaw,n04Open,get camera(){return camera},camBlocked,get dlgK(){return dlgK},get wallT(){return wallT},get G(){return G},CTX,HAY,get modal(){return modal},arkSpot,slotObj,get hullZ(){return hullZ},gqNow:()=>gq,worldStats,lodCheck,kitVeg,farSwap,smallThings,cells,terrLod,devTeleport,devOpen,devStats,LOCS,PROFILE,get SOFT(){return SOFT},DEVS,plantFix,tiles,get scene(){return scene},get loaded(){return modelsLoaded+(valleyOK?1:0)},P,animals,noah,doves,rigs,context,update,render,nextGoal,MISSIONS,replay,PICK,piles,setCarry,props,BUNDLES,DROP,ROPE,CPS,STAGE,STAGE_C,HERD,herdOf,applySave,motes,pics,takePics,devGo,devExit,get dev(){return !!dev},get gq(){return gq},NAV,AN,terr,LIGHTS,PEN,RPEN,CLOVER,BURROW,trail,cam:(y,p)=>{camYaw=y;if(p!=null)camPitch=p},keys,jump:()=>{jumpQ=true},info:()=>({calls:renderer.info.render.calls,tris:renderer.info.render.triangles,motion:motion&&motion.stats}),get motion(){return motion},
     view:(px,py,pz,tx,ty,tz)=>{camera.position.set(px,py,pz);camera.lookAt(tx,ty,tz);cullTiles();renderer.render(scene,camera)},motionStep:dt=>motion&&motion.update(dt),groundChunks:()=>groundFx&&groundFx.chunks,dressObj,DRESS,get shadowsOn(){return shadowsOn}};
   if(!window.__LL_TEST)requestAnimationFrame(tick);
 }

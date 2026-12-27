@@ -119,7 +119,7 @@ await inTp(-4.2,-.2);await act('Talk to Shem',20);await caps();
 for(const t of [['bedding',-6,-.6,-10.2,5.4,'spread'],['water trough',0,-.4,1.8,5.4,'pour'],['food bin',6,-.6,13.8,5.4,null]]){await inTp(t[1],t[2]);await act('Pick up the '+t[0]);await inTp(t[3],t[4]);await act('Put it here',40);if(t[5])await mini(t[5]);await caps()}
 await inTp(-4.2,-.2);await act('Talk to Shem',30);await caps();await step(30);
 ok('N03 complete inside the ark',(await G()).mdone.includes('N03')&&(await G()).n03.done===1,(await G()).mdone);
-await inTp(0,0);await act('Go outside',0);await p.waitForFunction(()=>!window.__ll.IN&&!window.__ll.inBusy,null,{timeout:15000});await step(20);await caps();
+await inTp(.2,.6);await act('Go outside',0);await p.waitForFunction(()=>!window.__ll.IN&&!window.__ll.inBusy,null,{timeout:15000});await step(20);await caps();
 // ---------- N04: three species, three ways ----------
 ok('N04 starts with the sheep',/^N04\.sheep/.test(await goal()),await goal());
 await tp(-15.5,75.5);if(/Pick clover/.test(await label()))await act('Pick clover');

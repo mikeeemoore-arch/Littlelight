@@ -5,22 +5,45 @@
    Coordinates inside are the deck's own (x along the ship, z across it, floor at y = 0).
    This file is part of the game script (the build places it where game.js says INTERIOR), so it shares the game's helpers. */
 const M2=window.LL_M2||null,M2D=M2?M2.layout.decks:{},DECK_NAME={animals:'animal deck',supplies:'supplies deck',family:'family deck'};
-const ENTR={x:4,z:-66,ox:5.6,oz:-63.6};          // the way in, on the ark's top deck beside the head of the ramp; (ox, oz) is where you stand after coming out
+const ENTR={x:4,z:-66,ox:5.6,oz:-63.2};          // the way in, on the ark's top deck beside the head of the ramp; (ox, oz) is where you stand after coming out
 const N3=LLM.n03,HELPER='Shem';
-let IN=null,inBusy=false,inScene=null,inFade=null,inLampMat=null,inRing=null,entrObj=null,helper=null;
+let IN=null,inBusy=false,inScene=null,inFade=null,inLampMat=null,inRing=null,entrObj=null,helper=null,inHemi=null,inAmb=null,inGlowTex=null,inFailEl=null;
 const inGltf={},inLights=[];
+/* Each deck has its own look: the colour of its light and haze, how its lamps burn, and how its wood is toned.
+   The decks' own painted colours are kept; `wood` only shifts them (tint, how much orange is taken out, how much planks differ). */
+const DECK_LOOK={
+  animals:{sky:0xf3e6d0,ground:0x6a5540,hemi:.62,amb:.14,lamp:0xffb45e,lampI:1.75,lampR:15,haze:0x6b5540,near:26,far:150,wood:{tint:[1,.97,.9],grey:.3,vary:.13},glow:1.7},      // straw-gold lamps over the stalls
+  supplies:{sky:0xdfe3e6,ground:0x4f4a44,hemi:.5,amb:.1,lamp:0xffd29a,lampI:1.45,lampR:13,haze:0x47423c,near:22,far:140,wood:{tint:[.84,.86,.88],grey:.48,vary:.1},glow:1.4},    // a cool, dim hold: grey timber, pale lamps
+  family:{sky:0xffeedd,ground:0x7a5c48,hemi:.72,amb:.18,lamp:0xffa878,lampI:1.6,lampR:16,haze:0x80614c,near:30,far:160,wood:{tint:[1.07,1.0,.9],grey:.22,vary:.11},glow:1.9}};   // the brightest: honey wood and rosy lamps
+/* Which way the stairs at each marked spot go. The family deck is uppermost, then the animals, then the supplies hold; the way out is up to daylight from every deck. */
+const DECK_LEVEL={supplies:0,animals:1,family:2},PORTAL_ICON={animals:'🐑',supplies:'🧺',family:'🏠',out:'☀️'};
 function m2Load(name){if(inGltf[name])return inGltf[name];return inGltf[name]=new Promise((res,rej)=>{if(!M2||!M2.files[name])return rej(new Error('not in this build: '+name));
   parseAsset(new THREE.GLTFLoader(),M2.files[name],res,e=>{delete inGltf[name];rej(e instanceof Error?e:new Error('could not load '+name))})})}
-function m2Prop(name){return m2Load('prop_'+name).then(g=>{const o=g.scene.clone(true);o.traverse(m=>{if(m.isMesh)lambert(m)});return o})}
+// one model, tried again twice (a moment apart) before it counts as failed: a phone's connection often drops a single request
+function m2Try(name,n){return m2Load(name).catch(e=>{if((n||0)>=2)throw e;return new Promise(r=>setTimeout(r,window.__LL_TEST?60:700)).then(()=>m2Try(name,(n||0)+1))})}
+function m2Prop(name){return m2Try('prop_'+name).then(g=>{const o=g.scene.clone(true);o.traverse(m=>{if(m.isMesh)lambert(m)});return o})}
 const inLite=()=>(window.__GQ!=null?window.__GQ:(G.gfx==='low'||SOFT)?3:gq)>=2;   // also right when the game is opened straight onto a deck, before the automatic graphics step has settled
 const inDeckFile=d=>'deck_'+d+(inLite()?'_mobile':'');   // the two lighter graphics steps use the pack's mobile decks
 function inFadeTo(v,msg){if(!inFade){inFade=document.createElement('div');inFade.id='inFade';inFade.style.cssText='position:fixed;inset:0;z-index:30;background:#1c120a;opacity:0;pointer-events:none;transition:opacity .26s;display:flex;align-items:center;justify-content:center;color:#ffe9c4;font:800 22px system-ui,sans-serif;text-align:center;padding:24px';document.body.appendChild(inFade)}
   inFade.textContent=msg||'';inFade.style.pointerEvents=v?'auto':'none';inFade.style.opacity=v;return new Promise(r=>setTimeout(r,v?280:40))}
-function inEnsureScene(){if(inScene)return;inScene=new THREE.Scene();const bg=lin(0x1f130a);inScene.background=bg;inScene.fog=new THREE.Fog(bg,16,64);
-  inScene.add(new THREE.HemisphereLight(lin(0xffdcae),lin(0x55371f),.74));inScene.add(new THREE.AmbientLight(lin(0xffd9a8),.16));
-  for(let i=0;i<4;i++){const l=new THREE.PointLight(lin(0xffbe6e),1.7,17,1.35);inScene.add(l);inLights.push(l)}        // only the four lamps nearest the child give light; the rest just glow
+function inEnsureScene(){if(inScene)return;inScene=new THREE.Scene();inScene.background=lin(0x6b5540);inScene.fog=new THREE.Fog(lin(0x6b5540),26,150);
+  inHemi=new THREE.HemisphereLight(0xffffff,0xffffff,.6);inScene.add(inHemi);inAmb=new THREE.AmbientLight(0xffffff,.14);inScene.add(inAmb);
+  for(let i=0;i<6;i++){const l=new THREE.PointLight(0xffffff,1.6,15,1.5);inScene.add(l);inLights.push(l)}        // only the lamps nearest the child give light (six, or four on the lighter graphics steps); every lamp glows
   inLampMat=new THREE.MeshBasicMaterial({vertexColors:true});
+  inGlowTex=tex((x,s)=>{const g=x.createRadialGradient(s/2,s/2,0,s/2,s/2,s/2);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.25,'rgba(255,255,255,.55)');g.addColorStop(.6,'rgba(255,255,255,.14)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,s,s)},64);
   inRing=new THREE.Mesh(new THREE.RingGeometry(.62,.8,28),new THREE.MeshBasicMaterial({color:lin(0xffd23a),transparent:true,opacity:.7,depthWrite:false}));inRing.rotation.x=-Math.PI/2;inRing.visible=false;inScene.add(inRing)}
+function inApplyLook(deck){const L=DECK_LOOK[deck],hz=lin(L.haze);inScene.background=hz;inScene.fog.color.copy(hz);inScene.fog.near=L.near;inScene.fog.far=L.far;
+  inHemi.color.copy(lin(L.sky));inHemi.groundColor.copy(lin(L.ground));inHemi.intensity=L.hemi;inAmb.color.copy(lin(L.sky));inAmb.intensity=L.amb;const n=inLite()?4:6;
+  inLights.forEach((l,i)=>{l.color.copy(lin(L.lamp));l.intensity=L.lampI;l.distance=L.lampR;l.visible=i<n});IN.nLights=n}
+/* Natural wood: the pack paints each deck in a few flat browns, which reads as one orange surface under warm light.
+   Each plank-sized patch is nudged lighter or darker and a little redder or greyer, some of the orange is taken out, and the deck's tint is applied.
+   Same triangles, same layout; only the colour stored on each corner changes. */
+function inWood(root,W){const h=(a,b,c)=>{let n=Math.sin(a*127.1+b*311.7+c*74.7)*43758.5453;return n-Math.floor(n)},v=new THREE.Vector3();root.updateMatrixWorld(true);
+  root.traverse(o=>{if(!o.isMesh||/_lamps_/.test(o.name))return;const g=o.geometry,p=g.attributes.position,c=g.attributes.color;if(!c||!p)return;const n=p.count,out=new Float32Array(n*3);
+    for(let i=0;i<n;i++){v.set(p.getX(i),p.getY(i),p.getZ(i)).applyMatrix4(o.matrixWorld);const a=h(Math.floor(v.x/2.4),Math.floor(v.y/.42),Math.floor(v.z/.5)),b=h(Math.floor(v.x/2.4)+9,Math.floor(v.y/.42),Math.floor(v.z/.5)+5),k=1+(a-.5)*2*W.vary;
+      let r=c.getX(i),gg=c.getY(i),bl=c.getZ(i);const lum=.3*r+.59*gg+.11*bl;r+=(lum-r)*W.grey;gg+=(lum-gg)*W.grey;bl+=(lum-bl)*W.grey;
+      out[i*3]=Math.min(1,r*k*W.tint[0]*(1+(b-.5)*.07));out[i*3+1]=Math.min(1,gg*k*W.tint[1]);out[i*3+2]=Math.min(1,bl*k*W.tint[2]*(1-(b-.5)*.09))}
+    g.setAttribute('color',new THREE.BufferAttribute(out,3))})}
 // ---- walking: the layout's boxes (walls, columns, stall fences, open gates) and the deck's outer bounds
 function inBox(c,x,z,r){const dx=x-c.x,dz=z-c.z;if(c.yaw){const co=Math.cos(c.yaw),si=Math.sin(c.yaw);return Math.abs(co*dx-si*dz)<c.halfX+r&&Math.abs(si*dx+co*dz)<c.halfZ+r}return Math.abs(dx)<c.halfX+r&&Math.abs(dz)<c.halfZ+r}
 function inHit(x,z,r,high){const b=IN.D.bounds;if(x<b[0]+r||x>b[1]-r||z<b[2]+r||z>b[3]-r)return true;const C=IN.cols;for(let i=0;i<C.length;i++){if(high&&C[i].low)continue;if(inBox(C[i],x,z,r))return true}return false}
@@ -28,52 +51,99 @@ function inMove(p,dx,dz){const r=.34,n=Math.max(1,Math.ceil(hyp(dx,dz)/.12));let
   for(let i=0;i<n;i++){if(!inHit(x+dx,z+dz,r)){x+=dx;z+=dz}else if(!inHit(x+dx,z,r))x+=dx;else if(!inHit(x,z+dz,r))z+=dz}return{x,y:IN.D.floorY,z}}
 const inFree=(x,z)=>!inHit(x,z,.36);
 const inStall=()=>{if(!IN||IN.deck!=='animals'||P.z<3.45)return null;for(const t of N3){const g=IN.D.anchors[t.stall+'_gate'];if(Math.abs(P.x-g.x)<5.3)return t.stall}return null};
+// ---- stairs and hatches: every marked way between decks, and the way out, is a built thing you can see from across the deck.
+// They are put together from the pack's own timber beam (ramp_brace), fence panel (gate) and lantern, so they match the rest of the ship.
+function inPortals(){const D=IN.D,A=D.anchors,me=DECK_LEVEL[IN.deck],list=[{a:A.exit,to:'out',up:true,dir:-1}];
+  for(const k of ['supplies','animals','family']){if(k===IN.deck||!A['to_'+k])continue;const a=A['to_'+k];list.push({a,to:k,up:DECK_LEVEL[k]>me,dir:a.x<-.5?-1:1})}return list}
+function inBuildPortals(G0){const D=IN.D,H=D.wallHeight;IN.portals=inPortals();
+  const beam=(par,x,y,z,len,thick,wide,turn)=>m2Prop('ramp_brace').then(o=>{o.scale.set(len/1.3,thick/.22,wide/.24);o.position.set(x,y,z);o.rotation.y=turn||0;par.add(o)}).catch(()=>{});
+  IN.portals.forEach(p=>{const g=new THREE.Group(),s=p.dir;g.position.set(p.a.x,D.floorY,p.a.z);G0.add(g);const x0=.75*s,len=2.7,cx=x0+s*len/2;
+    IN.cols.push({id:'stairs_'+p.to,x:p.a.x+cx,z:p.a.z,halfX:len/2,halfZ:.78,low:true,stairs:1});   // you cannot walk through the steps; the camera, which rides above head height, may look across them
+    const post=zz=>{beam(g,x0+s*.02,0,zz,.16,1.15,.16,0);m2Prop('lantern').then(o=>{o.position.set(x0+s*.02,1.15,zz);g.add(o)}).catch(()=>{})};
+    if(p.up){for(let i=0;i<6;i++)beam(g,x0+s*(i+.5)*.45,0,0,.45,(i+1)*.3,1.5,0);                                       // six solid steps climbing away from the middle of the deck
+      for(const zz of [-.82,.82]){beam(g,x0+s*2.85,0,zz,.2,H-.05,.2,0);post(zz)}
+      beam(g,x0+s*2.85,H-.5,0,.2,.2,1.84,0);
+      const day=p.to==='out',hatch=new THREE.Mesh(new THREE.PlaneGeometry(1.5,1.5),new THREE.MeshBasicMaterial({color:lin(day?0xfff6dc:0xffc98a),fog:false}));hatch.rotation.x=Math.PI/2;hatch.position.set(x0+s*2.0,H-.06,0);g.add(hatch);                 // the opening overhead: daylight for the way out, lamplight for another deck
+      const gl=new THREE.Sprite(new THREE.SpriteMaterial({map:inGlowTex,color:lin(day?0xfff3d0:0xffb870),blending:THREE.AdditiveBlending,depthWrite:false,transparent:true,opacity:day?.95:.6}));gl.scale.set(day?5.5:3.4,day?5.5:3.4,1);gl.position.set(x0+s*2.0,H-.5,0);g.add(gl)}
+    else{const y=.16;beam(g,cx,0,-.78,len,y,.16,0);beam(g,cx,0,.78,len,y,.16,0);beam(g,x0,0,0,.16,y,1.72,0);beam(g,x0+s*len,0,0,.16,y,1.72,0);                                       // a framed hatch in the floor with the first steps going down into it
+      const hole=new THREE.Mesh(new THREE.PlaneGeometry(len-.2,1.44),new THREE.MeshBasicMaterial({color:lin(0x120b06),fog:false}));hole.rotation.x=-Math.PI/2;hole.position.set(cx,.035,0);g.add(hole);
+      for(let i=0;i<3;i++)beam(g,x0+s*(.4+i*.55),.04,0,.4,.07,1.4,0);
+      const gl=new THREE.Sprite(new THREE.SpriteMaterial({map:inGlowTex,color:lin(0xffb060),blending:THREE.AdditiveBlending,depthWrite:false,transparent:true,opacity:.5}));gl.scale.set(2.6,2.6,1);gl.position.set(x0+s*1.9,.25,0);g.add(gl);
+      for(const zz of [-.86,.86]){m2Prop('gate').then(o=>{o.position.set(s>0?x0+.35:x0-2.43,0,zz);g.add(o)}).catch(()=>{});post(zz)}}                                          // fence panels as hand rails along both sides
+    const sg=new THREE.Sprite(new THREE.SpriteMaterial({map:inSign(PORTAL_ICON[p.to],p.up?'⬆':'⬇'),depthWrite:false,transparent:true}));sg.scale.set(.95,.95,1);sg.position.set(p.a.x+x0-s*.1,2.25,p.a.z);sg.userData.base=2.25;G0.add(sg);IN.signs.push(sg)})}
+// ---- each deck's own furnishing, so the three are told apart at a glance (all from the pack's props; nothing here can be picked up)
+const DECK_DRESS={animals:[],
+  supplies:[['supply_crate',0],['supply_crate',.78],['rope_coil',1.6],['grain_bag',-.8],['water_jug',2.3]],
+  family:[['folded_blanket',0],['folded_blanket',.8],['lantern',1.45],['loose_basket',-.85]]};
+function inDress(G0){const set=DECK_DRESS[IN.deck]||[];if(!set.length)return;const D=IN.D;let k=0;
+  for(const cx of [-45,-32,-19,19,32,45])for(const side of [-1,1]){const z=side*2.75;set.forEach((it,i)=>{const x=cx+it[1]+(side>0?.3:0);if(!inFree(x,z)||!inFree(x,z-side*.5))return;const stack=it[0]==='supply_crate'&&(k++%3===0);
+      m2Prop(it[0]).then(o=>{if(!IN||IN.group!==G0)return;o.position.set(x,D.floorY,z);o.rotation.y=(i*1.7+cx)%3;G0.add(o);if(stack)m2Prop('supply_crate').then(q=>{if(!IN||IN.group!==G0)return;q.position.set(x+.05,D.floorY+.69,z);q.rotation.y=.4;G0.add(q)}).catch(()=>{})}).catch(()=>{});
+      if(it[0]!=='rope_coil'&&it[0]!=='folded_blanket')IN.cols.push({id:'dress',x,z,halfX:.36,halfZ:.36,low:true})})}}
 // ---- building a deck
-function inPopulate(){const D=IN.D,G0=IN.group,A=D.anchors;IN.cols=D.colliders.map(c=>Object.assign({low:/_(side|front|water)/.test(c.id)},c));IN.objs={};IN.signs=[];
-  const put=(name,x,y,z,yaw,key)=>m2Prop(name).then(o=>{if(!IN||IN.group!==G0)return o;o.position.set(x,y,z);o.rotation.y=yaw||0;G0.add(o);if(key)IN.objs[key]=o;return o});
+function inPopulate(){const D=IN.D,G0=IN.group,A=D.anchors;IN.cols=D.colliders.map(c=>Object.assign({low:/_(side|front|water)/.test(c.id)},c));IN.objs={};IN.signs=[];IN.failed=[];IN.ready=false;
+  const put=(name,x,y,z,yaw,key,must)=>m2Prop(name).then(o=>{if(!IN||IN.group!==G0)return o;o.position.set(x,y,z);o.rotation.y=yaw||0;G0.add(o);if(key)IN.objs[key]=o;return o}).catch(e=>{if(must&&IN&&IN.group===G0)IN.failed.push('prop_'+name);console.warn('interior: '+name+' not loaded')});
   const jobs=[];
   D.gates.forEach(g=>{jobs.push(put('gate',g.hinge.x,g.hinge.y,g.hinge.z,g.openYaw));const co=Math.cos(g.openYaw),si=Math.sin(g.openYaw);IN.cols.push({id:g.id,x:g.hinge.x+co*g.width/2,z:g.hinge.z-si*g.width/2,halfX:g.width/2,halfZ:.09,yaw:g.openYaw,low:true})});   // gates stand open in M2-A; closing them belongs to a later mission
   D.placements.forEach(p=>{if(p.objective==='N03')return;jobs.push(put(p.prop,p.x,p.y,p.z,p.yaw))});            // things that belong to later missions are shown where they will be used, not yet touchable
+  D.lights.forEach(l=>{const s=new THREE.Sprite(new THREE.SpriteMaterial({map:inGlowTex,color:lin(DECK_LOOK[IN.deck].lamp),blending:THREE.AdditiveBlending,depthWrite:false,transparent:true,opacity:.75}));const k=DECK_LOOK[IN.deck].glow;s.scale.set(k,k,1);s.position.set(l.x,l.y-.1,l.z*.965);G0.add(s)});   // every lamp glows, near or far, so the deck never ends in darkness
+  inBuildPortals(G0);inDress(G0);
   if(IN.deck==='animals'){
-    N3.forEach(t=>{const p=D.placements.find(q=>q.id===t.pickup),f=A[t.stall+'_fixture'];jobs.push(put(t.item,p.x,p.y,p.z,p.yaw,'pick_'+t.id));
-      if(t.placed)jobs.push(put(t.placed,f.x,f.y,f.z,0,'placed_'+t.id));jobs.push(put(t.result,f.x,f.y,f.z,0,'done_'+t.id));
-      const g=A[t.stall+'_gate'],s=new THREE.Sprite(new THREE.SpriteMaterial({map:inSign(t.who),depthWrite:false}));s.scale.set(.7,.7,1);s.position.set(g.x,2.75,3.3);G0.add(s);IN.signs.push(s)});
-    jobs.push(m2Load('char_shem'+(inLite()?'_mobile':'')).then(g=>{if(!helper){const h=new THREE.Group();g.scene.traverse(o=>{if(o.isMesh){lambert(o);o.frustumCulled=false}});h.add(g.scene);const rig=makeRig(g.scene,g.animations,h);rig.inside=true;helper={g:h,rig,x:A.family_helper.x,z:A.family_helper.z,yaw:0}}
-      if(!IN||IN.group!==G0)return;helper.g.position.set(helper.x,D.floorY,helper.z);helper.g.visible=true;G0.add(helper.g);IN.cols.push({id:'helper',x:helper.x,z:helper.z,halfX:.3,halfZ:.3,low:false})}))}
-  return Promise.all(jobs).then(()=>{if(IN&&IN.group===G0)inShowN03()})}
-function inSign(emoji){return tex((x,s)=>{x.fillStyle='#fff6df';x.strokeStyle='#5a3418';x.lineWidth=s*.06;x.beginPath();x.arc(s/2,s/2,s*.44,0,TAU);x.fill();x.stroke();x.font=(s*.52)+'px system-ui,"Apple Color Emoji","Noto Color Emoji",sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(emoji,s/2,s*.54)},128)}
+    N3.forEach(t=>{const p=D.placements.find(q=>q.id===t.pickup),f=A[t.stall+'_fixture'];jobs.push(put(t.item,p.x,p.y,p.z,p.yaw,'pick_'+t.id,true));
+      if(t.placed)jobs.push(put(t.placed,f.x,f.y,f.z,0,'placed_'+t.id,true));jobs.push(put(t.result,f.x,f.y,f.z,0,'done_'+t.id,true));
+      const g=A[t.stall+'_gate'],s=new THREE.Sprite(new THREE.SpriteMaterial({map:inSign(t.who),depthWrite:false,transparent:true}));s.scale.set(.7,.7,1);s.position.set(g.x,2.75,3.3);s.userData.base=2.75;G0.add(s);IN.signs.push(s)});
+    jobs.push(m2Try('char_shem'+(inLite()?'_mobile':'')).then(g=>{if(!helper){const h=new THREE.Group();g.scene.traverse(o=>{if(o.isMesh){lambert(o);o.frustumCulled=false}});h.add(g.scene);const rig=makeRig(g.scene,g.animations,h);rig.inside=true;helper={g:h,rig,x:A.family_helper.x,z:A.family_helper.z,yaw:0}}
+      if(!IN||IN.group!==G0)return;helper.g.position.set(helper.x,D.floorY,helper.z);helper.g.visible=true;G0.add(helper.g);IN.cols.push({id:'helper',x:helper.x,z:helper.z,halfX:.3,halfZ:.3,low:false})}).catch(e=>{if(IN&&IN.group===G0)IN.failed.push('char_shem');console.warn('interior: Shem not loaded')}))}
+  return Promise.all(jobs).then(()=>{if(!IN||IN.group!==G0)return;IN.ready=true;inShowN03();
+    if(IN.failed.length)inFailAsk();else{inFailHide();if(IN.deck==='animals'&&G.n03.done&&!pics['A Place for Everyone'])setTimeout(()=>{if(IN&&IN.group===G0)inPhoto()},300)}})}   // a finished N03 whose picture was never stored (an older save) gets it now
+/* Something this deck needs for its mission did not arrive (after three tries each). The child is never left stuck:
+   a plain choice to try again, or to go back outside. Until it is answered nothing on the deck can be half-used. */
+function inFailAsk(){if(!inFailEl){inFailEl=document.createElement('div');inFailEl.id='inFail';inFailEl.style.cssText='position:fixed;inset:0;z-index:28;display:none;align-items:center;justify-content:center;background:rgba(28,18,10,.55);padding:18px';
+    inFailEl.innerHTML='<div style="background:#fff7e3;border:4px solid #4a3521;border-radius:22px;padding:18px 20px;max-width:460px;text-align:center;font-family:system-ui,sans-serif;color:#3a2a1a;box-shadow:0 6px 0 rgba(0,0,0,.25)"><div style="font-size:44px">🪵</div><div style="font:800 20px/1.3 system-ui,sans-serif;margin:4px 0 14px">Part of the ark did not arrive.<br>Let\'s try again!</div><div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center"><button id="inRetry" style="flex:1 1 150px;min-height:58px;font:800 19px system-ui,sans-serif;border-radius:16px;border:3px solid #4a3521;background:#ffd75e;color:#3a2a1a">🔄 Try again</button><button id="inOut" style="flex:1 1 150px;min-height:58px;font:800 19px system-ui,sans-serif;border-radius:16px;border:3px solid #4a3521;background:#fff;color:#3a2a1a">☀️ Go outside</button></div></div>';
+    document.body.appendChild(inFailEl);inFailEl.querySelector('#inRetry').onclick=()=>{inFailHide();if(IN)inEnter(IN.deck,{x:P.x,z:P.z,face:P.face,keepFace:1},true)};inFailEl.querySelector('#inOut').onclick=()=>{inFailHide();inLeave()}}
+  inFailEl.style.display='flex';modal=true;joy.id=null;joy.x=joy.y=0}
+function inFailHide(){if(inFailEl&&inFailEl.style.display!=='none'){inFailEl.style.display='none';modal=['book','pause','grown','confirm','dev'].some(s=>$(s).classList.contains('on'))}}
+function inSign(emoji,arrow){return tex((x,s)=>{x.fillStyle='#fff6df';x.strokeStyle='#5a3418';x.lineWidth=s*.06;x.beginPath();x.arc(s/2,s/2,s*.44,0,TAU);x.fill();x.stroke();x.textAlign='center';x.textBaseline='middle';
+  if(arrow){x.font=(s*.4)+'px system-ui,"Apple Color Emoji","Noto Color Emoji",sans-serif';x.fillText(emoji,s*.5,s*.64);x.fillStyle='#5a3418';x.font='900 '+(s*.3)+'px system-ui,sans-serif';x.fillText(arrow,s*.5,s*.27)}
+  else{x.font=(s*.52)+'px system-ui,"Apple Color Emoji","Noto Color Emoji",sans-serif';x.fillText(emoji,s/2,s*.54)}},128)}
 function inShowN03(){if(!IN||IN.deck!=='animals')return;const o=IN.objs,n=G.n03;IN.cols=IN.cols.filter(c=>!c.item);
   N3.forEach(t=>{const st=n[t.id]||0,carried=P.carry==='item'&&P.carryId===t.id,pk=o['pick_'+t.id],pl=o['placed_'+t.id],dn=o['done_'+t.id];
     if(pk){pk.visible=st===0&&!carried;if(pk.visible)IN.cols.push({item:1,low:true,x:pk.position.x,z:pk.position.z,halfX:.3,halfZ:.3})}
     if(pl)pl.visible=st===1;if(dn)dn.visible=st>=2;if(st>=1){const f=IN.D.anchors[t.stall+'_fixture'];IN.cols.push({item:1,low:true,x:f.x,z:f.z,halfX:.55,halfZ:.4})}})}
-function inDropDeck(){if(!IN)return;if(helper&&helper.g.parent)helper.g.parent.remove(helper.g);if(helper)helper.g.visible=false;inScene.remove(IN.group);
-  if(IN.root)IN.root.traverse(o=>{if(o.isMesh){o.geometry.dispose();if(o.material&&o.material!==inLampMat)o.material.dispose()}});(IN.signs||[]).forEach(s=>{s.material.map.dispose();s.material.dispose()});delete inGltf[IN.file]}   // the deck's meshes are released; props and the helper are tiny and stay ready
+function inDropDeck(){if(!IN)return;inFailHide();if(helper&&helper.g.parent)helper.g.parent.remove(helper.g);if(helper)helper.g.visible=false;inScene.remove(IN.group);
+  if(IN.root)IN.root.traverse(o=>{if(o.isMesh){o.geometry.dispose();if(o.material&&o.material!==inLampMat)o.material.dispose()}});
+  IN.group.traverse(o=>{if(o.isSprite&&o.material){if(o.material.map&&o.material.map!==inGlowTex)o.material.map.dispose();o.material.dispose()}else if(o.isMesh&&o.geometry&&o.geometry.type==='PlaneGeometry'){o.geometry.dispose();o.material.dispose()}});delete inGltf[IN.file]}   // the deck's meshes are released; props and the helper are tiny and stay ready
 // ---- going in, between decks, and out
 function inEnter(deck,at,instant){if(!M2||inBusy||!M2D[deck])return Promise.resolve(false);inBusy=true;const file=inDeckFile(deck),D=M2D[deck];
   if(P.carry){setCarry(null);if(IN)toast('That stays on this deck.',true)}
-  return (instant?Promise.resolve():inFadeTo(1,IN?'':'Into the ark…')).then(()=>m2Load(file)).then(g=>{inEnsureScene();
+  return (instant?Promise.resolve():inFadeTo(1,IN?'':'Into the ark…')).then(()=>m2Try(file)).then(g=>{inEnsureScene();
     if(IN)inDropDeck();else{scene.remove(P.g);inScene.add(P.g)}
-    const group=new THREE.Group(),root=g.scene;root.traverse(o=>{if(!o.isMesh)return;if(/_lamps_/.test(o.name))o.material=inLampMat;else lambert(o);o.castShadow=false;o.receiveShadow=false});group.add(root);inScene.add(group);
-    IN={deck,D,group,root,file,cols:[],objs:{},lampT:0,ringT:0};inPopulate();
+    const group=new THREE.Group(),root=g.scene;root.traverse(o=>{if(!o.isMesh)return;if(/_lamps_/.test(o.name))o.material=inLampMat;else lambert(o);o.castShadow=false;o.receiveShadow=false});inWood(root,DECK_LOOK[deck].wood);group.add(root);inScene.add(group);
+    IN={deck,D,group,root,file,cols:[],objs:{},signs:[],portals:[],failed:[],lampT:0,ringT:0};inApplyLook(deck);inPopulate();
     let x=at&&at.x!=null?at.x:D.anchors.entry.x,z=at&&at.z!=null?at.z:D.anchors.entry.z;if(!inFree(x,z)){let ok=false;for(let r=.4;!ok&&r<4;r+=.4)for(let k=0;k<10&&!ok;k++){const qx=x+Math.sin(k*TAU/10)*r,qz=z+Math.cos(k*TAU/10)*r;if(inFree(qx,qz)){x=qx;z=qz;ok=true}}if(!ok){x=D.anchors.entry.x;z=D.anchors.entry.z}}
-    P.x=x;P.z=z;P.fy=D.floorY;P.y=P.fy;P.jo=0;P.vx=P.vz=0;P.vy=0;P.onG=true;P.act=null;if(at&&at.face!=null){P.face=at.face;camYaw=at.face}P.g.position.set(P.x,P.y,P.z);shadowM.visible=true;
+    P.x=x;P.z=z;P.fy=D.floorY;P.y=P.fy;P.jo=0;P.vx=P.vz=0;P.vy=0;P.onG=true;P.act=null;if(at&&at.face!=null){P.face=at.face;camYaw=at.face}
+    {const pt=IN.portals.find(q=>hyp(q.a.x-x,q.a.z-z)<.5);if(pt&&!(at&&at.keepFace)){let best=null,bd=-1;for(const dz of [1.5,-1.5]){const qz=pt.a.z+dz;if(!inFree(x,qz))continue;const d=Math.min(...IN.portals.filter(q=>q!==pt).map(q=>hyp(q.a.x-x,q.a.z-qz)));if(d>bd){bd=d;best=qz}}
+      if(best!=null){z=best;P.z=z;P.g.position.z=z}P.face=pt.dir>0?-Math.PI/2:Math.PI/2;camYaw=P.face}}   // arriving by a staircase you step off beside its foot, facing along the deck, so the camera has clear room behind youP.g.position.set(P.x,P.y,P.z);shadowM.visible=true;
     if(!G.n03.in){G.n03.in=1}inBusy=false;inLamps();save();if(deck!=='animals'&&!instant)toast('The '+DECK_NAME[deck]+'.',true);return inFadeTo(0).then(()=>true)})
    .catch(e=>{console.warn('interior not loaded:',e&&e.message||e);inBusy=false;inFadeTo(0);toast('The inside of the ark could not be loaded. Please check the connection and try again.',true);return false})}
 function inExitNow(){if(!IN)return;inDropDeck();inScene.remove(P.g);scene.add(P.g);IN=null;if(P.carry==='item')setCarry(null);inRing.visible=false;
   const s=NAV.canStand(ENTR.ox,ENTR.oz,ARK.deckY+1)||{y:ARK.deckY};P.x=ENTR.ox;P.z=ENTR.oz;P.fy=s.y;P.y=P.fy;P.jo=0;P.vx=P.vz=0;P.vy=0;P.onG=true;P.act=null;P.face=0;camYaw=0;P.g.position.set(P.x,P.y,P.z);trail.length=0;trail0=0;setShadows();showTiles()}
 function inLeave(){if(!IN||inBusy)return;inBusy=true;inFadeTo(1,'').then(()=>{inExitNow();G.in=null;inBusy=false;save();inFadeTo(0)})}
 // ---- every frame while inside
-function inLamps(){const L=IN.D.lights.map(l=>({l,d:hyp(l.x-P.x,l.z-P.z)})).sort((a,b)=>a.d-b.d);for(let i=0;i<inLights.length;i++){const q=L[i];if(q){inLights[i].position.set(q.l.x,q.l.y-.25,q.l.z*.93);inLights[i].visible=true}else inLights[i].visible=false}}
+function inLamps(){const L=IN.D.lights.map(l=>({l,d:hyp(l.x-P.x,l.z-P.z)})).sort((a,b)=>a.d-b.d),n=IN.nLights||4;for(let i=0;i<inLights.length;i++){const q=L[i];if(q&&i<n){inLights[i].position.set(q.l.x,q.l.y-.3,q.l.z*.9);inLights[i].visible=true}else inLights[i].visible=false}}
 function updInterior(dt){
   if((IN.lampT-=dt)<=0){IN.lampT=.35;inLamps()}
   if(helper&&helper.g.parent){const d=hyp(P.x-helper.x,P.z-helper.z);if(d<7)helper.yaw=turn(helper.yaw,Math.atan2(P.x-helper.x,P.z-helper.z),dt*4);helper.g.rotation.y=helper.yaw;loop(helper.rig,capT>0&&$('capWho').textContent===HELPER?'Talk':'Idle')}
   if((IN.ringT-=dt)<=0){IN.ringT=.2;const g=nextGoal();inRing.visible=!!g.ring;if(g.ring)inRing.position.set(g.x,IN.D.floorY+.04,g.z)}
   if(inRing.visible){inRing.material.opacity=.45+Math.sin(tNow*4)*.25;inRing.scale.setScalar(1+Math.sin(tNow*4)*.06)}
-  (IN.signs||[]).forEach((s,i)=>{s.position.y=2.75+Math.sin(tNow*1.6+i)*.05})}
-function inCamBlocked(x,y,z){return inHit(x,z,.28,y>1.45)}        // stall fences are low: the camera may look over them, never through a wall or a column
+  (IN.signs||[]).forEach((s,i)=>{s.position.y=(s.userData.base||2.75)+Math.sin(tNow*1.6+i)*.05})}
+function inCamBlocked(x,y,z){return inHit(x,z,.28,y>1.25)}        // stall fences, gates, hatch rails and stair treads are low: the camera (never below 1.35 m) looks over them, and is never inside a wall or a column
+const _sv=new THREE.Vector3(),_sp2=new THREE.Vector3();
 function renderInside(){const fx=Math.sin(camYaw),fz=Math.cos(camYaw),cp=Math.cos(camPitch),sp=Math.sin(camPitch),top=IN.D.floorY+IN.D.wallHeight-.55,ty=P.y+1.0;let d=4.6,cx,cy,cz;
   for(let k=0;k<12;k++){cx=P.x-fx*cp*d;cz=P.z-fz*cp*d;cy=Math.min(ty+sp*d+.35,top);let bad=inCamBlocked(cx,cy,cz);for(let i=1;i<4&&!bad;i++){const q=i/4;bad=inCamBlocked(P.x+(cx-P.x)*q,ty+(cy-ty)*q,P.z+(cz-P.z)*q)}if(!bad)break;d*=.8}   // shorten until the camera and the line to the child are clear
-  cy=Math.max(cy,IN.D.floorY+.5);camera.position.set(cx,cy,cz);camera.lookAt(P.x,ty,P.z);renderer.render(inScene,camera)}
+  cy=Math.max(cy,IN.D.floorY+.5);camera.position.set(cx,cy,cz);camera.lookAt(P.x,ty,P.z);
+  // picture signs never get in the way: one close to the camera, or sitting between the camera and the child, fades out
+  const S=IN.signs||[],pd=hyp(cx-P.x,cz-P.z);_sp2.set(P.x-cx,ty-cy,P.z-cz).normalize();for(let i=0;i<S.length;i++){const s=S[i];_sv.set(s.position.x-cx,s.position.y-cy,s.position.z-cz);const sd=_sv.length();let o=clamp((sd-2.4)/2.6,0,1);if(sd<pd+1.2&&_sv.normalize().dot(_sp2)>.86)o*=.12;s.material.opacity=o;s.visible=o>.02}
+  renderer.render(inScene,camera)}
 // ---- N03: what the gold button does inside
 const n3Ready=()=>N3.every(t=>(G.n03[t.id]||0)>=2);
 function n3Step(){const A=M2D.animals?M2D.animals.anchors:{},held=P.carry==='item'?N3.find(t=>t.id===P.carryId):null,t=held||N3.find(t=>(G.n03[t.id]||0)===1)||N3.find(t=>(G.n03[t.id]||0)<2);
@@ -91,24 +161,35 @@ function n3Talk(){const n=G.n03;P.face=Math.atan2(helper.x-P.x,helper.z-P.z);cam
   else if(n3Ready()&&!n.done){n.done=1;save();once(helper.rig,'Celebrate');cap(HELPER,['Soft bedding, fresh water and a place for food. Well done!','Now there is a place for everyone. Go and find the animals in the valley!']);inPhoto()}
   else if(n.done)cap(HELPER,['The stalls are ready. Thank you, friend!']);
   else{const s=n3Step();cap(HELPER,[s.hint||'Look for the pictures above the stalls.'])}}
-function inPhoto(){try{const pc=new THREE.PerspectiveCamera(50,1.6,.2,200),A=IN.D.anchors;pc.position.set(A.goat_gate.x-9,2.6,-1.2);pc.lookAt(A.goat_gate.x+2,1.0,5.5);const rt=new THREE.WebGLRenderTarget(640,400);rt.texture.encoding=THREE.sRGBEncoding;const pv=P.g.visible;P.g.visible=false;renderer.setRenderTarget(rt);renderer.render(inScene,pc);const buf=new Uint8Array(640*400*4);renderer.readRenderTargetPixels(rt,0,0,640,400,buf);renderer.setRenderTarget(null);rt.dispose();P.g.visible=pv;
-  const c=document.createElement('canvas');c.width=640;c.height=400;const x=c.getContext('2d'),im=x.createImageData(640,400);for(let y=0;y<400;y++)im.data.set(buf.subarray((399-y)*2560,(400-y)*2560),y*2560);for(let i=3;i<im.data.length;i+=4)im.data[i]=255;x.putImageData(im,0,0);pics['A Place for Everyone']=c.toDataURL('image/jpeg',.86)}catch(e){console.warn('interior picture not taken',e)}}
-function inContext(){if(inBusy)return null;const A=IN.D.anchors,near=(a,r)=>a&&hyp(P.x-a.x,P.z-a.z)<r;
+/* The storybook picture for N03 is a photograph of the deck as the child left it. It is kept on the device (beside the save),
+   so the page still has its picture after the game is closed and opened again. */
+function inPhoto(){try{const W2=480,H2=300,pc=new THREE.PerspectiveCamera(50,W2/H2,.2,200),A=IN.D.anchors;pc.position.set(A.goat_gate.x-9,2.6,-1.2);pc.lookAt(A.goat_gate.x+2,1.0,5.5);const rt=new THREE.WebGLRenderTarget(W2,H2);rt.texture.encoding=THREE.sRGBEncoding;const pv=P.g.visible,sv=(IN.signs||[]).map(s=>[s,s.visible,s.material.opacity]);P.g.visible=false;sv.forEach(q=>{q[0].visible=true;q[0].material.opacity=1});
+  renderer.setRenderTarget(rt);renderer.render(inScene,pc);const buf=new Uint8Array(W2*H2*4);renderer.readRenderTargetPixels(rt,0,0,W2,H2,buf);renderer.setRenderTarget(null);rt.dispose();P.g.visible=pv;sv.forEach(q=>{q[0].visible=q[1];q[0].material.opacity=q[2]});
+  const c=document.createElement('canvas');c.width=W2;c.height=H2;const x=c.getContext('2d'),im=x.createImageData(W2,H2),row=W2*4;for(let y=0;y<H2;y++)im.data.set(buf.subarray((H2-1-y)*row,(H2-y)*row),y*row);for(let i=3;i<im.data.length;i+=4)im.data[i]=255;x.putImageData(im,0,0);
+  pics['A Place for Everyone']=c.toDataURL('image/jpeg',.82);keepPics()}catch(e){console.warn('interior picture not taken',e)}}
+function inContext(){if(inBusy||!IN.ready||IN.failed.length)return null;const A=IN.D.anchors,near=(a,r)=>a&&hyp(P.x-a.x,P.z-a.z)<r;
   if(IN.deck==='animals'){
     if(P.carry==='item'){const t=N3.find(q=>q.id===P.carryId),st=inStall();
       if(st&&near(A[st+'_fixture'],3.4))return st===t.stall?{label:'⬇️ Put it here',fn:()=>n3Place(t)}:{label:'❓ Put it here?',fn:()=>{sfx.nope();const w=N3.find(q=>q.stall===st);toast(HELPER+': That is the '+w.whoName+'\' place '+w.who+'. '+t.wrong,true);if(helper)once(helper.rig,'Talk')}};
-      if(P.spd<.2&&P.onG)return{label:'Put it back',fn:()=>startAct('Place',1.6,.52,()=>{setCarry(null);sfx.land();toast('It went back to its place by the door.',true)})};return null}
+      if(P.spd<.2&&P.onG)return{label:'Put it back',fn:()=>startAct('Place',1.6,.52,()=>{setCarry(null);sfx.land();toast('It went back to its place by the stairs.',true)})};return null}
     for(const t of N3){if((G.n03[t.id]||0)===1&&near(A[t.stall+'_fixture'],3.2)&&inStall()===t.stall)return{label:t.workIcon+' '+t.work,fn:()=>n3Work(t)}}
-    if(G.n03.meet)for(const t of N3){if((G.n03[t.id]||0)!==0)continue;const p=IN.D.placements.find(q=>q.id===t.pickup);if(near(p,1.5))return{label:'🤲 '+t.take,fn:()=>pickUp('item',t.id,p.x,p.z,()=>{toast(t.carry,true)})}}
-    if(helper&&helper.g.parent&&near(helper,2.4))return{label:'👋 Talk to '+HELPER,fn:n3Talk};}
+    if(G.n03.meet)for(const t of N3){if((G.n03[t.id]||0)!==0||!IN.objs['pick_'+t.id])continue;const p=IN.D.placements.find(q=>q.id===t.pickup);if(near(p,1.5))return{label:'🤲 '+t.take,fn:()=>pickUp('item',t.id,p.x,p.z,()=>{toast(t.carry,true)})}}
+  }
   if(P.carry)return null;
-  for(const k of ['supplies','animals','family']){if(k===IN.deck)continue;if(near(A['to_'+k],1.5))return{label:'🪜 Go to the '+DECK_NAME[k],fn:()=>{const from=IN.deck,a=M2D[k].anchors['to_'+from]||M2D[k].anchors.entry;inEnter(k,{x:a.x,z:a.z,face:P.face})}}}
+  for(const k of ['supplies','animals','family']){if(k===IN.deck)continue;if(near(A['to_'+k],1.5))return{label:(DECK_LEVEL[k]>DECK_LEVEL[IN.deck]?'⬆️':'⬇️')+' Stairs to the '+DECK_NAME[k],fn:()=>{const from=IN.deck,a=M2D[k].anchors['to_'+from]||M2D[k].anchors.entry;inEnter(k,{x:a.x,z:a.z,face:P.face})}}}
   if(near(A.exit,1.4))return{label:'☀️ Go outside',fn:inLeave};
+  if(IN.deck==='animals'&&helper&&helper.g.parent&&near(helper,2.4))return{label:'👋 Talk to '+HELPER,fn:n3Talk};   // stairs come first where both are in reach: Shem can always be talked to from his other side
   return null}
-// ---- the way in, on the ark's top deck: two of the pack's lanterns and a soft ring (there is no modelled doorway in the M1 hull)
+// ---- the way in, on the ark's top deck: a framed hatch with a rail, steps going down, two lanterns and a door sign.
+// It is built from the pack's timber beam, fence panel and lantern (the M1 hull itself has no modelled doorway), so the way down into the ship is a real thing to walk to.
 function buildEntrance(){if(!M2||entrObj)return;entrObj=new THREE.Group();const y=ARK.deckY;entrObj.position.set(ENTR.x,y,ENTR.z);scene.add(entrObj);
-  const ring=new THREE.Mesh(new THREE.RingGeometry(.9,1.12,32),new THREE.MeshBasicMaterial({color:lin(0xffd23a),transparent:true,opacity:.6,depthWrite:false}));ring.rotation.x=-Math.PI/2;ring.position.y=.05;entrObj.add(ring);entrObj.userData.ring=ring;
-  const s=new THREE.Sprite(new THREE.SpriteMaterial({map:inSign('🚪'),depthWrite:false}));s.scale.set(1.3,1.3,1);s.position.y=2.2;entrObj.add(s);entrObj.userData.sign=s;
-  [[-1.25,0],[1.25,0]].forEach(p=>m2Prop('lantern').then(o=>{o.scale.setScalar(1.6);o.position.set(p[0],0,p[1]);entrObj.add(o)}).catch(()=>{}))}
-function updEntrance(){if(!entrObj)return;const on=!!G.insp;entrObj.visible=on;if(on){entrObj.userData.ring.material.opacity=.4+Math.sin(tNow*3)*.2;entrObj.userData.sign.position.y=2.2+Math.sin(tNow*1.6)*.06}}
-const nearEntrance=()=>M2&&G.insp&&P.fy>ARK.deckY-.6&&hyp(P.x-ENTR.x,P.z-ENTR.z)<2.2;
+  const ring=new THREE.Mesh(new THREE.RingGeometry(1.75,1.95,40),new THREE.MeshBasicMaterial({color:lin(0xffd23a),transparent:true,opacity:.6,depthWrite:false}));ring.rotation.x=-Math.PI/2;ring.position.y=.05;entrObj.add(ring);entrObj.userData.ring=ring;
+  const s=new THREE.Sprite(new THREE.SpriteMaterial({map:inSign('🚪','⬇'),depthWrite:false}));s.scale.set(1.3,1.3,1);s.position.y=2.3;entrObj.add(s);entrObj.userData.sign=s;
+  const beam=(x,yy,z,len,thick,wide)=>m2Prop('ramp_brace').then(o=>{o.scale.set(len/1.3,thick/.22,wide/.24);o.position.set(x,yy,z);entrObj.add(o)}).catch(()=>{});
+  beam(0,0,-.95,2.3,.18,.18);beam(0,0,.95,2.3,.18,.18);beam(-1.15,0,0,.18,.18,2.08);beam(1.15,0,0,.18,.18,2.08);
+  const hole=new THREE.Mesh(new THREE.PlaneGeometry(2.1,1.72),new THREE.MeshBasicMaterial({color:lin(0x1a0f08)}));hole.rotation.x=-Math.PI/2;hole.position.y=.04;entrObj.add(hole);
+  for(let i=0;i<3;i++)beam(-.7+i*.5,.05,0,.4,.07,1.5);
+  m2Prop('gate').then(o=>{o.position.set(-1.04,0,-1.05);entrObj.add(o)}).catch(()=>{});
+  [[-1.25,1.15],[1.25,1.15]].forEach(p=>m2Prop('lantern').then(o=>{o.scale.setScalar(1.6);o.position.set(p[0],0,p[1]);entrObj.add(o)}).catch(()=>{}))}
+function updEntrance(){if(!entrObj)return;const on=!!G.insp;entrObj.visible=on;if(on){entrObj.userData.ring.material.opacity=.4+Math.sin(tNow*3)*.2;const sg=entrObj.userData.sign;sg.position.y=2.3+Math.sin(tNow*1.6)*.06;sg.material.transparent=true;sg.material.opacity=clamp((camera.position.distanceTo(sg.getWorldPosition(_sv))-3.2)/3,0,1)}}   // the door sign fades as you reach it, so it never fills the screen
+const nearEntrance=()=>M2&&G.insp&&P.fy>ARK.deckY-.6&&hyp(P.x-ENTR.x,P.z-ENTR.z)<2.7;

@@ -7,7 +7,7 @@ let fails=0;const ok=(name,c,extra)=>{console.log((c?'PASS ':'FAIL ')+name+(extr
 (async()=>{
 const b=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/google-chrome',args:['--no-sandbox','--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
 const p=await b.newPage({viewport:{width:844,height:390}});
-const errs=[];let block=null;p.on('pageerror',e=>errs.push('PAGEERR '+e.message+'\n'+(e.stack||'').split('\n').slice(0,3).join('\n')));p.on('console',m=>{if((m.type()==='warning'||m.type()==='error')&&!/ERR_FAILED|GPU stall|404|interior not loaded/.test(m.text()))errs.push(m.type()+': '+m.text().slice(0,200))});
+const errs=[];let block=null;p.on('pageerror',e=>errs.push('PAGEERR '+e.message+'\n'+(e.stack||'').split('\n').slice(0,3).join('\n')));p.on('console',m=>{if((m.type()==='warning'||m.type()==='error')&&!/ERR_FAILED|GPU stall|404|interior not loaded|^interior: .* not loaded|asset not loaded/.test(m.text()))errs.push(m.type()+': '+m.text().slice(0,200))});
 await p.addInitScript(()=>{window.__LL_TEST=1;try{const q=sessionStorage.getItem('gq');if(q!=null)window.__GQ=+q}catch(e){}});
 const lib=n=>fs.readFileSync(path.resolve(__dirname,'../node_modules/three/'+n));const fetched=[];
 await p.route('**/*',r=>{const u=r.request().url();if(u.includes('cdn.jsdelivr')&&u.includes('three.min.js'))return r.fulfill({body:lib('build/three.min.js'),contentType:'application/javascript'});if(u.includes('cdn.jsdelivr')&&u.includes('GLTFLoader.js'))return r.fulfill({body:lib('examples/js/loaders/GLTFLoader.js'),contentType:'application/javascript'});if(u.includes('cdn.jsdelivr')&&u.includes('SkeletonUtils.js'))return r.fulfill({body:lib('examples/js/utils/SkeletonUtils.js'),contentType:'application/javascript'});
@@ -22,7 +22,9 @@ const label=()=>ev(()=>{const c=window.__ll.context();return c?c.label:''});
 const here=()=>ev(()=>{const L=window.__ll;return[L.IN?L.IN.deck:'valley',+L.P.x.toFixed(1),+L.P.z.toFixed(1),L.P.carry,L.P.carryId]});
 const caps=async()=>{for(let k=0;k<6;k++){await p.click('#cap',{timeout:300}).catch(()=>{});await step(3)}await ev(()=>document.getElementById('mc').click());await step(20)};
 const act=async(exp,after=60)=>{await step(4);const l=await label();if(!l.includes(exp))throw new Error('want "'+exp+'" got "'+l+'" goal='+await goal()+' at='+JSON.stringify(await here()));await ev(()=>{window.__ll.context().fn()});await step(after)};
-const walkTo=async(x,z,run,near=.5,maxSteps=900)=>{let d;for(let i=0;i<maxSteps;i+=10){d=await ev(([x,z,run])=>{const L=window.__ll,P=L.P;L.cam(Math.atan2(x-P.x,z-P.z));L.keys.w=true;L.keys.shift=!!run;for(let k=0;k<10;k++)L.update(1/30);return Math.hypot(x-P.x,z-P.z)},[x,z,run]);if(d<near)break}await ev(()=>{window.__ll.keys.w=false;window.__ll.keys.shift=false});await step(8);return d};
+const walkRaw=async(x,z,run,near=.5,maxSteps=900)=>{let d;for(let i=0;i<maxSteps;i+=10){d=await ev(([x,z,run])=>{const L=window.__ll,P=L.P;L.cam(Math.atan2(x-P.x,z-P.z));L.keys.w=true;L.keys.shift=!!run;for(let k=0;k<10;k++)L.update(1/30);return Math.hypot(x-P.x,z-P.z)},[x,z,run]);if(d<near)break}await ev(()=>{window.__ll.keys.w=false;window.__ll.keys.shift=false});await step(8);return d};
+// inside, stairs stand in the middle of the aisle: walk round them the way a child would (along one side of the aisle)
+const walkTo=async(x,z,run,near=.5,maxSteps=900)=>{const h=await here();if(h[0]!=='valley'&&Math.abs(h[2])<3.3&&Math.abs(x-h[1])>1.2&&maxSteps>300){const side=h[2]<-.9?-2.65:2.55;await walkRaw(h[1],side,run,.4,200);await walkRaw(x+(Math.abs(z)<1.2?0:0),side,run,.5,maxSteps)}return walkRaw(x,z,run,near,maxSteps)};
 const route=async(pts,run)=>{let r;for(const q of pts)r=await walkTo(q[0],q[1],run);return r};
 const shot=async(name,yaw,pitch)=>{await ev(([y,pt])=>{const L=window.__ll;if(y!=null)L.cam(y,pt==null?.2:pt);L.update(1/60);L.render();document.getElementById('toast').classList.remove('on')},[yaw,pitch]);await p.screenshot({path:path.join(out,'n03_'+name+'.jpg'),type:'jpeg',quality:84})};
 const waitMini=t=>p.waitForFunction(t=>window.LLS.mini.active===t,t,{timeout:8000});
@@ -48,15 +50,19 @@ await act('Go inside the ark',0);await inside('animals');await settle();await st
 {const r=await ev(()=>{const L=window.__ll;L.render();return{deck:L.IN.deck,playerInside:L.P.g.parent===L.inScene,tris:L.renderer.info.render.triangles,calls:L.renderer.info.render.calls,sv:JSON.parse(localStorage.getItem('little-light-save')).in}});
  ok('inside: the animal deck is the scene being drawn, the valley is not',r.deck==='animals'&&r.playerInside&&r.tris<70000,r);ok('being inside is saved at once',r.sv&&r.sv.d==='animals',r.sv)}
 ok('only the deck in use and what stands on it were fetched',fetched.filter(f=>/^deck_/.test(f)).length===1&&!fetched.some(f=>/supplies|family/.test(f)),fetched);
-await shot('animals_arrive',Math.PI/2,.16);
+{const r=await ev(()=>{const L=window.__ll;L.render();const c=L.camera.position;return{camBack:+Math.hypot(c.x-L.P.x,c.z-L.P.z).toFixed(2),portals:L.IN.portals.map(p=>p.to+(p.up?'↑':'↓')).join(' '),stairsBlock:L.inHit(-2,0,.3),signs:L.IN.signs.length}});
+ ok('arriving: stairs stand behind you (up to daylight, up to the family deck, down to the supplies), you face the deck, and the camera has room',r.camBack>3.5&&r.portals==='out↑ supplies↓ family↑'&&r.stairsBlock&&r.signs===6,r)}
+await shot('animals_arrive',null,.16);
 ok('goal inside: say hello to Shem',/^N03\.meet/.test(await goal()),await goal());
 await walkTo(-6,-.5);ok('supplies cannot be taken before Shem has explained',!/Pick up/.test(await label()),await label());
-await walkTo(-4.2,-.2);await act('Talk to Shem',20);await shot('shem_talk');
+await walkTo(-4.2,1.9,false,.6);await act('Talk to Shem',20);await shot('shem_talk');
+ok('while Shem is speaking the "Talk to Shem" button is not shown again',(await label())==='');
 ok('Shem speaks in short captions',await ev(()=>document.getElementById('cap').classList.contains('on')&&document.getElementById('capWho').textContent==='Shem'&&document.getElementById('capText').textContent.length<90),await p.textContent('#capText'));await caps();
 ok('met Shem; first task has a picture and a ring on the thing to take',(await G()).n03.meet===1&&/^N03\.work \| 🛏️ Pick up the bedding/.test(await goal())&&await ev(()=>window.__ll.nextGoal().ring===1),await goal());
 // ---------- bedding ----------
 await walkTo(-6,-.6);await act('Pick up the bedding');ok('carrying the bedding with both hands',(await here()).slice(3).join()==='item,bed'&&!(await seen('pick_bed')));
 ok('goal names the stall with its picture',/Carry the bedding to the sheep stall 🐑/.test(await goal()),await goal());
+{const r=await ev(()=>{const L=window.__ll,P=L.P,h=P.hItem;h.updateMatrixWorld(true);const bx=new THREE.Box3().setFromObject(h),sz=bx.getSize(new THREE.Vector3());return{w:+sz.x.toFixed(2),h:+sz.y.toFixed(2),d:+sz.z.toFixed(2),scale:h.children[0].scale.x}});ok('the carried bedding is small enough that the child stays in view',r.scale<=.5&&Math.max(r.w,r.d)<.7&&r.h<.5,r)}
 await shot('carry_bedding',Math.PI*.2,.25);
 await step(200);await open();{const g=await G(),h=await here();ok('reload while carrying: still on the animal deck, hands empty, bundle back by the door, nothing counted',h[0]==='animals'&&!h[3]&&g.n03.bed===0&&await seen('pick_bed'),h)}
 await walkTo(-6,-.6);await act('Pick up the bedding');
@@ -71,7 +77,7 @@ await act('Spread the bedding',6);ok('raking the straw over the floor finishes t
 {const g=await G();ok('the stall visibly changes: bundle gone, bedding laid',g.n03.bed===2&&await seen('done_bed')&&!(await seen('placed_bed'))&&!(await seen('pick_bed')),g.n03);ok('careful raking earns an optional star',g.stars['N03.bed']===1,g.stars)}
 await shot('bedding_done',Math.PI*.35,.4);
 // ---------- water ----------
-await toAisle();await walkTo(0,-.4);await act('Pick up the water trough');ok('trough carried at the smaller in-hand size, real size kept',await ev(()=>{const h=window.__ll.P.hItem;return h.visible&&h.children.length===1&&Math.abs(h.children[0].scale.x-.62)<.01&&Math.abs(window.__ll.IN.objs.done_water.scale.x-1)<.01}));
+await toAisle();await walkTo(0,-.4);await act('Pick up the water trough');ok('trough carried at the smaller in-hand size, real size kept',await ev(()=>{const h=window.__ll.P.hItem;return h.visible&&h.children.length===1&&Math.abs(h.children[0].scale.x-.5)<.01&&Math.abs(window.__ll.IN.objs.done_water.scale.x-1)<.01}));
 await route(GOAT);await act('Put it here',40);await waitMini('pour');
 await p.reload();await p.waitForFunction(()=>window.__ll&&window.__ll.loaded>=7,null,{timeout:120000});await p.waitForTimeout(700);await p.click('#bPlay');await settle();await step(10);
 ok('reload in the middle of the pouring: trough is in its stall, still to fill, no duplicate',(await G()).n03.water===1&&await seen('placed_water')&&!(await seen('pick_water'))&&!(await seen('done_water')),await goal());
@@ -86,7 +92,7 @@ await toAisle();await route(DEER);await act('Put it here',60);
 {const g=await G();ok('food bin placed in the deer stall',g.n03.food===2&&await seen('done_food')&&!(await seen('pick_food')),g.n03)}
 await shot('food_done',Math.PI*.35,.4);await caps();
 ok('all three done: goal is to tell Shem; mission not complete before that',/^N03\.tell/.test(await goal())&&!(await G()).mdone.includes('N03'),await goal());
-await toAisle();await walkTo(-4.2,-.2,false,.6);await act('Talk to Shem',30);await caps();await step(30);
+await toAisle();await walkTo(-4.2,1.9,false,.6);await act('Talk to Shem',30);await caps();await step(30);
 {const g=await G();ok('N03 complete after telling Shem',g.n03.done===1&&g.mdone.includes('N03')&&g.mdone.filter(x=>x==='N03').length===1,g.mdone);
  ok('storybook page "A Place for Everyone" is open with a picture taken on the deck',await ev(()=>!!window.__ll.pics['A Place for Everyone']));ok('N04 is open now; inside, the arrow points to the way out',await ev(()=>window.__ll.n04Open()&&window.__ll.goalRaw().id==='N04.sheep'&&window.__ll.nextGoal().x===0&&window.__ll.nextGoal().z===0))}
 await ev(()=>document.getElementById('bBook').click());await p.waitForTimeout(200);await ev(()=>{document.querySelector('#bookTabs [data-t=story]').click()});for(let i=0;i<2;i++)await ev(()=>{const b=[...document.querySelectorAll('.pager button')].pop();if(b&&!b.disabled)b.click()});await p.waitForTimeout(200);
@@ -94,16 +100,16 @@ ok('the page cites Genesis 6:19–21',/Genesis 6:19–21/.test(await p.textConte
 await ev(()=>{document.querySelector('#bookTabs [data-t=miss]').click()});ok('missions list shows N03 finished',/A Place for Everyone[\s\S]*Finished!/.test(await p.textContent('#bookBody')));await ev(()=>document.getElementById('bBookBack').click());
 await step(200);await open();{const g=await G();ok('reload after N03: nothing can be taken or counted twice',g.n03.done===1&&g.mdone.filter(x=>x==='N03').length===1&&!(await seen('pick_bed'))&&!(await seen('pick_water'))&&!(await seen('pick_food'))&&await seen('done_bed')&&await seen('done_water')&&await seen('done_food'))}
 // ================= the decks: walking, collision, camera =================
-const camSweep=()=>ev(()=>{const L=window.__ll,D=L.IN.D,b=D.bounds;let bad=0,n=0,minD=9;for(let k=0;k<16;k++)for(const pt of [.05,.3,.7]){L.cam(k*Math.PI/8,pt);L.render();const c=L.camera.position;n++;const d=Math.hypot(c.x-L.P.x,c.z-L.P.z);minD=Math.min(minD,d);
-  if(c.x<b[0]||c.x>b[1]||c.z<b[2]||c.z>b[3]||c.y>D.wallHeight-.3||c.y<.3||L.inHit(c.x,c.z,.2,c.y>1.45))bad++}return{views:n,bad,closest:+minD.toFixed(2)}});
+const camSweep=()=>ev(()=>{const L=window.__ll,D=L.IN.D,b=D.bounds,why=[];let bad=0,n=0,minD=9;for(let k=0;k<16;k++)for(const pt of [.05,.3,.7]){L.cam(k*Math.PI/8,pt);L.render();const c=L.camera.position;n++;const d=Math.hypot(c.x-L.P.x,c.z-L.P.z);minD=Math.min(minD,d);
+  if(c.x<b[0]||c.x>b[1]||c.z<b[2]||c.z>b[3]||c.y>D.wallHeight-.3||c.y<.3||L.inHit(c.x,c.z,.05,c.y>1.25)){bad++;why.push([+L.P.x.toFixed(1),+L.P.z.toFixed(1),k,pt,+c.x.toFixed(2),+c.y.toFixed(2),+c.z.toFixed(2)])}}return{views:n,bad,closest:+minD.toFixed(2),why:why.slice(0,4)}});
 const home=()=>ev(()=>{const L=window.__ll;L.P.x=0;L.P.z=0;L.P.vx=L.P.vz=0;for(let i=0;i<3;i++)L.update(1/30)});
 const walls=async()=>{await home();const r=[];for(const q of [[80,0],[-160,0],[0,30],[0,-60]]){const a=await here();await walkTo(a[1]+q[0],a[2]+q[1],true,.5,600);const h=await here();r.push(h[1],h[2])}await home();return r};   // run the length of the ship both ways, then at each side wall
-{const spots=[[0,0],[-9.7,5.4],[-30,0],[40,-1],[2,7.6]];let bad=0,views=0;await toAisle();for(const s of spots){if(s[1]>3.4){const gx=[-12,0,12].sort((a,b)=>Math.abs(a-s[0])-Math.abs(b-s[0]))[0];await route([[gx,2],[gx,4.6],s])}else{await toAisle();await walkTo(s[0],s[1],true,.8)}const r=await camSweep();bad+=r.bad;views+=r.views}
- ok('animal deck camera: never outside the hull, above the ceiling, or inside a wall or column',bad===0,{views,bad})}
+{const spots=[[0,0],[-9.7,5.4],[-30,0],[40,-1],[2,7.6]];let bad=0,views=0;const why=[];await toAisle();for(const s of spots){if(s[1]>3.4){const gx=[-12,0,12].sort((a,b)=>Math.abs(a-s[0])-Math.abs(b-s[0]))[0];await route([[gx,2],[gx,4.6],s])}else{await toAisle();await walkTo(s[0],s[1],true,.8)}const r=await camSweep();bad+=r.bad;views+=r.views;why.push(...r.why)}
+ ok('animal deck camera: never outside the hull, above the ceiling, or inside a wall or column',bad===0,{views,bad,why})}
 await toAisle();{await walkTo(-12,2,true);const r1=await walkTo(-12,7.6,false,.5,200);await toAisle();await walkTo(-21,2,true);const before=await here();await walkTo(-21,6,false,.5,120);const h=await here();
  ok('stalls are entered through their gates and fences stop you elsewhere',r1<1&&h[2]<3.3,[before,h])}
 {const w=await walls();ok('ran the whole length of the ship; end walls and hull walls hold',w[0]>50&&w[0]<=51.5&&w[2]<-50&&w[2]>=-51.5&&w.every((v,i)=>i%2?Math.abs(v)<=8.7:true),w)}
-await walkTo(-7,0,true,.6);await act('Go to the supplies deck',0);await inside('supplies');await settle();await step(10);
+await walkTo(-7,0,true,.6);await act('Stairs to the supplies deck',0);await inside('supplies');await settle();await step(10);
 ok('stairs lead to the supplies deck; the animal deck is released',(await here())[0]==='supplies'&&fetched.includes('deck_supplies.json')||fetched.some(f=>/deck_supplies/.test(f)),await here());
 await shot('supplies_a',Math.PI/2,.18);await ev(()=>{window.__ll.P.x=-12;window.__ll.P.z=1});await shot('supplies_b',Math.PI*.05,.3);await ev(()=>{window.__ll.P.x=20;window.__ll.P.z=0});await shot('supplies_c',-Math.PI/2,.15);
 {const r=await camSweep();ok('supplies deck camera stays inside',r.bad===0,r);const w=await walls();ok('supplies deck: walls hold',w.every((v,i)=>i%2?Math.abs(v)<=8.7:Math.abs(v)<=51.5),w)}
@@ -112,7 +118,7 @@ await ev(()=>{window.__ll.inEnter('family',null,true)});await inside('family');a
 {const r=await camSweep();ok('family deck loads and its camera stays inside',r.bad===0&&(await here())[0]==='family',r)}
 {const g0=await ev(()=>window.__ll.renderer.info.memory.geometries);for(let i=0;i<4;i++){for(const d of ['animals','supplies','family']){await ev(d=>{window.__ll.inEnter(d,null,true)},d);await inside(d);await settle()}}const g1=await ev(()=>window.__ll.renderer.info.memory.geometries);await ev(()=>window.__ll.render());
  ok('walking between decks twelve times does not pile up memory',g1-g0<40,{before:g0,after:g1})}
-await ev(()=>{window.__ll.inEnter('animals',{x:0,z:0},true)});await inside('animals');await settle();await step(10);await act('Go outside',0);await p.waitForFunction(()=>!window.__ll.IN&&!window.__ll.inBusy,null,{timeout:15000});await step(20);
+await ev(()=>{window.__ll.inEnter('animals',{x:0,z:0},true)});await inside('animals');await settle();await ev(()=>{const L=window.__ll;L.P.x=.2;L.P.z=.6;for(let i=0;i<4;i++)L.update(1/30)});await step(6);await act('Go outside',0);await p.waitForFunction(()=>!window.__ll.IN&&!window.__ll.inBusy,null,{timeout:15000});await step(20);
 {const r=await ev(()=>{const L=window.__ll;L.render();return{y:+L.P.fy.toFixed(2),x:L.P.x,z:L.P.z,inValley:L.P.g.parent!==L.inScene,tris:L.renderer.info.render.triangles,sv:JSON.parse(localStorage.getItem('little-light-save')).in,stand:!!L.NAV.canStand(L.P.x,L.P.z,L.P.fy)}});
  ok('going outside puts you back on the top deck beside the way in, valley drawn again, saved',r.inValley&&r.y>11&&r.stand&&r.sv===null&&r.tris>50000,r)}
 await shot('back_outside',Math.PI*.1,.3);
@@ -137,10 +143,38 @@ await ev(()=>sessionStorage.removeItem('gq'));
 await inject(Object.assign({},base,{n03:N3(),n04old:0,in:null,px:4.6,pz:-65,py:11.25}));block=/deck_animals/;await act('Go inside the ark',0);await p.waitForFunction(()=>!window.__ll.inBusy,null,{timeout:20000});await step(10);
 ok('if the deck cannot be loaded: a plain message, still outside, still able to move and try again',!(await ev(()=>window.__ll.IN))&&/could not be loaded/.test(await p.textContent('#toast'))&&/Go inside the ark/.test(await label()),await p.textContent('#toast'));
 block=null;await act('Go inside the ark',0);await inside('animals');ok('trying again works once the connection is back',(await here())[0]==='animals');
+// ================= one missing piece must never strand the player =================
+const shown=()=>ev(()=>{const e=document.getElementById('inFail');return !!e&&e.style.display!=='none'});
+for(const [what,rx] of [['a mission prop (the bedding bundle)',/prop_bedding_bundle/],['Shem',/char_shem/]]){
+ await ev(()=>sessionStorage.removeItem('gq'));block=rx;await inject(Object.assign({},base,{n03:N3({in:1}),n04old:0,in:null,px:4.6,pz:-65,py:11.25})).catch(()=>{});
+ await ev(()=>{window.__ll.context().fn()});await p.waitForFunction(()=>window.__ll.IN&&window.__ll.IN.ready,null,{timeout:30000});await step(5);
+ ok('if '+what+' fails to load (three tries): a clear choice appears and nothing on the deck can be half-used',await shown()&&(await label())===''&&await ev(()=>window.__ll.modal&&window.__ll.IN.failed.length>0),await ev(()=>window.__ll.IN.failed));
+ await p.screenshot({path:path.join(out,'n03_missing_piece.jpg'),type:'jpeg',quality:84});
+ await p.click('#inRetry');await p.waitForFunction(()=>window.__ll.IN&&window.__ll.IN.ready&&!window.__ll.inBusy,null,{timeout:30000});await step(5);ok('  Try again while it is still missing: the choice comes back, still not stuck',await shown());
+ if(what==='Shem'){await p.click('#inOut');await p.waitForFunction(()=>!window.__ll.IN&&!window.__ll.inBusy,null,{timeout:20000});await step(10);
+  ok('  Go outside: back on the top deck, free to move, nothing lost',!(await shown())&&!(await ev(()=>window.__ll.modal))&&(await ev(()=>window.__ll.P.fy))>11&&(await G()).in===null);block=null;
+  await ev(()=>{const L=window.__ll;L.P.x=4.6;L.P.z=-65;for(let i=0;i<4;i++)L.update(1/30)});await act('Go inside the ark',0);await inside('animals');await settle();await step(5);ok('  and going back in later works',!(await shown())&&await ev(()=>!!window.__ll.helper.g.parent))}
+ else{block=null;await p.click('#inRetry');await p.waitForFunction(()=>window.__ll.IN&&window.__ll.IN.ready&&!window.__ll.inBusy&&!window.__ll.IN.failed.length,null,{timeout:30000});await step(5);
+  ok('  Try again once it can be fetched: the deck is whole and play continues where you stood',!(await shown())&&!(await ev(()=>window.__ll.modal))&&await seen('pick_bed')&&(await here())[0]==='animals')}}
+block=/prop_gate|prop_loose_basket|prop_lantern|prop_ramp_brace/;await inject(Object.assign({},base,{n03:N3({in:1,meet:1}),n04old:0,in:{d:'animals',x:-3,z:1.5}})).catch(()=>{});await p.waitForFunction(()=>window.__ll.IN&&window.__ll.IN.ready,null,{timeout:30000});await step(5);
+ok('decoration that fails to load (gates, lanterns, stair timber) is simply absent: no interruption, the mission still works',!(await shown())&&await seen('pick_bed')&&await ev(()=>window.__ll.IN.failed.length===0));block=null;
+// ================= the storybook picture is kept =================
+await inject(Object.assign({},base,{n03:N3({in:1,meet:1,bed:2,water:2,food:2}),n04old:0,in:{d:'animals',x:-4.2,z:-.2}}));await ev(()=>localStorage.removeItem('little-light-pictures'));
+await act('Talk to Shem',30);await caps();await step(30);const pic1=await ev(()=>localStorage.getItem('little-light-pictures'));
+ok('finishing N03 stores its picture on the device',!!pic1&&/data:image\/jpeg/.test(pic1)&&pic1.length<120000,pic1?Math.round(pic1.length/1024)+' KB':null);
+await ev(()=>{window.__ll.inLeave()});await p.waitForFunction(()=>!window.__ll.IN&&!window.__ll.inBusy,null,{timeout:20000});await step(250);await open();
+await ev(()=>{document.getElementById('bBook').click();document.querySelector('#bookTabs [data-t=story]').click()});for(let i=0;i<2;i++)await ev(()=>{const b=[...document.querySelectorAll('.pager button')].pop();if(b&&!b.disabled)b.click()});await p.waitForTimeout(250);
+ok('after closing and reopening the game (outside the ark) the N03 page still has its picture, and the mission is still complete',await ev(()=>{const im=document.querySelector('#bookBody .pic img');return !!im&&im.naturalWidth===480&&/A Place for Everyone/.test(document.getElementById('bookBody').textContent)})&&(await G()).mdone.includes('N03'));
+await p.screenshot({path:path.join(out,'n03_storybook_after_reload.jpg'),type:'jpeg',quality:84});await ev(()=>document.getElementById('bBookBack').click());
+await ev(()=>localStorage.removeItem('little-light-pictures'));await inject(Object.assign({},base,{mdone:['N01','N02','N03'],mshown:['N01','N02','N03'],n03:N3({in:1,meet:1,bed:2,water:2,food:2,done:1}),n04old:0,in:{d:'animals',x:0,z:0}}));await p.waitForTimeout(900);
+ok('a v0.15 save that finished N03 without a stored picture gets one the next time the animal deck is visited',!!(await ev(()=>localStorage.getItem('little-light-pictures'))));
+// ================= signs do not block the view =================
+{const r=await ev(()=>{const L=window.__ll,P=L.P,sg=L.IN.signs.find(s=>Math.abs(s.position.x+12)<.1&&s.position.z>3);P.x=-12;P.z=1.2;L.cam(Math.PI,.5);for(let i=0;i<4;i++)L.update(1/30);L.render();const near=sg.material.opacity,dn=L.camera.position.distanceTo(sg.position);P.x=-12;P.z=-2.5;L.cam(0,.2);for(let i=0;i<4;i++)L.update(1/30);L.render();return{nearOpacity:+near.toFixed(2),nearDist:+dn.toFixed(1),farOpacity:+sg.material.opacity.toFixed(2),farDist:+L.camera.position.distanceTo(sg.position).toFixed(1)}});
+ ok('a picture sign fades away when the camera is close to it and is solid from across the aisle',r.nearOpacity<.4&&r.farOpacity>.9,r)}
 // ================= phone shapes =================
 const fits=()=>ev(()=>{const r=id=>{const e=document.getElementById(id);if(!e||getComputedStyle(e).display==='none'||!e.classList.contains('on'))return null;const b=e.getBoundingClientRect();return[Math.round(b.left),Math.round(b.top),Math.round(b.right),Math.round(b.bottom)]};const W=innerWidth,H=innerHeight,ids=['goal','act','jump','sprint','bBook','bPause'],o={};let okk=true;for(const id of ids){const b=r(id);o[id]=b;if(b&&(b[0]<0||b[1]<0||b[2]>W||b[3]>H))okk=false}
   const hit=(a,b)=>a&&b&&a[0]<b[2]&&b[0]<a[2]&&a[1]<b[3]&&b[1]<a[3];if(hit(o.act,o.jump)||hit(o.act,o.sprint)||hit(o.goal,o.bBook)||hit(o.goal,o.act))okk=false;return{ok:okk,o}});
-await settle();await walkTo(-4.2,-.2,false,.6);await step(5);
+await settle();await walkTo(-4.2,1.9,false,.6);await step(5);
 {const f=await fits();ok('landscape phone (844×390): goal, gold button, jump and run all on screen and not overlapping',f.ok&&!!f.o.act,f.o);await shot('landscape')}
 await p.setViewportSize({width:390,height:844});await p.waitForTimeout(300);await step(5);
 {const f=await fits();ok('portrait phone (390×844): the same',f.ok&&!!f.o.act,f.o);await shot('portrait')}

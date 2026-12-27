@@ -10,7 +10,8 @@ import os, subprocess, json, hashlib
 R = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); SRC = os.path.join(R, 'assets/m2'); OUT = os.path.join(R, 'build/m2')
 DECKS = ['animals', 'supplies', 'family']
 PROPS = ['bedding_bundle', 'bedding_mat', 'trough_empty', 'trough_full', 'food_bin_empty', 'gate', 'lantern',
-         'grain_bag', 'fruit_basket', 'water_jug', 'ledger', 'loose_basket']
+         'grain_bag', 'fruit_basket', 'water_jug', 'ledger', 'loose_basket',
+         'ramp_brace', 'supply_crate', 'rope_coil', 'folded_blanket']   # the timber beam builds the stairs and hatches; the rest furnish the supplies and family decks
 CHARS = ['shem']
 
 def wanted():

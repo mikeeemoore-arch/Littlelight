@@ -1,10 +1,10 @@
 # Status
 
-Build: **v0.15.0** on branch `m2a-v0.15` (M2-A: the ark interior and N03 "A Place for Everyone"). **Awaiting review by Mike and ChatGPT.** M2-B and later are not started.
+Build: **v0.15.1** on branch `m2a-v0.15.1` (M2-A stabilisation). **Awaiting approval.** M2-B is not started. The audio branch (`audio-pack-01`) and Art Pack 02 are separate and not in this build.
 
-Kept untouched as fallbacks: **v0.14.1** (`baseline/v0.14.1-approved`, approved by Mike on his Duo), the v0.14 checkpoint, and **v0.13.2** (also the public "Little Light" page).
+Kept untouched: v0.15.0 (`m2a-v0.15`), v0.14.1 (`baseline/v0.14.1-approved`), v0.13.2 (public "Little Light" page).
 
-All test results below come from headless Chrome with software rendering. Nobody has yet played v0.15 by hand or on a phone. The narration is still the browser voice in this build (audio is a separate branch).
+All test results come from headless Chrome with software rendering. v0.15.1 has not been played by a person or on a phone.
 
 Legend: **Verified** = implemented and passes its test · **Partial** = playable but short of the design · **Planned** = not started · **Blocked** = needs art or a decision.
 
@@ -14,7 +14,7 @@ Legend: **Verified** = implemented and passes its test · **Partial** = playable
 |---|---|---|---|---|
 | N01 | Meet Noah | Verified in test; not yet hands-on or device-tested | Pick clover and feed a lamb (first accomplishment in seconds), three route landmarks, choice conversation with Noah (Why? / How big? / Can I help?) with a two-person camera, rope fetched from the other workbench, measuring activity at Noah's bench. Hints on tapping the goal; "Later" leaves the activity without losing anything. | Mike's playtest; final narration audio |
 | N02 | Builder's Helper | Verified in test; not yet hands-on or device-tested | Three unique bundles (`wood_01..03`), then five boards with different steps (measure, saw, carry, fit, hammer pegs), inspection with Noah, then the wall moves onto the ark. Wall-on-ark is saved at the inspection itself and survives leaving at any moment. | Mike's playtest; touch feel of the three activities on a real phone |
-| N03 | A Place for Everyone | Verified in test; not yet hands-on or device-tested | Unlocks after N02. Up the ramp, in through the marked way in on the top deck, onto the animal deck. Shem (Noah's son) explains. Three tasks in any order: carry bedding to the sheep stall and rake it over the floor; carry the trough to the goat stall and pour it full; find the right stall for the food bin (the deer). Wrong stall: a kind word, nothing lost. Each stall visibly changes. Tell Shem; storybook page "A Place for Everyone" (Genesis 6:19–21). Saves at every step and inside the ark. | Mike's playtest. Animal boarding is M2-B. The storybook picture for this page is taken on the deck and is not kept after the app is closed. |
+| N03 | A Place for Everyone | Verified in test; not yet hands-on or device-tested | Unlocks after N02. Up the ramp, in through the marked way in on the top deck, onto the animal deck. Shem (Noah's son) explains. Three tasks in any order: carry bedding to the sheep stall and rake it over the floor; carry the trough to the goat stall and pour it full; find the right stall for the food bin (the deer). Wrong stall: a kind word, nothing lost. Each stall visibly changes. Tell Shem; storybook page "A Place for Everyone" (Genesis 6:19–21). Saves at every step and inside the ark. | Mike's playtest. Animal boarding is M2-B. |
 | N04 | Two by Two | Verified in test (v0.14.1 approved by Mike on device) | As v0.14.1. Now opens after N03 for a new player. Saves from before v0.15 that had already reached it keep it open, with all animals and progress, and are offered N03 next. | Animals do not yet walk into the ark's stalls (M2-B). |
 | N05 | Supplies for the Voyage | Planned | Nothing | Supply props, storage, gates |
 | N06 | Safe Inside | Blocked | Nothing | Interior, rain, flooded exterior |
@@ -27,7 +27,7 @@ Eden, the Garden of Light hub and chapters 3 to 12: **Planned**.
 
 | System | Status | Notes |
 |---|---|---|
-| Ark interior | Verified in test; not device-tested | Three decks from the M2 pack (animals, supplies, family), about 104 m × 18 m each, 4.1 m ceiling. One deck in memory at a time; the valley is not drawn while inside. Stairs between decks are marked spots with a short fade. Walls, columns, stall fences and open gates from the pack's 212 collision boxes. Camera shortens to stay inside the hull and out of walls; looks over the low stall fences. Lighting: warm ambient plus the four lamps nearest the child. |
+| Ark interior | Verified in test; not device-tested | Three decks from the M2 pack (animals, supplies, family), about 104 m × 18 m each, 4.1 m ceiling. One deck in memory at a time; the valley is not drawn while inside. Each way between decks is a built staircase or floor hatch (from the pack's timber, fence and lantern models) with a picture sign; using it is still a short fade. Each deck has its own light, haze, wood tone and furnishing. Walls, columns, stall fences and open gates from the pack's 212 collision boxes. Camera shortens to stay inside the hull and out of walls; looks over the low stall fences. Lighting: warm ambient plus the four lamps nearest the child. |
 | Interior assets | Verified in test | 20 of the pack's 77 files are in this build (`docs/M2A-ASSET-INVENTORY.md`). They sit beside the page as small data files and are fetched when first needed, because the single page is at its 16 MiB limit. |
 | Activities | Verified in test | measure, saw, hammer (M1) plus spread and pour (new, reusable). Touch, keyboard and controller paths. |
 | Movement, jump, run | Verified in headless test; walking confirmed by Mike on an iPhone at 60 fps | Jump is a hop in place; no climbing |
