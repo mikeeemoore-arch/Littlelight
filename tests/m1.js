@@ -4,7 +4,7 @@
 const out=require('path').resolve(__dirname,'out');require('fs').mkdirSync(out,{recursive:true});
 const {chromium}=require('playwright-core');const fs=require('fs');const http=require('http');const path=require('path');
 const root=path.resolve(__dirname,'../dist');
-const srv=http.createServer((q,r)=>{fs.readFile(path.join(root,decodeURIComponent(q.url.split('?')[0])),(e,d)=>{if(e){r.writeHead(404);r.end()}else{r.writeHead(200,{'Content-Type':'text/html'});r.end(d)}})}).listen(8769);
+const srv=require('./serve')(path.resolve(__dirname,'..',process.argv[2]||'dist/index.html'),8769);
 let fails=0;const ok=(name,c,extra)=>{console.log((c?'PASS ':'FAIL ')+name+(extra!==undefined?'  '+JSON.stringify(extra):''));if(!c)fails++};
 (async()=>{
 const b=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/google-chrome',args:['--no-sandbox','--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
@@ -12,7 +12,7 @@ const p=await b.newPage({viewport:{width:844,height:390}});
 const errs=[];p.on('pageerror',e=>errs.push('PAGEERR '+e.message+'\n'+(e.stack||'').split('\n').slice(0,3).join('\n')));p.on('console',m=>{if((m.type()==='warning'||m.type()==='error')&&!/ERR_FAILED|GPU stall|404/.test(m.text()))errs.push(m.type()+': '+m.text().slice(0,200))});
 await p.addInitScript(()=>{window.__LL_TEST=1});
 const lib=n=>fs.readFileSync(path.resolve(__dirname,'../node_modules/three/'+n));
-await p.route('**/*',r=>{const u=r.request().url();if(u.includes('three.min.js'))return r.fulfill({body:lib('build/three.min.js'),contentType:'application/javascript'});if(u.includes('GLTFLoader.js'))return r.fulfill({body:lib('examples/js/loaders/GLTFLoader.js'),contentType:'application/javascript'});if(u.includes('SkeletonUtils.js'))return r.fulfill({body:lib('examples/js/utils/SkeletonUtils.js'),contentType:'application/javascript'});if(u.startsWith('http://localhost:8769'))return r.continue();return r.abort()});
+await p.route('**/*',r=>{const u=r.request().url();if(u.includes('cdn.jsdelivr')&&u.includes('three.min.js'))return r.fulfill({body:lib('build/three.min.js'),contentType:'application/javascript'});if(u.includes('cdn.jsdelivr')&&u.includes('GLTFLoader.js'))return r.fulfill({body:lib('examples/js/loaders/GLTFLoader.js'),contentType:'application/javascript'});if(u.includes('cdn.jsdelivr')&&u.includes('SkeletonUtils.js'))return r.fulfill({body:lib('examples/js/utils/SkeletonUtils.js'),contentType:'application/javascript'});if(u.startsWith('http://localhost:8769'))return r.continue();return r.abort()});
 const ev=(f,a)=>p.evaluate(f,a);let shots=0;
 const open=async()=>{await p.goto('http://localhost:8769/index.html');await p.waitForFunction(()=>window.__ll&&window.__ll.loaded>=7,null,{timeout:120000}).catch(()=>{});await p.waitForTimeout(600);await p.click('#bPlay');await ev(()=>{for(let i=0;i<10;i++)window.__ll.update(1/30)})};
 const step=n=>ev(n=>{for(let i=0;i<n;i++)window.__ll.update(1/30)},n);

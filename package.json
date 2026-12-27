@@ -4,14 +4,17 @@
   "private": true,
   "description": "Little Light: a family-friendly third-person Bible adventure. Noah's Valley production slice.",
   "scripts": {
-    "build": "python3 tools/world_gen.py && python3 tools/build.py",
+    "build": "python3 tools/world_gen.py && python3 tools/build.py && python3 tools/build_modular.py",
     "test": "node tests/m1.js",
     "test:dev": "node tests/devpanel.js dist/index.html",
     "tour": "node tests/tour.js dist/index.html after",
     "fps": "node tests/fps.js dist/index.html local auto",
     "test:auto": "node tests/autoquality.js dist/index.html",
     "test:lod": "node tests/lod.js dist/index.html",
-    "lods": "node tools/make_lods.mjs ."
+    "lods": "node tools/make_lods.mjs .",
+    "build:modular": "python3 tools/build_modular.py",
+    "test:modular": "node tests/m1.js dist-modular",
+    "serve": "python3 -m http.server -d dist-modular 8080"
   },
   "devDependencies": {
     "playwright-core": "1.49.0",

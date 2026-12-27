@@ -1,11 +1,11 @@
 // Checks that wind and water actually move on screen, and that plant roots do not. Usage: node tests/motion.js <built html>
 // Compares two frames taken 0.9 s of wind-clock apart with everything else frozen. Software renderer; proves motion exists, not how it feels.
 const {chromium}=require('playwright-core');const fs=require('fs');const http=require('http');const path=require('path');const out=path.resolve(__dirname,'out');fs.mkdirSync(out,{recursive:true});
-const file=path.resolve(process.argv[2]);const srv=http.createServer((q,r)=>{fs.readFile(file,(e,d)=>{r.writeHead(200,{'Content-Type':'text/html'});r.end(d)})}).listen(8781);
+const file=path.resolve(process.argv[2]);const srv=require('./serve')(file,8781);
 (async()=>{const b=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/google-chrome',args:['--no-sandbox','--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
 const p=await b.newPage({viewport:{width:700,height:440}});const errs=[];p.on('pageerror',e=>errs.push(e.message));
 await p.addInitScript(()=>{window.__LL_TEST=1;window.__GQ=0;window.__NOSHADOW=1});const lib=n=>fs.readFileSync(path.resolve(__dirname,'../node_modules/three/'+n));
-await p.route('**/*',r=>{const u=r.request().url();if(u.includes('three.min.js'))return r.fulfill({body:lib('build/three.min.js'),contentType:'application/javascript'});if(u.includes('GLTFLoader.js'))return r.fulfill({body:lib('examples/js/loaders/GLTFLoader.js'),contentType:'application/javascript'});if(u.includes('SkeletonUtils.js'))return r.fulfill({body:lib('examples/js/utils/SkeletonUtils.js'),contentType:'application/javascript'});if(u.startsWith('http://localhost:8781'))return r.continue();return r.abort()});
+await p.route('**/*',r=>{const u=r.request().url();if(u.includes('cdn.jsdelivr')&&u.includes('three.min.js'))return r.fulfill({body:lib('build/three.min.js'),contentType:'application/javascript'});if(u.includes('cdn.jsdelivr')&&u.includes('GLTFLoader.js'))return r.fulfill({body:lib('examples/js/loaders/GLTFLoader.js'),contentType:'application/javascript'});if(u.includes('cdn.jsdelivr')&&u.includes('SkeletonUtils.js'))return r.fulfill({body:lib('examples/js/utils/SkeletonUtils.js'),contentType:'application/javascript'});if(u.startsWith('http://localhost:8781'))return r.continue();return r.abort()});
 await p.goto('http://localhost:8781/');await p.waitForFunction(()=>window.__ll&&window.__ll.loaded>=7,null,{timeout:120000});await p.waitForTimeout(1500);await p.click('#bPlay');
 const ev=(f,a)=>p.evaluate(f,a);await ev(()=>{document.querySelectorAll('.hud,#toast,#cap,#mc,#hud').forEach(e=>e.style.display='none')});
 const res={};
