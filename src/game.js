@@ -367,7 +367,8 @@ function loadModels(done){
     const wrap=new THREE.Group();wrap.add(sc);
     if(name==='explorer'){put(P.b,wrap,[P.held]);P.rig=makeRig(wrap,g.animations,P.g,null);const B={};['Chest','HandR','HandL'].forEach(n=>B[n]=wrap.getObjectByName(n));if(Object.values(B).every(Boolean))P.bones=B;else console.warn('carry bones not found')}
     else if(name==='noah'){put(noah.b,wrap,[noah.pl]);noah.rig=makeRig(wrap,g.animations,noah.g,'noah')}
-    else animals.filter(a=>a.kind===name).forEach((a,i)=>{const w=i?THREE.SkeletonUtils.clone(wrap):wrap;put(a.b,w);a.rig=makeRig(w,g.animations,a.g,name)});
+    else{const list=animals.filter(a=>a.kind===name),copies=list.map((a,i)=>i?THREE.SkeletonUtils.clone(wrap):wrap);   // every copy is made before any far version is attached, whichever file arrives first
+      list.forEach((a,i)=>{put(a.b,copies[i]);a.rig=makeRig(copies[i],g.animations,a.g,name)})}
     modelsLoaded++;
   },e=>console.warn('model not loaded, keeping the simple version:',name)))});
   const kit=window.LL_KIT||{},kitScene={};
