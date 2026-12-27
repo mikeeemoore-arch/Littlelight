@@ -49,3 +49,11 @@ The test plays all three built missions with real walking, checks saving, replay
 - No ads, purchases, accounts, tracking or data collection.
 - Storybook text is an original retelling with verse references. Gameplay chores are make-believe and labeled that way.
 - Asset rights still need a commercial review before any release. See `docs/ASSET-PROVENANCE.md`.
+
+## v0.13 additions
+
+- `tools/world_gen.py` generates the rebuilt shrubs (`assets/veg/`), the extra ground cover (`assets/world/scatter.json`) and the validated prop placement (`assets/world/dressing.json`).
+- `assets/kit91/` holds all 91 World Kit models, full and mobile. `docs/ASSET-INVENTORY.md` says which are in use.
+- `assets/world/source/` holds the kit's full and mobile worlds and the ark interior exactly as delivered. The play build uses a compressed copy of the mobile world.
+- `docs/V0.13-REPORT.md` has the measurements, what was tested, and what is still wrong.
+- Developer panel in the game: five taps on the version label, the ` key, or `#dev` in the address.

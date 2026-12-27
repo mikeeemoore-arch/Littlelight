@@ -1,0 +1,2836 @@
+{
+  "schema": "noah-ark-interior-concept-v1",
+  "units": "meters",
+  "layout": "Three independently selectable interior deck roots. The actual playable interior uses the selected deck at local origin; no world teleport until Claude integrates mission state. Creative interior interpretation.",
+  "decks": [
+    {
+      "root": "ArkDeck_1_Supplies",
+      "deckIndex": 0,
+      "previewOffsetY": 0.0,
+      "floorY": 0,
+      "bounds": {
+        "xMin": -51.7,
+        "xMax": 51.7,
+        "zMin": -8.65,
+        "zMax": 8.65
+      },
+      "cameraCeilingCanHide": true,
+      "colliders": [
+        {
+          "id": "side_-9.0",
+          "type": "box",
+          "x": 0,
+          "z": -9.0,
+          "halfX": 52.0,
+          "halfZ": 0.15,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "side_9.0",
+          "type": "box",
+          "x": 0,
+          "z": 9.0,
+          "halfX": 52.0,
+          "halfZ": 0.15,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "end_-52.0",
+          "type": "box",
+          "x": -52.0,
+          "z": 0,
+          "halfX": 0.13,
+          "halfZ": 9.0,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "end_52.0",
+          "type": "box",
+          "x": 52.0,
+          "z": 0,
+          "halfX": 0.13,
+          "halfZ": 9.0,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "frame_-48_-8.4",
+          "type": "box",
+          "x": -48,
+          "z": -8.4,
+          "halfX": 0.14,
+          "halfZ": 0.14,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "frame_-48_8.4",
+          "type": "box",
+          "x": -48,
+          "z": 8.4,
+          "halfX": 0.14,
+          "halfZ": 0.14,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "column_-48_-3.1",
+          "type": "box",
+          "x": -48,
+          "z": -3.1,
+          "halfX": 0.13,
+          "halfZ": 0.13,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "column_-48_3.1",
+          "type": "box",
+          "x": -48,
+          "z": 3.1,
+          "halfX": 0.13,
+          "halfZ": 0.13,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "frame_-40_-8.4",
+          "type": "box",
+          "x": -40,
+          "z": -8.4,
+          "halfX": 0.14,
+          "halfZ": 0.14,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "frame_-40_8.4",
+          "type": "box",
+          "x": -40,
+          "z": 8.4,
+          "halfX": 0.14,
+          "halfZ": 0.14,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "column_-40_-3.1",
+          "type": "box",
+          "x": -40,
+          "z": -3.1,
+          "halfX": 0.13,
+          "halfZ": 0.13,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "column_-40_3.1",
+          "type": "box",
+          "x": -40,
+          "z": 3.1,
+          "halfX": 0.13,
+          "halfZ": 0.13,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "frame_-32_-8.4",
+          "type": "box",
+          "x": -32,
+          "z": -8.4,
+          "halfX": 0.14,
+          "halfZ": 0.14,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "frame_-32_8.4",
+          "type": "box",
+          "x": -32,
+          "z": 8.4,
+          "halfX": 0.14,
+          "halfZ": 0.14,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "column_-32_-3.1",
+          "type": "box",
+          "x": -32,
+          "z": -3.1,
+          "halfX": 0.13,
+          "halfZ": 0.13,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "column_-32_3.1",
+          "type": "box",
+          "x": -32,
+          "z": 3.1,
+          "halfX": 0.13,
+          "halfZ": 0.13,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "frame_-24_-8.4",
+          "type": "box",
+          "x": -24,
+          "z": -8.4,
+          "halfX": 0.14,
+          "halfZ": 0.14,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "frame_-24_8.4",
+          "type": "box",
+          "x": -24,
+          "z": 8.4,
+          "halfX": 0.14,
+          "halfZ": 0.14,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "column_-24_-3.1",
+          "type": "box",
+          "x": -24,
+          "z": -3.1,
+          "halfX": 0.13,
+          "halfZ": 0.13,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "column_-24_3.1",
+          "type": "box",
+          "x": -24,
+          "z": 3.1,
+          "halfX": 0.13,
+          "halfZ": 0.13,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "frame_-16_-8.4",
+          "type": "box",
+          "x": -16,
+          "z": -8.4,
+          "halfX": 0.14,
+          "halfZ": 0.14,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "frame_-16_8.4",
+          "type": "box",
+          "x": -16,
+          "z": 8.4,
+          "halfX": 0.14,
+          "halfZ": 0.14,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "column_-16_-3.1",
+          "type": "box",
+          "x": -16,
+          "z": -3.1,
+          "halfX": 0.13,
+          "halfZ": 0.13,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "column_-16_3.1",
+          "type": "box",
+          "x": -16,
+          "z": 3.1,
+          "halfX": 0.13,
+          "halfZ": 0.13,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "frame_-8_-8.4",
+          "type": "box",
+          "x": -8,
+          "z": -8.4,
+          "halfX": 0.14,
+          "halfZ": 0.14,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "frame_-8_8.4",
+          "type": "box",
+          "x": -8,
+          "z": 8.4,
+          "halfX": 0.14,
+          "halfZ": 0.14,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "column_-8_-3.1",
+          "type": "box",
+          "x": -8,
+          "z": -3.1,
+          "halfX": 0.13,
+          "halfZ": 0.13,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "column_-8_3.1",
+          "type": "box",
+          "x": -8,
+          "z": 3.1,
+          "halfX": 0.13,
+          "halfZ": 0.13,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "frame_0_-8.4",
+          "type": "box",
+          "x": 0,
+          "z": -8.4,
+          "halfX": 0.14,
+          "halfZ": 0.14,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "frame_0_8.4",
+          "type": "box",
+          "x": 0,
+          "z": 8.4,
+          "halfX": 0.14,
+          "halfZ": 0.14,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "column_0_-3.1",
+          "type": "box",
+          "x": 0,
+          "z": -3.1,
+          "halfX": 0.13,
+          "halfZ": 0.13,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "column_0_3.1",
+          "type": "box",
+          "x": 0,
+          "z": 3.1,
+          "halfX": 0.13,
+          "halfZ": 0.13,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "frame_8_-8.4",
+          "type": "box",
+          "x": 8,
+          "z": -8.4,
+          "halfX": 0.14,
+          "halfZ": 0.14,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "frame_8_8.4",
+          "type": "box",
+          "x": 8,
+          "z": 8.4,
+          "halfX": 0.14,
+          "halfZ": 0.14,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "column_8_-3.1",
+          "type": "box",
+          "x": 8,
+          "z": -3.1,
+          "halfX": 0.13,
+          "halfZ": 0.13,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "column_8_3.1",
+          "type": "box",
+          "x": 8,
+          "z": 3.1,
+          "halfX": 0.13,
+          "halfZ": 0.13,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "frame_16_-8.4",
+          "type": "box",
+          "x": 16,
+          "z": -8.4,
+          "halfX": 0.14,
+          "halfZ": 0.14,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "frame_16_8.4",
+          "type": "box",
+          "x": 16,
+          "z": 8.4,
+          "halfX": 0.14,
+          "halfZ": 0.14,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "column_16_-3.1",
+          "type": "box",
+          "x": 16,
+          "z": -3.1,
+          "halfX": 0.13,
+          "halfZ": 0.13,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "column_16_3.1",
+          "type": "box",
+          "x": 16,
+          "z": 3.1,
+          "halfX": 0.13,
+          "halfZ": 0.13,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "frame_24_-8.4",
+          "type": "box",
+          "x": 24,
+          "z": -8.4,
+          "halfX": 0.14,
+          "halfZ": 0.14,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "frame_24_8.4",
+          "type": "box",
+          "x": 24,
+          "z": 8.4,
+          "halfX": 0.14,
+          "halfZ": 0.14,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "column_24_-3.1",
+          "type": "box",
+          "x": 24,
+          "z": -3.1,
+          "halfX": 0.13,
+          "halfZ": 0.13,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "column_24_3.1",
+          "type": "box",
+          "x": 24,
+          "z": 3.1,
+          "halfX": 0.13,
+          "halfZ": 0.13,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "frame_32_-8.4",
+          "type": "box",
+          "x": 32,
+          "z": -8.4,
+          "halfX": 0.14,
+          "halfZ": 0.14,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "frame_32_8.4",
+          "type": "box",
+          "x": 32,
+          "z": 8.4,
+          "halfX": 0.14,
+          "halfZ": 0.14,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "column_32_-3.1",
+          "type": "box",
+          "x": 32,
+          "z": -3.1,
+          "halfX": 0.13,
+          "halfZ": 0.13,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "column_32_3.1",
+          "type": "box",
+          "x": 32,
+          "z": 3.1,
+          "halfX": 0.13,
+          "halfZ": 0.13,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "frame_40_-8.4",
+          "type": "box",
+          "x": 40,
+          "z": -8.4,
+          "halfX": 0.14,
+          "halfZ": 0.14,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "frame_40_8.4",
+          "type": "box",
+          "x": 40,
+          "z": 8.4,
+          "halfX": 0.14,
+          "halfZ": 0.14,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "column_40_-3.1",
+          "type": "box",
+          "x": 40,
+          "z": -3.1,
+          "halfX": 0.13,
+          "halfZ": 0.13,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "column_40_3.1",
+          "type": "box",
+          "x": 40,
+          "z": 3.1,
+          "halfX": 0.13,
+          "halfZ": 0.13,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "frame_48_-8.4",
+          "type": "box",
+          "x": 48,
+          "z": -8.4,
+          "halfX": 0.14,
+          "halfZ": 0.14,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "frame_48_8.4",
+          "type": "box",
+          "x": 48,
+          "z": 8.4,
+          "halfX": 0.14,
+          "halfZ": 0.14,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "column_48_-3.1",
+          "type": "box",
+          "x": 48,
+          "z": -3.1,
+          "halfX": 0.13,
+          "halfZ": 0.13,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "column_48_3.1",
+          "type": "box",
+          "x": 48,
+          "z": 3.1,
+          "halfX": 0.13,
+          "halfZ": 0.13,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "supply_shelf_-1_0",
+          "type": "box",
+          "x": -36,
+          "z": -6.5,
+          "halfX": 3.05,
+          "halfZ": 0.725,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "supply_shelf_-1_1",
+          "type": "box",
+          "x": -18,
+          "z": -6.5,
+          "halfX": 3.05,
+          "halfZ": 0.725,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "supply_shelf_-1_2",
+          "type": "box",
+          "x": 0,
+          "z": -6.5,
+          "halfX": 3.05,
+          "halfZ": 0.725,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "supply_shelf_-1_3",
+          "type": "box",
+          "x": 18,
+          "z": -6.5,
+          "halfX": 3.05,
+          "halfZ": 0.725,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "supply_shelf_-1_4",
+          "type": "box",
+          "x": 36,
+          "z": -6.5,
+          "halfX": 3.05,
+          "halfZ": 0.725,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "supply_shelf_1_0",
+          "type": "box",
+          "x": -36,
+          "z": 6.5,
+          "halfX": 3.05,
+          "halfZ": 0.725,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "supply_shelf_1_1",
+          "type": "box",
+          "x": -18,
+          "z": 6.5,
+          "halfX": 3.05,
+          "halfZ": 0.725,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "supply_shelf_1_2",
+          "type": "box",
+          "x": 0,
+          "z": 6.5,
+          "halfX": 3.05,
+          "halfZ": 0.725,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "supply_shelf_1_3",
+          "type": "box",
+          "x": 18,
+          "z": 6.5,
+          "halfX": 3.05,
+          "halfZ": 0.725,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "supply_shelf_1_4",
+          "type": "box",
+          "x": 36,
+          "z": 6.5,
+          "halfX": 3.05,
+          "halfZ": 0.725,
+          "yaw": 0,
+          "kind": "interior"
+        }
+      ],
+      "anchors": {
+        "entry": {
+          "x": -48,
+          "y": 0.035,
+          "z": 0
+        },
+        "exit": {
+          "x": -48,
+          "y": 0.035,
+          "z": 0
+        },
+        "next_deck": {
+          "x": 46,
+          "y": 0.035,
+          "z": 0
+        },
+        "supply_-1_0": {
+          "x": -36,
+          "y": 0.035,
+          "z": -3.0
+        },
+        "supply_-1_1": {
+          "x": -18,
+          "y": 0.035,
+          "z": -3.0
+        },
+        "supply_-1_2": {
+          "x": 0,
+          "y": 0.035,
+          "z": -3.0
+        },
+        "supply_-1_3": {
+          "x": 18,
+          "y": 0.035,
+          "z": -3.0
+        },
+        "supply_-1_4": {
+          "x": 36,
+          "y": 0.035,
+          "z": -3.0
+        },
+        "supply_1_0": {
+          "x": -36,
+          "y": 0.035,
+          "z": 3.0
+        },
+        "supply_1_1": {
+          "x": -18,
+          "y": 0.035,
+          "z": 3.0
+        },
+        "supply_1_2": {
+          "x": 0,
+          "y": 0.035,
+          "z": 3.0
+        },
+        "supply_1_3": {
+          "x": 18,
+          "y": 0.035,
+          "z": 3.0
+        },
+        "supply_1_4": {
+          "x": 36,
+          "y": 0.035,
+          "z": 3.0
+        }
+      },
+      "floor": "flat continuous deck"
+    },
+    {
+      "root": "ArkDeck_2_Animals",
+      "deckIndex": 1,
+      "previewOffsetY": 4.4,
+      "floorY": 0,
+      "bounds": {
+        "xMin": -51.7,
+        "xMax": 51.7,
+        "zMin": -8.65,
+        "zMax": 8.65
+      },
+      "cameraCeilingCanHide": true,
+      "colliders": [
+        {
+          "id": "side_-9.0",
+          "type": "box",
+          "x": 0,
+          "z": -9.0,
+          "halfX": 52.0,
+          "halfZ": 0.15,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "side_9.0",
+          "type": "box",
+          "x": 0,
+          "z": 9.0,
+          "halfX": 52.0,
+          "halfZ": 0.15,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "end_-52.0",
+          "type": "box",
+          "x": -52.0,
+          "z": 0,
+          "halfX": 0.13,
+          "halfZ": 9.0,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "end_52.0",
+          "type": "box",
+          "x": 52.0,
+          "z": 0,
+          "halfX": 0.13,
+          "halfZ": 9.0,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "frame_-48_-8.4",
+          "type": "box",
+          "x": -48,
+          "z": -8.4,
+          "halfX": 0.14,
+          "halfZ": 0.14,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "frame_-48_8.4",
+          "type": "box",
+          "x": -48,
+          "z": 8.4,
+          "halfX": 0.14,
+          "halfZ": 0.14,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "column_-48_-3.1",
+          "type": "box",
+          "x": -48,
+          "z": -3.1,
+          "halfX": 0.13,
+          "halfZ": 0.13,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "column_-48_3.1",
+          "type": "box",
+          "x": -48,
+          "z": 3.1,
+          "halfX": 0.13,
+          "halfZ": 0.13,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "frame_-40_-8.4",
+          "type": "box",
+          "x": -40,
+          "z": -8.4,
+          "halfX": 0.14,
+          "halfZ": 0.14,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "frame_-40_8.4",
+          "type": "box",
+          "x": -40,
+          "z": 8.4,
+          "halfX": 0.14,
+          "halfZ": 0.14,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "column_-40_-3.1",
+          "type": "box",
+          "x": -40,
+          "z": -3.1,
+          "halfX": 0.13,
+          "halfZ": 0.13,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "column_-40_3.1",
+          "type": "box",
+          "x": -40,
+          "z": 3.1,
+          "halfX": 0.13,
+          "halfZ": 0.13,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "frame_-32_-8.4",
+          "type": "box",
+          "x": -32,
+          "z": -8.4,
+          "halfX": 0.14,
+          "halfZ": 0.14,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "frame_-32_8.4",
+          "type": "box",
+          "x": -32,
+          "z": 8.4,
+          "halfX": 0.14,
+          "halfZ": 0.14,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "column_-32_-3.1",
+          "type": "box",
+          "x": -32,
+          "z": -3.1,
+          "halfX": 0.13,
+          "halfZ": 0.13,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "column_-32_3.1",
+          "type": "box",
+          "x": -32,
+          "z": 3.1,
+          "halfX": 0.13,
+          "halfZ": 0.13,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "frame_-24_-8.4",
+          "type": "box",
+          "x": -24,
+          "z": -8.4,
+          "halfX": 0.14,
+          "halfZ": 0.14,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "frame_-24_8.4",
+          "type": "box",
+          "x": -24,
+          "z": 8.4,
+          "halfX": 0.14,
+          "halfZ": 0.14,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "column_-24_-3.1",
+          "type": "box",
+          "x": -24,
+          "z": -3.1,
+          "halfX": 0.13,
+          "halfZ": 0.13,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "column_-24_3.1",
+          "type": "box",
+          "x": -24,
+          "z": 3.1,
+          "halfX": 0.13,
+          "halfZ": 0.13,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "frame_-16_-8.4",
+          "type": "box",
+          "x": -16,
+          "z": -8.4,
+          "halfX": 0.14,
+          "halfZ": 0.14,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "frame_-16_8.4",
+          "type": "box",
+          "x": -16,
+          "z": 8.4,
+          "halfX": 0.14,
+          "halfZ": 0.14,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "column_-16_-3.1",
+          "type": "box",
+          "x": -16,
+          "z": -3.1,
+          "halfX": 0.13,
+          "halfZ": 0.13,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "column_-16_3.1",
+          "type": "box",
+          "x": -16,
+          "z": 3.1,
+          "halfX": 0.13,
+          "halfZ": 0.13,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "frame_-8_-8.4",
+          "type": "box",
+          "x": -8,
+          "z": -8.4,
+          "halfX": 0.14,
+          "halfZ": 0.14,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "frame_-8_8.4",
+          "type": "box",
+          "x": -8,
+          "z": 8.4,
+          "halfX": 0.14,
+          "halfZ": 0.14,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "column_-8_-3.1",
+          "type": "box",
+          "x": -8,
+          "z": -3.1,
+          "halfX": 0.13,
+          "halfZ": 0.13,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "column_-8_3.1",
+          "type": "box",
+          "x": -8,
+          "z": 3.1,
+          "halfX": 0.13,
+          "halfZ": 0.13,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "frame_0_-8.4",
+          "type": "box",
+          "x": 0,
+          "z": -8.4,
+          "halfX": 0.14,
+          "halfZ": 0.14,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "frame_0_8.4",
+          "type": "box",
+          "x": 0,
+          "z": 8.4,
+          "halfX": 0.14,
+          "halfZ": 0.14,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "column_0_-3.1",
+          "type": "box",
+          "x": 0,
+          "z": -3.1,
+          "halfX": 0.13,
+          "halfZ": 0.13,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "column_0_3.1",
+          "type": "box",
+          "x": 0,
+          "z": 3.1,
+          "halfX": 0.13,
+          "halfZ": 0.13,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "frame_8_-8.4",
+          "type": "box",
+          "x": 8,
+          "z": -8.4,
+          "halfX": 0.14,
+          "halfZ": 0.14,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "frame_8_8.4",
+          "type": "box",
+          "x": 8,
+          "z": 8.4,
+          "halfX": 0.14,
+          "halfZ": 0.14,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "column_8_-3.1",
+          "type": "box",
+          "x": 8,
+          "z": -3.1,
+          "halfX": 0.13,
+          "halfZ": 0.13,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "column_8_3.1",
+          "type": "box",
+          "x": 8,
+          "z": 3.1,
+          "halfX": 0.13,
+          "halfZ": 0.13,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "frame_16_-8.4",
+          "type": "box",
+          "x": 16,
+          "z": -8.4,
+          "halfX": 0.14,
+          "halfZ": 0.14,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "frame_16_8.4",
+          "type": "box",
+          "x": 16,
+          "z": 8.4,
+          "halfX": 0.14,
+          "halfZ": 0.14,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "column_16_-3.1",
+          "type": "box",
+          "x": 16,
+          "z": -3.1,
+          "halfX": 0.13,
+          "halfZ": 0.13,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "column_16_3.1",
+          "type": "box",
+          "x": 16,
+          "z": 3.1,
+          "halfX": 0.13,
+          "halfZ": 0.13,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "frame_24_-8.4",
+          "type": "box",
+          "x": 24,
+          "z": -8.4,
+          "halfX": 0.14,
+          "halfZ": 0.14,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "frame_24_8.4",
+          "type": "box",
+          "x": 24,
+          "z": 8.4,
+          "halfX": 0.14,
+          "halfZ": 0.14,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "column_24_-3.1",
+          "type": "box",
+          "x": 24,
+          "z": -3.1,
+          "halfX": 0.13,
+          "halfZ": 0.13,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "column_24_3.1",
+          "type": "box",
+          "x": 24,
+          "z": 3.1,
+          "halfX": 0.13,
+          "halfZ": 0.13,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "frame_32_-8.4",
+          "type": "box",
+          "x": 32,
+          "z": -8.4,
+          "halfX": 0.14,
+          "halfZ": 0.14,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "frame_32_8.4",
+          "type": "box",
+          "x": 32,
+          "z": 8.4,
+          "halfX": 0.14,
+          "halfZ": 0.14,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "column_32_-3.1",
+          "type": "box",
+          "x": 32,
+          "z": -3.1,
+          "halfX": 0.13,
+          "halfZ": 0.13,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "column_32_3.1",
+          "type": "box",
+          "x": 32,
+          "z": 3.1,
+          "halfX": 0.13,
+          "halfZ": 0.13,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "frame_40_-8.4",
+          "type": "box",
+          "x": 40,
+          "z": -8.4,
+          "halfX": 0.14,
+          "halfZ": 0.14,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "frame_40_8.4",
+          "type": "box",
+          "x": 40,
+          "z": 8.4,
+          "halfX": 0.14,
+          "halfZ": 0.14,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "column_40_-3.1",
+          "type": "box",
+          "x": 40,
+          "z": -3.1,
+          "halfX": 0.13,
+          "halfZ": 0.13,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "column_40_3.1",
+          "type": "box",
+          "x": 40,
+          "z": 3.1,
+          "halfX": 0.13,
+          "halfZ": 0.13,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "frame_48_-8.4",
+          "type": "box",
+          "x": 48,
+          "z": -8.4,
+          "halfX": 0.14,
+          "halfZ": 0.14,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "frame_48_8.4",
+          "type": "box",
+          "x": 48,
+          "z": 8.4,
+          "halfX": 0.14,
+          "halfZ": 0.14,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "column_48_-3.1",
+          "type": "box",
+          "x": 48,
+          "z": -3.1,
+          "halfX": 0.13,
+          "halfZ": 0.13,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "column_48_3.1",
+          "type": "box",
+          "x": 48,
+          "z": 3.1,
+          "halfX": 0.13,
+          "halfZ": 0.13,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "pen_-1_0_side",
+          "type": "box",
+          "x": -39,
+          "z": -6.0,
+          "halfX": 0.07,
+          "halfZ": 2.9,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "pen_-1_0_side",
+          "type": "box",
+          "x": -19,
+          "z": -6.0,
+          "halfX": 0.07,
+          "halfZ": 2.9,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "pen_-1_0_front",
+          "type": "box",
+          "x": -35.0,
+          "z": -3.1,
+          "halfX": 4.0,
+          "halfZ": 0.065,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "pen_-1_0_post",
+          "type": "box",
+          "x": -38.9,
+          "z": -3.1,
+          "halfX": 0.075,
+          "halfZ": 0.075,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "pen_-1_0_post",
+          "type": "box",
+          "x": -35.0,
+          "z": -3.1,
+          "halfX": 0.075,
+          "halfZ": 0.075,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "pen_-1_0_post",
+          "type": "box",
+          "x": -31.1,
+          "z": -3.1,
+          "halfX": 0.075,
+          "halfZ": 0.075,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "pen_-1_0_front",
+          "type": "box",
+          "x": -23.0,
+          "z": -3.1,
+          "halfX": 4.0,
+          "halfZ": 0.065,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "pen_-1_0_post",
+          "type": "box",
+          "x": -26.9,
+          "z": -3.1,
+          "halfX": 0.075,
+          "halfZ": 0.075,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "pen_-1_0_post",
+          "type": "box",
+          "x": -23.0,
+          "z": -3.1,
+          "halfX": 0.075,
+          "halfZ": 0.075,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "pen_-1_0_post",
+          "type": "box",
+          "x": -19.1,
+          "z": -3.1,
+          "halfX": 0.075,
+          "halfZ": 0.075,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "pen_-1_0_trough",
+          "type": "box",
+          "x": -23.2,
+          "z": -7.65,
+          "halfX": 0.925,
+          "halfZ": 0.39,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "pen_-1_1_side",
+          "type": "box",
+          "x": -10,
+          "z": -6.0,
+          "halfX": 0.07,
+          "halfZ": 2.9,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "pen_-1_1_side",
+          "type": "box",
+          "x": 10,
+          "z": -6.0,
+          "halfX": 0.07,
+          "halfZ": 2.9,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "pen_-1_1_front",
+          "type": "box",
+          "x": -6.0,
+          "z": -3.1,
+          "halfX": 4.0,
+          "halfZ": 0.065,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "pen_-1_1_post",
+          "type": "box",
+          "x": -9.9,
+          "z": -3.1,
+          "halfX": 0.075,
+          "halfZ": 0.075,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "pen_-1_1_post",
+          "type": "box",
+          "x": -6.0,
+          "z": -3.1,
+          "halfX": 0.075,
+          "halfZ": 0.075,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "pen_-1_1_post",
+          "type": "box",
+          "x": -2.1,
+          "z": -3.1,
+          "halfX": 0.075,
+          "halfZ": 0.075,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "pen_-1_1_front",
+          "type": "box",
+          "x": 6.0,
+          "z": -3.1,
+          "halfX": 4.0,
+          "halfZ": 0.065,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "pen_-1_1_post",
+          "type": "box",
+          "x": 2.1,
+          "z": -3.1,
+          "halfX": 0.075,
+          "halfZ": 0.075,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "pen_-1_1_post",
+          "type": "box",
+          "x": 6.0,
+          "z": -3.1,
+          "halfX": 0.075,
+          "halfZ": 0.075,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "pen_-1_1_post",
+          "type": "box",
+          "x": 9.9,
+          "z": -3.1,
+          "halfX": 0.075,
+          "halfZ": 0.075,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "pen_-1_1_trough",
+          "type": "box",
+          "x": 5.8,
+          "z": -7.65,
+          "halfX": 0.925,
+          "halfZ": 0.39,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "pen_-1_2_side",
+          "type": "box",
+          "x": 19,
+          "z": -6.0,
+          "halfX": 0.07,
+          "halfZ": 2.9,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "pen_-1_2_side",
+          "type": "box",
+          "x": 39,
+          "z": -6.0,
+          "halfX": 0.07,
+          "halfZ": 2.9,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "pen_-1_2_front",
+          "type": "box",
+          "x": 23.0,
+          "z": -3.1,
+          "halfX": 4.0,
+          "halfZ": 0.065,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "pen_-1_2_post",
+          "type": "box",
+          "x": 19.1,
+          "z": -3.1,
+          "halfX": 0.075,
+          "halfZ": 0.075,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "pen_-1_2_post",
+          "type": "box",
+          "x": 23.0,
+          "z": -3.1,
+          "halfX": 0.075,
+          "halfZ": 0.075,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "pen_-1_2_post",
+          "type": "box",
+          "x": 26.9,
+          "z": -3.1,
+          "halfX": 0.075,
+          "halfZ": 0.075,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "pen_-1_2_front",
+          "type": "box",
+          "x": 35.0,
+          "z": -3.1,
+          "halfX": 4.0,
+          "halfZ": 0.065,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "pen_-1_2_post",
+          "type": "box",
+          "x": 31.1,
+          "z": -3.1,
+          "halfX": 0.075,
+          "halfZ": 0.075,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "pen_-1_2_post",
+          "type": "box",
+          "x": 35.0,
+          "z": -3.1,
+          "halfX": 0.075,
+          "halfZ": 0.075,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "pen_-1_2_post",
+          "type": "box",
+          "x": 38.9,
+          "z": -3.1,
+          "halfX": 0.075,
+          "halfZ": 0.075,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "pen_-1_2_trough",
+          "type": "box",
+          "x": 34.8,
+          "z": -7.65,
+          "halfX": 0.925,
+          "halfZ": 0.39,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "pen_1_0_side",
+          "type": "box",
+          "x": -39,
+          "z": 6.0,
+          "halfX": 0.07,
+          "halfZ": 2.9,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "pen_1_0_side",
+          "type": "box",
+          "x": -19,
+          "z": 6.0,
+          "halfX": 0.07,
+          "halfZ": 2.9,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "pen_1_0_front",
+          "type": "box",
+          "x": -35.0,
+          "z": 3.1,
+          "halfX": 4.0,
+          "halfZ": 0.065,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "pen_1_0_post",
+          "type": "box",
+          "x": -38.9,
+          "z": 3.1,
+          "halfX": 0.075,
+          "halfZ": 0.075,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "pen_1_0_post",
+          "type": "box",
+          "x": -35.0,
+          "z": 3.1,
+          "halfX": 0.075,
+          "halfZ": 0.075,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "pen_1_0_post",
+          "type": "box",
+          "x": -31.1,
+          "z": 3.1,
+          "halfX": 0.075,
+          "halfZ": 0.075,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "pen_1_0_front",
+          "type": "box",
+          "x": -23.0,
+          "z": 3.1,
+          "halfX": 4.0,
+          "halfZ": 0.065,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "pen_1_0_post",
+          "type": "box",
+          "x": -26.9,
+          "z": 3.1,
+          "halfX": 0.075,
+          "halfZ": 0.075,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "pen_1_0_post",
+          "type": "box",
+          "x": -23.0,
+          "z": 3.1,
+          "halfX": 0.075,
+          "halfZ": 0.075,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "pen_1_0_post",
+          "type": "box",
+          "x": -19.1,
+          "z": 3.1,
+          "halfX": 0.075,
+          "halfZ": 0.075,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "pen_1_0_trough",
+          "type": "box",
+          "x": -23.2,
+          "z": 7.65,
+          "halfX": 0.925,
+          "halfZ": 0.39,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "pen_1_1_side",
+          "type": "box",
+          "x": -10,
+          "z": 6.0,
+          "halfX": 0.07,
+          "halfZ": 2.9,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "pen_1_1_side",
+          "type": "box",
+          "x": 10,
+          "z": 6.0,
+          "halfX": 0.07,
+          "halfZ": 2.9,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "pen_1_1_front",
+          "type": "box",
+          "x": -6.0,
+          "z": 3.1,
+          "halfX": 4.0,
+          "halfZ": 0.065,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "pen_1_1_post",
+          "type": "box",
+          "x": -9.9,
+          "z": 3.1,
+          "halfX": 0.075,
+          "halfZ": 0.075,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "pen_1_1_post",
+          "type": "box",
+          "x": -6.0,
+          "z": 3.1,
+          "halfX": 0.075,
+          "halfZ": 0.075,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "pen_1_1_post",
+          "type": "box",
+          "x": -2.1,
+          "z": 3.1,
+          "halfX": 0.075,
+          "halfZ": 0.075,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "pen_1_1_front",
+          "type": "box",
+          "x": 6.0,
+          "z": 3.1,
+          "halfX": 4.0,
+          "halfZ": 0.065,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "pen_1_1_post",
+          "type": "box",
+          "x": 2.1,
+          "z": 3.1,
+          "halfX": 0.075,
+          "halfZ": 0.075,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "pen_1_1_post",
+          "type": "box",
+          "x": 6.0,
+          "z": 3.1,
+          "halfX": 0.075,
+          "halfZ": 0.075,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "pen_1_1_post",
+          "type": "box",
+          "x": 9.9,
+          "z": 3.1,
+          "halfX": 0.075,
+          "halfZ": 0.075,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "pen_1_1_trough",
+          "type": "box",
+          "x": 5.8,
+          "z": 7.65,
+          "halfX": 0.925,
+          "halfZ": 0.39,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "pen_1_2_side",
+          "type": "box",
+          "x": 19,
+          "z": 6.0,
+          "halfX": 0.07,
+          "halfZ": 2.9,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "pen_1_2_side",
+          "type": "box",
+          "x": 39,
+          "z": 6.0,
+          "halfX": 0.07,
+          "halfZ": 2.9,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "pen_1_2_front",
+          "type": "box",
+          "x": 23.0,
+          "z": 3.1,
+          "halfX": 4.0,
+          "halfZ": 0.065,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "pen_1_2_post",
+          "type": "box",
+          "x": 19.1,
+          "z": 3.1,
+          "halfX": 0.075,
+          "halfZ": 0.075,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "pen_1_2_post",
+          "type": "box",
+          "x": 23.0,
+          "z": 3.1,
+          "halfX": 0.075,
+          "halfZ": 0.075,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "pen_1_2_post",
+          "type": "box",
+          "x": 26.9,
+          "z": 3.1,
+          "halfX": 0.075,
+          "halfZ": 0.075,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "pen_1_2_front",
+          "type": "box",
+          "x": 35.0,
+          "z": 3.1,
+          "halfX": 4.0,
+          "halfZ": 0.065,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "pen_1_2_post",
+          "type": "box",
+          "x": 31.1,
+          "z": 3.1,
+          "halfX": 0.075,
+          "halfZ": 0.075,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "pen_1_2_post",
+          "type": "box",
+          "x": 35.0,
+          "z": 3.1,
+          "halfX": 0.075,
+          "halfZ": 0.075,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "pen_1_2_post",
+          "type": "box",
+          "x": 38.9,
+          "z": 3.1,
+          "halfX": 0.075,
+          "halfZ": 0.075,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "pen_1_2_trough",
+          "type": "box",
+          "x": 34.8,
+          "z": 7.65,
+          "halfX": 0.925,
+          "halfZ": 0.39,
+          "yaw": 0,
+          "kind": "interior"
+        }
+      ],
+      "anchors": {
+        "entry": {
+          "x": -48,
+          "y": 0.035,
+          "z": 0
+        },
+        "exit": {
+          "x": -48,
+          "y": 0.035,
+          "z": 0
+        },
+        "next_deck": {
+          "x": 46,
+          "y": 0.035,
+          "z": 0
+        },
+        "pen_-1_0_gate": {
+          "x": -29,
+          "y": 0.035,
+          "z": -2.45
+        },
+        "pen_-1_0_animal_a": {
+          "x": -30.7,
+          "y": 0.035,
+          "z": -6.1
+        },
+        "pen_-1_0_animal_b": {
+          "x": -27.3,
+          "y": 0.035,
+          "z": -6.1
+        },
+        "pen_-1_1_gate": {
+          "x": 0,
+          "y": 0.035,
+          "z": -2.45
+        },
+        "pen_-1_1_animal_a": {
+          "x": -1.7,
+          "y": 0.035,
+          "z": -6.1
+        },
+        "pen_-1_1_animal_b": {
+          "x": 1.7,
+          "y": 0.035,
+          "z": -6.1
+        },
+        "pen_-1_2_gate": {
+          "x": 29,
+          "y": 0.035,
+          "z": -2.45
+        },
+        "pen_-1_2_animal_a": {
+          "x": 27.3,
+          "y": 0.035,
+          "z": -6.1
+        },
+        "pen_-1_2_animal_b": {
+          "x": 30.7,
+          "y": 0.035,
+          "z": -6.1
+        },
+        "pen_1_0_gate": {
+          "x": -29,
+          "y": 0.035,
+          "z": 2.45
+        },
+        "pen_1_0_animal_a": {
+          "x": -30.7,
+          "y": 0.035,
+          "z": 6.1
+        },
+        "pen_1_0_animal_b": {
+          "x": -27.3,
+          "y": 0.035,
+          "z": 6.1
+        },
+        "pen_1_1_gate": {
+          "x": 0,
+          "y": 0.035,
+          "z": 2.45
+        },
+        "pen_1_1_animal_a": {
+          "x": -1.7,
+          "y": 0.035,
+          "z": 6.1
+        },
+        "pen_1_1_animal_b": {
+          "x": 1.7,
+          "y": 0.035,
+          "z": 6.1
+        },
+        "pen_1_2_gate": {
+          "x": 29,
+          "y": 0.035,
+          "z": 2.45
+        },
+        "pen_1_2_animal_a": {
+          "x": 27.3,
+          "y": 0.035,
+          "z": 6.1
+        },
+        "pen_1_2_animal_b": {
+          "x": 30.7,
+          "y": 0.035,
+          "z": 6.1
+        }
+      },
+      "floor": "flat continuous deck"
+    },
+    {
+      "root": "ArkDeck_3_Family",
+      "deckIndex": 2,
+      "previewOffsetY": 8.8,
+      "floorY": 0,
+      "bounds": {
+        "xMin": -51.7,
+        "xMax": 51.7,
+        "zMin": -8.65,
+        "zMax": 8.65
+      },
+      "cameraCeilingCanHide": true,
+      "colliders": [
+        {
+          "id": "side_-9.0",
+          "type": "box",
+          "x": 0,
+          "z": -9.0,
+          "halfX": 52.0,
+          "halfZ": 0.15,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "side_9.0",
+          "type": "box",
+          "x": 0,
+          "z": 9.0,
+          "halfX": 52.0,
+          "halfZ": 0.15,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "end_-52.0",
+          "type": "box",
+          "x": -52.0,
+          "z": 0,
+          "halfX": 0.13,
+          "halfZ": 9.0,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "end_52.0",
+          "type": "box",
+          "x": 52.0,
+          "z": 0,
+          "halfX": 0.13,
+          "halfZ": 9.0,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "frame_-48_-8.4",
+          "type": "box",
+          "x": -48,
+          "z": -8.4,
+          "halfX": 0.14,
+          "halfZ": 0.14,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "frame_-48_8.4",
+          "type": "box",
+          "x": -48,
+          "z": 8.4,
+          "halfX": 0.14,
+          "halfZ": 0.14,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "column_-48_-3.1",
+          "type": "box",
+          "x": -48,
+          "z": -3.1,
+          "halfX": 0.13,
+          "halfZ": 0.13,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "column_-48_3.1",
+          "type": "box",
+          "x": -48,
+          "z": 3.1,
+          "halfX": 0.13,
+          "halfZ": 0.13,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "frame_-40_-8.4",
+          "type": "box",
+          "x": -40,
+          "z": -8.4,
+          "halfX": 0.14,
+          "halfZ": 0.14,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "frame_-40_8.4",
+          "type": "box",
+          "x": -40,
+          "z": 8.4,
+          "halfX": 0.14,
+          "halfZ": 0.14,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "column_-40_-3.1",
+          "type": "box",
+          "x": -40,
+          "z": -3.1,
+          "halfX": 0.13,
+          "halfZ": 0.13,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "column_-40_3.1",
+          "type": "box",
+          "x": -40,
+          "z": 3.1,
+          "halfX": 0.13,
+          "halfZ": 0.13,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "frame_-32_-8.4",
+          "type": "box",
+          "x": -32,
+          "z": -8.4,
+          "halfX": 0.14,
+          "halfZ": 0.14,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "frame_-32_8.4",
+          "type": "box",
+          "x": -32,
+          "z": 8.4,
+          "halfX": 0.14,
+          "halfZ": 0.14,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "column_-32_-3.1",
+          "type": "box",
+          "x": -32,
+          "z": -3.1,
+          "halfX": 0.13,
+          "halfZ": 0.13,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "column_-32_3.1",
+          "type": "box",
+          "x": -32,
+          "z": 3.1,
+          "halfX": 0.13,
+          "halfZ": 0.13,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "frame_-24_-8.4",
+          "type": "box",
+          "x": -24,
+          "z": -8.4,
+          "halfX": 0.14,
+          "halfZ": 0.14,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "frame_-24_8.4",
+          "type": "box",
+          "x": -24,
+          "z": 8.4,
+          "halfX": 0.14,
+          "halfZ": 0.14,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "column_-24_-3.1",
+          "type": "box",
+          "x": -24,
+          "z": -3.1,
+          "halfX": 0.13,
+          "halfZ": 0.13,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "column_-24_3.1",
+          "type": "box",
+          "x": -24,
+          "z": 3.1,
+          "halfX": 0.13,
+          "halfZ": 0.13,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "frame_-16_-8.4",
+          "type": "box",
+          "x": -16,
+          "z": -8.4,
+          "halfX": 0.14,
+          "halfZ": 0.14,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "frame_-16_8.4",
+          "type": "box",
+          "x": -16,
+          "z": 8.4,
+          "halfX": 0.14,
+          "halfZ": 0.14,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "column_-16_-3.1",
+          "type": "box",
+          "x": -16,
+          "z": -3.1,
+          "halfX": 0.13,
+          "halfZ": 0.13,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "column_-16_3.1",
+          "type": "box",
+          "x": -16,
+          "z": 3.1,
+          "halfX": 0.13,
+          "halfZ": 0.13,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "frame_-8_-8.4",
+          "type": "box",
+          "x": -8,
+          "z": -8.4,
+          "halfX": 0.14,
+          "halfZ": 0.14,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "frame_-8_8.4",
+          "type": "box",
+          "x": -8,
+          "z": 8.4,
+          "halfX": 0.14,
+          "halfZ": 0.14,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "column_-8_-3.1",
+          "type": "box",
+          "x": -8,
+          "z": -3.1,
+          "halfX": 0.13,
+          "halfZ": 0.13,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "column_-8_3.1",
+          "type": "box",
+          "x": -8,
+          "z": 3.1,
+          "halfX": 0.13,
+          "halfZ": 0.13,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "frame_0_-8.4",
+          "type": "box",
+          "x": 0,
+          "z": -8.4,
+          "halfX": 0.14,
+          "halfZ": 0.14,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "frame_0_8.4",
+          "type": "box",
+          "x": 0,
+          "z": 8.4,
+          "halfX": 0.14,
+          "halfZ": 0.14,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "column_0_-3.1",
+          "type": "box",
+          "x": 0,
+          "z": -3.1,
+          "halfX": 0.13,
+          "halfZ": 0.13,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "column_0_3.1",
+          "type": "box",
+          "x": 0,
+          "z": 3.1,
+          "halfX": 0.13,
+          "halfZ": 0.13,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "frame_8_-8.4",
+          "type": "box",
+          "x": 8,
+          "z": -8.4,
+          "halfX": 0.14,
+          "halfZ": 0.14,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "frame_8_8.4",
+          "type": "box",
+          "x": 8,
+          "z": 8.4,
+          "halfX": 0.14,
+          "halfZ": 0.14,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "column_8_-3.1",
+          "type": "box",
+          "x": 8,
+          "z": -3.1,
+          "halfX": 0.13,
+          "halfZ": 0.13,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "column_8_3.1",
+          "type": "box",
+          "x": 8,
+          "z": 3.1,
+          "halfX": 0.13,
+          "halfZ": 0.13,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "frame_16_-8.4",
+          "type": "box",
+          "x": 16,
+          "z": -8.4,
+          "halfX": 0.14,
+          "halfZ": 0.14,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "frame_16_8.4",
+          "type": "box",
+          "x": 16,
+          "z": 8.4,
+          "halfX": 0.14,
+          "halfZ": 0.14,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "column_16_-3.1",
+          "type": "box",
+          "x": 16,
+          "z": -3.1,
+          "halfX": 0.13,
+          "halfZ": 0.13,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "column_16_3.1",
+          "type": "box",
+          "x": 16,
+          "z": 3.1,
+          "halfX": 0.13,
+          "halfZ": 0.13,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "frame_24_-8.4",
+          "type": "box",
+          "x": 24,
+          "z": -8.4,
+          "halfX": 0.14,
+          "halfZ": 0.14,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "frame_24_8.4",
+          "type": "box",
+          "x": 24,
+          "z": 8.4,
+          "halfX": 0.14,
+          "halfZ": 0.14,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "column_24_-3.1",
+          "type": "box",
+          "x": 24,
+          "z": -3.1,
+          "halfX": 0.13,
+          "halfZ": 0.13,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "column_24_3.1",
+          "type": "box",
+          "x": 24,
+          "z": 3.1,
+          "halfX": 0.13,
+          "halfZ": 0.13,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "frame_32_-8.4",
+          "type": "box",
+          "x": 32,
+          "z": -8.4,
+          "halfX": 0.14,
+          "halfZ": 0.14,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "frame_32_8.4",
+          "type": "box",
+          "x": 32,
+          "z": 8.4,
+          "halfX": 0.14,
+          "halfZ": 0.14,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "column_32_-3.1",
+          "type": "box",
+          "x": 32,
+          "z": -3.1,
+          "halfX": 0.13,
+          "halfZ": 0.13,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "column_32_3.1",
+          "type": "box",
+          "x": 32,
+          "z": 3.1,
+          "halfX": 0.13,
+          "halfZ": 0.13,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "frame_40_-8.4",
+          "type": "box",
+          "x": 40,
+          "z": -8.4,
+          "halfX": 0.14,
+          "halfZ": 0.14,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "frame_40_8.4",
+          "type": "box",
+          "x": 40,
+          "z": 8.4,
+          "halfX": 0.14,
+          "halfZ": 0.14,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "column_40_-3.1",
+          "type": "box",
+          "x": 40,
+          "z": -3.1,
+          "halfX": 0.13,
+          "halfZ": 0.13,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "column_40_3.1",
+          "type": "box",
+          "x": 40,
+          "z": 3.1,
+          "halfX": 0.13,
+          "halfZ": 0.13,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "frame_48_-8.4",
+          "type": "box",
+          "x": 48,
+          "z": -8.4,
+          "halfX": 0.14,
+          "halfZ": 0.14,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "frame_48_8.4",
+          "type": "box",
+          "x": 48,
+          "z": 8.4,
+          "halfX": 0.14,
+          "halfZ": 0.14,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "column_48_-3.1",
+          "type": "box",
+          "x": 48,
+          "z": -3.1,
+          "halfX": 0.13,
+          "halfZ": 0.13,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "column_48_3.1",
+          "type": "box",
+          "x": 48,
+          "z": 3.1,
+          "halfX": 0.13,
+          "halfZ": 0.13,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "rest_bench_-1_0",
+          "type": "box",
+          "x": -36,
+          "z": -6.5,
+          "halfX": 1.65,
+          "halfZ": 0.325,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "rest_bench_-1_1",
+          "type": "box",
+          "x": -18,
+          "z": -6.5,
+          "halfX": 1.65,
+          "halfZ": 0.325,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "rest_bench_-1_2",
+          "type": "box",
+          "x": 0,
+          "z": -6.5,
+          "halfX": 1.65,
+          "halfZ": 0.325,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "rest_bench_-1_3",
+          "type": "box",
+          "x": 18,
+          "z": -6.5,
+          "halfX": 1.65,
+          "halfZ": 0.325,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "rest_bench_-1_4",
+          "type": "box",
+          "x": 36,
+          "z": -6.5,
+          "halfX": 1.65,
+          "halfZ": 0.325,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "rest_bench_1_0",
+          "type": "box",
+          "x": -36,
+          "z": 6.5,
+          "halfX": 1.65,
+          "halfZ": 0.325,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "rest_bench_1_1",
+          "type": "box",
+          "x": -18,
+          "z": 6.5,
+          "halfX": 1.65,
+          "halfZ": 0.325,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "rest_bench_1_2",
+          "type": "box",
+          "x": 0,
+          "z": 6.5,
+          "halfX": 1.65,
+          "halfZ": 0.325,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "rest_bench_1_3",
+          "type": "box",
+          "x": 18,
+          "z": 6.5,
+          "halfX": 1.65,
+          "halfZ": 0.325,
+          "yaw": 0,
+          "kind": "interior"
+        },
+        {
+          "id": "rest_bench_1_4",
+          "type": "box",
+          "x": 36,
+          "z": 6.5,
+          "halfX": 1.65,
+          "halfZ": 0.325,
+          "yaw": 0,
+          "kind": "interior"
+        }
+      ],
+      "anchors": {
+        "entry": {
+          "x": -48,
+          "y": 0.035,
+          "z": 0
+        },
+        "exit": {
+          "x": -48,
+          "y": 0.035,
+          "z": 0
+        },
+        "next_deck": {
+          "x": 46,
+          "y": 0.035,
+          "z": 0
+        },
+        "family_spot_-1_0": {
+          "x": -36,
+          "y": 0.035,
+          "z": -3.0
+        },
+        "family_spot_-1_1": {
+          "x": -18,
+          "y": 0.035,
+          "z": -3.0
+        },
+        "family_spot_-1_2": {
+          "x": 0,
+          "y": 0.035,
+          "z": -3.0
+        },
+        "family_spot_-1_3": {
+          "x": 18,
+          "y": 0.035,
+          "z": -3.0
+        },
+        "family_spot_-1_4": {
+          "x": 36,
+          "y": 0.035,
+          "z": -3.0
+        },
+        "family_spot_1_0": {
+          "x": -36,
+          "y": 0.035,
+          "z": 3.0
+        },
+        "family_spot_1_1": {
+          "x": -18,
+          "y": 0.035,
+          "z": 3.0
+        },
+        "family_spot_1_2": {
+          "x": 0,
+          "y": 0.035,
+          "z": 3.0
+        },
+        "family_spot_1_3": {
+          "x": 18,
+          "y": 0.035,
+          "z": 3.0
+        },
+        "family_spot_1_4": {
+          "x": 36,
+          "y": 0.035,
+          "z": 3.0
+        }
+      },
+      "floor": "flat continuous deck"
+    }
+  ]
+}

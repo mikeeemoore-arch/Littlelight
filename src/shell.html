@@ -96,7 +96,7 @@ button.mini{font-size:15px;padding:4px 12px;box-shadow:0 3px 0 var(--ink)}button
   <div class="row"><button id="bPlay" style="font-size:30px;padding:13px 36px">▶ Play</button></div>
   <div class="row"><button class="plain" id="bVoice0">🔈 Read to me: off</button><button class="plain" id="bGrown">For grown-ups</button></div>
   <div class="tip">Left thumb walks · drag the right side to look · turn your phone sideways for the best view</div>
-  <div class="tip" style="opacity:.8">Test build v0.10</div>
+  <div class="tip" style="opacity:.8" id="verTitle">Test build <span class="ver"></span></div>
 </div>
 
 <div class="screen" id="book"><div class="panel bookp">
@@ -107,8 +107,9 @@ button.mini{font-size:15px;padding:4px 12px;box-shadow:0 3px 0 var(--ink)}button
 
 <div class="screen" id="dev"><div class="panel">
   <h2>Test mode</h2>
-  <div class="small">For the people making the game. Jump to any point to test it. Nothing here is saved, and your real game comes back when you leave.</div>
-  <div id="devBody" style="display:flex;flex-direction:column;gap:8px;margin-top:10px"></div>
+  <div class="small">For the people making the game. Nothing here is saved, and your real game comes back when you leave. Open it with five taps on the version label, the ` key, or by adding #dev to the address.</div>
+  <pre id="devStats" style="font:700 11px/1.45 ui-monospace,Menlo,monospace;background:#2a241c;color:#e9f6d8;padding:8px 10px;border-radius:10px;margin:10px 0 4px;white-space:pre-wrap"></pre>
+  <div id="devBody" style="display:flex;flex-direction:column;gap:6px;margin-top:6px;max-height:46vh;overflow:auto"></div>
 </div></div>
 
 <div class="screen" id="pause"><div class="panel">
@@ -117,7 +118,7 @@ button.mini{font-size:15px;padding:4px 12px;box-shadow:0 3px 0 var(--ink)}button
   <h3>How to play</h3>
   <div class="small"><b>Touch:</b> left thumb moves, drag the right side to look, Jump button, 🏃 run on or off, gold button to do things.<br><b>Keyboard:</b> WASD or arrows, drag the mouse to look, Space jumps, E does things, Shift runs, Tab opens the book, M opens the map, Esc pauses.<br><b>Controller:</b> left stick moves, right stick looks, ✕ (bottom button) jumps, ▢ (left button) does things, hold R2 or click the left stick to run, Options pauses.</div>
   <div class="row" style="justify-content:flex-start;margin-top:12px"><button class="plain" id="bGrown2">For grown-ups</button><button class="warn" id="bReset">Start over</button></div>
-  <div class="small" style="margin-top:8px;color:#8d8170">Little Light · test build v0.10 · saves on this device</div>
+  <div class="small" style="margin-top:8px;color:#8d8170">Little Light · test build <span class="ver"></span> · saves on this device</div>
 </div></div>
 
 <div class="screen" id="grown"><div class="panel">
@@ -149,6 +150,7 @@ button.mini{font-size:15px;padding:4px 12px;box-shadow:0 3px 0 var(--ink)}button
 <button class="hud" id="sprint" aria-label="Run">🏃</button>
 <div class="hud" id="stick"><div id="knob"></div></div>
 <div class="hud" id="fps"></div>
+<pre id="devHud" style="display:none;position:fixed;left:max(4px,env(safe-area-inset-left));bottom:26px;z-index:5;margin:0;font:700 10.5px/1.4 ui-monospace,Menlo,monospace;background:rgba(20,18,14,.72);color:#e9f6d8;padding:6px 8px;border-radius:8px;pointer-events:none;white-space:pre"></pre>
 
 %%DATA%%<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/loaders/GLTFLoader.js"></script>

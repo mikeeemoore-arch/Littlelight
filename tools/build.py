@@ -15,13 +15,17 @@ for c in w['colliders']:
 w['water']['centerline'] = [[round(v, 2) for v in p] for p in w['water']['centerline']]
 for k in ('roads', 'zones', 'notes'): w.pop(k, None)
 
+dress = json.loads(rd('assets/world/dressing.json'))   # written by tools/world_gen.py
 shell = rd('src/shell.html').replace('%%GAME%%', rd('src/game.js')).replace('%%NAV%%', rd('src/navigation.js')).replace('%%MOTION%%', rd('src/environment-motion.js')).replace('%%POLISH%%', rd('src/noah-polish.js'))
 data = ("<script>/* embedded game data: the world placement file, the valley scene, and the four rigged characters */\n"
         "window.LL_WORLD=" + json.dumps(w, separators=(',', ':')) + ";\n"
         "window.LL_VALLEY=\"" + b64('assets/world/noahs-valley-world-mobile.slim.glb') + "\";\n"
         "window.LL_MODELS={" + ",".join(f'{n}:"{b64("assets/models/" + n + ".glb")}"' for n in ['explorer', 'noah', 'sheep', 'rabbit', 'goat', 'deer']) + "};\n"
         "window.LL_GROUND=\"data:image/png;base64," + b64('assets/world/ground-detail-rgb.png') + "\";\n"
-        "window.LL_KIT={" + ",".join(f'{os.path.basename(p)[:-4]}:"{b64(os.path.relpath(p, R))}"' for p in sorted(__import__('glob').glob(os.path.join(R, 'assets/kit/*.glb')))) + "};\n"
+        "window.LL_KIT={" + ",".join(f'{m}:"{b64("assets/kit91/mobile/prop/" + m + ".glb")}"' for m in sorted({d[0] for d in dress})) + "};\n"
+        "window.LL_DRESS=" + json.dumps(dress, separators=(',', ':')) + ";\n"
+        "window.LL_SCATTER=" + rd('assets/world/scatter.json') + ";\n"
+        "window.LL_BUSH=" + rd('assets/veg/bushes.json') + ";\n"
         "window.LL_PROPS={" + ",".join(f'{n}:"{b64("assets/props/" + n + ".glb")}"' for n in ['rope', 'bundle']) + "};</script>\n")
 assert shell.count('%%DATA%%') == 1
 os.makedirs(os.path.join(R, 'dist'), exist_ok=True)
