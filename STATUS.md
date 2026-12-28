@@ -1,10 +1,10 @@
 # Status
 
-Build: **v0.22.0** on branch `noah-v0.22`: the final Noah device-testing checkpoint. All eight missions, real-loop fixes for the bird flights and the rainbow, resumable ending, free play after the end, visible keepsake, replay of any mission. On the permanent playtest page (`docs/PLAYTEST.md`). Report: `docs/V0.22.0-REPORT.md`.
+Build: **v0.23.0** on branch `polish-v0.23`: v0.22.0 plus the eight illustrated storybook pages (stage 1 of the visual and movement polish pass). On the permanent playtest page. Stage notes: `docs/V0.23-STAGE1-STORYBOOK.md`.
 
-Not finished: device test, child test, listening, the storybook and animation package (never received). The Stage 1 Valley Art Candidate is separate and not in this build.
+Polish pass, in order, one at a time with before/after: 1 storybook pages (done) · 2 character movement and the animation pack · 3 camera · 4 valley art and lighting · 5 HUD · 6 ark interior and dry land. Nothing beyond stage 1 is started. The valley art candidate is on `valley-art-01`, not approved.
 
-Kept untouched: v0.21.0, v0.16.0-audio, v0.15.3, v0.15.2-art, v0.14.1, v0.13.2 (public "Little Light" page).
+Kept untouched: v0.22.0, v0.21.0, v0.16.0-audio, v0.15.3, v0.14.1, v0.13.2 (public "Little Light" page).
 
 Legend: **Verified** = implemented and passes its test · **Partial** = playable but short of the design · **Planned** = not started · **Blocked** = needs art or a decision.
 
