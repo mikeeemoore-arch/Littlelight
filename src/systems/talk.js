@@ -2,7 +2,7 @@
    A conversation is plain data:
      { start:'hello', nodes:{ hello:{ who:'Noah', text:'...', choices:[{icon:'❓', label:'Why?', go:'why', once:true}, ...] }, why:{ who:'Noah', text:'...', go:'menu' } } }
    A node with no choices continues on a tap. A choice marked once disappears after it is used. go:null (or a missing node) ends the talk.
-   LLS.talk.run(script, {say, onNode}) returns a promise with the list of node names the child visited. Keyboard: 1 2 3 pick a choice, Enter or Space continues. */
+   LLS.talk.run(script, {say(text, who, nodeName), onNode}) returns a promise with the list of node names the child visited. Keyboard: 1 2 3 pick a choice, Enter or Space continues. */
 window.LLS = window.LLS || {};
 (function () {
   let el = null, cur = null;
@@ -27,7 +27,7 @@ window.LLS = window.LLS || {};
     el.querySelector('#talkWho').textContent = node.who || ''; el.querySelector('#talkText').textContent = node.text;
     const box = el.querySelector('#talkChoices'); box.innerHTML = ''; s.choices.forEach((c, i) => { const b = document.createElement('button'); b.innerHTML = '<span></span>'; b.firstChild.textContent = c.icon || ''; b.appendChild(document.createTextNode(c.label)); b.onclick = e => { e.stopPropagation(); pick(c) }; box.appendChild(b) });
     el.querySelector('#talkMore').style.display = s.choices.length ? 'none' : 'block';
-    if (s.env.say) s.env.say(node.text); if (s.env.onNode) s.env.onNode(name, node);
+    if (s.env.say) s.env.say(node.text, node.who, name); if (s.env.onNode) s.env.onNode(name, node);
   }
   LLS.talk = {
     run(script, env) { ensure(); return new Promise(resolve => { cur = { script, env: env || {}, resolve, used: new Set(), seen: [], choices: [] }; el.classList.add('on'); step(script.start) }) },

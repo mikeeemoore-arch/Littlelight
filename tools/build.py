@@ -26,6 +26,10 @@ game_js = rd('src/game.js'); assert game_js.count('/*%%INTERIOR%%*/') == 1; game
 shell = rd('src/shell.html').replace('%%GAME%%', game_js).replace('%%NAV%%', rd('src/navigation.js')).replace('%%MOTION%%', rd('src/environment-motion.js')).replace('%%POLISH%%', rd('src/noah-polish.js')).replace('%%SYSTEMS%%', '\n'.join(rd(os.path.relpath(p, R)) for p in sorted(__import__('glob').glob(os.path.join(R, 'src/systems/*.js'))) + sorted(__import__('glob').glob(os.path.join(R, 'src/missions/*.js')))))
 # The M2 interior does not fit in the 16 MiB page, and does not need to: each model sits beside the page as a small data file
 # (a JSON array holding the model as base64, the form the artifact host serves and reviews) and is fetched when a deck is first entered.
+import audio_assets, shutil
+# Recorded audio ships the same way as the interior models: as its own files beside the page (MP3 and WAV, fetched when first played).
+aud_cfg, _ = audio_assets.config('audio/'); shutil.rmtree(os.path.join(R, 'dist/audio'), ignore_errors=True)
+for rel, pth in audio_assets.files().items(): os.makedirs(os.path.dirname(os.path.join(R, 'dist/audio', rel)), exist_ok=True); shutil.copyfile(pth, os.path.join(R, 'dist/audio', rel))
 m2_files = m2_assets.prepare()
 os.makedirs(os.path.join(R, 'dist/m2'), exist_ok=True)
 for old in os.listdir(os.path.join(R, 'dist/m2')): os.remove(os.path.join(R, 'dist/m2', old))
@@ -41,7 +45,8 @@ data = ("<script>/* embedded game data: the world placement file, the valley sce
         "window.LL_BUSH=" + rd('assets/veg/bushes.json') + ";\n"
         "window.LL_FAR={world:{" + ",".join(f'"{os.path.basename(p)[:-4]}":"{b64(os.path.relpath(p, R))}"' for p in sorted(__import__('glob').glob(os.path.join(R, 'assets/world/far/*.glb')))) + "},chars:{" + ",".join(f'{n}:"{b64("assets/models/lod/" + n + "_far.glb")}"' for n in ['noah', 'sheep', 'rabbit', 'goat', 'deer']) + "}};\n"
         "window.LL_PROPS={" + ",".join(f'{n}:"{b64("assets/props/" + n + ".glb")}"' for n in ['rope', 'bundle']) + "};\n"
-        "window.LL_M2=" + json.dumps({'layout': m2_assets.layout(), 'files': {n: 'json:m2/' + n + '.json' for n in m2_files}}, separators=(',', ':')) + ";</script>\n")
+        "window.LL_M2=" + json.dumps({'layout': m2_assets.layout(), 'files': {n: 'json:m2/' + n + '.json' for n in m2_files}}, separators=(',', ':')) + ";\n"
+        "window.LL_AUDIO=" + json.dumps(aud_cfg, separators=(',', ':')) + ";</script>\n")
 assert shell.count('%%DATA%%') == 1
 os.makedirs(os.path.join(R, 'dist'), exist_ok=True)
 out = shell.replace('%%DATA%%', data)

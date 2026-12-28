@@ -1,0 +1,15 @@
+Selected sample montage (not all files). Separate audition MP3. Levels approximate game assets, not in-game mix.
+000.0s — N02.praise.strong
+003.7s — N02.praise.fit
+007.4s — guide.pour
+013.1s — book.shelter
+029.0s — rake.straw
+032.2s — pour.trough
+036.0s — grain.scoop
+038.8s — latch.wood
+042.7s — amb_forest
+049.2s — amb_ark_storm
+055.7s — raven.call
+058.0s — seed.water
+061.1s — music_noah_explore
+071.6s — music_noah_hope

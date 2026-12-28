@@ -121,7 +121,7 @@ function inDropDeck(){if(!IN)return;inFailHide();if(helper&&helper.g.parent)help
   IN.group.traverse(o=>{if(o.isSprite&&o.material){if(o.material.map&&o.material.map!==inGlowTex)o.material.map.dispose();o.material.dispose()}else if(o.isMesh&&o.geometry&&o.geometry.type==='PlaneGeometry'){o.geometry.dispose();o.material.dispose()}});delete inGltf[IN.file]}   // the deck's meshes are released; props and the helper are tiny and stay ready
 // ---- going in, between decks, and out
 function inEnter(deck,at,instant){if(!M2||inBusy||!M2D[deck])return Promise.resolve(false);inBusy=true;const file=inDeckFile(deck),D=M2D[deck];
-  if(P.carry){setCarry(null);if(IN)toast('That stays on this deck.',true)}
+  AUD.stopVoice();if(P.carry){setCarry(null);if(IN)toast('That stays on this deck.',true)}
   return (instant?Promise.resolve():inFadeTo(1,IN?'':'Into the ark…')).then(()=>m2Try(file)).then(g=>{inEnsureScene();
     if(IN)inDropDeck();else{scene.remove(P.g);inScene.add(P.g)}
     const group=new THREE.Group(),root=g.scene;root.traverse(o=>{if(!o.isMesh)return;if(/_lamps_/.test(o.name))o.material=inLampMat;else{o.userData.src=o.material;lambert(o)}o.castShadow=false;o.receiveShadow=false});if(DECK_LOOK[deck].wood)inWood(root,DECK_LOOK[deck].wood);group.add(root);inScene.add(group);
@@ -131,11 +131,11 @@ function inEnter(deck,at,instant){if(!M2||inBusy||!M2D[deck])return Promise.reso
     {const pt=IN.portals.find(q=>hyp(q.a.x-x,q.a.z-z)<.5);if(pt&&!(at&&at.keepFace)){let best=null,bd=-1;for(const dz of ART2?[2.4,-2.4]:[1.5,-1.5]){const qz=pt.a.z+dz;if(!inFree(x,qz))continue;const d=Math.min(...IN.portals.filter(q=>q!==pt).map(q=>hyp(q.a.x-x,q.a.z-qz)));if(d>bd){bd=d;best=qz}}
       if(best!=null){z=best;P.z=z;P.g.position.z=z}P.face=pt.dir>0?-Math.PI/2:Math.PI/2;camYaw=P.face}}   // arriving by a staircase you step off beside its foot, facing along the deck, so the camera has clear room behind you
     P.g.position.set(P.x,P.y,P.z);shadowM.visible=true;
-    if(!G.n03.in){G.n03.in=1}inBusy=false;inLamps();save();if(deck!=='animals'&&!instant)toast('The '+DECK_NAME[deck]+'.',true);return inFadeTo(0).then(()=>true)})
+    if(!G.n03.in){G.n03.in=1}inBusy=false;inLamps();save();ambUpdate();if(deck!=='animals'&&!instant)toast('The '+DECK_NAME[deck]+'.',true);return inFadeTo(0).then(()=>true)})
    .catch(e=>{console.warn('interior not loaded:',e&&e.message||e);inBusy=false;inFadeTo(0);toast('The inside of the ark could not be loaded. Please check the connection and try again.',true);return false})}
 function inExitNow(){if(!IN)return;inDropDeck();inScene.remove(P.g);scene.add(P.g);IN=null;if(P.carry==='item')setCarry(null);inRing.visible=false;
   const s=NAV.canStand(ENTR.ox,ENTR.oz,ARK.deckY+1)||{y:ARK.deckY};P.x=ENTR.ox;P.z=ENTR.oz;P.fy=s.y;P.y=P.fy;P.jo=0;P.vx=P.vz=0;P.vy=0;P.onG=true;P.act=null;P.face=0;camYaw=0;P.g.position.set(P.x,P.y,P.z);trail.length=0;trail0=0;setShadows();showTiles()}
-function inLeave(){if(!IN||inBusy)return;inBusy=true;inFadeTo(1,'').then(()=>{inExitNow();G.in=null;inBusy=false;save();inFadeTo(0)})}
+function inLeave(){if(!IN||inBusy)return;inBusy=true;AUD.stopVoice();inFadeTo(1,'').then(()=>{inExitNow();G.in=null;inBusy=false;save();ambUpdate();inFadeTo(0)})}
 // ---- every frame while inside
 function inLamps(){const L=IN.D.lights.map(l=>({l,d:hyp(l.x-P.x,l.z-P.z)})).sort((a,b)=>a.d-b.d),n=IN.nLights||4;for(let i=0;i<inLights.length;i++){const q=L[i];if(q&&i<n){inLights[i].position.set(q.l.x,q.l.y-.3,q.l.z*.9);inLights[i].visible=true}else inLights[i].visible=false}}
 function updInterior(dt){
@@ -199,7 +199,7 @@ function n3Step(){const A=M2D.animals?M2D.animals.anchors:{},held=P.carry==='ite
 function n3Work(t){return activity(t.mini,t.miniOpts,'N03.'+t.id).then(r=>{if(!r.done)return toast(t.later,true);n3Finish(t)})}
 function n3Finish(t){G.n03[t.id]=2;save();inShowN03();const f=IN.D.anchors[t.stall+'_fixture'];puff('spark',f.x,IN.D.floorY+.9,f.z,12,1.2,1.4,.35);sfx.chime(4);if(helper)once(helper.rig,'Celebrate');
   if(n3Ready())cap(HELPER,['Every stall is ready! Come and tell me.']);else toast(HELPER+': '+t.cheer)}
-function n3Place(t){const f=IN.D.anchors[t.stall+'_fixture'];startAct('Place',1.6,.52,()=>{setCarry(null);G.n03[t.id]=t.mini?1:2;save();inShowN03();sfx.thunk();puff('dust',f.x,IN.D.floorY+.3,f.z,6,.8,1,.3);
+function n3Place(t){const f=IN.D.anchors[t.stall+'_fixture'];startAct('Place',1.6,.52,()=>{setCarry(null);G.n03[t.id]=t.mini?1:2;save();inShowN03();sfx.thunk();if(t.id==='food')AUD.sfx('grain.scoop',{gain:.7,cool:1});puff('dust',f.x,IN.D.floorY+.3,f.z,6,.8,1,.3);
     if(t.mini)setTimeout(()=>{if(IN&&G.n03[t.id]===1&&!modal&&playing)n3Work(t)},650);else n3Finish(t)},f.x,f.z)}
 function n3Talk(){const n=G.n03;P.face=Math.atan2(helper.x-P.x,helper.z-P.z);camYaw=P.face+Math.PI/2.6;once(helper.rig,'Wave');if(!twoHand())once(P.rig,'Wave');
   if(!n.meet){n.meet=1;save();cap(HELPER,['Hello! I am Shem, Noah\'s son.','The animals are coming soon. Each kind needs a place to rest.','Bedding for the sheep 🐑, water for the goats 🐐, and a food bin for the deer 🦌. Look for the pictures!'])}

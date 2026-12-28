@@ -35,7 +35,7 @@ window.LLS = window.LLS || {};
     addEventListener('resize', size);
   }
   function size() { if (!S.el || !S.cur) return; const r = S.cv.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2); S.cv.width = Math.max(320, Math.round(r.width * d)); S.cv.height = Math.max(200, Math.round(r.height * d)); S.cur.W = S.cv.width; S.cur.H = S.cv.height; S.cur.u = Math.min(S.cv.width / 900, S.cv.height / 420) }
-  function finish(done) {
+  function finish(done) { if (S.sfx && S.sfx.pour) S.sfx.pour(false);
     const c = S.cur; if (!c) return; S.cur = null; cancelAnimationFrame(S.raf); S.el.classList.remove('on');
     c.resolve({ done: !!done, star: !!(done && c.star), type: c.type });
   }
@@ -136,7 +136,7 @@ window.LLS = window.LLS || {};
     const o = c.opts, NX = 6, NZ = 3; c.cells = new Array(NX * NZ).fill(0); c.px = .5; c.py = .5; c.held = false; c.strokes = 0; c.path = 0;
     const geo = () => { const x0 = c.W * .14, x1 = c.W * .86, y0 = c.H * .3, y1 = c.H * .84; return { x0, x1, y0, y1, cw: (x1 - x0) / NX, ch: (y1 - y0) / NZ } };
     const cover = (x, y) => { const q = geo(), i = Math.floor((x - q.x0) / q.cw), j = Math.floor((y - q.y0) / q.ch); if (i < 0 || j < 0 || i >= NX || j >= NZ || c.won) return; const k = j * NX + i;
-      if (!c.cells[k]) { c.cells[k] = .01; chips(c, q.x0 + (i + .5) * q.cw, q.y0 + (j + .5) * q.ch, 5, '#e8cf7a'); S.sfx.tick && S.sfx.tick(); LLS.rumble(30, .4) }
+      if (!c.cells[k]) { c.cells[k] = .01; chips(c, q.x0 + (i + .5) * q.cw, q.y0 + (j + .5) * q.ch, 5, '#e8cf7a'); if (!(S.sfx.rake && S.sfx.rake())) S.sfx.tick && S.sfx.tick(); LLS.rumble(30, .4) }
       if (c.cells.every(v => v > 0)) { c.star = c.strokes <= 4; win(c, o.done || 'Soft and cosy!') } };
     c.down = p => { c.held = true; c.strokes++; c.px = p.x / c.W; c.py = p.y / c.H; cover(p.x, p.y) };
     c.move = (p, held) => { if (!c.held || !held) return; const x0 = c.px * c.W, y0 = c.py * c.H; for (let i = 1; i <= 4; i++)cover(x0 + (p.x - x0) * i / 4, y0 + (p.y - y0) * i / 4); c.px = p.x / c.W; c.py = p.y / c.H };
@@ -161,7 +161,7 @@ window.LLS = window.LLS || {};
     c.key = (k, down) => { if (k !== ' ' && k !== 'enter') return false; if (down) c.held = !c.won; else release(); return true };
     c.pad = (ax, btn) => { if (btn === 'press') c.held = !c.won; if (btn === 'release') release() };
     c.draw = (g, dt) => {
-      c.tilt += ((c.held ? 1 : 0) - c.tilt) * Math.min(1, dt * 8); if (c.held && !c.won) { c.v = Math.min(1, c.v + dt * .3); if (Math.random() < dt * 30) S.sfx.tick && 0; LLS.rumble(20, .3); if (c.v >= 1) { c.held = false; c.tries++; c.star = false; win(c, o.full || 'Full to the top!') } }
+      c.tilt += ((c.held ? 1 : 0) - c.tilt) * Math.min(1, dt * 8); { const on = !!(c.held && !c.won); if (on !== c.pourOn) { c.pourOn = on; S.sfx.pour && S.sfx.pour(on) } } if (c.held && !c.won) { c.v = Math.min(1, c.v + dt * .3); if (Math.random() < dt * 30) S.sfx.tick && 0; LLS.rumble(20, .3); if (c.v >= 1) { c.held = false; c.tries++; c.star = false; win(c, o.full || 'Full to the top!') } }
       const tx = c.W * .5, tw = c.W * .5, ty = c.H * .58, th = c.H * .26, x0 = tx - tw / 2;
       g.fillStyle = '#8a5a2b'; g.strokeStyle = '#5a3418'; g.lineWidth = 5 * c.u; g.beginPath(); g.moveTo(x0 - 14 * c.u, ty); g.lineTo(x0 + 10 * c.u, ty + th); g.lineTo(x0 + tw - 10 * c.u, ty + th); g.lineTo(x0 + tw + 14 * c.u, ty); g.closePath(); g.fill(); g.stroke();
       const wy = ty + th - 8 * c.u - (th - 16 * c.u) * c.v; g.save(); g.beginPath(); g.moveTo(x0 - 6 * c.u, ty + 4 * c.u); g.lineTo(x0 + 14 * c.u, ty + th - 6 * c.u); g.lineTo(x0 + tw - 14 * c.u, ty + th - 6 * c.u); g.lineTo(x0 + tw + 6 * c.u, ty + 4 * c.u); g.closePath(); g.clip(); g.fillStyle = '#6cc5e8'; g.fillRect(x0 - 20 * c.u, wy, tw + 40 * c.u, th); g.fillStyle = 'rgba(255,255,255,.55)'; for (let i = 0; i < 6; i++)g.fillRect(x0 + ((i * 97 + c.t * 60) % tw), wy + 3 * c.u, 26 * c.u, 3 * c.u); g.restore();

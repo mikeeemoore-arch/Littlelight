@@ -15,7 +15,8 @@ await p.route('**/*',r=>{const u=r.request().url();if(u.includes('cdn.jsdelivr')
   if(u.startsWith('http://localhost:8773')){if(/m2\//.test(u))fetched.push(u.split('/').pop().split('?')[0]);if(block&&block.test(u))return r.abort();return r.continue()}return r.abort()});
 const ev=(f,a)=>p.evaluate(f,a);
 const settle=()=>p.waitForFunction(()=>!window.__ll.inBusy&&(!window.__ll.G.in||(window.__ll.IN&&Object.keys(window.__ll.IN.objs).length>=(window.__ll.IN.deck==='animals'?8:0)&&(window.__ll.IN.deck!=='animals'||window.__ll.helper))),null,{timeout:30000});
-const open=async()=>{await p.goto('http://localhost:8773/index.html');await p.waitForFunction(()=>window.__ll&&window.__ll.loaded>=7,null,{timeout:120000}).catch(()=>{});await p.waitForTimeout(700);await p.click('#bPlay');await settle();await p.waitForTimeout(250);await ev(()=>{for(let i=0;i<10;i++)window.__ll.update(1/30)})};
+const alog=[];const grab=async()=>{try{alog.push(...await p.evaluate(()=>window.LLS.audio.log))}catch(e){}};   // every line the game tried to speak, for the audio coverage report
+const open=async()=>{await grab();await p.goto('http://localhost:8773/index.html');await p.waitForFunction(()=>window.__ll&&window.__ll.loaded>=7,null,{timeout:120000}).catch(()=>{});await p.waitForTimeout(700);await p.click('#bPlay');await settle();await p.waitForTimeout(250);await ev(()=>{for(let i=0;i<10;i++)window.__ll.update(1/30)})};
 const step=n=>ev(n=>{for(let i=0;i<n;i++)window.__ll.update(1/30)},n);
 const G=()=>ev(()=>JSON.parse(JSON.stringify(window.__ll.G)));
 const goal=()=>ev(()=>{const g=window.__ll.nextGoal();return g.id+' | '+g.icon+' '+g.t});
@@ -201,6 +202,7 @@ await p.waitForFunction(()=>!window.LLS.mini.active,null,{timeout:12000});await 
 // keyboard paths for the two new activities
 await ev(()=>{window.LLS.mini.open('spread',{title:'t'},{})});await waitMini('spread');for(let i=0;i<19;i++){await p.keyboard.press('ArrowRight');await p.waitForTimeout(15)}await p.waitForFunction(()=>!window.LLS.mini.active,null,{timeout:8000}).then(()=>ok('keyboard: raking with the arrow keys works',true)).catch(()=>ok('keyboard: raking with the arrow keys works',false));
 await ev(()=>{window.LLS.mini.open('pour',{title:'t'},{})});await waitMini('pour');await p.keyboard.down('Space');await p.waitForTimeout(3000);await p.keyboard.up('Space');await p.waitForFunction(()=>!window.LLS.mini.active,null,{timeout:8000}).then(()=>ok('keyboard: pouring with the space bar works',true)).catch(()=>ok('keyboard: pouring with the space bar works',false));
+await grab();fs.writeFileSync(path.join(out,'audio-log-n03.json'),JSON.stringify(alog));
 console.log('console problems during the run:',errs.length?errs:'none');if(errs.length)fails++;
 console.log(fails?('FAILED: '+fails):'ALL PASSED');await b.close();srv.close();process.exit(fails?1:0);
 })().catch(e=>{console.error('TEST CRASH',e.message);process.exit(2)});
