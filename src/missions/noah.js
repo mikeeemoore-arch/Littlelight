@@ -71,5 +71,11 @@ LLM.missions = {
     { id: 'N04.goat', icon: '🐐', text: c => c.animalStep('goat').text, at: c => c.animalStep('goat').at, done: c => c.pairIn('goat'), hint: c => c.animalStep('goat').hint },
     { id: 'N04.deer', icon: '🦌', text: c => c.animalStep('deer').text, at: c => c.animalStep('deer').at, done: c => c.pairIn('deer'), hint: c => c.animalStep('deer').hint },
     // v0.17: the six animals go aboard. Without the interior art (very old or broken builds) this step counts as done so nobody is stuck.
-    { id: 'N04.board', icon: '🚪', text: 'Lead the animals up the ramp and inside', at: c => c.boardAt(), done: c => c.G.board || !c.canBoard(), hint: 'Walk to the animals beside the ark. They will follow you. Lead them up the long ramp to the door with two lanterns, then press the gold button.' }] }
+    { id: 'N04.board', icon: '🚪', text: 'Lead the animals up the ramp and inside', at: c => c.boardAt(), done: c => c.G.board || !c.canBoard(), hint: 'Walk to the animals beside the ark. They will follow you. Lead them up the long ramp to the door with two lanterns, then press the gold button.' }] },
+  // N05 (v0.18): the supplies deck, then the gates on the animal deck
+  N05: { name: 'Supplies for the Voyage', page: 'Supplies for the Voyage', steps: [
+    { id: 'N05.ledger', icon: '📜', text: 'Look at the supply list', deck: 'supplies', at: c => c.n05Ledger(), ring: 1.4, done: c => c.G.n05.led || c.G.n05.done, hint: 'Go down the stairs to the supplies deck. The list lies on the table in the middle. Stand next to it and press the gold button.' },
+    { id: 'N05.carry', icon: c => c.n05Step().icon, text: c => c.n05Step().text, deck: 'supplies', at: c => c.n05Step().at, ring: c => c.n05Step().ring, done: c => c.n05AllIn() || c.G.n05.done, hint: c => c.n05Step().hint },
+    { id: 'N05.gates', icon: '🚪', text: c => 'Close the stall gates · ' + c.G.n05.gates.length + '/3', deck: 'animals', at: c => c.n05GateAt(), ring: 1.4, done: c => c.G.n05.gates.length >= 3 || c.G.n05.done, hint: 'Go back up to the animal deck. Stand in the aisle in front of an open gate and press the gold button to close it.' },
+    { id: 'N05.tell', icon: '⭐', text: 'Tell Shem everything is ready', deck: 'animals', at: c => c.helper(), done: c => c.G.n05.done, hint: 'Talk to Shem on the animal deck.' }] }
 };

@@ -51,5 +51,60 @@ await open(BASE);await ev(()=>{const L=window.__ll,P=L.P;P.x=5.6;P.z=-63.2;const
 {const old=Object.assign({},BASE,{mdone:['N01','N02','N03','N04'],mshown:['N01','N02','N03','N04']});delete old.board;await open(old);ok('a save from before boarding existed (N04 already marked done) is asked to lead the animals aboard, and keeps its progress',/^N04\.board/.test(await goal())&&(await G()).mdone.length===4&&(await six()).every(a=>a.inValley),await goal())}
 {await open(Object.assign({},BASE,{board:1,mdone:['N01','N02','N03','N04'],mshown:['N01','N02','N03','N04']}));await ev(()=>window.__ll.replay('N04'));await step(30);const s=await six(),g=await G();ok('playing Two by Two again puts the six back in the valley and asks for them again',g.board===0&&s.every(a=>a.inValley)&&/^N04\.sheep/.test(await goal()),await goal())}
 }
+
+if(part('n05')){ // ================= v0.18 N05 Supplies for the Voyage =================
+const ABOARD=Object.assign({},BASE,{board:1,mdone:['N01','N02','N03','N04'],mshown:['N01','N02','N03','N04'],in:{d:'animals',x:0,z:1.5}});
+const deckTo=async d=>{await ev(d=>{const L=window.__ll,a=L.IN.D.anchors['to_'+d];L.P.x=a.x;L.P.z=a.z+(a.z<0?1.2:-1.2)},d);await step(6);const l=await label();if(!/Stairs/.test(l))throw new Error('no stairs prompt: '+l);await press()};
+// walk on a deck the way a child would: a route round the furniture is found on the deck's own collision map, then walked with the stick
+const inWalk=async(x,z,near=.5)=>{const pth=await ev(([x,z])=>{const L=window.__ll,P=L.P,S=.25,key=(i,k)=>i+','+k,ci=Math.round(P.x/S),ck=Math.round(P.z/S),from={},q=[[ci,ck]];from[key(ci,ck)]=null;let end=null,best=1e9;
+   while(q.length){const[c,k]=q.shift();const d=Math.hypot(c*S-x,k*S-z);if(d<best){best=d;end=[c,k]}if(d<.2)break;for(const[dc,dk]of[[1,0],[-1,0],[0,1],[0,-1]]){const n=key(c+dc,k+dk);if(n in from)continue;if(L.inHit((c+dc)*S,(k+dk)*S,.42))continue;from[n]=[c,k];q.push([c+dc,k+dk])}}
+   const out=[];for(let c=end;c;c=from[key(c[0],c[1])])out.push([c[0]*S,c[1]*S]);out.reverse();const cor=[];for(let i=1;i<out.length-1;i++){const a=out[i-1],b=out[i],c=out[i+1];if(Math.abs((b[0]-a[0])-(c[0]-b[0]))>1e-6||Math.abs((b[1]-a[1])-(c[1]-b[1]))>1e-6)cor.push(b)}if(out.length)cor.push(out[out.length-1]);return cor},[x,z]);
+  let d=9;for(const c of pth)d=await walkTo(c[0],c[1],false,.3,400);return walkTo(x,z,false,near,60)};
+const sup=()=>ev(()=>window.__ll.M2D.supplies.anchors);
+await open(ABOARD);
+ok('after boarding the next goal is the supply list, and the arrow points to the stairs down',/^N05\.ledger \| 📜 Look at the supply list/.test(await goal()),await goal());
+await deckTo('supplies');const A=await sup();
+ok('on the supplies deck six things wait by the wall and none is on a shelf',await ev(()=>{const L=window.__ll;return L.N5IDS.every(k=>L.IN.objs[k]&&L.IN.objs[k].visible&&L.IN.objs[k].position.z<0)}));
+await inWalk(A.grain_pickup.x,A.grain_pickup.z+.6);ok('nothing can be picked up before the list has been read',!/Pick up/.test(await label()),await label());
+await inWalk(A.ledger_interact.x,A.ledger_interact.z-.4);ok('the gold button offers the supply list',/Look at the supply list/.test(await label()),await label());
+await press();ok('the list opens as a picture card: three kinds, two boxes each, none ticked',await ev(()=>document.getElementById('ledger').classList.contains('on')&&document.querySelectorAll('#ledRows .ledrow').length===3&&document.querySelectorAll('#ledRows .ledbox').length===6&&document.querySelectorAll('#ledRows .ledbox.on').length===0));
+await ev(()=>document.getElementById('bLedOk').click());await step(10);ok('closing the list moves the goal on to the first thing to carry',/^N05\.carry \| 🌾 Pick up a grain bag 🌾 · 0\/6/.test(await goal()),await goal());
+// one delivery, with a wrong shelf on the way
+await inWalk(A.grain_pickup.x,A.grain_pickup.z+.6);ok('at the grain: the button picks up a grain bag',/Pick up a grain bag/.test(await label()),await label());await press();await step(60);
+{const r=await ev(()=>{const L=window.__ll;return{carry:L.P.carry,id:L.P.carryId,hidden:!L.IN.objs[L.P.carryId].visible,held:L.P.hItem.children.length}});ok('the bag is in the hands (and gone from the floor)',r.carry==='item'&&r.id==='n05_grain_1'&&r.hidden&&r.held===1,r)}
+ok('the goal now points to the grain shelf',/Carry the grain to its shelf 🌾 · 0\/6/.test(await goal()),await goal());
+await inWalk(A.fruit_storage.x,A.fruit_storage.z-.9);ok('at the wrong shelf the button only asks',/Put it here\?/.test(await label()),await label());await press();
+{const g=await G();ok('the wrong shelf takes nothing and counts nothing',g.n05.del.length===0&&await ev(()=>window.__ll.P.carry)==='item')}
+await inWalk(A.grain_storage.x,A.grain_storage.z-.9);ok('at the grain shelf the button puts it down',/Put it on the shelf/.test(await label()),await label());await press();await step(70);
+{const g=await G(),r=await ev(()=>{const L=window.__ll,m=L.IN.objs.n05_grain_1,s=L.IN.D.anchors.grain_socket_1;return{at:Math.hypot(m.position.x-s.x,m.position.z-s.z),vis:m.visible,carry:L.P.carry}});ok('the bag stands on the first grain socket and is counted once',g.n05.del.join()==='n05_grain_1'&&r.at<.05&&r.vis&&!r.carry,r)}
+// put back, and a reload while carrying
+await inWalk(A.fruit_pickup.x,A.fruit_pickup.z+.6);await press();await step(60);await walkTo(A.fruit_pickup.x,-1,false,.5,200);await step(30);ok('standing still with it, the button offers to put it back',/Put it back/.test(await label()),await label());await press();await step(70);
+ok('put back: nothing counted, the basket is by the wall again',(await G()).n05.del.length===1&&await ev(()=>{const m=window.__ll.IN.objs.n05_fruit_1;return m.visible&&m.position.z<-4}));
+await inWalk(A.fruit_pickup.x,A.fruit_pickup.z+.6);await press();await step(60);await step(400);await open();
+{const g=await G();ok('reload while carrying: back on the supplies deck, the basket is where it was picked up, the count is unchanged',await ev(()=>window.__ll.IN&&window.__ll.IN.deck)==='supplies'&&g.n05.del.join()==='n05_grain_1'&&g.n05.led===1&&await ev(()=>{const L=window.__ll;return !L.P.carry&&L.IN.objs.n05_fruit_1.visible&&L.IN.objs.n05_fruit_1.position.z<-4&&L.IN.objs.n05_grain_1.position.z>5}))}
+// the rest
+const carry=async(c,n)=>{await inWalk(A[c+'_pickup'].x,A[c+'_pickup'].z+.6);if(!/Pick up/.test(await label()))throw new Error('no pickup for '+c+': '+await label());await press();await step(60);await inWalk(A[c+'_storage'].x,A[c+'_storage'].z-.9);if(!/Put it on the shelf/.test(await label()))throw new Error('no shelf for '+c+': '+await label());await press();await step(70)};
+await carry('fruit');await carry('water');
+await step(400);await open();{const g=await G();ok('reload at 3 of 6: exactly those three are on their shelves',g.n05.del.length===3&&await ev(()=>{const L=window.__ll;return L.G.n05.del.every(k=>L.IN.objs[k].position.z>5)&&L.N5IDS.filter(k=>!L.G.n05.del.includes(k)).every(k=>L.IN.objs[k].position.z<-4)}),g.n05.del)}
+await carry('grain');await carry('fruit');await carry('water');
+{const g=await G();ok('six deliveries, each counted once, two on each shelf at different sockets',g.n05.del.length===6&&new Set(g.n05.del).size===6&&await ev(()=>{const L=window.__ll,o=L.IN.objs;return ['grain','fruit','water'].every(c=>Math.abs(o['n05_'+c+'_1'].position.x-o['n05_'+c+'_2'].position.x)>.8)}),g.n05.del)}
+await inWalk(A.grain_pickup.x,A.grain_pickup.z+.6);ok('nothing more can be picked up',!/Pick up/.test(await label()),await label());
+ok('the goal sends the child back to the animal deck for the gates',/^N05\.gates \| 🚪 Close the stall gates · 0\/3/.test(await goal()),await goal());
+await p.waitForTimeout(700);ok('a picture for the storybook page was taken on the supplies deck',await ev(()=>!!window.__ll.pics['Supplies for the Voyage']));
+await ev(()=>{const L=window.__ll;L.P.x=-4;L.P.z=2.4});await deckTo('animals');const B=await ev(()=>window.__ll.M2D.animals.anchors);
+// gates
+await inWalk(B.sheep_gate.x,B.sheep_gate.z+2.2);ok('from inside a stall the gate cannot be closed (no button there)',!/Close the gate/.test(await label()),[await label(),await ev(()=>[window.__ll.P.x,window.__ll.P.z])]);
+await inWalk(B.sheep_gate.x,B.sheep_gate.z-.9,.4);ok('from the aisle the button closes the gate',/Close the gate/.test(await label()),await label());await press();await step(80);
+{const g=await G(),r=await ev(()=>{const L=window.__ll,m=L.IN.objs.sheep_gate,c=L.IN.cols.find(q=>q.id==='sheep_gate');return{yaw:+m.rotation.y.toFixed(2),colYaw:c.yaw,blocked:L.inHit(-12,3.45,.3),aisle:!L.inHit(L.P.x,L.P.z,.3)}});ok('the gate swings shut, blocks the stall mouth, and the child is free in the aisle',g.n05.gates.join()==='sheep'&&r.yaw===0&&r.colYaw===0&&r.blocked&&r.aisle,r)}
+{const s=await six();ok('both sheep are inside their closed stall',s.filter(a=>/sheep/.test(a.k)).every(a=>a.onDeck&&a.z>3.5))}
+await step(400);await open();{const g=await G();ok('reload with one gate closed: it is still closed, the other two open',g.n05.gates.join()==='sheep'&&await ev(()=>{const o=window.__ll.IN.objs;return Math.abs(o.sheep_gate.rotation.y)<.01&&Math.abs(o.goat_gate.rotation.y+Math.PI/2)<.01&&Math.abs(o.deer_gate.rotation.y+Math.PI/2)<.01}),g.n05.gates)}
+for(const k of ['goat','deer']){await inWalk(B[k+'_gate'].x,B[k+'_gate'].z-.9,.4);if(!/Close the gate/.test(await label()))throw new Error('no gate prompt '+k+': '+await label());await press();await step(80)}
+{const g=await G();ok('three gates closed, each counted once',g.n05.gates.slice().sort().join()==='deer,goat,sheep',g.n05.gates);ok('the goal is now to tell Shem',/^N05\.tell/.test(await goal()),await goal())}
+{const h=await ev(()=>[window.__ll.helper.x,window.__ll.helper.z]);await inWalk(h[0]+1.2,h[1],.6);ok('Shem can be told',/Talk to Shem/.test(await label()),await label());await press();await caps();await step(260);await ev(()=>{const m=document.getElementById('mc');if(m)m.click()});await step(60)}
+{const g=await G();ok('Supplies for the Voyage is complete: 6 things, 3 gates, told once',g.n05.done===1&&g.mdone.includes('N05')&&g.n05.del.length===6&&g.n05.gates.length===3,g.mdone)}
+ok('its storybook page is open, with its picture',await ev(()=>{document.getElementById('bBook').click();let found=false;for(let k=0;k<8&&!found;k++){const b=document.getElementById('bookBody');found=/Supplies for the Voyage/.test(b.textContent)&&/Noah was told to gather food/.test(b.textContent)&&!!b.querySelector('.pic img');if(!found){const nx=[...b.querySelectorAll('button')].find(q=>q.getAttribute('aria-label')==='Next page');if(!nx||nx.disabled)break;nx.click()}}document.querySelectorAll('.screen.on').forEach(s=>s.classList.remove('on'));window.__ll.modal=false;return found}));
+await step(400);await open();{const g=await G();ok('reload after N05: everything kept, six animals aboard behind closed gates',g.n05.done===1&&g.board===1&&(await six()).every(a=>a.onDeck)&&await ev(()=>['sheep','goat','deer'].every(k=>Math.abs(window.__ll.IN.objs[k+'_gate'].rotation.y)<.01)))}
+{await ev(()=>window.__ll.replay('N05'));await step(20);const g=await G();ok('playing N05 again resets only N05 (animals stay aboard, gates open again)',g.n05.del.length===0&&g.n05.gates.length===0&&g.board===1&&g.mdone.includes('N04')&&/^N05\.ledger/.test(await goal()),await goal())}
+}
 ok('no errors on the page',errs.length===0,errs.slice(0,4));
 console.log(fail?'FAILED: '+fail:'ALL PASSED');await b.close();srv.close();process.exit(fail?1:0)})().catch(e=>{console.log('TEST CRASH',e.message);process.exit(1)});

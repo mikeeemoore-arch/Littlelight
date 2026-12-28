@@ -90,17 +90,17 @@ function inDress(G0){const set=ART2?[]:(DECK_DRESS[IN.deck]||[]);if(!set.length)
 function inPopulate(){const D=IN.D,G0=IN.group,A=D.anchors;IN.cols=D.colliders.map(c=>Object.assign({low:/_(side|front|water)/.test(c.id)},c));IN.objs={};IN.signs=[];IN.failed=[];IN.ready=false;
   const put=(name,x,y,z,yaw,key,must)=>m2Prop(name).then(o=>{if(!IN||IN.group!==G0)return o;o.position.set(x,y,z);o.rotation.y=yaw||0;G0.add(o);if(key)IN.objs[key]=o;return o}).catch(e=>{if(must&&IN&&IN.group===G0)IN.failed.push('prop_'+name);console.warn('interior: '+name+' not loaded')});
   const jobs=[];
-  D.gates.forEach(g=>{jobs.push(put('gate',g.hinge.x,g.hinge.y,g.hinge.z,g.openYaw));const co=Math.cos(g.openYaw),si=Math.sin(g.openYaw);IN.cols.push({id:g.id,x:g.hinge.x+co*g.width/2,z:g.hinge.z-si*g.width/2,halfX:g.width/2,halfZ:.09,yaw:g.openYaw,low:true})});   // gates stand open in M2-A; closing them belongs to a later mission
-  D.placements.forEach(p=>{if(p.objective==='N03')return;jobs.push(put(p.prop,p.x,p.y,p.z,p.yaw))});            // things that belong to later missions are shown where they will be used, not yet touchable
+  D.gates.forEach(g=>{jobs.push(put('gate',g.hinge.x,g.hinge.y,g.hinge.z,g.openYaw,g.id));const co=Math.cos(g.openYaw),si=Math.sin(g.openYaw);IN.cols.push({id:g.id,x:g.hinge.x+co*g.width/2,z:g.hinge.z-si*g.width/2,halfX:g.width/2,halfZ:.09,yaw:g.openYaw,low:true})});   // gates stand open in M2-A; closing them belongs to a later mission
+  D.placements.forEach(p=>{if(p.objective==='N03')return;jobs.push(put(p.prop,p.x,p.y,p.z,p.yaw,p.id))});            // things that belong to later missions are shown where they will be used, not yet touchable
   D.lights.forEach(l=>{const s=new THREE.Sprite(new THREE.SpriteMaterial({map:inGlowTex,color:lin(DECK_LOOK[IN.deck].lamp),blending:THREE.AdditiveBlending,depthWrite:false,transparent:true,opacity:.75}));const k=DECK_LOOK[IN.deck].glow;s.scale.set(k,k,1);s.position.set(l.x,l.y-.1,l.z*.965);G0.add(s)});   // every lamp glows, near or far, so the deck never ends in darkness
-  inBuildPortals(G0);inDress(G0);boardPlace();
+  inBuildPortals(G0);inDress(G0);boardPlace();voyDress(G0);
   if(IN.deck==='animals'){
     N3.forEach(t=>{const p=D.placements.find(q=>q.id===t.pickup),f=A[t.stall+'_fixture'];jobs.push(put(t.item,p.x,p.y,p.z,p.yaw,'pick_'+t.id,true));
       if(t.placed)jobs.push(put(t.placed,f.x,f.y,f.z,0,'placed_'+t.id,true));jobs.push(put(t.result,f.x,f.y,f.z,0,'done_'+t.id,true));
       const g=A[t.stall+'_gate'],s=new THREE.Sprite(new THREE.SpriteMaterial({map:inSign(t.who),depthWrite:false,transparent:true}));s.scale.set(.7,.7,1);s.position.set(g.x,2.75,3.3);s.userData.base=2.75;G0.add(s);IN.signs.push(s)});
     jobs.push(m2Try('char_shem'+(inLite()?'_mobile':'')).then(g=>{if(!helper){const h=new THREE.Group();g.scene.traverse(o=>{if(o.isMesh){lambert(o);o.frustumCulled=false}});h.add(g.scene);const rig=makeRig(g.scene,g.animations,h);rig.inside=true;helper={g:h,rig,x:A.family_helper.x,z:A.family_helper.z,yaw:0}}
       if(!IN||IN.group!==G0)return;helper.g.position.set(helper.x,D.floorY,helper.z);helper.g.visible=true;G0.add(helper.g);IN.cols.push({id:'helper',x:helper.x,z:helper.z,halfX:.3,halfZ:.3,low:false})}).catch(e=>{if(IN&&IN.group===G0)IN.failed.push('char_shem');console.warn('interior: Shem not loaded')}))}
-  return Promise.all(jobs).then(()=>{if(!IN||IN.group!==G0)return;IN.ready=true;inShowN03();
+  return Promise.all(jobs).then(()=>{if(!IN||IN.group!==G0)return;IN.ready=true;inShowN03();voyShow();
     if(IN.failed.length)inFailAsk();else{inFailHide();if(IN.deck==='animals'&&G.n03.done&&!pics['A Place for Everyone'])setTimeout(()=>{if(IN&&IN.group===G0)inPhoto()},300)}})}   // a finished N03 whose picture was never stored (an older save) gets it now
 /* Something this deck needs for its mission did not arrive (after three tries each). The child is never left stuck:
    a plain choice to try again, or to go back outside. Until it is answered nothing on the deck can be half-used. */
@@ -139,7 +139,7 @@ function inLeave(){if(!IN||inBusy)return;inBusy=true;AUD.stopVoice();inFadeTo(1,
 // ---- every frame while inside
 function inLamps(){const L=IN.D.lights.map(l=>({l,d:hyp(l.x-P.x,l.z-P.z)})).sort((a,b)=>a.d-b.d),n=IN.nLights||4;for(let i=0;i<inLights.length;i++){const q=L[i];if(q&&i<n){inLights[i].position.set(q.l.x,q.l.y-.3,q.l.z*.9);inLights[i].visible=true}else inLights[i].visible=false}}
 function updInterior(dt){
-  inCamStep(dt);updAboard(dt);
+  inCamStep(dt);updAboard(dt);updVoyage(dt);
   if((IN.lampT-=dt)<=0){IN.lampT=.35;inLamps()}
   if(helper&&helper.g.parent){const d=hyp(P.x-helper.x,P.z-helper.z);if(d<7)helper.yaw=turn(helper.yaw,Math.atan2(P.x-helper.x,P.z-helper.z),dt*4);helper.g.rotation.y=helper.yaw;loop(helper.rig,capT>0&&$('capWho').textContent===HELPER?'Talk':'Idle')}
   if((IN.ringT-=dt)<=0){IN.ringT=.2;const g=nextGoal();inRing.visible=!!g.ring;if(g.ring)inRing.position.set(g.x,IN.D.floorY+.04,g.z)}
@@ -208,11 +208,11 @@ function n3Talk(){const n=G.n03;P.face=Math.atan2(helper.x-P.x,helper.z-P.z);cam
   else{const s=n3Step();cap(HELPER,[s.hint||'Look for the pictures above the stalls.'])}}
 /* The storybook picture for N03 is a photograph of the deck as the child left it. It is kept on the device (beside the save),
    so the page still has its picture after the game is closed and opened again. */
-function inPhoto(){try{const W2=480,H2=300,pc=new THREE.PerspectiveCamera(50,W2/H2,.2,200),A=IN.D.anchors;pc.position.set(A.goat_gate.x-9,2.6,-1.2);pc.lookAt(A.goat_gate.x+2,1.0,5.5);const rt=new THREE.WebGLRenderTarget(W2,H2);rt.texture.encoding=THREE.sRGBEncoding;const pv=P.g.visible,sv=(IN.signs||[]).map(s=>[s,s.visible,s.material.opacity]);P.g.visible=false;sv.forEach(q=>{q[0].visible=true;q[0].material.opacity=1});
+function inPhoto(page,from,to){page=page||'A Place for Everyone';try{const W2=480,H2=300,pc=new THREE.PerspectiveCamera(50,W2/H2,.2,200),A=IN.D.anchors;if(from){pc.position.set(from[0],from[1],from[2]);pc.lookAt(to[0],to[1],to[2])}else{pc.position.set(A.goat_gate.x-9,2.6,-1.2);pc.lookAt(A.goat_gate.x+2,1.0,5.5)}const rt=new THREE.WebGLRenderTarget(W2,H2);rt.texture.encoding=THREE.sRGBEncoding;const pv=P.g.visible,sv=(IN.signs||[]).map(s=>[s,s.visible,s.material.opacity]);P.g.visible=false;sv.forEach(q=>{q[0].visible=true;q[0].material.opacity=1});
   renderer.setRenderTarget(rt);renderer.render(inScene,pc);const buf=new Uint8Array(W2*H2*4);renderer.readRenderTargetPixels(rt,0,0,W2,H2,buf);renderer.setRenderTarget(null);rt.dispose();P.g.visible=pv;sv.forEach(q=>{q[0].visible=q[1];q[0].material.opacity=q[2]});
   const c=document.createElement('canvas');c.width=W2;c.height=H2;const x=c.getContext('2d'),im=x.createImageData(W2,H2),row=W2*4;for(let y=0;y<H2;y++)im.data.set(buf.subarray((H2-1-y)*row,(H2-y)*row),y*row);for(let i=3;i<im.data.length;i+=4)im.data[i]=255;x.putImageData(im,0,0);
-  pics['A Place for Everyone']=c.toDataURL('image/jpeg',.82);keepPics()}catch(e){console.warn('interior picture not taken',e)}}
-function inContext(){if(inBusy||!IN.ready||IN.failed.length)return null;const A=IN.D.anchors,near=(a,r)=>a&&hyp(P.x-a.x,P.z-a.z)<r;
+  pics[page]=c.toDataURL('image/jpeg',.82);keepPics()}catch(e){console.warn('interior picture not taken',e)}}
+function inContext(){if(inBusy||!IN.ready||IN.failed.length)return null;{const v=voyContext();if(v!==undefined)return v}const A=IN.D.anchors,near=(a,r)=>a&&hyp(P.x-a.x,P.z-a.z)<r;
   if(IN.deck==='animals'){
     if(P.carry==='item'){const t=N3.find(q=>q.id===P.carryId),st=inStall();
       if(st&&near(A[st+'_fixture'],3.4))return st===t.stall?{label:'⬇️ Put it here',fn:()=>n3Place(t)}:{label:'❓ Put it here?',fn:()=>{sfx.nope();const w=N3.find(q=>q.stall===st);toast(HELPER+': That is the '+w.whoName+'\' place '+w.who+'. '+t.wrong,true);if(helper)once(helper.rig,'Talk')}};
