@@ -86,5 +86,8 @@ LLM.missions = {
     { id: 'N06.family', icon: '👪', text: 'Visit Noah and his family', deck: 'family', at: c => c.n06Noah(), done: c => c.G.n06.done, hint: 'Go up the stairs to the family deck. Noah is there with his family. Stand next to him and press the gold button.' }] },
   // N07 (v0.20): the lookout. The child watches; the birds and the water are never the child's doing.
   N07: { name: 'Looking for Land', page: 'Looking for Land', steps: [
-    { id: 'N07.look', icon: c => c.n07Step().icon, text: c => c.n07Step().text, deck: 'observation', at: c => c.n07Step().at, ring: 1.2, done: c => c.G.n07.done, hint: c => c.n07Step().hint }] }
+    { id: 'N07.look', icon: c => c.n07Step().icon, text: c => c.n07Step().text, deck: 'observation', at: c => c.n07Step().at, ring: 1.2, done: c => c.G.n07.done, hint: c => c.n07Step().hint }] },
+  // N08 (v0.21): dry land. The animals are let go in pairs, a seedling is planted, and the rainbow appears as God's sign.
+  N08: { name: 'The Rainbow Promise', page: 'The Rainbow Promise', steps: [
+    { id: 'N08.land', icon: c => c.n08Step().icon, text: c => c.n08Step().text, deck: 'dry', at: c => c.n08Step().at, ring: c => c.n08Step().ring, done: c => c.G.n08.done, hint: c => c.n08Step().hint }] }
 };

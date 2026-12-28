@@ -20,7 +20,7 @@ function boardNow(){if(inBusy||!boardOpen())return;const B=boarders();parOn=true
   G.board=1;G.deck=1;save();sfx.chime(6);inEnter('animals',null).then(()=>{cap(HELPER,['They are all aboard! Sheep, goats and deer, two by two.','Every pair has its own place to rest.'])})}
 /* on the animal deck: stand the six in their stalls (anchors sheep_a, sheep_b, ...) */
 function boardPlace(){if(!IN||IN.deck!=='animals'||!G.board)return;const A=IN.D.anchors;IN.aboard=[];
-  for(const a of boarders()){const s=A[a.pair+'_'+(a.m?'b':'a')];if(!s)continue;if(a.g.parent)a.g.parent.remove(a.g);a.x=s.x;a.z=s.z;a.y=IN.D.floorY;a.yaw=Math.PI+(a.m?.5:-.4);a.home=true;a.fol=false;a.flee=0;
+  for(const a of boarders()){const s=A[a.pair+'_'+(a.m?'b':'a')];if(!s||(G.n08&&G.n08.out.includes(a.pair)))continue;a.free=0;a.down=0;if(a.g.parent)a.g.parent.remove(a.g);a.x=s.x;a.z=s.z;a.y=IN.D.floorY;a.yaw=Math.PI+(a.m?.5:-.4);a.home=true;a.fol=false;a.flee=0;
     a.g.position.set(a.x,a.y,a.z);a.g.rotation.set(0,a.yaw,0);a.g.visible=true;a.g.userData.off=false;if(a.rig){a.rig.inside=true;a.rig.lag=0;const L=a.rig.lod;if(L){L.isFar=false;L.full.visible=true;L.far.visible=false}}
     a.restT=2+BOARD_RANK(a)*.7;IN.group.add(a.g);IN.aboard.push(a)}}
 function boardLift(){if(IN&&IN.aboard){IN.aboard.forEach(a=>{if(a.g.parent)a.g.parent.remove(a.g)});IN.aboard=null}}     // before a deck is thrown away: the animals are kept
@@ -36,7 +36,7 @@ function updAboard(dt){if(!IN||!IN.aboard)return;for(const a of IN.aboard){const
 const N5={grain:{icon:'🌾',one:'a grain bag',many:'grain',prop:'grain_bag',scale:.6},fruit:{icon:'🍎',one:'a fruit basket',many:'fruit',prop:'fruit_basket',scale:.6},water:{icon:'💧',one:'a water jug',many:'water',prop:'water_jug',scale:.6}},
   N5IDS=['n05_grain_1','n05_grain_2','n05_fruit_1','n05_fruit_2','n05_water_1','n05_water_2'],n5Cat=id=>id.split('_')[1],N5NEW=()=>({led:0,del:[],gates:[],done:0});
 const voyItem=id=>{const c=N5[n5Cat(id||'')];if(c&&/^n05_/.test(id))return{item:c.prop,carryScale:c.scale};if(id==='n06_loose_basket')return{item:'loose_basket',carryScale:.6};return null};
-function voyMigrate(){if(!G.n05||typeof G.n05!=='object'||!Array.isArray(G.n05.del)||!Array.isArray(G.n05.gates))G.n05=N5NEW();G.n05.del=G.n05.del.filter((k,i,a)=>N5IDS.includes(k)&&a.indexOf(k)===i);G.n05.gates=G.n05.gates.filter((k,i,a)=>PAIRS.includes(k)&&a.indexOf(k)===i);if(typeof G.board!=='number')G.board=G.board?1:0;if(!G.n06||typeof G.n06!=='object'||!Array.isArray(G.n06.care))G.n06=N6NEW();G.n06.care=G.n06.care.filter((k,i,a)=>PAIRS.includes(k)&&a.indexOf(k)===i);if(!G.n07||typeof G.n07!=='object')G.n07=N7NEW();G.n07.bird=clamp(G.n07.bird|0,0,4);
+function voyMigrate(){if(!G.n05||typeof G.n05!=='object'||!Array.isArray(G.n05.del)||!Array.isArray(G.n05.gates))G.n05=N5NEW();G.n05.del=G.n05.del.filter((k,i,a)=>N5IDS.includes(k)&&a.indexOf(k)===i);G.n05.gates=G.n05.gates.filter((k,i,a)=>PAIRS.includes(k)&&a.indexOf(k)===i);if(typeof G.board!=='number')G.board=G.board?1:0;if(!G.n06||typeof G.n06!=='object'||!Array.isArray(G.n06.care))G.n06=N6NEW();G.n06.care=G.n06.care.filter((k,i,a)=>PAIRS.includes(k)&&a.indexOf(k)===i);if(!G.n07||typeof G.n07!=='object')G.n07=N7NEW();G.n07.bird=clamp(G.n07.bird|0,0,4);if(!G.n08||typeof G.n08!=='object'||!Array.isArray(G.n08.out))G.n08=N8NEW();G.n08.out=G.n08.out.filter((k,i,a)=>PAIRS.includes(k)&&a.indexOf(k)===i);if(G.in&&G.in.d==='dry'&&!G.n07.dry)G.in={d:'animals',x:0,z:1.5};
   if(flood()&&!G.in)G.in={d:'animals',x:0,z:1.5}}   // while the water is high there is no outside to stand in
 const n5Open=()=>!!(M2&&G.board&&G.n03.done),n5Left=c=>N5IDS.filter(k=>n5Cat(k)===c&&!G.n05.del.includes(k)),n5AllIn=()=>G.n05.del.length>=6;
 /* what the goal line says while carrying things, and where it points */
@@ -50,10 +50,10 @@ function voyDress(G0){if(!IN||IN.deck!=='supplies')return;const A=IN.D.anchors,s
 function voyShow(){if(!IN||!IN.ready)return;const o=IN.objs,A=IN.D.anchors;
   if(IN.deck==='supplies'){for(const id of N5IDS){const m=o[id];if(!m)continue;if(!m.userData.home)m.userData.home=m.position.clone();const c=n5Cat(id),k=G.n05.del.filter(q=>n5Cat(q)===c).indexOf(id);
       if(k>=0){const s=A[c+'_socket_'+(k+1)];m.position.set(s.x,s.y!=null?s.y:m.userData.home.y,s.z);m.visible=true}else{m.position.copy(m.userData.home);m.visible=!(P.carry==='item'&&P.carryId===id)}}}
-  if(IN.deck==='animals'){for(const g of IN.D.gates){const m=o[g.id],k=g.id.replace('_gate',''),shut=G.n05.gates.includes(k)&&!!G.n03.done&&!(IN.gateOpen&&IN.gateOpen[k]);if(!m)continue;const yaw=shut?g.closedYaw:g.openYaw;
+  if(IN.deck==='animals'){for(const g of IN.D.gates){const m=o[g.id],k=g.id.replace('_gate',''),shut=G.n05.gates.includes(k)&&!!G.n03.done&&!(G.n07&&G.n07.dry)&&!(IN.gateOpen&&IN.gateOpen[k]);if(!m)continue;const yaw=shut?g.closedYaw:g.openYaw;
       if(m.userData.yaw==null){m.userData.yaw=yaw;m.rotation.y=yaw}m.userData.want=yaw;const c=IN.cols.find(q=>q.id===g.id);if(c){const co=Math.cos(yaw),si=Math.sin(yaw);c.x=g.hinge.x+co*g.width/2;c.z=g.hinge.z-si*g.width/2;c.yaw=yaw;c.low=true}}}
   n6Show();n7Show()}
-function updVoyage(dt){if(!IN)return;updFamily(dt);updLookout(dt);{const k=flood()&&!G.calm?1:0;const kk=IN.deck==='observation'?0:k;IN.group.rotation.z=Math.sin(tNow*.55)*.005*kk;IN.group.rotation.x=Math.sin(tNow*.37+1)*.003*kk}   // the ark rocks very slightly on the water (off with "Calmer flood")
+function updVoyage(dt){if(!IN)return;updFamily(dt);updLookout(dt);updDry(dt);{const k=flood()&&!G.calm?1:0;const kk=IN.deck==='observation'||IN.deck==='dry'?0:k;IN.group.rotation.z=Math.sin(tNow*.55)*.005*kk;IN.group.rotation.x=Math.sin(tNow*.37+1)*.003*kk}   // the ark rocks very slightly on the water (off with "Calmer flood")
   if(IN.deck==='animals')for(const g of IN.D.gates){const m=IN.objs[g.id];if(m&&m.userData.want!=null&&m.userData.yaw!==m.userData.want){const d=m.userData.want-m.userData.yaw,s=dt*2.2;m.userData.yaw+=Math.abs(d)<s?d:Math.sign(d)*s;m.rotation.y=m.userData.yaw}}}
 function n5Ledger(){G.n05.led=1;save();AUD.sfx('ledger.page',{gain:.7,cool:.5});const B=$('ledRows');B.innerHTML='';for(const c of ['grain','fruit','water']){const r=el('div','ledrow',''),n=2-n5Left(c).length;r.appendChild(el('span','ledpic',N5[c].icon));r.appendChild(el('span','ledname',N5[c].many[0].toUpperCase()+N5[c].many.slice(1)));for(let i=0;i<2;i++)r.appendChild(el('span','ledbox'+(i<n?' on':''),i<n?'✓':''));B.appendChild(r)}openScreen('ledger')}
 function n5Place(id){const c=n5Cat(id),a=IN.D.anchors[c+'_storage'];startAct('Place',1.6,.52,()=>{setCarry(null);if(!G.n05.del.includes(id))G.n05.del.push(id);save();voyShow();sfx.thunk();AUD.sfx(c==='grain'?'grain.scoop':c==='water'?'jug.place':'basket',{gain:.7,cool:.4});puff('spark',a.x,IN.D.floorY+1.4,a.z+1.2,6,.6,1,.3);sfx.chime(G.n05.del.length);
@@ -63,7 +63,7 @@ function n5Gate(k){const g=IN.D.gates.find(q=>q.id===k+'_gate'),A=IN.D.anchors[k
   startAct('Place',1.4,.5,()=>{if(!G.n05.gates.includes(k))G.n05.gates.push(k);if(IN.gateOpen)IN.gateOpen[k]=0;save();voyShow();AUD.sfx(AUD.has('latch.wood')?'latch.wood':'gate',{gain:.7,cool:.5});const n=G.n05.gates.length;toast(n>=3?'All three gates are closed. The animals are safe!':'Gate closed. The '+(k==='sheep'?'sheep':k==='goat'?'goats':'deer')+' are safe · '+n+' of 3',true);sfx.chime(n)},A.x,A.z-.9)}
 function n5Tell(){P.face=Math.atan2(helper.x-P.x,helper.z-P.z);once(helper.rig,'Wave');cap(HELPER,['Grain, fruit and water, each in its place.','And every gate is closed. The animals are safe inside.','Thank you! Everything is ready for the voyage.']);G.n05.done=1;save();sfx.fanfare()}
 /* the gold button for the voyage missions. Returns undefined when it has nothing to say, so the ordinary deck buttons (stairs, way out, Shem) still work. */
-function voyContext(){if(!n5Open())return undefined;{const v=n6Context();if(v!==undefined)return v}{const v=n7Context();if(v!==undefined)return v}const A=IN.D.anchors,near=(a,r)=>a&&hyp(P.x-a.x,P.z-a.z)<r,n=G.n05;
+function voyContext(){if(IN.deck==='dry')return n8Context();if(!n5Open())return undefined;{const v=n6Context();if(v!==undefined)return v}{const v=n7Context();if(v!==undefined)return v}const A=IN.D.anchors,near=(a,r)=>a&&hyp(P.x-a.x,P.z-a.z)<r,n=G.n05;
   if(IN.deck==='supplies'){
     if(P.carry==='item'&&/^n05_/.test(P.carryId||'')){const c=n5Cat(P.carryId),at=['grain','fruit','water'].find(q=>near(A[q+'_storage'],2.3));
       if(at)return at===c?{label:'⬇️ Put it on the shelf',fn:()=>n5Place(P.carryId)}:{label:'❓ Put it here?',fn:()=>{sfx.nope();toast('This shelf is for the '+N5[at].many+' '+N5[at].icon+'. Look for the '+N5[c].icon+' picture.',true)}};
@@ -116,7 +116,7 @@ function famPlace(G0){if(!IN||IN.deck!=='family'||!G.n06.rain)return[];const A=I
   {const s=A.npc_noah;if(noah.g.parent)noah.g.parent.remove(noah.g);noah.g.position.set(s.x,IN.D.floorY,s.z);noah.g.rotation.y=0;noah.g.visible=true;noah.g.userData.off=false;if(noah.rig){noah.rig.inside=true;const L=noah.rig.lod;if(L){L.isFar=false;L.full.visible=true;L.far.visible=false}}G0.add(noah.g);fam.noah={g:noah.g,rig:noah.rig,x:s.x,z:s.z,yaw:0,isNoah:1};IN.fam.push(fam.noah);IN.cols.push({id:'fam_noah',x:s.x,z:s.z,halfX:.3,halfZ:.3,low:false})}
   return jobs}
 function famLift(){if(!IN||!IN.fam)return;IN.fam.forEach(f=>{if(f.g.parent)f.g.parent.remove(f.g);if(f.isNoah){scene.add(noah.g);noah.g.position.set(noah.x,terr(noah.x,noah.z),noah.z);if(noah.rig)noah.rig.inside=false}});IN.fam=null}
-function updFamily(dt){if(!IN||!IN.fam)return;for(const f of IN.fam){const d=hyp(P.x-f.x,P.z-f.z);if(d<5){f.yaw=turn(f.yaw,Math.atan2(P.x-f.x,P.z-f.z),dt*3);f.g.rotation.y=f.yaw}if(f.rig)loop(f.rig,capT>0&&f.isNoah&&$('capWho').textContent==='Noah'?'Talk':'Idle')}}
+function updFamily(dt){if(!IN||!IN.fam)return;for(const f of IN.fam){if(!f.g.parent)continue;const d=hyp(P.x-f.x,P.z-f.z);if(d<5){f.yaw=turn(f.yaw,Math.atan2(P.x-f.x,P.z-f.z),dt*3);f.g.rotation.y=f.yaw}if(f.rig)loop(f.rig,capT>0&&f.isNoah&&$('capWho').textContent==='Noah'?'Talk':'Idle')}}
 function n6Context(){if(!n6Open()||G.n06.done)return undefined;const A=IN.D.anchors,near=(a,r)=>a&&hyp(P.x-a.x,P.z-a.z)<r,n=G.n06;
   if(IN.deck==='animals'){
     if(!n.rain)return !P.carry&&helper&&helper.g.parent&&near(helper,2.6)?{label:'👋 Talk to '+HELPER,fn:n6Rain}:undefined;
@@ -189,3 +189,66 @@ function n7Context(){if(!n7Open()||!IN||IN.deck!=='observation'||G.n07.done||P.c
   if(n.bird>=4&&!n.sort&&near(A.sort_clues,1.8))return{label:'🧩 Put the clues in order',fn:n7Sort};
   if(n.sort&&!n.brace&&near({x:A.ramp_brace.x,z:A.ramp_brace.z},1.9))return{label:'🔧 Fit the ramp brace',fn:n7Brace};
   return undefined}
+
+/* ===== v0.21 N08 "The Rainbow Promise" (Genesis 8:15-19; 9:8-17) =====
+   Dry land is its own place (the pack's dry_land model with the hull, its finished roof and the ramp), reached through the ark's door once the flood is over.
+   The child walks down the ramp. At its foot each pair is called in turn; the same six animals walk down the ramp and follow to their own meadow, where
+   they are let go. Then a seedling is planted (the game's own little act of hope), and the child climbs to the hill where Noah is.
+   There the rainbow appears. God makes the promise and sets the sign; nothing the child does earns it. */
+const N8NEW=()=>({out:[],plant:0,bow:0,done:0}),n8Open=()=>!!(n7Open()&&G.n07.done&&G.n07.dry),DRY=PH&&PH.dry_land||null;
+function dryGround(x,z){const g=DRY.groundGrid,fx=clamp((x-g.xMin)/g.xStep,0,g.columns-1.001),fz=clamp((z-g.zMin)/g.zStep,0,g.rows-1.001),i=fx|0,k=fz|0,u=fx-i,v=fz-k,H=g.heights,C=g.columns,h=(a,b)=>H[b*C+a];
+  let y=h(i,k)*(1-u)*(1-v)+h(i+1,k)*u*(1-v)+h(i,k+1)*(1-u)*v+h(i+1,k+1)*u*v;const r=DRY.ramp;if(Math.abs(x-r.x)<=r.halfWidth+.25){if(z<=r.zStart)y=Math.max(y,r.yStart);else if(z<=r.zEnd)y=Math.max(y,r.yStart+(r.yEnd-r.yStart)*(z-r.zStart)/(r.zEnd-r.zStart))}return y}
+if(M2&&DRY){const r=DRY.ramp,hb=(M2.layout.hull&&M2.layout.hull.beam||22.86)/2,cols=[];let zr=r.zEnd;for(let z=r.zStart;z<=r.zEnd;z+=.5){const ry=r.yStart+(r.yEnd-r.yStart)*(z-r.zStart)/(r.zEnd-r.zStart);if(ry-dryGround(r.x+r.halfWidth+1.2,z)<.55){zr=z;break}}
+  cols.push({id:'hull_w',x:(-70+r.x-r.halfWidth)/2,z:0,halfX:(r.x-r.halfWidth+70)/2,halfZ:hb+.3},{id:'hull_e',x:(70+r.x+r.halfWidth)/2,z:0,halfX:(70-r.x-r.halfWidth)/2,halfZ:hb+.3},
+    {id:'rail_w',x:r.x-r.halfWidth-.15,z:(hb+zr)/2,halfX:.12,halfZ:(zr-hb)/2,low:true},{id:'rail_e',x:r.x+r.halfWidth+.15,z:(hb+zr)/2,halfX:.12,halfZ:(zr-hb)/2,low:true});
+  DRY.colliders.forEach((c,i)=>{if(c.type==='circle'&&c.x>-45&&c.x<85&&c.z>hb&&c.z<92)cols.push({id:'rock_'+i,x:c.x,z:c.z,halfX:c.radius,halfZ:c.radius})});
+  M2D.dry={bounds:[-40,80,r.zStart-1.6,90],floorY:0,wallHeight:60,ground:dryGround,colliders:cols,anchors:Object.assign({},DRY.anchors,{entry:{x:r.x,z:r.zStart+.6},to_animals:{x:r.x,z:r.zStart-.4}}),placements:[],gates:[],lights:[],roofNodes:[]};
+  DECK_LEVEL.dry=1;DECK_NAME.dry='dry land';DECK_LOOK.dry=Object.assign({},DECK_LOOK.family,{sky:0xffffff,ground:0xb9c7a0,hemi:1.25,amb:.45,ambC:0xffffff,haze:0xa9d3ee,near:140,far:620,lampI:0,lights:1})}
+const inFloorAt=(x,z)=>IN&&IN.D.ground?IN.D.ground(x,z):IN.D.floorY;
+function n8Mid(k){const A=M2D.dry.anchors,a=A[k+'_a'],b=A[k+'_b'];return{x:(a.x+b.x)/2,z:(a.z+b.z)/2}}
+const n8Next=()=>PAIRS.find(k=>!G.n08.out.includes(k)),N8ICON={sheep:'🐑',goat:'🐐',deer:'🦌'},N8NAME={sheep:'sheep',goat:'goats',deer:'deer'};
+function n8Step(){const A=M2D.dry.anchors,n=G.n08,k=IN&&IN.call||n8Next();if(n.out.length<3){if(IN&&IN.deck==='dry'&&IN.call)return{icon:N8ICON[k],text:'Lead the '+N8NAME[k]+' to their meadow '+N8ICON[k]+' · '+n.out.length+'/3',at:n8Mid(k),ring:3,hint:'Walk to the gold ring in the grass. The '+N8NAME[k]+' will follow you.'};
+    return{icon:N8ICON[k],text:'Call the '+N8NAME[k]+' out of the ark · '+n.out.length+'/3',at:A.exit_ramp,ring:2.2,hint:'Go out through the ark\'s door and walk down the long ramp. At the bottom, press the gold button to call the '+N8NAME[k]+'.'}}
+  if(!n.plant)return{icon:'🌱',text:'Plant a seedling',at:A.plant,ring:1.4,hint:'Walk to the patch of soft earth and press the gold button.'};
+  return{icon:'⛰️',text:'Climb the hill to Noah',at:A.overlook,ring:2,hint:'Noah is standing on the little hill. Walk up to him and press the gold button.'}}
+function n8Dress(G0){if(!IN||IN.deck!=='dry')return[];const A=IN.D.anchors,jobs=[],lite=inLite(),ho=DRY.hullOrigin,hull=new THREE.Group();hull.position.set(ho[0],ho[1],ho[2]);G0.add(hull);IN.dry={soil:null,seed:null,bow:null,bowT:0,grow:0,field:[]};
+  const add=(name,par)=>m2Try(name).then(g=>{if(!IN||IN.group!==G0)return;const o=g.scene.clone(true);o.traverse(m=>{if(m.isMesh){lambert(m);m.frustumCulled=false}});par.add(o)}).catch(()=>console.warn('dry land: '+name+' not loaded'));
+  jobs.push(add('world_hull',hull),add('world_roof'+(lite?'_mobile':''),hull));
+  jobs.push(m2Prop('planting_soil').then(o=>{if(!IN||IN.group!==G0)return;o.position.set(A.plant.x,dryGround(A.plant.x,A.plant.z),A.plant.z);G0.add(o);IN.dry.soil=o}).catch(()=>{}));
+  jobs.push(m2Prop('seedling').then(o=>{if(!IN||IN.group!==G0)return;o.position.set(A.plant.x,dryGround(A.plant.x,A.plant.z)+.05,A.plant.z);o.visible=false;G0.add(o);IN.dry.seed=o}).catch(()=>{}));
+  // the rainbow: seven soft bands, far off beyond the hill. It is only shown once the story reaches it.
+  {const bow=new THREE.Group(),cols=[0xe5484d,0xf08a3c,0xf5d547,0x5cba6a,0x4aa3df,0x5560c8,0x8a55c8];cols.forEach((c,i)=>{const m=new THREE.Mesh(new THREE.TorusGeometry(120-i*2.6,1.35,5,56,Math.PI),new THREE.MeshBasicMaterial({color:lin(c),transparent:true,opacity:0,fog:false,depthWrite:false}));bow.add(m)});bow.position.set(A.overlook.x+30,-6,A.overlook.z+230);bow.rotation.y=Math.PI;bow.visible=false;G0.add(bow);IN.dry.bow=bow}
+  const sign=(e,x,z,k)=>{const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:inSign(e),depthWrite:false,transparent:true}));sp.scale.set(k,k,1);const y=dryGround(x,z)+3;sp.position.set(x,y,z);sp.userData.base=y;G0.add(sp);IN.signs.push(sp)};
+  PAIRS.forEach(k=>{const m=n8Mid(k);sign(N8ICON[k],m.x,m.z,1.1)});sign('🌱',A.plant.x,A.plant.z,.8);
+  // Noah and his family
+  FAMILY.concat([['shem','x']]).forEach(([name],i)=>{const an=i/7*TAU,x=A.family.x+Math.sin(an)*2.3,z=A.family.z+Math.cos(an)*2.3;jobs.push((fam[name]?Promise.resolve(fam[name]):m2Try('char_'+name+(lite?'_mobile':'')).then(g=>{const h=new THREE.Group();g.scene.traverse(o=>{if(o.isMesh){lambert(o);o.frustumCulled=false}});h.add(g.scene);const rig=makeRig(g.scene,g.animations,h);rig.inside=true;return fam[name]={g:h,rig,name}})).then(f=>{if(!IN||IN.group!==G0)return;if(f.g.parent)f.g.parent.remove(f.g);f.x=x;f.z=z;f.yaw=an+Math.PI;f.g.position.set(x,dryGround(x,z),z);f.g.rotation.y=f.yaw;f.g.visible=true;G0.add(f.g);(IN.fam=IN.fam||[]).push(f);IN.cols.push({id:'fam_'+name,x,z,halfX:.3,halfZ:.3,low:false})}).catch(()=>{}))});
+  {const s=G.n08.plant?A.overlook:{x:A.exit_ramp.x+3.2,z:A.exit_ramp.z+2.5},x=s.x+(G.n08.plant?1.4:0),z=s.z;if(noah.g.parent)noah.g.parent.remove(noah.g);noah.g.position.set(x,dryGround(x,z),z);noah.g.rotation.y=Math.PI;noah.g.visible=true;noah.g.userData.off=false;if(noah.rig){noah.rig.inside=true;const L=noah.rig.lod;if(L){L.isFar=false;L.full.visible=true;L.far.visible=false}}G0.add(noah.g);fam.noah={g:noah.g,rig:noah.rig,x,z,yaw:Math.PI,isNoah:1};(IN.fam=IN.fam||[]).push(fam.noah);IN.cols.push({id:'fam_noah',x,z,halfX:.3,halfZ:.3,low:false})}
+  // the animals already let go stand in their meadows
+  IN.aboard=[];for(const a of boarders()){if(!G.n08.out.includes(a.pair))continue;const s=A[a.pair+'_'+(a.m?'b':'a')];n8Put(a,s.x,s.z,G0);a.free=1}
+  return jobs}
+function n8Put(a,x,z,G0){if(a.g.parent)a.g.parent.remove(a.g);a.x=x;a.z=z;a.y=dryGround(x,z);a.g.position.set(x,a.y,z);a.g.rotation.set(0,a.yaw||0,0);a.g.visible=true;a.g.userData.off=false;if(a.rig){a.rig.inside=true;a.rig.lag=0;const L=a.rig.lod;if(L){L.isFar=false;L.full.visible=true;L.far.visible=false}}(G0||IN.group).add(a.g);if(!IN.aboard.includes(a))IN.aboard.push(a)}
+function n8Call(){const k=n8Next();if(!k||IN.call)return;const r=DRY.ramp;IN.call=k;boarders().filter(a=>a.pair===k).forEach(a=>{a.yaw=0;n8Put(a,r.x+(a.m?.7:-.7),r.zStart+.8+a.m*1.6);a.free=0;a.down=1});voice(boarders().find(a=>a.pair===k));sfx.chime(2);toast('Here come the '+N8NAME[k]+'! Lead them to the '+N8ICON[k]+' picture.',true)}
+function n8Free(k){if(!G.n08.out.includes(k))G.n08.out.push(k);IN.call=null;save();const A=IN.D.anchors;boarders().filter(a=>a.pair===k).forEach(a=>{a.free=1;a.down=0;const s=A[k+'_'+(a.m?'b':'a')];a.tx=s.x;a.tz=s.z;puff('heart',a.x,a.y+1.2,a.z,5,.5,1.1,.28)});voice(boarders().find(a=>a.pair===k));sfx.chime(3+G.n08.out.length);
+  toast(G.n08.out.length>=3?'Every animal is out on dry land!':'The '+N8NAME[k]+' are free in their meadow · '+G.n08.out.length+' of 3',true)}
+function updDry(dt){if(!IN||IN.deck!=='dry'||!IN.dry)return;const D=IN.dry,r=DRY.ramp,A=IN.D.anchors;
+  for(const a of IN.aboard){let mv=0,tx=null,tz=null,sp=3.2;const d=hyp(P.x-a.x,P.z-a.z);
+    if(a.free){if(a.tx!=null&&hyp(a.tx-a.x,a.tz-a.z)>.5){tx=a.tx;tz=a.tz;sp=2.6}}
+    else if(a.down){if(a.z<r.zEnd-1){tx=r.x+(a.m?.7:-.7);tz=r.zEnd+1;sp=3.4}else a.down=0}       // straight down the ramp first
+    else{const gap=2.2+a.m*1.3;if(d>gap){tx=P.x;tz=P.z;sp=Math.min(6.5,Math.max(3,P.spd)+clamp((d-gap-1)*.7,0,3))}if(d>30&&IN.call===a.pair){a.x=P.x-Math.sin(P.face)*(2.4+a.m);a.z=P.z-Math.cos(P.face)*(2.4+a.m)}}
+    if(tx!=null){const dx=tx-a.x,dz=tz-a.z,L=hyp(dx,dz);if(L>.05){const s=Math.min(L,sp*dt);let nx=a.x+dx/L*s,nz=a.z+dz/L*s;if(!a.down&&inHit(nx,nz,.3)){if(!inHit(nx,a.z,.3))nz=a.z;else if(!inHit(a.x,nz,.3))nx=a.x;else{nx=a.x;nz=a.z}}a.x=nx;a.z=nz;a.yaw=turn(a.yaw,Math.atan2(dx,dz),dt*7);mv=s/dt}}
+    a.y=dryGround(a.x,a.z);a.g.position.set(a.x,a.y,a.z);a.g.rotation.y=a.yaw;if(mv>.2)loop(a.rig,mv>3.6?'Trot':'Walk');else if(a.free){if((a.restT=(a.restT||3)-dt)<=0){a.restT=rnd(5,10);a.grz=a.grz>0?0:rnd(3,5)}loop(a.rig,a.grz>0&&a.rig&&a.rig.acts.Graze?'Graze':'Idle')}else loop(a.rig,'Idle')}
+  if(IN.call){const m=n8Mid(IN.call),B=IN.aboard.filter(a=>a.pair===IN.call);if(hyp(P.x-m.x,P.z-m.z)<4.2&&B.every(a=>!a.down&&hyp(a.x-P.x,a.z-P.z)<9))n8Free(IN.call)}
+  if(D.seed&&D.grow>0){D.grow=Math.min(1,D.grow+dt*.8);const s=D.grow<1?D.grow*D.grow*(3-2*D.grow):1;D.seed.visible=true;D.seed.scale.setScalar(.2+.8*s)}else if(D.seed)D.seed.visible=!!G.n08.plant;
+  if(D.bow){const on=!!G.n08.bow;D.bow.visible=on;if(on){D.bowT=Math.min(1,D.bowT+dt/(window.__LL_TEST?.3:3.5));D.bow.children.forEach(m=>m.material.opacity=.5*D.bowT)}}}
+function n8Plant(){const A=IN.D.anchors;AUD.sfx('seed.dig',{gain:.7});startAct('Place',1.3,.5,()=>{G.n08.plant=1;save();IN.dry.grow=.01;AUD.sfx('seed.plant',{gain:.7})||sfx.thunk();setTimeout(()=>AUD.sfx('seed.water',{gain:.6}),900);sfx.chime(5);toast('A little seedling, for hope and new beginnings.',true);
+    const n=fam.noah;if(n&&IN&&IN.deck==='dry'){n.x=A.overlook.x+1.4;n.z=A.overlook.z;n.g.position.set(n.x,dryGround(n.x,n.z),n.z);const c=IN.cols.find(q=>q.id==='fam_noah');if(c){c.x=n.x;c.z=n.z}}},A.plant.x,A.plant.z)}
+function n8Bow(){const A=IN.D.anchors;P.face=0;camYaw=0;camPitch=.08;modal=true;G.n08.bow=1;save();if(noah.rig)once(noah.rig,'Talk');AUD.sfx('discovery',{gain:.5});
+  setTimeout(()=>{if(!IN||IN.deck!=='dry'){modal=false;return}inPhoto('The Rainbow Promise',[A.overlook.x-3,dryGround(A.overlook.x,A.overlook.z)+2.6,A.overlook.z-7],[A.overlook.x+12,dryGround(A.overlook.x,A.overlook.z)+14,A.overlook.z+120]);
+    storyCard({icon:'🌈',title:'God\'s promise',pic:pics['The Rainbow Promise'],slow:1,ref:'Genesis 9:8–17',lines:['God made a promise to Noah, to his family and to every living creature.','Never again would a flood destroy all the earth.','God set a rainbow in the clouds as the sign of that promise.']}).then(()=>{G.n08.done=1;if(!Array.isArray(G.rew))G.rew=[];const first=!G.rew.includes('ark_miniature');if(first)G.rew.push('ark_miniature');save();sfx.fanfare();
+      return first?storyCard({icon:'⭐',title:'Noah\'s story is complete',lines:['All eight pages are in your storybook.','A little wooden ark is yours to keep. 🛶','You can walk here as long as you like, or go back inside the ark.']}):null}).then(()=>{modal=false})},window.__LL_TEST?500:4200)}
+function n8Context(){if(!IN||IN.deck!=='dry')return undefined;const A=IN.D.anchors,near=(a,r)=>a&&hyp(P.x-a.x,P.z-a.z)<r,n=G.n08;
+  if(near(A.to_animals,1.7)&&!IN.call)return{label:'🚪 Go inside the ark',fn:()=>{const e=M2D.animals.anchors.exit;inEnter('animals',{x:e.x,z:e.z+1.4,face:0})}};
+  if(n.out.length<3){const k=n8Next();if(!IN.call&&near(A.exit_ramp,5))return{label:N8ICON[k]+' Call the '+N8NAME[k],fn:n8Call};return null}
+  if(!n.plant)return near(A.plant,2.1)?{label:'🌱 Plant the seedling',fn:n8Plant}:null;
+  if(!n.done&&!n.bow&&near(A.overlook,3.2))return{label:'🌈 Look up with Noah',fn:n8Bow};
+  return null}
