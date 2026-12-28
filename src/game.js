@@ -1,5 +1,5 @@
 "use strict";
-const $=id=>document.getElementById(id),VER='0.23.1',SAVE='little-light-save',TAU=Math.PI*2;
+const $=id=>document.getElementById(id),VER='0.24.0',SAVE='little-light-save',TAU=Math.PI*2;
 const rnd=(a,b)=>a+Math.random()*(b-a),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),hyp=Math.hypot;
 let seed=11;const R=()=>(seed=(seed*16807)%2147483647)/2147483647;
 
@@ -236,11 +236,15 @@ function onResize(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false)
 const MODELS={explorer:{h:1.25/1.45},noah:{h:1.7/1.4},sheep:{h:.68/1.45},rabbit:{h:.35/1.45},goat:{k:1/1.45},deer:{k:1/1.45}};   // goat and deer keep their authored size
 const lambertCache=new Map();
 let modelsLoaded=0;const rigs=[];
+/* The supplied walk barely moves the legs, so at game speed the feet skate. This widens the swing of the named bones around their average pose, once, when the model loads. */
+function strideUp(clip,k,re){const q=new THREE.Quaternion(),m=new THREE.Quaternion(),id=new THREE.Quaternion();clip.tracks.forEach(t=>{if(!/\.quaternion$/.test(t.name)||!re.test(t.name))return;const v=t.values,n=v.length/4;let sx=0,sy=0,sz=0,sw=0;for(let i=0;i<n;i++){const s=(v[0]*v[i*4]+v[1]*v[i*4+1]+v[2]*v[i*4+2]+v[3]*v[i*4+3])<0?-1:1;sx+=s*v[i*4];sy+=s*v[i*4+1];sz+=s*v[i*4+2];sw+=s*v[i*4+3]}m.set(sx,sy,sz,sw).normalize();const mi=m.clone().invert();for(let i=0;i<n;i++){q.set(v[i*4],v[i*4+1],v[i*4+2],v[i*4+3]).premultiply(mi);if(q.w<0)q.set(-q.x,-q.y,-q.z,-q.w);const a=2*Math.acos(Math.min(1,q.w)),s=Math.sin(a/2);if(s>1e-5){const b=a*k;q.set(q.x/s*Math.sin(b/2),q.y/s*Math.sin(b/2),q.z/s*Math.sin(b/2),Math.cos(b/2))}q.premultiply(m);v[i*4]=q.x;v[i*4+1]=q.y;v[i*4+2]=q.z;v[i*4+3]=q.w}})}
+const STRIDE=window.__LL_STRIDE||{walk:1.9,run:1.6,arm:1.3};
 function makeRig(root,clips,owner,kind){const mixer=new THREE.AnimationMixer(root),acts={};clips.forEach(c=>{acts[c.name]=mixer.clipAction(c)});const A={mixer,acts,cur:null,once:0,owner:owner||null,lag:0,lod:null,root,kind};rigs.push(A);if(kind)attachFar(A);return A}
 // The far version of a character is a second skinned mesh bound to the SAME skeleton as the full one, so one animation drives both and switching cannot change the pose.
 function attachFar(A){const geo=lodGeo[A.kind];if(!geo){(lodWait[A.kind]||(lodWait[A.kind]=[])).push(A);return}if(A.lod)return;let full=null;A.root.traverse(o=>{if(o.isSkinnedMesh&&!full)full=o});if(!full)return;
   const far=new THREE.SkinnedMesh(geo,full.material);far.bind(full.skeleton,full.bindMatrix);far.position.copy(full.position);far.quaternion.copy(full.quaternion);far.scale.copy(full.scale);far.frustumCulled=false;far.castShadow=full.castShadow;far.visible=false;far.name=full.name+'_far';full.parent.add(far);A.lod={full,far,isFar:false}}
-function loop(A,name,ts){if(!A||A.once>0||!A.acts[name])return;const a=A.acts[name];a.timeScale=ts||1;if(A.cur===name)return;a.reset().setLoop(THREE.LoopRepeat,Infinity).fadeIn(.18).play();if(A.cur&&A.acts[A.cur])A.acts[A.cur].fadeOut(.18);A.cur=name}
+function loop(A,name,ts,sync,fade){if(!A||A.once>0||!A.acts[name])return;const a=A.acts[name];a.timeScale=ts||1;if(A.cur===name)return;const f=fade||.18,o=A.cur&&A.acts[A.cur];a.reset().setLoop(THREE.LoopRepeat,Infinity).fadeIn(f).play();if(sync&&o&&o.isRunning())a.time=(o.time/o.getClip().duration%1)*a.getClip().duration;   // a walk that turns into a run keeps the same foot forward
+  if(o)o.fadeOut(f);A.cur=name}
 function once(A,name,ts){if(!A||!A.acts[name])return;const a=A.acts[name];if(A.cur&&A.cur!==name&&A.acts[A.cur])A.acts[A.cur].fadeOut(.12);a.timeScale=ts||1;a.reset().setLoop(THREE.LoopOnce,1);a.clampWhenFinished=true;a.fadeIn(.12).play();A.cur=name;A.once=a.getClip().duration/(ts||1)}
 function lambert(o){const m=o.material;let n=lambertCache.get(m);   // lighter material, same colours, textures and vertex colours
   if(!n){if(m.map)m.map.anisotropy=4;n=new THREE.MeshLambertMaterial({color:m.color,map:m.map||null,vertexColors:m.vertexColors,side:m.side,transparent:m.transparent,opacity:m.opacity});n.name=m.name;lambertCache.set(m,n)}o.material=n}
@@ -389,7 +393,7 @@ function loadModels(done){artInstall();
     sc.traverse(o=>{if(o.isMesh){if(o.material.map)o.material.map.anisotropy=4;o.material=new THREE.MeshLambertMaterial({color:o.material.color,map:o.material.map,vertexColors:!!o.material.vertexColors});o.frustumCulled=false;o.castShadow=true}});
     sc.scale.setScalar(k);sc.position.set(-(bb.min.x+bb.max.x)/2*k,-bb.min.y*k,-(bb.min.z+bb.max.z)/2*k);
     const wrap=new THREE.Group();wrap.add(sc);
-    if(name==='explorer'){put(P.b,wrap,[P.held]);P.rig=makeRig(wrap,g.animations,P.g,null);const B={};['Chest','HandR','HandL'].forEach(n=>B[n]=wrap.getObjectByName(n));if(Object.values(B).every(Boolean))P.bones=B;else console.warn('carry bones not found')}
+    if(name==='explorer'){put(P.b,wrap,[P.held]);g.animations.forEach(c=>{if(c.name==='Walk'||c.name==='CarryWalk'){strideUp(c,STRIDE.walk,/^(Thigh|Shin)/);if(c.name==='Walk')strideUp(c,STRIDE.arm,/^(UpperArm)/)}if(c.name==='Run')strideUp(c,STRIDE.run,/^(Thigh|Shin)/)});P.g.rotation.order='YXZ';P.rig=makeRig(wrap,g.animations,P.g,null);const B={};['Chest','HandR','HandL'].forEach(n=>B[n]=wrap.getObjectByName(n));if(Object.values(B).every(Boolean))P.bones=B;else console.warn('carry bones not found')}
     else if(name==='noah'){put(noah.b,wrap,[noah.pl]);noah.rig=makeRig(wrap,g.animations,noah.g,'noah')}
     else{const list=animals.filter(a=>a.kind===name),copies=list.map((a,i)=>i?THREE.SkeletonUtils.clone(wrap):wrap);   // every copy is made before any far version is attached, whichever file arrives first
       list.forEach((a,i)=>{put(a.b,copies[i]);a.rig=makeRig(copies[i],g.animations,a.g,name)})}
@@ -652,17 +656,24 @@ function update(dt){
   stepAct(dt);if(P.act||voyHold()){jx=jy=0;jumpQ=false}
   let m=hyp(jx,jy),moving=false;const run=P.sprint||keys.shift||padRun,two=twoHand();
   let wx=0,wz=0;if(m>.14){if(m>1){jx/=m;jy/=m;m=1}const my=mvYaw(),fx=Math.sin(my),fz=Math.cos(my),sp=(run?(two?4.6:5.8):(nearShy?1.6:3.4))*Math.min(1,m*1.15)*(dev&&devFast?3:1);wx=(fx*jy-fz*jx)/m*sp;wz=(fz*jy+fx*jx)/m*sp}
-  const k=1-Math.exp(-dt*(m>.14?9:13));P.vx+=(wx-P.vx)*k;P.vz+=(wz-P.vz)*k;                 // ease in and out instead of snapping to full speed
+  const rev=m>.14&&wx*P.vx+wz*P.vz<0,k=1-Math.exp(-dt*(m>.14?(rev?16:9):13)),pvx=P.vx,pvz=P.vz;P.vx+=(wx-P.vx)*k;P.vz+=(wz-P.vz)*k;                 // ease in and out instead of snapping to full speed
   if(hyp(P.vx,P.vz)>.05){const f=IN?inMove(P,P.vx*dt,P.vz*dt):NAV.moveGrounded({x:P.x,y:P.fy,z:P.z},P.vx*dt,P.vz*dt);
     P.spd=hyp(f.x-P.x,f.z-P.z)/dt;P.x=f.x;P.z=f.z;P.fy=f.y;if(P.spd<hyp(P.vx,P.vz)*.5){P.vx*=.5;P.vz*=.5}       // bumped into something
     if(m>.14)P.face=turn(P.face,Math.atan2(wx,wz),dt*11);moving=P.spd>.45;P.walk+=dt*(run?15:11);
-    if(moving&&P.onG){stepAcc+=P.spd*dt;const stride=P.spd>4.4?1.35:.82;if(stepAcc>=stride){stepAcc=0;footstep(P.spd>4.4?.42:.3)}}
+    if(moving&&P.onG){const ca=P.rig&&P.rig.acts[P.rig.cur];if(ca&&/Walk|Run/.test(P.rig.cur)){const ph=Math.floor(ca.time/ca.getClip().duration*2+.15)%2;if(ph!==P.stepPh){P.stepPh=ph;footstep(P.gait==='run'?.4:.3)}}else{stepAcc+=P.spd*dt;if(stepAcc>=.82){stepAcc=0;footstep(.3)}}}
     const lt=trail[trail.length-1];if(!IN&&(!lt||hyp(P.x-lt.x,P.z-lt.z)>.8)){trail.push({x:P.x,z:P.z,y:P.fy});if(trail.length>700){trail.shift();trail0++}}
   }else{P.spd=0;P.vx=P.vz=0}
-  if(jumpQ&&P.onG&&!two){P.vy=5.8;P.onG=false;sfx.jump();once(P.rig,'Jump',1.1);puff('dust',P.x,P.fy+.08,P.z,3,.6,.5,.2)}jumpQ=false;
-  if(!P.onG){P.vy-=17*dt;P.jo+=P.vy*dt;if(P.jo<=0){P.jo=0;P.vy=0;P.onG=true;sfx.land()}}
+  if(jumpQ)P.jbuf=.16;else if(P.jbuf>0)P.jbuf-=dt;
+  if(P.jbuf>0&&P.onG&&!two){P.jbuf=0;P.vy=5.8;P.onG=false;sfx.jump();once(P.rig,'Jump',1.1);puff('dust',P.x,P.fy+.08,P.z,3,.6,.5,.2)}jumpQ=false;
+  if(!P.onG){P.vy-=(P.vy>0?17:22)*dt;P.jo+=P.vy*dt;if(P.jo<=0){P.jo=0;P.vy=0;P.onG=true;P.sq=1;sfx.land();puff('dust',P.x,P.fy+.08,P.z,2,.5,.4,.2)}}
   P.y=P.fy+P.jo;P.g.position.set(P.x,P.y,P.z);P.g.rotation.y=P.face;
-  if(P.rig){if(moving&&P.rig.once>0&&P.rig.cur!=='Jump')P.rig.once=0;if(P.onG&&P.rig.cur==='Jump')P.rig.once=0;const cw=two&&P.rig.acts.CarryWalk;if(moving&&P.onG){const rn=P.spd>4.4;if(cw)loop(P.rig,'CarryWalk',1.6*clamp(P.spd/3.4,.55,1.5));else loop(P.rig,rn?'Run':'Walk',rn?1.7*clamp(P.spd/5.8,.8,1.15):1.6*clamp(P.spd/3.4,.55,1.3))}else if(P.onG)loop(P.rig,cw?'CarryIdle':'Idle')}
+  {// lean: forward when speeding up, back when braking, into a turn; and a small squash when landing
+    const sp=hyp(P.vx,P.vz),acc=dt>0?(sp-hyp(pvx,pvz))/dt:0,dy=((P.face-(P.pface===undefined?P.face:P.pface)+Math.PI)%TAU+TAU)%TAU-Math.PI;P.pface=P.face;
+    const tp=clamp(acc*.018+sp*.014,-.14,.16),tr=clamp(-(dt>0?dy/dt:0)*.035*Math.min(1,sp/3),-.2,.2),kl=1-Math.exp(-dt*8);P.lp=(P.lp||0)+(tp-(P.lp||0))*kl;P.lr=(P.lr||0)+(tr-(P.lr||0))*kl;
+    P.g.rotation.x=P.lp;P.g.rotation.z=P.lr;if(P.sq>0){P.sq=Math.max(0,P.sq-dt*6);const s=Math.sin(P.sq*Math.PI)*.1,b=P.s0||(P.s0=P.g.scale.x);P.g.scale.set(b*(1+s*.5),b*(1-s),b*(1+s*.5));if(P.sq===0)P.g.scale.setScalar(b)}}
+  if(P.rig){if(moving&&P.rig.once>0&&P.rig.cur!=='Jump')P.rig.once=0;if(P.onG&&P.rig.cur==='Jump')P.rig.once=0;const cw=two&&P.rig.acts.CarryWalk;if(moving&&P.onG){   // gait by speed, with a gap between the two thresholds so it never flickers; leg speed follows ground speed
+      if(P.gait==='run'?P.spd<2.2:P.spd<2.7)P.gait='walk';else P.gait='run';
+      if(cw)loop(P.rig,'CarryWalk',clamp(P.spd/1.0,.7,2.3),true);else if(P.gait==='walk')loop(P.rig,'Walk',clamp(P.spd/1.08,.65,2.3),true);else loop(P.rig,'Run',clamp(1.35+(P.spd-3.4)*.125,1.15,1.65),true)}else if(P.onG)loop(P.rig,cw?'CarryIdle':'Idle',1,false,.24)}
   else{const sw=moving&&P.onG?Math.sin(P.walk)*.8:0;P.legL.rotation.x=sw;P.legR.rotation.x=-sw;P.armL.rotation.x=-sw;P.armR.rotation.x=sw}
   P.sh.position.y=.04-P.jo/1.45;P.sh.scale.setScalar(clamp(1-P.jo*.35,.4,1));
   if(IN)updInterior(dt);else updOutside(dt);

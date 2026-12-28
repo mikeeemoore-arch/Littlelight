@@ -27,7 +27,15 @@
 - **v0.4** Rigged, animated characters.
 - **v0.3** Static character models.
 - **v0.2** First "fun test": kid explorer, sheep, rabbits, boards, hidden lights. Simple shapes.
-- **v0.1** "Build the Ark": a quiz-gated building game. Replaced.## v0.23.1 — valley art (approved by Mike 2026-12-28)
+- **v0.1** "Build the Ark": a quiz-gated building game. Replaced.## v0.24.0 — character movement, first pass (candidate, not on the playtest)
+- Measured the supplied clips: Walk sweeps the foot 25 cm and lifts it 6 cm on a 1.36 m child, so at 3.4 m/s the feet skated about 3.6x. Leg swing is now widened at load (walk x1.9, run x1.6), gentle stick uses Walk, normal pace uses Run as a jog, leg speed follows ground speed. Estimated skate at normal pace about 1.25x; not zero.
+- Walk/run change keeps the same foot forward; gap between thresholds so it cannot flicker.
+- Lean into speed-up, braking and turns; faster braking when reversing; jump press just before landing counts; faster fall; landing squash and dust; jump pose no longer lingers after landing.
+- Footsteps timed to the animation's foot-falls. tests/audio.js run bound changed from 15 to 18 on purpose.
+- Animation Pack 01 not integrated yet (it has gestures, no walk/run).
+- Headless: M1 82/82, N03 82/82, voyage 152/152, voyage-real 18/18, touch 22/22, audio 64/64, camsteer 34/34, update 7/7, lod, tour. N03/voyage/touch/camsteer ran before the last footstep and cadence tweak.
+
+## v0.23.1 — valley art (approved by Mike 2026-12-28)
 - Valley Complete Art 02 models, painted sky, five landmark trees/rocks (packed as data files so the public link serves them), Noah's plank only in the work yard.
 - Valley model moved out of the page into `world/valley.json`.
 - Headless checks: M1 82/82, N03 82/82, voyage 152/152, voyage-real 18/18, audio 64/64, camsteer 34/34, update 7/7, lod, tour pass. Touch 22/22 on two of three runs; one run failed "portrait two thumbs" (look moved 0.14, needs 0.15) while other tests were running — treated as intermittent, not explained.
