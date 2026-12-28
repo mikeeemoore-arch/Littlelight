@@ -38,7 +38,7 @@ const DONE2={talk:1,n01:{cp:['N01_junction','N01_bridge','N01_yard'],give:1,frie
 // ================= what ships =================
 await load();
 {const c=await ev(()=>{const E=window.LL_AUDIO.entries;return{n:Object.keys(E).length,draft:Object.keys(E).filter(k=>/^draft\./.test(k)),later:Object.keys(E).filter(k=>/rain|flood/.test(k)),types:Object.values(E).reduce((o,e)=>(o[e.t]=(o[e.t]||0)+1,o),{})}});
- ok('122 recorded cues are in the build (83 from Pack 01, 39 Pack 02 candidates); no draft line and no cue for a scene that does not exist yet',c.n===122&&c.draft.length===0&&c.later.filter(k=>k!=='grain.scoop').length===0,c)}
+ ok('122 recorded cues are in the build (83 from Pack 01, 39 Pack 02 candidates); no draft line and no cue for a scene that does not exist yet',c.n===122&&c.draft.length===0&&c.later.filter(k=>k!=='grain.scoop'&&k!=='amb_rain').join()==='',c)}   /* the rain bed ships now that N06 exists; the flood-water bed still does not */
 ok('title screen: nothing plays and no sound context exists before the first tap',await ev(()=>window.__ctxs===0&&window.LLS.audio.state().ctx==='none')&&fetched.length===0,fetched);
 // ================= starting sound on a tap, ambience =================
 await ev(()=>localStorage.clear());await load();await play();await p.waitForTimeout(1500);await step(30);
