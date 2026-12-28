@@ -42,7 +42,7 @@ code = [put_text(rd('src/navigation.js'), 'js/navigation.js'), put_text(rd('src/
 extra = [put_text(open(p, encoding='utf-8').read(), 'js/' + os.path.basename(os.path.dirname(p)) + '-' + os.path.basename(p)) for p in sorted(glob.glob(os.path.join(R, 'src/systems/*.js'))) + sorted(glob.glob(os.path.join(R, 'src/missions/*.js')))]
 import sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import m2_assets
 game_js = rd('src/game.js'); assert game_js.count('/*%%INTERIOR%%*/') == 1
-game = put_text(game_js.replace('/*%%INTERIOR%%*/', rd('src/interior.js')), 'js/game.js')
+game = put_text(game_js.replace('/*%%INTERIOR%%*/', rd('src/interior.js') + '\n' + rd('src/voyage.js')), 'js/game.js')
 import audio_assets
 aud_cfg, _ = audio_assets.config('assets/audio/')
 for rel, pth in audio_assets.files().items(): put(os.path.relpath(pth, R), 'assets/audio/' + rel)

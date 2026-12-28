@@ -69,5 +69,7 @@ LLM.missions = {
   N04: { name: 'Two by Two', page: 'The Animals', steps: [
     { id: 'N04.sheep', icon: '🐑', text: c => c.animalStep('sheep').text, at: c => c.animalStep('sheep').at, done: c => c.pairIn('sheep'), hint: c => c.animalStep('sheep').hint },
     { id: 'N04.goat', icon: '🐐', text: c => c.animalStep('goat').text, at: c => c.animalStep('goat').at, done: c => c.pairIn('goat'), hint: c => c.animalStep('goat').hint },
-    { id: 'N04.deer', icon: '🦌', text: c => c.animalStep('deer').text, at: c => c.animalStep('deer').at, done: c => c.pairIn('deer'), hint: c => c.animalStep('deer').hint }] }
+    { id: 'N04.deer', icon: '🦌', text: c => c.animalStep('deer').text, at: c => c.animalStep('deer').at, done: c => c.pairIn('deer'), hint: c => c.animalStep('deer').hint },
+    // v0.17: the six animals go aboard. Without the interior art (very old or broken builds) this step counts as done so nobody is stuck.
+    { id: 'N04.board', icon: '🚪', text: 'Lead the animals up the ramp and inside', at: c => c.boardAt(), done: c => c.G.board || !c.canBoard(), hint: 'Walk to the animals beside the ark. They will follow you. Lead them up the long ramp to the door with two lanterns, then press the gold button.' }] }
 };

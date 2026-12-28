@@ -22,7 +22,7 @@ def ground_jpeg():
     from PIL import Image
     o = io.BytesIO(); Image.open(os.path.join(R, 'assets/world/ground-detail-rgb.png')).convert('RGB').save(o, 'JPEG', quality=92); return base64.b64encode(o.getvalue()).decode()
 import sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import m2_assets
-game_js = rd('src/game.js'); assert game_js.count('/*%%INTERIOR%%*/') == 1; game_js = game_js.replace('/*%%INTERIOR%%*/', rd('src/interior.js'))
+game_js = rd('src/game.js'); assert game_js.count('/*%%INTERIOR%%*/') == 1; game_js = game_js.replace('/*%%INTERIOR%%*/', rd('src/interior.js') + '\n' + rd('src/voyage.js'))
 shell = rd('src/shell.html').replace('%%GAME%%', game_js).replace('%%NAV%%', rd('src/navigation.js')).replace('%%MOTION%%', rd('src/environment-motion.js')).replace('%%POLISH%%', rd('src/noah-polish.js')).replace('%%SYSTEMS%%', '\n'.join(rd(os.path.relpath(p, R)) for p in sorted(__import__('glob').glob(os.path.join(R, 'src/systems/*.js'))) + sorted(__import__('glob').glob(os.path.join(R, 'src/missions/*.js')))))
 # The M2 interior does not fit in the 16 MiB page, and does not need to: each model sits beside the page as a small data file
 # (a JSON array holding the model as base64, the form the artifact host serves and reviews) and is fetched when a deck is first entered.

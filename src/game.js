@@ -5,7 +5,7 @@ let seed=11;const R=()=>(seed=(seed*16807)%2147483647)/2147483647;
 
 /* ================= save ================= */
 // v4: the world is now the big open valley, so older saves start fresh at the new spawn.
-function fresh(){const s=window.LL_WORLD.anchors.spawn;return{v:4,lights:[],slots:[],sheep:[0,0,0],rab:[0,0],friend:0,talk:0,deck:0,cheer:0,seen:0,px:s.x,pz:s.z,py:s.y,voice:1,sound:1,aud:{voice:.85,sfx:.7,amb:.45,music:.3},grass:1,sens:1,mdone:[],mshown:[],flies:[],met:{},gfx:'auto',n01:{cp:[],give:0,friend:0},bundles:[],insp:0,pairs:{sheep:[0,0],goat:[0,0],deer:[0,0]},deer:0,n02:{prep:[0,0,0,0,0],loose:-1,onArk:0},trust:{},deerT:0,stars:{},n03:{in:0,meet:0,bed:0,water:0,food:0,done:0},n04old:0,in:null}}
+function fresh(){const s=window.LL_WORLD.anchors.spawn;return{v:4,lights:[],slots:[],sheep:[0,0,0],rab:[0,0],friend:0,talk:0,deck:0,cheer:0,seen:0,px:s.x,pz:s.z,py:s.y,voice:1,sound:1,aud:{voice:.85,sfx:.7,amb:.45,music:.3},grass:1,sens:1,mdone:[],mshown:[],flies:[],met:{},gfx:'auto',n01:{cp:[],give:0,friend:0},bundles:[],insp:0,pairs:{sheep:[0,0],goat:[0,0],deer:[0,0]},deer:0,n02:{prep:[0,0,0,0,0],loose:-1,onArk:0},trust:{},deerT:0,board:0,stars:{},n03:{in:0,meet:0,bed:0,water:0,food:0,done:0},n04old:0,in:null}}
 function load(){try{const d=JSON.parse(localStorage.getItem(SAVE));if(d&&d.v===4&&Array.isArray(d.lights)&&Array.isArray(d.slots)&&Array.isArray(d.sheep)&&Array.isArray(d.rab)){const s=Object.assign(fresh(),d);if(!d.n01)s.legacy=1;if(!d.n02)s.pre14=1;if(!d.n03)s.pre15=1;if(!d.aud){s.preAud=1;s.aud={voice:.85,sfx:.7,amb:.45,music:.3}}return s}}catch(e){}return null}
 let G=fresh();
 let dev=null;   // test mode: while it is on, nothing is saved
@@ -465,7 +465,7 @@ const pairIn=k=>G.pairs[k][0]&&G.pairs[k][1],pairsIn=()=>PAIRS.filter(pairIn).le
 // Missions are data (src/missions/noah.js). The game hands every step this context and never names a species or a board itself.
 const SP=LLM.species,trusted=a=>{const need=SP[a.kind]&&SP[a.kind].need;if(!need)return true;if(a.kind==='deer')return G.deerT>=1;if(a.kind==='goat')return P.carry==='hay';return (G.trust[a.id]||0)===3};
 const CTX={get G(){return G},P,CLOVER,DROP,get noah(){return noah},pairIn,
-  arkDoor(){return P.fy>ARK.deckY-1.2?ENTR:AN.ark_ramp_start},helper(){return helper||M2D.animals.anchors.family_helper},n03Step(){return n3Step()},n03Ready(){return n3Ready()},
+  arkDoor(){return P.fy>ARK.deckY-1.2?ENTR:AN.ark_ramp_start},helper(){return helper||M2D.animals.anchors.family_helper},canBoard(){return !!M2},boardAt(){return parOn||hyp(P.x-STAGE_C.x,P.z-STAGE_C.z)<11?CTX.arkDoor():STAGE_C},n03Step(){return n3Step()},n03Ready(){return n3Ready()},
   nearestOf(kind){let b=null,bd=1e9;for(const a of animals){if(a.kind!==kind)continue;const d=hyp(P.x-a.x,P.z-a.z);if(d<bd){bd=d;b=a}}return b||CLOVER},
   nextLandmark(){return CPS.find(c=>!G.n01.cp.includes(c.id))||{n:'Noah',x:noah.x,z:noah.z}},
   ropeSpot(){const r=props.rope.position,l=props.rope.userData.loose;return{x:r.x,z:r.z+(l?0:1.2)}},
@@ -489,12 +489,12 @@ const MISSIONS=[
  {id:'N01',n:'Meet Noah',d:'Make a friend in the meadow, meet Noah, and measure a board with his rope.',page:'Noah',done:()=>LLM.missions.N01.steps.every(s=>s.done(CTX))},
  {id:'N02',n:'Builder\'s Helper',d:'Bring wood, then measure, saw, carry, fit and hammer the door wall together.',page:'The Ark',done:()=>LLM.missions.N02.steps.every(s=>s.done(CTX))},
  {id:'N03',n:'A Place for Everyone',d:'Go inside the ark and get three stalls ready: bedding, water and a food bin.',page:'A Place for Everyone',done:()=>LLM.missions.N03.steps.every(s=>s.done(CTX))},
- {id:'N04',n:'Two by Two',d:'Win the trust of the sheep, the goats and the deer, and lead each pair to the ark.',page:'The Animals',done:()=>LLM.missions.N04.steps.every(s=>s.done(CTX))},
+ {id:'N04',n:'Two by Two',d:'Win the trust of the sheep, the goats and the deer, lead each pair to the ark, and take them aboard.',page:'The Animals',done:()=>LLM.missions.N04.steps.every(s=>s.done(CTX))},
  {n:'Supplies for the Voyage',d:'Not built yet.'},{n:'Safe Inside',d:'Not built yet.'},{n:'Looking for Land',d:'Not built yet.'},{n:'The Rainbow Promise',d:'Not built yet.'}];
 let mcT=0;
 function checkMissions(){if(capT>0||mcT>0)return;for(const m of MISSIONS){if(m.done&&m.done()&&!G.mshown.includes(m.id)){G.mshown.push(m.id);if(!G.mdone.includes(m.id))G.mdone.push(m.id);save();
   $('mcName').textContent=m.n;$('mcSub').textContent='📖 New storybook page: '+m.page;$('mc').classList.add('on');mcT=5;sfx.fanfare();puff('spark',P.x,P.y+1.8,P.z,14,1.8,1.8,.4);$('bBook').classList.add('new');say('Mission complete! '+m.n+'.','Storyteller',2);break}}}
-function replay(id){if(dev)return toast('Leave test mode first.');AUD.stopVoice();if(id==='N01'){G.talk=0;G.n01={cp:[],give:0,friend:0}}if(id==='N02'){G.slots=[];G.bundles=[];G.insp=0;G.n02={prep:[0,0,0,0,0],loose:-1,onArk:0}}if(id==='N03'){G.n04old=n04Open()?1:0;G.n03={in:0,meet:0,bed:0,water:0,food:0,done:0}}if(id==='N04'){G.pairs={sheep:[0,0],goat:[0,0],deer:[0,0]};G.deer=0;G.deerT=0;G.trust={}}G.cheer=0;G.mshown=G.mshown.filter(x=>x!==id);save();applySave();closeScreen('book');toast('Playing "'+MISSIONS.find(m=>m.id===id).n+'" again!')}
+function replay(id){if(dev)return toast('Leave test mode first.');AUD.stopVoice();if(id==='N01'){G.talk=0;G.n01={cp:[],give:0,friend:0}}if(id==='N02'){G.slots=[];G.bundles=[];G.insp=0;G.n02={prep:[0,0,0,0,0],loose:-1,onArk:0}}if(id==='N03'){G.n04old=n04Open()?1:0;G.n03={in:0,meet:0,bed:0,water:0,food:0,done:0}}if(id==='N04'){G.pairs={sheep:[0,0],goat:[0,0],deer:[0,0]};G.deer=0;G.deerT=0;G.trust={};G.board=0}G.cheer=0;G.mshown=G.mshown.filter(x=>x!==id);save();applySave();closeScreen('book');toast('Playing "'+MISSIONS.find(m=>m.id===id).n+'" again!')}
 
 /* ================= goals and actions ================= */
 const dP=(o)=>hyp(P.x-o.x,P.z-o.z);
@@ -568,7 +568,7 @@ function putDown(){ // set a carried thing down where you stand. Boards go back 
 function context(){const c=contextRaw();return c&&capT>0&&/^👋/.test(c.label)?null:c}   // while a caption is up, the "Talk to…" button is not offered again on top of it
 function contextRaw(){
   if(P.act||LLS.talk.active||LLS.mini.active||inBusy)return null;if(IN)return inContext();
-  if(nearEntrance()&&!P.carry)return{label:'🚪 Go inside the ark',fn:()=>inEnter('animals',null)};
+  if(nearEntrance()&&!P.carry)return boardOpen()?{label:'🚪 Lead the animals inside',fn:boardNow}:{label:'🚪 Go inside the ark',fn:()=>inEnter('animals',null)};
   const B=G.bundles.length>=3&&G.slots.length<5?CTX.board():null;
   if(B&&G.n02.loose===B.slot&&hyp(P.x-FRAME.x,P.z-FRAME.z-1.2)<3.8&&!twoHand())return{label:'🔨 Hammer the pegs',fn:()=>hammerPegs(B.slot)};
   if((P.carry==='tall'||P.carry==='beam')&&hyp(P.x-FRAME.x,P.z-FRAME.z-1.2)<3.6)return{label:'🧱 Fit it in',fn:fit};
@@ -646,7 +646,7 @@ function update(dt){
   P.sh.position.y=.04-P.jo/1.45;P.sh.scale.setScalar(clamp(1-P.jo*.35,.4,1));
   if(IN)updInterior(dt);else updOutside(dt);
   updCommon(dt)}
-function updOutside(dt){updEntrance();
+function updOutside(dt){updEntrance();updBoarding(dt);
   // ---- N01 route landmarks: passing one also counts any earlier one you skipped
   if(G.n01.cp.length<CPS.length)for(let i=CPS.length-1;i>=0;i--){const c=CPS[i];if(!G.n01.cp.includes(c.id)&&hyp(P.x-c.x,P.z-c.z)<8){for(let k=0;k<=i;k++)if(!G.n01.cp.includes(CPS[k].id))G.n01.cp.push(CPS[k].id);if(!G.talk){toast('📍 You reached '+c.n+'.');sfx.chime(i)}save();break}}
   // ---- standing on the ark
@@ -713,13 +713,14 @@ function follow(a,dt){ // followers walk the player's own footsteps, so they use
 function checkIn(a){a.home=true;a.fol=false;G.pairs[a.pair][a.m]=1;a.t=2;const st=STAGE[a.pair][a.m];a.tx=st[0];a.tz=st[1];puff('heart',a.x,a.y+1.1,a.z,5,.6,1.2,.3);voice(a);sfx.chime(2);save();
   if(pairIn(a.pair))pairDone(a.pair);else toast('One '+(a.kind==='sheep'?'sheep':a.kind)+' is at the ark. Now its partner!')}
 function updAnimals(dt){
-  for(const a of animals){
+  for(const a of animals){if(G.board&&a.pair)continue;   // aboard the ark: not in the valley
     const d=hyp(P.x-a.x,P.z-a.z);let mv=0;
     if(d>(a.pair?95:PROFILE[gq].animals)&&!a.fol&&!(a.kind==='rabbit'&&G.friend&&!a.amb&&!a.home)){a.g.visible=false;continue}else if(!(a.hide>0))a.g.visible=true;   // far-away animals rest
     if(!a.rig){if((a.blink-=dt)<=0){a.blink=rnd(2,5);a.blinkT=.13}a.blinkT=Math.max(0,(a.blinkT||0)-dt);a.ey.forEach(e=>e.scale.y=a.blinkT>0?.15:1)}
     if(a.pair&&!a.home&&!a.fol&&(a.safeT=(a.safeT||0)+dt)>2){a.safeT=0;if(!NAV.canStand(a.x,a.z,a.y)){a.x=a.ox0;a.z=a.oz0;a.y=terr(a.x,a.z);a.ox=a.x;a.oz=a.z}}
     if(a.quad){ // sheep, goats and deer
-      if(a.home){ // settled at its own spot beside the ark
+      if(a.home&&parOn&&!G.board)mv=boardFollow(a,dt,d);   // the line going aboard
+      else if(a.home){ // settled at its own spot beside the ark
         if(hyp(a.tx-a.x,a.tz-a.z)>.6)mv=walkTo(a,a.tx,a.tz,1.5,dt);else{if((a.t-=dt)<=0){a.t=rnd(4,9);if(R()<.5)a.munch=3}if(a.munch>0)a.munch-=dt;else if(d<5)a.yaw=turn(a.yaw,Math.atan2(P.x-a.x,P.z-a.z),dt*3)}}
       else{
         const active=n04Open();                                                                          // animals only come to the ark once the wall is built (N04)
@@ -907,6 +908,7 @@ function applySave(){
     else if(a.kind==='rabbit'&&!a.amb){a.home=!!G.rab[a.i];if(a.home){a.x=RPEN.x+(a.i?-.6:.6);a.z=RPEN.z}else if(G.friend){a.x=P.x;a.z=P.z}else{a.x=a.ox;a.z=a.oz}}
     else{a.x=a.ox;a.z=a.oz}
     a.y=((a.kind==='rabbit'&&!a.amb&&G.friend)||(a.kind==='deer'&&G.deerT>=1&&G.insp))&&!a.home?P.fy:terr(a.x,a.z);a.g.position.set(a.x,a.y,a.z)});
+  boardSync();
   noah.g.position.set(noah.x,terr(noah.x,noah.z),noah.z);
   P.vx=P.vz=0;rabCalm=0;deerCalm=0;applyAudio();setVoice(!!G.voice);setSound(!!G.sound);showVol();setSens(G.sens||1);
   if(G.in&&M2&&M2D[G.in.d])inEnter(G.in.d,{x:G.in.x,z:G.in.z,face:camYaw,keepFace:1},true);   // the game was left inside the ark: go straight back to that deck and spot
@@ -923,7 +925,7 @@ const DEVS=[['N01: fresh start in the meadow',s=>{s.talk=0;s.n01={cp:[],give:0,f
  ['N04: sheep in, at the goats\' hay',s=>{DONE3(s);s.pairs={sheep:[1,1],goat:[0,0],deer:[0,0]};s.deer=0;s.deerT=0;s.mdone=['N01','N02'];at(s,HAY.x-1.2,HAY.z+1.2)}],
  ['N04: sheep and goats in, near the deer',s=>{DONE3(s);s.pairs={sheep:[1,1],goat:[1,1],deer:[0,0]};s.deer=0;s.deerT=0;s.mdone=['N01','N02'];at(s,52,46)}],
  ['On the ark deck',s=>{s.px=0;s.pz=-71;s.py=ARK.deckY}],
- ['Everything finished',s=>{DONE3(s);s.pairs={sheep:[1,1],goat:[1,1],deer:[1,1]};s.deer=1;s.deerT=1;s.deck=1}],
+ ['Everything finished',s=>{DONE3(s);s.pairs={sheep:[1,1],goat:[1,1],deer:[1,1]};s.deer=1;s.deerT=1;s.deck=1;s.board=1}],
  // the first ten keep their numbers (tests and notes refer to them); newer states are added below
  ['N03: on the ark, at the way in',s=>{DONE2(s);s.n03=N3NEW();s.mdone=['N01','N02'];door(s)}],
  ['N03: inside, Shem not yet met',s=>{DONE2(s);s.n03=N3NEW();s.n03.in=1;s.mdone=['N01','N02'];door(s);s.in={d:'animals',x:0,z:0}}],
@@ -1001,7 +1003,7 @@ function start(d){document.querySelectorAll('.ver').forEach(e=>e.textContent='v'
   const pb=$('bPlay'),label=pb.textContent;pb.disabled=true;pb.textContent='Loading the valley…';
   setTimeout(()=>loadModels(()=>{pb.disabled=false;pb.textContent=label;if(!valleyOK){const f=new THREE.Mesh(new THREE.PlaneGeometry(250,200),M(0x7fbf58));f.rotation.x=-Math.PI/2;f.position.y=1.2;scene.add(f);toast('The valley art did not load on this device.',true)}}),60);
   try{window.claude&&window.claude.hot&&window.claude.hot.snapshot(()=>G)}catch(e){}
-  window.__ll={drawAudition,audChoices,AUD,surfaceKind,sfx,toast,cap,setVoice,mvYaw,aim(x,z){if(x==null){joy.x=joy.y=0;return}const a=Math.atan2(x-P.x,z-P.z)-mvYaw();joy.x=-Math.sin(a);joy.y=-Math.cos(a)},get joy(){return joy},inCamStep,contextRaw,get capT(){return capT},get renderer(){return renderer},get dlgNow(){return dlgK},setGfx,get pics(){return pics},get IN(){return IN},get inBusy(){return inBusy},inEnter,inLeave,inFree,inHit,M2D,N3,ENTR,get helper(){return helper},get inScene(){return inScene},goalRaw,n04Open,get camera(){return camera},camBlocked,get dlgK(){return dlgK},get wallT(){return wallT},get G(){return G},CTX,HAY,get modal(){return modal},arkSpot,slotObj,get hullZ(){return hullZ},gqNow:()=>gq,worldStats,lodCheck,kitVeg,farSwap,smallThings,cells,terrLod,devTeleport,devOpen,devStats,LOCS,PROFILE,get SOFT(){return SOFT},DEVS,plantFix,tiles,get scene(){return scene},get loaded(){return modelsLoaded+(valleyOK?1:0)},P,animals,noah,doves,rigs,context,update,render,nextGoal,MISSIONS,replay,PICK,piles,setCarry,props,BUNDLES,DROP,ROPE,CPS,STAGE,STAGE_C,HERD,herdOf,applySave,motes,pics,takePics,devGo,devExit,get dev(){return !!dev},get gq(){return gq},NAV,AN,terr,LIGHTS,PEN,RPEN,CLOVER,BURROW,trail,cam:(y,p)=>{camYaw=y;if(p!=null)camPitch=p},keys,jump:()=>{jumpQ=true},info:()=>({calls:renderer.info.render.calls,tris:renderer.info.render.triangles,motion:motion&&motion.stats}),get motion(){return motion},
+  window.__ll={get parOn(){return parOn},boardOpen,boardNow,get scene(){return scene},get rigsN(){return rigs.length},replay,drawAudition,audChoices,AUD,surfaceKind,sfx,toast,cap,setVoice,mvYaw,aim(x,z){if(x==null){joy.x=joy.y=0;return}const a=Math.atan2(x-P.x,z-P.z)-mvYaw();joy.x=-Math.sin(a);joy.y=-Math.cos(a)},get joy(){return joy},inCamStep,contextRaw,get capT(){return capT},get renderer(){return renderer},get dlgNow(){return dlgK},setGfx,get pics(){return pics},get IN(){return IN},get inBusy(){return inBusy},inEnter,inLeave,inFree,inHit,M2D,N3,ENTR,get helper(){return helper},get inScene(){return inScene},goalRaw,n04Open,get camera(){return camera},camBlocked,get dlgK(){return dlgK},get wallT(){return wallT},get G(){return G},CTX,HAY,get modal(){return modal},arkSpot,slotObj,get hullZ(){return hullZ},gqNow:()=>gq,worldStats,lodCheck,kitVeg,farSwap,smallThings,cells,terrLod,devTeleport,devOpen,devStats,LOCS,PROFILE,get SOFT(){return SOFT},DEVS,plantFix,tiles,get scene(){return scene},get loaded(){return modelsLoaded+(valleyOK?1:0)},P,animals,noah,doves,rigs,context,update,render,nextGoal,MISSIONS,replay,PICK,piles,setCarry,props,BUNDLES,DROP,ROPE,CPS,STAGE,STAGE_C,HERD,herdOf,applySave,motes,pics,takePics,devGo,devExit,get dev(){return !!dev},get gq(){return gq},NAV,AN,terr,LIGHTS,PEN,RPEN,CLOVER,BURROW,trail,cam:(y,p)=>{camYaw=y;if(p!=null)camPitch=p},keys,jump:()=>{jumpQ=true},info:()=>({calls:renderer.info.render.calls,tris:renderer.info.render.triangles,motion:motion&&motion.stats}),get motion(){return motion},
     view:(px,py,pz,tx,ty,tz)=>{camera.position.set(px,py,pz);camera.lookAt(tx,ty,tz);cullTiles();renderer.render(scene,camera)},motionStep:dt=>motion&&motion.update(dt),groundChunks:()=>groundFx&&groundFx.chunks,dressObj,DRESS,get shadowsOn(){return shadowsOn}};
   if(!window.__LL_TEST)requestAnimationFrame(tick);
 }

@@ -93,7 +93,7 @@ function inPopulate(){const D=IN.D,G0=IN.group,A=D.anchors;IN.cols=D.colliders.m
   D.gates.forEach(g=>{jobs.push(put('gate',g.hinge.x,g.hinge.y,g.hinge.z,g.openYaw));const co=Math.cos(g.openYaw),si=Math.sin(g.openYaw);IN.cols.push({id:g.id,x:g.hinge.x+co*g.width/2,z:g.hinge.z-si*g.width/2,halfX:g.width/2,halfZ:.09,yaw:g.openYaw,low:true})});   // gates stand open in M2-A; closing them belongs to a later mission
   D.placements.forEach(p=>{if(p.objective==='N03')return;jobs.push(put(p.prop,p.x,p.y,p.z,p.yaw))});            // things that belong to later missions are shown where they will be used, not yet touchable
   D.lights.forEach(l=>{const s=new THREE.Sprite(new THREE.SpriteMaterial({map:inGlowTex,color:lin(DECK_LOOK[IN.deck].lamp),blending:THREE.AdditiveBlending,depthWrite:false,transparent:true,opacity:.75}));const k=DECK_LOOK[IN.deck].glow;s.scale.set(k,k,1);s.position.set(l.x,l.y-.1,l.z*.965);G0.add(s)});   // every lamp glows, near or far, so the deck never ends in darkness
-  inBuildPortals(G0);inDress(G0);
+  inBuildPortals(G0);inDress(G0);boardPlace();
   if(IN.deck==='animals'){
     N3.forEach(t=>{const p=D.placements.find(q=>q.id===t.pickup),f=A[t.stall+'_fixture'];jobs.push(put(t.item,p.x,p.y,p.z,p.yaw,'pick_'+t.id,true));
       if(t.placed)jobs.push(put(t.placed,f.x,f.y,f.z,0,'placed_'+t.id,true));jobs.push(put(t.result,f.x,f.y,f.z,0,'done_'+t.id,true));
@@ -116,7 +116,7 @@ function inShowN03(){if(!IN||IN.deck!=='animals')return;const o=IN.objs,n=G.n03;
   N3.forEach(t=>{const st=n[t.id]||0,carried=P.carry==='item'&&P.carryId===t.id,pk=o['pick_'+t.id],pl=o['placed_'+t.id],dn=o['done_'+t.id];
     if(pk){pk.visible=st===0&&!carried;if(pk.visible)IN.cols.push({item:1,low:true,x:pk.position.x,z:pk.position.z,halfX:.3,halfZ:.3})}
     if(pl)pl.visible=st===1;if(dn)dn.visible=st>=2;if(st>=1){const f=IN.D.anchors[t.stall+'_fixture'];IN.cols.push({item:1,low:true,x:f.x,z:f.z,halfX:.55,halfZ:.4})}})}
-function inDropDeck(){if(!IN)return;inFailHide();if(helper&&helper.g.parent)helper.g.parent.remove(helper.g);if(helper)helper.g.visible=false;inScene.remove(IN.group);
+function inDropDeck(){if(!IN)return;inFailHide();boardLift();if(helper&&helper.g.parent)helper.g.parent.remove(helper.g);if(helper)helper.g.visible=false;inScene.remove(IN.group);
   if(IN.root)IN.root.traverse(o=>{if(o.isMesh){o.geometry.dispose();const m=o.material;if(m&&m!==inLampMat){if(m.map){m.map.dispose();m.map=null}m.dispose()}if(o.userData.src){lambertCache.delete(o.userData.src);if(o.userData.src.map)o.userData.src.map.dispose();o.userData.src.dispose();o.userData.src=null}}});   // the deck owns its geometry, its materials and its wood texture: all are released, and forgotten by the material cache
   IN.group.traverse(o=>{if(o.isSprite&&o.material){if(o.material.map&&o.material.map!==inGlowTex)o.material.map.dispose();o.material.dispose()}else if(o.isMesh&&o.geometry&&o.geometry.type==='PlaneGeometry'){o.geometry.dispose();o.material.dispose()}});delete inGltf[IN.file]}   // the deck's meshes are released; props and the helper are tiny and stay ready
 // ---- going in, between decks, and out
@@ -139,7 +139,7 @@ function inLeave(){if(!IN||inBusy)return;inBusy=true;AUD.stopVoice();inFadeTo(1,
 // ---- every frame while inside
 function inLamps(){const L=IN.D.lights.map(l=>({l,d:hyp(l.x-P.x,l.z-P.z)})).sort((a,b)=>a.d-b.d),n=IN.nLights||4;for(let i=0;i<inLights.length;i++){const q=L[i];if(q&&i<n){inLights[i].position.set(q.l.x,q.l.y-.3,q.l.z*.9);inLights[i].visible=true}else inLights[i].visible=false}}
 function updInterior(dt){
-  inCamStep(dt);
+  inCamStep(dt);updAboard(dt);
   if((IN.lampT-=dt)<=0){IN.lampT=.35;inLamps()}
   if(helper&&helper.g.parent){const d=hyp(P.x-helper.x,P.z-helper.z);if(d<7)helper.yaw=turn(helper.yaw,Math.atan2(P.x-helper.x,P.z-helper.z),dt*4);helper.g.rotation.y=helper.yaw;loop(helper.rig,capT>0&&$('capWho').textContent===HELPER?'Talk':'Idle')}
   if((IN.ringT-=dt)<=0){IN.ringT=.2;const g=nextGoal();inRing.visible=!!g.ring;if(g.ring)inRing.position.set(g.x,IN.D.floorY+.04,g.z)}
