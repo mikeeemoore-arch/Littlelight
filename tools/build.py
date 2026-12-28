@@ -31,6 +31,14 @@ import audio_assets, shutil
 aud_cfg, _ = audio_assets.config('audio/'); shutil.rmtree(os.path.join(R, 'dist/audio'), ignore_errors=True)
 for rel, pth in audio_assets.files().items(): os.makedirs(os.path.dirname(os.path.join(R, 'dist/audio', rel)), exist_ok=True); shutil.copyfile(pth, os.path.join(R, 'dist/audio', rel))
 m2_files = m2_assets.prepare()
+# Valley Complete Art 02 extras that are switched on: the painted sky and five landmark pieces, each its own small file
+art_cfg = None
+if os.path.isdir(os.path.join(R, 'assets/valley-art-02/hero')):
+    os.makedirs(os.path.join(R, 'dist/art'), exist_ok=True)
+    shutil.copyfile(os.path.join(R, 'assets/valley-art-02/sky/storybook_sky_equirect.jpg'), os.path.join(R, 'dist/art/sky.jpg'))
+    art_cfg = {'sky': 'art/sky.jpg', 'hero': {}}
+    for f in sorted(os.listdir(os.path.join(R, 'assets/valley-art-02/hero'))):
+        shutil.copyfile(os.path.join(R, 'assets/valley-art-02/hero', f), os.path.join(R, 'dist/art', f)); art_cfg['hero'][f[:-4]] = 'url:art/' + f
 # Valley Complete Art 02 makes the valley too big to sit inside the page (the page must stay under 16 MiB): it is fetched as its own file, like the decks
 os.makedirs(os.path.join(R, 'dist/world'), exist_ok=True)
 open(os.path.join(R, 'dist/world/valley.json'), 'w').write('["' + b64('assets/world/noahs-valley-world-mobile.slim.glb') + '"]\n')
@@ -54,6 +62,7 @@ data = ("<script>/* embedded game data: the world placement file, the valley sce
         "window.LL_FAR={world:{" + ",".join(f'"{os.path.basename(p)[:-4]}":"{b64(os.path.relpath(p, R))}"' for p in sorted(__import__('glob').glob(os.path.join(R, 'assets/world/far/*.glb')))) + "},chars:{" + ",".join(f'{n}:"{b64("assets/models/lod/" + n + "_far.glb")}"' for n in ['noah', 'sheep', 'rabbit', 'goat', 'deer']) + "}};\n"
         "window.LL_PROPS={" + ",".join(f'{n}:"{b64("assets/props/" + n + ".glb")}"' for n in ['rope', 'bundle']) + "};\n"
         "window.LL_M2=" + json.dumps({'layout': m2_assets.layout(), 'files': {n: 'json:m2/' + n + '.json' for n in m2_files}}, separators=(',', ':')) + ";\n"
+        "window.LL_ART=" + json.dumps(art_cfg, separators=(',', ':')) + ";\n"
         "window.LL_STORY=" + json.dumps(story_cfg, separators=(',', ':'), ensure_ascii=False) + ";\n"
         "window.LL_AUDIO=" + json.dumps(aud_cfg, separators=(',', ':')) + ";</script>\n")
 assert shell.count('%%DATA%%') == 1

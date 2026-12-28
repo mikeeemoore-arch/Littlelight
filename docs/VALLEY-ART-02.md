@@ -15,3 +15,10 @@ Not done (from the pack's return list):
 - Noah's plank: the pack points out it is a runtime prop (`noah.pl`). Showing it only while he works is a small fix that belongs on the main branch.
 
 Version label on this build: 0.23.0-valley2.
+
+## v0.23.0-valley3 — extras switched on (candidate only)
+- Painted sky panorama (`art/sky.jpg`, 171 KB) replaces flat blue + ball clouds in the valley; falls back to the old sky if the file fails to load. Fog colour from the pack.
+- Five landmark pieces (mobile versions, ~127 KB each, separate files): olive and oak framing the first view, mossy rocks by the junction, willow by the river, acacia on the way to the ark. Each has a round collider.
+- Noah's plank no longer shown aboard the ark or on dry land.
+- NOT enabled: surface textures, macro terrain paint, ambient animals, character albedo, cascade.
+- Checked (headless Chrome, software rendering): M1 82/82, tour gq0 six animals no errors, lod pass, voyage n06 pass. Not rerun: full suites, portrait, device.
