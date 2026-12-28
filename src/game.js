@@ -1,5 +1,5 @@
 "use strict";
-const $=id=>document.getElementById(id),VER='0.21.0',SAVE='little-light-save',TAU=Math.PI*2;
+const $=id=>document.getElementById(id),VER='0.22.0',SAVE='little-light-save',TAU=Math.PI*2;
 const rnd=(a,b)=>a+Math.random()*(b-a),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),hyp=Math.hypot;
 let seed=11;const R=()=>(seed=(seed*16807)%2147483647)/2147483647;
 
@@ -445,7 +445,9 @@ function drawBook(tab){if(tab)bookTab=tab;AUD.stopVoice();takePics();const body=
     pv.disabled=bookPage===0;nx.disabled=bookPage===PAGES.length-1;pv.onclick=()=>{bookPage--;drawBook()};nx.onclick=()=>{bookPage++;drawBook()};pv.setAttribute('aria-label','Page before');nx.setAttribute('aria-label','Next page');nav.append(pv,dots,nx);body.appendChild(nav);
     body.appendChild(el('div','note','The story is retold from Genesis 6. The helping activities are imagined for this game.'))}
   else if(bookTab==='miss'){MISSIONS.forEach((m,i)=>{const done=m.id&&G.mdone.includes(m.id),c=el('div','mcard'+(m.id?'':' soon')+(done?' done':''));c.appendChild(el('div','mnum',done?'⭐':m.id?String(i+1):'…'));const t=el('div','mtxt');t.appendChild(el('b','',m.n));t.appendChild(el('div','',m.id?(done&&m.done()?'Finished!':m.d):'Not built yet.'));c.appendChild(t);
-      if(done&&m.done()){const b=el('button','plain mini','Play again');b.onclick=()=>replay(m.id);c.appendChild(b)}body.appendChild(c)})}
+      if(done&&(m.done()||G.replay)&&m.id&&!(G.replay&&G.replay===m.id)){const b=el('button','plain mini','Play again');b.onclick=()=>replay(m.id);c.appendChild(b)}body.appendChild(c)});
+    if(G.replay){const c=el('div','mcard',''),b=el('button','','↩ Back to my game');c.appendChild(el('div','small','You are playing "'+MISSIONS.find(m=>m.id===G.replay).n+'" again. Your own game is waiting, just as you left it.'));b.onclick=()=>replayEnd();c.appendChild(b);body.insertBefore(c,body.firstChild)}
+    if(Array.isArray(G.rew)&&G.rew.includes('ark_miniature')&&!G.replay){const c=el('div','mcard','');c.appendChild(el('b','','🛶 Keepsake: the little wooden ark'));const im=el('img');im.alt='A little wooden ark';im.style.cssText='display:block;max-width:220px;width:100%;border-radius:10px;margin-top:6px';c.appendChild(im);body.appendChild(c);miniPic().then(u=>{if(u)im.src=u;else im.remove()})}}
   else if(bookTab==='map'){const wrap=el('div','mapw');if(pics.map){const im=el('img');im.src=pics.map;im.alt='A map of the valley seen from above';wrap.appendChild(im)}
     const B=W.bounds,pin=(x,z,cls,txt)=>{const d=el('div','pin '+cls,txt);d.style.left=((x-B.xMin)/(B.xMax-B.xMin)*100)+'%';d.style.top=((z-B.zMin)/(B.zMax-B.zMin)*100)+'%';wrap.appendChild(d);return d};
     pin(0,-71,'lab','The Ark');pin(-67,37,'lab','Village');pin(-20,74,'lab','Meadow');pin(66,42,'lab','Forest');
@@ -501,7 +503,7 @@ const MISSIONS=[
 let mcT=0;
 function checkMissions(){if(capT>0||mcT>0)return;for(const m of MISSIONS){if(m.done&&m.done()&&!G.mshown.includes(m.id)){G.mshown.push(m.id);if(!G.mdone.includes(m.id))G.mdone.push(m.id);save();
   $('mcName').textContent=m.n;$('mcSub').textContent='📖 New storybook page: '+m.page;$('mc').classList.add('on');mcT=5;sfx.fanfare();puff('spark',P.x,P.y+1.8,P.z,14,1.8,1.8,.4);$('bBook').classList.add('new');say('Mission complete! '+m.n+'.','Storyteller',2);break}}}
-function replay(id){if(dev)return toast('Leave test mode first.');AUD.stopVoice();if((G.n06&&G.n06.rain&&id<'N06')||(G.n07&&G.n07.dry&&id<'N08'))return toast('That part of the story is behind us now. To play it again, use Start over.',true);   // the valley is under water (or the flood is over): earlier parts cannot be replayed in place yet
+function replay(id){if(dev)return toast('Leave test mode first.');AUD.stopVoice();if(G.replay||(G.n06&&G.n06.rain)||(G.n07&&G.n07.dry))return replayStart(id);   // once the rain has begun the valley is gone: a mission is played again in a copy, and the real game is put back afterwards (v0.22)
   if(id==='N01'){G.talk=0;G.n01={cp:[],give:0,friend:0}}if(id==='N02'){G.slots=[];G.bundles=[];G.insp=0;G.n02={prep:[0,0,0,0,0],loose:-1,onArk:0}}if(id==='N05'){G.n05=N5NEW()}if(id==='N06'){G.n06=N6NEW()}if(id==='N07'){G.n07=N7NEW()}if(id==='N08'){G.n08=N8NEW()}if(id==='N03'){G.n04old=n04Open()?1:0;G.n03={in:0,meet:0,bed:0,water:0,food:0,done:0}}if(id==='N04'){G.pairs={sheep:[0,0],goat:[0,0],deer:[0,0]};G.deer=0;G.deerT=0;G.trust={};G.board=0}G.cheer=0;G.mshown=G.mshown.filter(x=>x!==id);save();applySave();closeScreen('book');toast('Playing "'+MISSIONS.find(m=>m.id===id).n+'" again!')}
 
 /* ================= goals and actions ================= */
@@ -511,6 +513,7 @@ const n04Open=()=>!!(G.n03.done||G.n04old);   // Two by Two opens after the stal
 const MORDER=['N01','N02','N03','N04','N05','N06','N07','N08'];   // the missions that exist, in order
 function goalRaw(){
   for(const id of MORDER){if(id==='N03'&&!M2)continue;if(id>'N04'&&!M2)break;if(id==='N04'&&!n04Open()&&M2)continue;const M=LLM.missions[id],s=M.steps.find(s=>!s.done(CTX));if(!s)continue;const at=val(s.at,CTX)||noah;return{id:s.id,mission:id,icon:val(s.icon,CTX),t:val(s.text,CTX),hint:val(s.hint,CTX)||'',x:at.x,z:at.z,deck:s.deck||null,ring:val(s.ring,CTX)||0}}
+  if(G.n08&&G.n08.done)return{id:'free.noah',icon:'🌈',t:'Noah\'s story is complete! Explore as you like',hint:'Visit the animals in their meadows, the seedling and the little ark on the hill, or go back inside the ark. You can play any part again from the storybook.',x:P.x,z:P.z,deck:IN?IN.deck:null};
   if(!G.deck)return{id:'free.deck',icon:'⛵',t:'Walk up the long ramp onto the ark',hint:'The ramp is the long wooden slope in the middle of the ark.',x:AN.ark_ramp_start.x,z:AN.ark_ramp_start.z};
   if(G.lights.length<8){let b=null,bd=1e9;LIGHTS.forEach((l,i)=>{if(G.lights.includes(i))return;const d=IN?0:hyp(P.x-l[0],P.z-l[1]);if(d<bd){bd=d;b=l}});return{id:'free.lights',icon:'✨',t:'Find the little lights · '+G.lights.length+'/8',hint:'Little lights are hidden around the valley. Walk into one to catch it.',x:b[0],z:b[1]}}
   return{id:'free.done',icon:'🌈',t:'You did everything! More is coming.',hint:'',x:noah.x,z:noah.z};
@@ -637,7 +640,7 @@ function update(dt){
   // ---- player: the placement file's navigation decides where feet can go; a jump is a hop on top of that
   const gpad=pad(dt);let jx=joy.x+gpad.x,jy=-joy.y-gpad.y;
   if(keys.a||keys.arrowleft)jx-=1;if(keys.d||keys.arrowright)jx+=1;if(keys.w||keys.arrowup)jy+=1;if(keys.s||keys.arrowdown)jy-=1;
-  stepAct(dt);if(P.act){jx=jy=0;jumpQ=false}
+  stepAct(dt);if(P.act||voyHold()){jx=jy=0;jumpQ=false}
   let m=hyp(jx,jy),moving=false;const run=P.sprint||keys.shift||padRun,two=twoHand();
   let wx=0,wz=0;if(m>.14){if(m>1){jx/=m;jy/=m;m=1}const my=mvYaw(),fx=Math.sin(my),fz=Math.cos(my),sp=(run?(two?4.6:5.8):(nearShy?1.6:3.4))*Math.min(1,m*1.15)*(dev&&devFast?3:1);wx=(fx*jy-fz*jx)/m*sp;wz=(fz*jy+fx*jx)/m*sp}
   const k=1-Math.exp(-dt*(m>.14?9:13));P.vx+=(wx-P.vx)*k;P.vz+=(wz-P.vz)*k;                 // ease in and out instead of snapping to full speed
@@ -695,7 +698,7 @@ function updOutside(dt){updEntrance();updBoarding(dt);
   // ---- far nature tiles rest while they are out in the fog
   if((visT-=dt)<=0){visT=.5;showTiles()}
 }
-function updCommon(dt){
+function updCommon(dt){updReplay(dt);
   // ---- particles and animation mixers
   for(let i=parts.length-1;i>=0;i--){const p=parts[i];p.life-=dt;p.vy+=p.gr*dt;p.s.position.x+=p.vx*dt;p.s.position.y+=p.vy*dt;p.s.position.z+=p.vz*dt;const k=clamp(p.life*2,0,1);p.s.scale.set(p.sz*k,p.sz*k,1);if(p.life<=0){if(p.s.parent)p.s.parent.remove(p.s);parts.splice(i,1)}}
   for(let i=0;i<rigs.length;i++){const A=rigs[i];if(A.once>0)A.once-=dt;const o=A.owner;if(o&&o!==P.g&&(!o.visible||o.userData.off||(IN&&!A.inside))&&A.once<=0){A.lag=Math.min(A.lag+dt,2);continue}   // hidden or off-screen: animation is not computed, and catches up when seen again
@@ -1007,7 +1010,8 @@ $('bSens').onclick=()=>{const i=SENS.findIndex(s=>s[0]===G.sens);setSens(SENS[(i
 $('bVoice0').onclick=()=>setVoice(!G.voice);$('bVoice1').onclick=()=>{setVoice(!G.voice);save()};
 $('bGrown').onclick=()=>{$('grown').classList.add('on');drawAudition()};$('bGrown2').onclick=()=>{$('grown').classList.add('on');drawAudition()};$('calmBox').onchange=()=>{G.calm=$('calmBox').checked?1:0;save();ambUpdate()};$('bLedOk').onclick=()=>{closeScreen('ledger');sfx.tap()};$('bGrownBack').onclick=()=>{AUD.stopAudition();$('grown').classList.remove('on')};
 $('bReset').onclick=()=>$('confirm').classList.add('on');$('bNo').onclick=()=>$('confirm').classList.remove('on');
-$('bYes').onclick=()=>{AUD.stopVoice();if(dev){dev=null}const v=G.voice,s=G.sound,gr=G.grass,se=G.sens,gf=G.gfx;G=fresh();G.voice=v;G.sound=s;G.grass=gr;G.sens=se;G.gfx=gf;G.seen=1;camYaw=Math.PI;P.face=Math.PI;applySave();setGrass(gr!==0);try{localStorage.removeItem(SAVE);localStorage.removeItem(PICKEY)}catch(e){}delete pics['A Place for Everyone'];$('confirm').classList.remove('on');closeScreen('pause');capQ=[];nextCap();toast('Fresh start!')};
+$('bYes').onclick=()=>{AUD.stopVoice();if(G.replay){replayEnd();$('confirm').classList.remove('on');closeScreen('pause');return}   // while a mission is being played again, "start over" only leaves the replay: the finished game is never wiped from here
+  if(dev){dev=null}const v=G.voice,s=G.sound,gr=G.grass,se=G.sens,gf=G.gfx;G=fresh();G.voice=v;G.sound=s;G.grass=gr;G.sens=se;G.gfx=gf;G.seen=1;camYaw=Math.PI;P.face=Math.PI;applySave();setGrass(gr!==0);try{localStorage.removeItem(SAVE);localStorage.removeItem(PICKEY)}catch(e){}delete pics['A Place for Everyone'];$('confirm').classList.remove('on');closeScreen('pause');capQ=[];nextCap();toast('Fresh start!')};
 
 function start(d){document.querySelectorAll('.ver').forEach(e=>e.textContent='v'+VER);{let n=0,t0=0;const v=$('verTitle');if(v)v.onclick=()=>{const t=performance.now();n=t-t0<1500?n+1:1;t0=t;if(n>=5){n=0;location.hash='dev';v.textContent='Test build v'+VER+' · test mode will open when you press Play'}}}
   
@@ -1019,7 +1023,7 @@ function start(d){document.querySelectorAll('.ver').forEach(e=>e.textContent='v'
   const pb=$('bPlay'),label=pb.textContent;pb.disabled=true;pb.textContent='Loading the valley…';
   setTimeout(()=>loadModels(()=>{pb.disabled=false;pb.textContent=label;if(!valleyOK){const f=new THREE.Mesh(new THREE.PlaneGeometry(250,200),M(0x7fbf58));f.rotation.x=-Math.PI/2;f.position.y=1.2;scene.add(f);toast('The valley art did not load on this device.',true)}}),60);
   try{window.claude&&window.claude.hot&&window.claude.hot.snapshot(()=>G)}catch(e){}
-  window.__ll={dryGround,n8Open,seaPic,storyCard,flood,get fam(){return fam},get sea(){return sea},voyShow,voyContext,n5Open,get N5IDS(){return N5IDS},get parOn(){return parOn},boardOpen,boardNow,get scene(){return scene},get rigsN(){return rigs.length},replay,drawAudition,audChoices,AUD,surfaceKind,sfx,toast,cap,setVoice,mvYaw,aim(x,z){if(x==null){joy.x=joy.y=0;return}const a=Math.atan2(x-P.x,z-P.z)-mvYaw();joy.x=-Math.sin(a);joy.y=-Math.cos(a)},get joy(){return joy},inCamStep,contextRaw,get capT(){return capT},get renderer(){return renderer},get dlgNow(){return dlgK},setGfx,get pics(){return pics},get IN(){return IN},get inBusy(){return inBusy},inEnter,inLeave,inFree,inHit,M2D,N3,ENTR,get helper(){return helper},get inScene(){return inScene},goalRaw,n04Open,get camera(){return camera},camBlocked,get dlgK(){return dlgK},get wallT(){return wallT},get G(){return G},CTX,HAY,get modal(){return modal},arkSpot,slotObj,get hullZ(){return hullZ},gqNow:()=>gq,worldStats,lodCheck,kitVeg,farSwap,smallThings,cells,terrLod,devTeleport,devOpen,devStats,LOCS,PROFILE,get SOFT(){return SOFT},DEVS,plantFix,tiles,get scene(){return scene},get loaded(){return modelsLoaded+(valleyOK?1:0)},P,animals,noah,doves,rigs,context,update,render,nextGoal,MISSIONS,replay,PICK,piles,setCarry,props,BUNDLES,DROP,ROPE,CPS,STAGE,STAGE_C,HERD,herdOf,applySave,motes,pics,takePics,devGo,devExit,get dev(){return !!dev},get gq(){return gq},NAV,AN,terr,LIGHTS,PEN,RPEN,CLOVER,BURROW,trail,cam:(y,p)=>{camYaw=y;if(p!=null)camPitch=p},keys,jump:()=>{jumpQ=true},info:()=>({calls:renderer.info.render.calls,tris:renderer.info.render.triangles,motion:motion&&motion.stats}),get motion(){return motion},
+  window.__ll={get tNow(){return tNow},replayStart,replayEnd,miniPic,voyHold,dryGround,n8Open,seaPic,storyCard,flood,get fam(){return fam},get sea(){return sea},voyShow,voyContext,n5Open,get N5IDS(){return N5IDS},get parOn(){return parOn},boardOpen,boardNow,get scene(){return scene},get rigsN(){return rigs.length},replay,drawAudition,audChoices,AUD,surfaceKind,sfx,toast,cap,setVoice,mvYaw,aim(x,z){if(x==null){joy.x=joy.y=0;return}const a=Math.atan2(x-P.x,z-P.z)-mvYaw();joy.x=-Math.sin(a);joy.y=-Math.cos(a)},get joy(){return joy},inCamStep,contextRaw,get capT(){return capT},get renderer(){return renderer},get dlgNow(){return dlgK},setGfx,get pics(){return pics},get IN(){return IN},get inBusy(){return inBusy},inEnter,inLeave,inFree,inHit,M2D,N3,ENTR,get helper(){return helper},get inScene(){return inScene},goalRaw,n04Open,get camera(){return camera},camBlocked,get dlgK(){return dlgK},get wallT(){return wallT},get G(){return G},CTX,HAY,get modal(){return modal},arkSpot,slotObj,get hullZ(){return hullZ},gqNow:()=>gq,worldStats,lodCheck,kitVeg,farSwap,smallThings,cells,terrLod,devTeleport,devOpen,devStats,LOCS,PROFILE,get SOFT(){return SOFT},DEVS,plantFix,tiles,get scene(){return scene},get loaded(){return modelsLoaded+(valleyOK?1:0)},P,animals,noah,doves,rigs,context,update,render,nextGoal,MISSIONS,replay,PICK,piles,setCarry,props,BUNDLES,DROP,ROPE,CPS,STAGE,STAGE_C,HERD,herdOf,applySave,motes,pics,takePics,devGo,devExit,get dev(){return !!dev},get gq(){return gq},NAV,AN,terr,LIGHTS,PEN,RPEN,CLOVER,BURROW,trail,cam:(y,p)=>{camYaw=y;if(p!=null)camPitch=p},keys,jump:()=>{jumpQ=true},info:()=>({calls:renderer.info.render.calls,tris:renderer.info.render.triangles,motion:motion&&motion.stats}),get motion(){return motion},
     view:(px,py,pz,tx,ty,tz)=>{camera.position.set(px,py,pz);camera.lookAt(tx,ty,tz);cullTiles();renderer.render(scene,camera)},motionStep:dt=>motion&&motion.update(dt),groundChunks:()=>groundFx&&groundFx.chunks,dressObj,DRESS,get shadowsOn(){return shadowsOn}};
   if(!window.__LL_TEST)requestAnimationFrame(tick);
 }

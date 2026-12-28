@@ -18,7 +18,7 @@ const press=async()=>{await ev(()=>{const c=window.__ll.context();if(c)c.fn()});
 const caps=async()=>{for(let i=0;i<8&&await ev(()=>window.__ll.capT>0);i++){await ev(()=>document.getElementById('cap').click());await step(6)}};
 const six=()=>ev(()=>{const L=window.__ll,B=L.animals.filter(a=>a.pair);return B.map(a=>({k:a.pair+(a.m?'_b':'_a'),x:+a.x.toFixed(1),z:+a.z.toFixed(1),y:+a.y.toFixed(1),inValley:a.g.parent===L.scene,onDeck:!!(L.IN&&a.g.parent===L.IN.group),d:+Math.hypot(a.x-L.P.x,a.z-L.P.z).toFixed(1)}))});
 const RAMP=[[9,-33],[9,-45],[9,-58],[6.5,-62.5],[4.6,-65]];
-const part=n=>!ONLY||ONLY===n;
+const part=n=>!ONLY||ONLY===n;let n0all=12;
 
 if(part('board')){ // ================= v0.17 animal boarding =================
 await open(BASE);
@@ -220,6 +220,28 @@ ok('after the end the child can still walk about: the goal is free play, never e
 await walkTo(D.exit_ramp.x,D.exit_ramp.z,false,1.5,1200);await walkTo(9,22,false,1,600);await walkTo(9,10.4,false,.7,600);await step(6);ok('back up the ramp the door leads into the ark',/Go inside the ark/.test(await label()),[await label(),await ev(()=>[window.__ll.P.x,window.__ll.P.z])]);await press();await p.waitForTimeout(400);
 ok('inside, the stalls are empty now and the animals are not in two places',await ev(()=>{const L=window.__ll;return L.IN.deck==='animals'&&L.animals.filter(a=>a.pair).every(a=>!a.g.parent)}));
 await step(400);await open();{const g=await G();ok('reload at the very end: everything kept, reward not given twice',g.n08.done===1&&g.rew.length===1&&g.mdone.length===8)}
+}
+
+if(part('replay')){ // ================= v0.22 playing any mission again from the finished game; the keepsake; free play =================
+const N6D={rain:1,pet:3,care:['sheep','goat','deer'],basket:1,fam:1,done:1},N7D={wl:1,br:1,bird:4,sort:1,brace:1,dry:1,done:1};
+const END=Object.assign({},ABOARD,{n05:N5DONE,n06:N6D,n07:N7D,n08:{out:['sheep','goat','deer'],plant:1,bow:1,done:1,end:1},rew:['ark_miniature'],lights:[1,4],stars:{'N02.saw.0':1},mdone:['N01','N02','N03','N04','N05','N06','N07','N08'],mshown:['N01','N02','N03','N04','N05','N06','N07','N08'],in:{d:'dry',x:30,z:50}});
+await open(END);const real=JSON.stringify(await G());
+ok('the finished game: free play on dry land, the little ark standing on the hill',/^free\.noah/.test(await goal())&&await ev(()=>{const L=window.__ll;for(let i=0;i<5;i++)L.update(1/30);return !!(L.IN.dry.mini&&L.IN.dry.mini.visible)}),await goal());
+{const r=await ev(async()=>{document.getElementById('bBook').click();document.querySelector('#bookTabs button[data-t="miss"]').click();await new Promise(r=>setTimeout(r,700));const b=document.getElementById('bookBody');const out={again:[...b.querySelectorAll('button')].filter(q=>q.textContent==='Play again').length,keep:/Keepsake: the little wooden ark/.test(b.textContent),img:!!(b.querySelector('img')&&b.querySelector('img').src.length>1000)};document.querySelectorAll('.screen.on').forEach(s=>s.classList.remove('on'));window.__ll.modal=false;return out});
+ ok('the missions page offers "Play again" for all eight and shows the keepsake with its picture',r.again===8&&r.keep&&r.img,r)}
+for(const [id,re,where] of [['N02',/^N02\.wood/,'valley'],['N04',/^N04\.sheep/,'valley'],['N06',/^N06\.rain/,'animals'],['N08',/^N08\.land/,'animals']]){
+  await ev(id=>window.__ll.replay(id),id);await p.waitForTimeout(200);await settle();await step(20);const g=await G(),w=await ev(()=>window.__ll.IN?window.__ll.IN.deck:'valley');
+  ok('play '+id+' again from the finished game: it starts at its beginning ('+where+'), with everything before it done',g.replay===id&&re.test(await goal())&&w===where&&g.mdone.length===['N01','N02','N03','N04','N05','N06','N07','N08'].indexOf(id)&&typeof g.main==='string',[await goal(),w,g.mdone.length])}
+ok('in N04 again the six animals are back in the valley; nothing was copied',await ev(async()=>{const L=window.__ll;L.replay('N04');await new Promise(r=>setTimeout(r,200));for(let i=0;i<10;i++)L.update(1/30);return L.animals.filter(a=>a.pair).every(a=>a.g.parent===L.scene)&&L.animals.length})===n0all);
+await ev(()=>window.__ll.replay('N06'));await p.waitForTimeout(200);await settle();await step(10);
+await step(400);await open();{const g=await G();ok('reload during a replay: still in the replay, and the finished game is still held safe inside the save',g.replay==='N06'&&JSON.parse(g.main).mdone.length===8&&/^N06\.rain/.test(await goal()),await goal())}
+{const r=await ev(()=>{document.getElementById('bBook').click();document.querySelector('#bookTabs button[data-t="miss"]').click();const b=document.getElementById('bookBody');const back=[...b.querySelectorAll('button')].find(q=>/Back to my game/.test(q.textContent));const has=!!back;document.querySelectorAll('.screen.on').forEach(s=>s.classList.remove('on'));window.__ll.modal=false;return has});ok('the missions page shows "Back to my game" while replaying',r)}
+{await ev(()=>{document.getElementById('bYes').click()});await p.waitForTimeout(200);await settle();await step(10);const g=await G();ok('"Start over" pressed during a replay only leaves the replay: the finished game is not wiped',!g.replay&&g.mdone.length===8&&g.n08.done===1)}
+// finishing the replayed mission brings the real game back by itself
+await ev(()=>window.__ll.replay('N06'));await p.waitForTimeout(200);await settle();await step(10);
+await ev(()=>{const L=window.__ll;L.G.sens=1.4;L.G.n06={rain:1,pet:3,care:['sheep','goat','deer'],basket:1,fam:1,done:1}});await step(30);await ev(()=>{const m=document.getElementById('mc');if(m)m.click()});await step(260);await p.waitForTimeout(300);await settle();await step(30);
+{const g=await G();const same=JSON.parse(real);ok('when the replayed mission is finished the real game comes back exactly as it was (eight missions, lights, star, keepsake once, same place)',!g.replay&&!g.main&&g.mdone.length===8&&g.lights.join()===same.lights.join()&&g.stars['N02.saw.0']===1&&g.rew.join()==='ark_miniature'&&g.n08.end===1&&await ev(()=>window.__ll.IN&&window.__ll.IN.deck)==='dry',[g.mdone.length,g.lights,g.rew]);
+ ok('a setting changed during the replay is kept',g.sens===1.4,g.sens);ok('and the six animals are back in their meadows',(await six()).every(a=>a.onDeck))}
 }
 ok('no errors on the page',errs.length===0,errs.slice(0,4));
 console.log(fail?'FAILED: '+fail:'ALL PASSED');await b.close();srv.close();process.exit(fail?1:0)})().catch(e=>{console.log('TEST CRASH',e.message);process.exit(1)});
