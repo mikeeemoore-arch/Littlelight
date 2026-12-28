@@ -1,0 +1,259 @@
+{
+  "supplies": [
+    {
+      "id": "art_cargo_0_-1",
+      "x": -32.5,
+      "z": -7.65,
+      "halfX": 1.45,
+      "halfZ": 0.96,
+      "type": "box",
+      "yaw": 0
+    },
+    {
+      "id": "art_cargo_0_1",
+      "x": -32.5,
+      "z": 7.65,
+      "halfX": 1.45,
+      "halfZ": 0.96,
+      "type": "box",
+      "yaw": 0
+    },
+    {
+      "id": "art_cargo_1_-1",
+      "x": -19.5,
+      "z": -7.65,
+      "halfX": 1.45,
+      "halfZ": 0.96,
+      "type": "box",
+      "yaw": 0
+    },
+    {
+      "id": "art_cargo_1_1",
+      "x": -19.5,
+      "z": 7.65,
+      "halfX": 1.45,
+      "halfZ": 0.96,
+      "type": "box",
+      "yaw": 0
+    },
+    {
+      "id": "art_cargo_2_-1",
+      "x": -6.5,
+      "z": -7.65,
+      "halfX": 1.45,
+      "halfZ": 0.96,
+      "type": "box",
+      "yaw": 0
+    },
+    {
+      "id": "art_cargo_2_1",
+      "x": -6.5,
+      "z": 7.65,
+      "halfX": 1.45,
+      "halfZ": 0.96,
+      "type": "box",
+      "yaw": 0
+    },
+    {
+      "id": "art_cargo_3_-1",
+      "x": 6.5,
+      "z": -7.65,
+      "halfX": 1.45,
+      "halfZ": 0.96,
+      "type": "box",
+      "yaw": 0
+    },
+    {
+      "id": "art_cargo_3_1",
+      "x": 6.5,
+      "z": 7.65,
+      "halfX": 1.45,
+      "halfZ": 0.96,
+      "type": "box",
+      "yaw": 0
+    },
+    {
+      "id": "art_cargo_4_-1",
+      "x": 19.5,
+      "z": -7.65,
+      "halfX": 1.45,
+      "halfZ": 0.96,
+      "type": "box",
+      "yaw": 0
+    },
+    {
+      "id": "art_cargo_4_1",
+      "x": 19.5,
+      "z": 7.65,
+      "halfX": 1.45,
+      "halfZ": 0.96,
+      "type": "box",
+      "yaw": 0
+    },
+    {
+      "id": "art_cargo_5_-1",
+      "x": 32.5,
+      "z": -7.65,
+      "halfX": 1.45,
+      "halfZ": 0.96,
+      "type": "box",
+      "yaw": 0
+    },
+    {
+      "id": "art_cargo_5_1",
+      "x": 32.5,
+      "z": 7.65,
+      "halfX": 1.45,
+      "halfZ": 0.96,
+      "type": "box",
+      "yaw": 0
+    }
+  ],
+  "animals": [],
+  "family": [
+    {
+      "id": "art_linen_0_-1",
+      "x": -32.5,
+      "z": -7.65,
+      "halfX": 1.3,
+      "halfZ": 0.85,
+      "type": "box",
+      "yaw": 0
+    },
+    {
+      "id": "art_privacy_0_-1",
+      "x": -30.6,
+      "z": -7.08,
+      "halfX": 0.14,
+      "halfZ": 1.67,
+      "type": "box",
+      "yaw": 0
+    },
+    {
+      "id": "art_linen_0_1",
+      "x": -32.5,
+      "z": 7.65,
+      "halfX": 1.3,
+      "halfZ": 0.85,
+      "type": "box",
+      "yaw": 0
+    },
+    {
+      "id": "art_privacy_0_1",
+      "x": -30.6,
+      "z": 7.08,
+      "halfX": 0.14,
+      "halfZ": 1.67,
+      "type": "box",
+      "yaw": 0
+    },
+    {
+      "id": "art_linen_1_-1",
+      "x": -19.5,
+      "z": -7.65,
+      "halfX": 1.3,
+      "halfZ": 0.85,
+      "type": "box",
+      "yaw": 0
+    },
+    {
+      "id": "art_privacy_1_-1",
+      "x": -17.6,
+      "z": -7.08,
+      "halfX": 0.14,
+      "halfZ": 1.67,
+      "type": "box",
+      "yaw": 0
+    },
+    {
+      "id": "art_linen_1_1",
+      "x": -19.5,
+      "z": 7.65,
+      "halfX": 1.3,
+      "halfZ": 0.85,
+      "type": "box",
+      "yaw": 0
+    },
+    {
+      "id": "art_privacy_1_1",
+      "x": -17.6,
+      "z": 7.08,
+      "halfX": 0.14,
+      "halfZ": 1.67,
+      "type": "box",
+      "yaw": 0
+    },
+    {
+      "id": "art_linen_4_-1",
+      "x": 19.5,
+      "z": -7.65,
+      "halfX": 1.3,
+      "halfZ": 0.85,
+      "type": "box",
+      "yaw": 0
+    },
+    {
+      "id": "art_privacy_4_-1",
+      "x": 21.4,
+      "z": -7.08,
+      "halfX": 0.14,
+      "halfZ": 1.67,
+      "type": "box",
+      "yaw": 0
+    },
+    {
+      "id": "art_linen_4_1",
+      "x": 19.5,
+      "z": 7.65,
+      "halfX": 1.3,
+      "halfZ": 0.85,
+      "type": "box",
+      "yaw": 0
+    },
+    {
+      "id": "art_privacy_4_1",
+      "x": 21.4,
+      "z": 7.08,
+      "halfX": 0.14,
+      "halfZ": 1.67,
+      "type": "box",
+      "yaw": 0
+    },
+    {
+      "id": "art_linen_5_-1",
+      "x": 32.5,
+      "z": -7.65,
+      "halfX": 1.3,
+      "halfZ": 0.85,
+      "type": "box",
+      "yaw": 0
+    },
+    {
+      "id": "art_privacy_5_-1",
+      "x": 34.4,
+      "z": -7.08,
+      "halfX": 0.14,
+      "halfZ": 1.67,
+      "type": "box",
+      "yaw": 0
+    },
+    {
+      "id": "art_linen_5_1",
+      "x": 32.5,
+      "z": 7.65,
+      "halfX": 1.3,
+      "halfZ": 0.85,
+      "type": "box",
+      "yaw": 0
+    },
+    {
+      "id": "art_privacy_5_1",
+      "x": 34.4,
+      "z": 7.08,
+      "halfX": 0.14,
+      "halfZ": 1.67,
+      "type": "box",
+      "yaw": 0
+    }
+  ]
+}

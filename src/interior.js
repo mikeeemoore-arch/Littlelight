@@ -11,10 +11,12 @@ let IN=null,inBusy=false,inScene=null,inFade=null,inLampMat=null,inRing=null,ent
 const inGltf={},inLights=[];
 /* Each deck has its own look: the colour of its light and haze, how its lamps burn, and how its wood is toned.
    The decks' own painted colours are kept; `wood` only shifts them (tint, how much orange is taken out, how much planks differ). */
-const DECK_LOOK={
-  animals:{sky:0xf3e6d0,ground:0x6a5540,hemi:.62,amb:.14,lamp:0xffb45e,lampI:1.75,lampR:15,haze:0x6b5540,near:26,far:150,wood:{tint:[1,.97,.9],grey:.3,vary:.13},glow:1.7},      // straw-gold lamps over the stalls
-  supplies:{sky:0xdfe3e6,ground:0x4f4a44,hemi:.5,amb:.1,lamp:0xffd29a,lampI:1.45,lampR:13,haze:0x47423c,near:22,far:140,wood:{tint:[.84,.86,.88],grey:.48,vary:.1},glow:1.4},    // a cool, dim hold: grey timber, pale lamps
-  family:{sky:0xffeedd,ground:0x7a5c48,hemi:.72,amb:.18,lamp:0xffa878,lampI:1.6,lampR:16,haze:0x80614c,near:30,far:160,wood:{tint:[1.07,1.0,.9],grey:.22,vary:.11},glow:1.9}};   // the brightest: honey wood and rosy lamps
+const ART2=!!(M2&&M2.files.extra_portal_steps);      // Ark Interior Art Pack 02 is in this build: textured decks with their own furnishing
+const LOOK2={sky:0xfff1df,ground:0x9a8f80,hemi:1.02,amb:.32,ambC:0xf2eee5,lamp:0xffd5a0,lampI:1.15,lampR:17,decay:1.35,haze:0x806f5b,near:24,far:78,wood:null,glow:1.25,lights:4};   // the art pack's tested lighting baseline, used as given: neutral warm fill, four nearest lamps
+const DECK_LOOK=ART2?{animals:LOOK2,supplies:LOOK2,family:LOOK2}:{
+  animals:{sky:0xf3e6d0,ground:0x6a5540,hemi:.62,amb:.14,lamp:0xffb45e,lampI:1.75,lampR:15,haze:0x6b5540,near:26,far:150,wood:{tint:[1,.97,.9],grey:.3,vary:.13},glow:1.7},
+  supplies:{sky:0xdfe3e6,ground:0x4f4a44,hemi:.5,amb:.1,lamp:0xffd29a,lampI:1.45,lampR:13,haze:0x47423c,near:22,far:140,wood:{tint:[.84,.86,.88],grey:.48,vary:.1},glow:1.4},
+  family:{sky:0xffeedd,ground:0x7a5c48,hemi:.72,amb:.18,lamp:0xffa878,lampI:1.6,lampR:16,haze:0x80614c,near:30,far:160,wood:{tint:[1.07,1.0,.9],grey:.22,vary:.11},glow:1.9}};
 /* Which way the stairs at each marked spot go. The family deck is uppermost, then the animals, then the supplies hold; the way out is up to daylight from every deck. */
 const DECK_LEVEL={supplies:0,animals:1,family:2},PORTAL_ICON={animals:'🐑',supplies:'🧺',family:'🏠',out:'☀️'};
 function m2Load(name){if(inGltf[name])return inGltf[name];return inGltf[name]=new Promise((res,rej)=>{if(!M2||!M2.files[name])return rej(new Error('not in this build: '+name));
@@ -33,12 +35,12 @@ function inEnsureScene(){if(inScene)return;inScene=new THREE.Scene();inScene.bac
   inGlowTex=tex((x,s)=>{const g=x.createRadialGradient(s/2,s/2,0,s/2,s/2,s/2);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.25,'rgba(255,255,255,.55)');g.addColorStop(.6,'rgba(255,255,255,.14)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,s,s)},64);
   inRing=new THREE.Mesh(new THREE.RingGeometry(.62,.8,28),new THREE.MeshBasicMaterial({color:lin(0xffd23a),transparent:true,opacity:.7,depthWrite:false}));inRing.rotation.x=-Math.PI/2;inRing.visible=false;inScene.add(inRing)}
 function inApplyLook(deck){const L=DECK_LOOK[deck],hz=lin(L.haze);inScene.background=hz;inScene.fog.color.copy(hz);inScene.fog.near=L.near;inScene.fog.far=L.far;
-  inHemi.color.copy(lin(L.sky));inHemi.groundColor.copy(lin(L.ground));inHemi.intensity=L.hemi;inAmb.color.copy(lin(L.sky));inAmb.intensity=L.amb;const n=inLite()?4:6;
-  inLights.forEach((l,i)=>{l.color.copy(lin(L.lamp));l.intensity=L.lampI;l.distance=L.lampR;l.visible=i<n});IN.nLights=n}
+  inHemi.color.copy(lin(L.sky));inHemi.groundColor.copy(lin(L.ground));inHemi.intensity=L.hemi;inAmb.color.copy(lin(L.ambC||L.sky));inAmb.intensity=L.amb;const n=L.lights||(inLite()?4:6);
+  inLights.forEach((l,i)=>{l.color.copy(lin(L.lamp));l.intensity=L.lampI;l.distance=L.lampR;l.decay=L.decay||1.5;l.visible=i<n});IN.nLights=n}
 /* Natural wood: the pack paints each deck in a few flat browns, which reads as one orange surface under warm light.
    Each plank-sized patch is nudged lighter or darker and a little redder or greyer, some of the orange is taken out, and the deck's tint is applied.
    Same triangles, same layout; only the colour stored on each corner changes. */
-function inWood(root,W){const h=(a,b,c)=>{let n=Math.sin(a*127.1+b*311.7+c*74.7)*43758.5453;return n-Math.floor(n)},v=new THREE.Vector3();root.updateMatrixWorld(true);
+function inWood(root,W){if(!W)return;const h=(a,b,c)=>{let n=Math.sin(a*127.1+b*311.7+c*74.7)*43758.5453;return n-Math.floor(n)},v=new THREE.Vector3();root.updateMatrixWorld(true);
   root.traverse(o=>{if(!o.isMesh||/_lamps_/.test(o.name))return;const g=o.geometry,p=g.attributes.position,c=g.attributes.color;if(!c||!p)return;const n=p.count,out=new Float32Array(n*3);
     for(let i=0;i<n;i++){v.set(p.getX(i),p.getY(i),p.getZ(i)).applyMatrix4(o.matrixWorld);const a=h(Math.floor(v.x/2.4),Math.floor(v.y/.42),Math.floor(v.z/.5)),b=h(Math.floor(v.x/2.4)+9,Math.floor(v.y/.42),Math.floor(v.z/.5)+5),k=1+(a-.5)*2*W.vary;
       let r=c.getX(i),gg=c.getY(i),bl=c.getZ(i);const lum=.3*r+.59*gg+.11*bl;r+=(lum-r)*W.grey;gg+=(lum-gg)*W.grey;bl+=(lum-bl)*W.grey;
@@ -58,7 +60,11 @@ function inPortals(){const D=IN.D,A=D.anchors,me=DECK_LEVEL[IN.deck],list=[{a:A.
 function inBuildPortals(G0){const D=IN.D,H=D.wallHeight;IN.portals=inPortals();
   const beam=(par,x,y,z,len,thick,wide,turn)=>m2Prop('ramp_brace').then(o=>{o.scale.set(len/1.3,thick/.22,wide/.24);o.position.set(x,y,z);o.rotation.y=turn||0;par.add(o)}).catch(()=>{});
   IN.portals.forEach(p=>{const g=new THREE.Group(),s=p.dir;g.position.set(p.a.x,D.floorY,p.a.z);G0.add(g);const x0=.75*s,len=2.7,cx=x0+s*len/2;
-    IN.cols.push({id:'stairs_'+p.to,x:p.a.x+cx,z:p.a.z,halfX:len/2,halfZ:.78,low:true,stairs:1});   // you cannot walk through the steps; the camera, which rides above head height, may look across them
+    IN.cols.push({id:'stairs_'+p.to,x:p.a.x+cx,z:p.a.z,halfX:ART2?1.35:len/2,halfZ:ART2?1.3:.78,low:!ART2,stairs:1});   // the art pack's stair flight and hatch surround are tall: the camera goes round them, never through
+    if(ART2){   // the art pack's own stair flight and hatch surround stand at each way between decks (they are walked up to, not climbed: the gold button and a fade take you through)
+      m2Try(p.up?'extra_portal_steps':'extra_portal_hatch').then(q=>{if(!IN||IN.group!==G0)return;const o=q.scene.clone(true);o.traverse(m=>{if(m.isMesh)lambert(m)});o.position.set(cx,0,0);o.rotation.y=p.up?(s>0?Math.PI/2:-Math.PI/2):0;g.add(o)}).catch(()=>{});
+      if(p.up&&p.to==='out'){const gl=new THREE.Sprite(new THREE.SpriteMaterial({map:inGlowTex,color:lin(0xfff3d0),blending:THREE.AdditiveBlending,depthWrite:false,transparent:true,opacity:.8}));gl.scale.set(4.6,4.6,1);gl.position.set(x0+s*2.2,H-.7,0);g.add(gl)}   // daylight falling in at the top of the way out
+      const sg=new THREE.Sprite(new THREE.SpriteMaterial({map:inSign(PORTAL_ICON[p.to],p.up?'⬆':'⬇'),depthWrite:false,transparent:true}));sg.scale.set(.8,.8,1);sg.position.set(p.a.x+x0-s*.1,2.2,p.a.z);sg.userData.base=2.2;G0.add(sg);IN.signs.push(sg);return}   // you cannot walk through the steps; the camera, which rides above head height, may look across them
     const post=zz=>{beam(g,x0+s*.02,0,zz,.16,1.15,.16,0);m2Prop('lantern').then(o=>{o.position.set(x0+s*.02,1.15,zz);g.add(o)}).catch(()=>{})};
     if(p.up){for(let i=0;i<6;i++)beam(g,x0+s*(i+.5)*.45,0,0,.45,(i+1)*.3,1.5,0);                                       // six solid steps climbing away from the middle of the deck
       for(const zz of [-.82,.82]){beam(g,x0+s*2.85,0,zz,.2,H-.05,.2,0);post(zz)}
@@ -75,7 +81,8 @@ function inBuildPortals(G0){const D=IN.D,H=D.wallHeight;IN.portals=inPortals();
 const DECK_DRESS={animals:[],
   supplies:[['supply_crate',0],['supply_crate',.78],['rope_coil',1.6],['grain_bag',-.8],['water_jug',2.3]],
   family:[['folded_blanket',0],['folded_blanket',.8],['lantern',1.45],['loose_basket',-.85]]};
-function inDress(G0){const set=DECK_DRESS[IN.deck]||[];if(!set.length)return;const D=IN.D;let k=0;
+function inDress(G0){const set=ART2?[]:(DECK_DRESS[IN.deck]||[]);if(!set.length)return;   // the art pack's decks carry their own cargo, linen and furniture: nothing is scattered on top
+  const D=IN.D;let k=0;
   for(const cx of [-45,-32,-19,19,32,45])for(const side of [-1,1]){const z=side*2.75;set.forEach((it,i)=>{const x=cx+it[1]+(side>0?.3:0);if(!inFree(x,z)||!inFree(x,z-side*.5))return;const stack=it[0]==='supply_crate'&&(k++%3===0);
       m2Prop(it[0]).then(o=>{if(!IN||IN.group!==G0)return;o.position.set(x,D.floorY,z);o.rotation.y=(i*1.7+cx)%3;G0.add(o);if(stack)m2Prop('supply_crate').then(q=>{if(!IN||IN.group!==G0)return;q.position.set(x+.05,D.floorY+.69,z);q.rotation.y=.4;G0.add(q)}).catch(()=>{})}).catch(()=>{});
       if(it[0]!=='rope_coil'&&it[0]!=='folded_blanket')IN.cols.push({id:'dress',x,z,halfX:.36,halfZ:.36,low:true})})}}
@@ -110,19 +117,20 @@ function inShowN03(){if(!IN||IN.deck!=='animals')return;const o=IN.objs,n=G.n03;
     if(pk){pk.visible=st===0&&!carried;if(pk.visible)IN.cols.push({item:1,low:true,x:pk.position.x,z:pk.position.z,halfX:.3,halfZ:.3})}
     if(pl)pl.visible=st===1;if(dn)dn.visible=st>=2;if(st>=1){const f=IN.D.anchors[t.stall+'_fixture'];IN.cols.push({item:1,low:true,x:f.x,z:f.z,halfX:.55,halfZ:.4})}})}
 function inDropDeck(){if(!IN)return;inFailHide();if(helper&&helper.g.parent)helper.g.parent.remove(helper.g);if(helper)helper.g.visible=false;inScene.remove(IN.group);
-  if(IN.root)IN.root.traverse(o=>{if(o.isMesh){o.geometry.dispose();if(o.material&&o.material!==inLampMat)o.material.dispose()}});
+  if(IN.root)IN.root.traverse(o=>{if(o.isMesh){o.geometry.dispose();const m=o.material;if(m&&m!==inLampMat){if(m.map){m.map.dispose();m.map=null}m.dispose()}if(o.userData.src){lambertCache.delete(o.userData.src);if(o.userData.src.map)o.userData.src.map.dispose();o.userData.src.dispose();o.userData.src=null}}});   // the deck owns its geometry, its materials and its wood texture: all are released, and forgotten by the material cache
   IN.group.traverse(o=>{if(o.isSprite&&o.material){if(o.material.map&&o.material.map!==inGlowTex)o.material.map.dispose();o.material.dispose()}else if(o.isMesh&&o.geometry&&o.geometry.type==='PlaneGeometry'){o.geometry.dispose();o.material.dispose()}});delete inGltf[IN.file]}   // the deck's meshes are released; props and the helper are tiny and stay ready
 // ---- going in, between decks, and out
 function inEnter(deck,at,instant){if(!M2||inBusy||!M2D[deck])return Promise.resolve(false);inBusy=true;const file=inDeckFile(deck),D=M2D[deck];
   if(P.carry){setCarry(null);if(IN)toast('That stays on this deck.',true)}
   return (instant?Promise.resolve():inFadeTo(1,IN?'':'Into the ark…')).then(()=>m2Try(file)).then(g=>{inEnsureScene();
     if(IN)inDropDeck();else{scene.remove(P.g);inScene.add(P.g)}
-    const group=new THREE.Group(),root=g.scene;root.traverse(o=>{if(!o.isMesh)return;if(/_lamps_/.test(o.name))o.material=inLampMat;else lambert(o);o.castShadow=false;o.receiveShadow=false});inWood(root,DECK_LOOK[deck].wood);group.add(root);inScene.add(group);
+    const group=new THREE.Group(),root=g.scene;root.traverse(o=>{if(!o.isMesh)return;if(/_lamps_/.test(o.name))o.material=inLampMat;else{o.userData.src=o.material;lambert(o)}o.castShadow=false;o.receiveShadow=false});if(DECK_LOOK[deck].wood)inWood(root,DECK_LOOK[deck].wood);group.add(root);inScene.add(group);
     IN={deck,D,group,root,file,cols:[],objs:{},signs:[],portals:[],failed:[],lampT:0,ringT:0};inApplyLook(deck);inPopulate();
     let x=at&&at.x!=null?at.x:D.anchors.entry.x,z=at&&at.z!=null?at.z:D.anchors.entry.z;if(!inFree(x,z)){let ok=false;for(let r=.4;!ok&&r<4;r+=.4)for(let k=0;k<10&&!ok;k++){const qx=x+Math.sin(k*TAU/10)*r,qz=z+Math.cos(k*TAU/10)*r;if(inFree(qx,qz)){x=qx;z=qz;ok=true}}if(!ok){x=D.anchors.entry.x;z=D.anchors.entry.z}}
     P.x=x;P.z=z;P.fy=D.floorY;P.y=P.fy;P.jo=0;P.vx=P.vz=0;P.vy=0;P.onG=true;P.act=null;if(at&&at.face!=null){P.face=at.face;camYaw=at.face}
-    {const pt=IN.portals.find(q=>hyp(q.a.x-x,q.a.z-z)<.5);if(pt&&!(at&&at.keepFace)){let best=null,bd=-1;for(const dz of [1.5,-1.5]){const qz=pt.a.z+dz;if(!inFree(x,qz))continue;const d=Math.min(...IN.portals.filter(q=>q!==pt).map(q=>hyp(q.a.x-x,q.a.z-qz)));if(d>bd){bd=d;best=qz}}
-      if(best!=null){z=best;P.z=z;P.g.position.z=z}P.face=pt.dir>0?-Math.PI/2:Math.PI/2;camYaw=P.face}}   // arriving by a staircase you step off beside its foot, facing along the deck, so the camera has clear room behind youP.g.position.set(P.x,P.y,P.z);shadowM.visible=true;
+    {const pt=IN.portals.find(q=>hyp(q.a.x-x,q.a.z-z)<.5);if(pt&&!(at&&at.keepFace)){let best=null,bd=-1;for(const dz of ART2?[2.4,-2.4]:[1.5,-1.5]){const qz=pt.a.z+dz;if(!inFree(x,qz))continue;const d=Math.min(...IN.portals.filter(q=>q!==pt).map(q=>hyp(q.a.x-x,q.a.z-qz)));if(d>bd){bd=d;best=qz}}
+      if(best!=null){z=best;P.z=z;P.g.position.z=z}P.face=pt.dir>0?-Math.PI/2:Math.PI/2;camYaw=P.face}}   // arriving by a staircase you step off beside its foot, facing along the deck, so the camera has clear room behind you
+    P.g.position.set(P.x,P.y,P.z);shadowM.visible=true;
     if(!G.n03.in){G.n03.in=1}inBusy=false;inLamps();save();if(deck!=='animals'&&!instant)toast('The '+DECK_NAME[deck]+'.',true);return inFadeTo(0).then(()=>true)})
    .catch(e=>{console.warn('interior not loaded:',e&&e.message||e);inBusy=false;inFadeTo(0);toast('The inside of the ark could not be loaded. Please check the connection and try again.',true);return false})}
 function inExitNow(){if(!IN)return;inDropDeck();inScene.remove(P.g);scene.add(P.g);IN=null;if(P.carry==='item')setCarry(null);inRing.visible=false;
@@ -138,9 +146,17 @@ function updInterior(dt){
   (IN.signs||[]).forEach((s,i)=>{s.position.y=(s.userData.base||2.75)+Math.sin(tNow*1.6+i)*.05})}
 function inCamBlocked(x,y,z){return inHit(x,z,.28,y>1.25)}        // stall fences, gates, hatch rails and stair treads are low: the camera (never below 1.35 m) looks over them, and is never inside a wall or a column
 const _sv=new THREE.Vector3(),_sp2=new THREE.Vector3();
-function renderInside(){const fx=Math.sin(camYaw),fz=Math.cos(camYaw),cp=Math.cos(camPitch),sp=Math.sin(camPitch),top=IN.D.floorY+IN.D.wallHeight-.55,ty=P.y+1.0;let d=4.6,cx,cy,cz;
-  for(let k=0;k<12;k++){cx=P.x-fx*cp*d;cz=P.z-fz*cp*d;cy=Math.min(ty+sp*d+.35,top);let bad=inCamBlocked(cx,cy,cz);for(let i=1;i<4&&!bad;i++){const q=i/4;bad=inCamBlocked(P.x+(cx-P.x)*q,ty+(cy-ty)*q,P.z+(cz-P.z)*q)}if(!bad)break;d*=.8}   // shorten until the camera and the line to the child are clear
-  cy=Math.max(cy,IN.D.floorY+.5);camera.position.set(cx,cy,cz);camera.lookAt(P.x,ty,P.z);
+/* The camera inside. It wants to sit 4.6 m behind the child. If something solid is in the way it first tries a little to either side, then closer,
+   and only as far in as 2.2 m. If even that is blocked (a tight corner, the foot of a staircase) it rises and looks down from above the child instead.
+   It never ends up pressed against the back of the child's head. Its movement is eased so a change of place is a glide, not a jump. */
+const CAM_TRY=[[4.6,0],[4.6,.32],[4.6,-.32],[3.8,0],[3.8,.5],[3.8,-.5],[3.1,0],[3.1,.7],[3.1,-.7],[2.5,0],[2.5,.95],[2.5,-.95],[2.2,1.35],[2.2,-1.35]];
+function inCamClear(x,y,z,ty){if(inCamBlocked(x,y,z))return false;for(let i=1;i<5;i++){const q=i/5;if(inCamBlocked(P.x+(x-P.x)*q,ty+(y-ty)*q,P.z+(z-P.z)*q))return false}return true}
+function renderInside(){const cp=Math.cos(camPitch),sp=Math.sin(camPitch),top=IN.D.floorY+IN.D.wallHeight-.55,ty=P.y+1.0;let cx,cy,cz,found=false;
+  for(let k=0;k<CAM_TRY.length&&!found;k++){const d=CAM_TRY[k][0],yw=camYaw+CAM_TRY[k][1];cx=P.x-Math.sin(yw)*cp*d;cz=P.z-Math.cos(yw)*cp*d;cy=Math.max(Math.min(ty+sp*d+.35,top),IN.D.floorY+1.35);found=inCamClear(cx,cy,cz,ty)}
+  if(!found){cy=top;let ok=false;for(const d of [1.9,1.3,.7]){cx=P.x-Math.sin(camYaw)*d;cz=P.z-Math.cos(camYaw)*d;if(!inHit(cx,cz,.28,true)){ok=true;break}}if(!ok){cx=P.x-Math.sin(camYaw)*.25;cz=P.z-Math.cos(camYaw)*.25}}   // from above: at least 2.5 m from the child's head
+  const C=IN.cam||(IN.cam={x:cx,y:cy,z:cz}),jump=hyp(cx-C.x,cz-C.z)>6||!!window.__LL_TEST,k=jump?1:.28;C.x+=(cx-C.x)*k;C.y+=(cy-C.y)*k;C.z+=(cz-C.z)*k;
+  if(!jump&&(inHit(C.x,C.z,.2,true)||hyp(C.x-P.x,C.z-P.z)+Math.abs(C.y-ty)<1.5)){C.x=cx;C.y=cy;C.z=cz}   // never glide through a wall or across the child
+  cx=C.x;cy=C.y;cz=C.z;camera.position.set(cx,cy,cz);camera.lookAt(P.x,ty,P.z);
   // picture signs never get in the way: one close to the camera, or sitting between the camera and the child, fades out
   const S=IN.signs||[],pd=hyp(cx-P.x,cz-P.z);_sp2.set(P.x-cx,ty-cy,P.z-cz).normalize();for(let i=0;i<S.length;i++){const s=S[i];_sv.set(s.position.x-cx,s.position.y-cy,s.position.z-cz);const sd=_sv.length();let o=clamp((sd-2.4)/2.6,0,1);if(sd<pd+1.2&&_sv.normalize().dot(_sp2)>.86)o*=.12;s.material.opacity=o;s.visible=o>.02}
   renderer.render(inScene,camera)}
@@ -185,6 +201,7 @@ function inContext(){if(inBusy||!IN.ready||IN.failed.length)return null;const A=
 function buildEntrance(){if(!M2||entrObj)return;entrObj=new THREE.Group();const y=ARK.deckY;entrObj.position.set(ENTR.x,y,ENTR.z);scene.add(entrObj);
   const ring=new THREE.Mesh(new THREE.RingGeometry(1.75,1.95,40),new THREE.MeshBasicMaterial({color:lin(0xffd23a),transparent:true,opacity:.6,depthWrite:false}));ring.rotation.x=-Math.PI/2;ring.position.y=.05;entrObj.add(ring);entrObj.userData.ring=ring;
   const s=new THREE.Sprite(new THREE.SpriteMaterial({map:inSign('🚪','⬇'),depthWrite:false}));s.scale.set(1.3,1.3,1);s.position.y=2.3;entrObj.add(s);entrObj.userData.sign=s;
+  if(ART2){m2Try('extra_portal_hatch').then(q=>{const o=q.scene.clone(true);o.traverse(m=>{if(m.isMesh){lambert(m);m.castShadow=true}});entrObj.add(o)}).catch(()=>{});[[-1.6,1.5],[1.6,1.5]].forEach(p=>m2Prop('lantern').then(o=>{o.scale.setScalar(1.5);o.position.set(p[0],0,p[1]);entrObj.add(o)}).catch(()=>{}));return}   // the art pack's hatch surround marks the way down into the ship
   const beam=(x,yy,z,len,thick,wide)=>m2Prop('ramp_brace').then(o=>{o.scale.set(len/1.3,thick/.22,wide/.24);o.position.set(x,yy,z);entrObj.add(o)}).catch(()=>{});
   beam(0,0,-.95,2.3,.18,.18);beam(0,0,.95,2.3,.18,.18);beam(-1.15,0,0,.18,.18,2.08);beam(1.15,0,0,.18,.18,2.08);
   const hole=new THREE.Mesh(new THREE.PlaneGeometry(2.1,1.72),new THREE.MeshBasicMaterial({color:lin(0x1a0f08)}));hole.rotation.x=-Math.PI/2;hole.position.y=.04;entrObj.add(hole);

@@ -1,0 +1,68 @@
+console problems at load: none
+PASS after N02 the next goal is to go into the ark (N03 comes before N04)  "N03.enter | 🚪 Go up the ramp and inside the ark"
+PASS Two by Two is not open yet for a new player
+PASS nothing from the interior is fetched before it is needed  ["prop_lantern.json","prop_lantern.json"]
+PASS walked up the ramp to the way in on the top deck  ["valley",4.9,-64.7,null,null]
+PASS inside: the animal deck is the scene being drawn, the valley is not  {"deck":"animals","playerInside":true,"tris":38182,"calls":33,"sv":{"d":"animals","x":0,"z":0}}
+PASS being inside is saved at once  {"d":"animals","x":0,"z":0}
+PASS only the deck in use and what stands on it were fetched  ["prop_lantern.json","prop_lantern.json","deck_animals_mobile.json","prop_gate.json","prop_loose_basket.json","prop_bedding_bundle.json","prop_bedding_mat.json","prop_trough_empty.json","prop_trough_full.json","prop_food_bin_empty.json","char_shem_mobile.json"]
+PASS goal inside: say hello to Shem  "N03.meet | 👋 Say hello to Shem"
+PASS supplies cannot be taken before Shem has explained  "🪜 Go to the supplies deck"
+PASS Shem speaks in short captions  "Hello! I am Shem, Noah's son."
+PASS met Shem; first task has a picture and a ring on the thing to take  "N03.work | 🛏️ Pick up the bedding"
+PASS carrying the bedding with both hands
+PASS goal names the stall with its picture  "N03.work | 🛏️ Carry the bedding to the sheep stall 🐑"
+PASS reload while carrying: still on the animal deck, hands empty, bundle back by the door, nothing counted  ["animals",-6.4,-0.7,null,null]
+PASS wrong stall: the button asks instead of placing  "❓ Put it here?"
+PASS wrong stall: a kind word, nothing lost, still carrying  "Shem: That is the goats' place 🐐. The bedding is for the sheep 🐑."
+PASS walked in through the open sheep gate  ["animals",-9.9,5.4,"item","bed"]
+PASS bundle set down in the stall
+PASS leaving the raking: bundle waits in the stall, nothing lost  "N03.work | 🧺 Spread the bedding"
+PASS reload with the bundle set down but not spread: same deck, same state  ["animals",-9.8,5.4,null,null]
+PASS raking the straw over the floor finishes the bed
+PASS the stall visibly changes: bundle gone, bedding laid  {"in":1,"meet":1,"bed":2,"water":0,"food":0,"done":0}
+PASS careful raking earns an optional star  {"N03.bed":1}
+PASS trough carried at the smaller in-hand size, real size kept
+PASS reload in the middle of the pouring: trough is in its stall, still to fill, no duplicate  "N03.work | 💧 Fill the trough"
+PASS pouring: letting go too early only asks for a little more, then it fills
+PASS trough now shows water
+PASS the food goal does not name the stall  "N03.work | 🌾 Find the stall that still needs a food bin"
+PASS but a hint is there for anyone who asks
+PASS sheep stall is not it
+PASS food bin placed in the deer stall  {"in":1,"meet":1,"bed":2,"water":2,"food":2,"done":0}
+PASS all three done: goal is to tell Shem; mission not complete before that  "N03.tell | ⭐ Tell Shem the stalls are ready"
+PASS N03 complete after telling Shem  ["N01","N02","N03"]
+PASS storybook page "A Place for Everyone" is open with a picture taken on the deck
+PASS N04 is open now; inside, the arrow points to the way out
+PASS the page cites Genesis 6:19–21
+PASS missions list shows N03 finished
+PASS reload after N03: nothing can be taken or counted twice
+PASS animal deck camera: never outside the hull, above the ceiling, or inside a wall or column  {"views":240,"bad":0}
+PASS stalls are entered through their gates and fences stop you elsewhere  [["animals",-21.5,2,null,null],["animals",-21.1,3,null,null]]
+PASS ran the whole length of the ship; end walls and hull walls hold  [51.2,0,-51.2,0,-51.2,8.4,-51.2,-8.4]
+PASS stairs lead to the supplies deck; the animal deck is released  ["supplies",0,-1.6,null,null]
+PASS supplies deck camera stays inside  {"views":48,"bad":0,"closest":3.52}
+PASS supplies deck: walls hold  [51.2,0,-51.2,0,-51.2,8.4,-51.2,-8.4]
+PASS reload on the supplies deck returns to the supplies deck  ["supplies",0,0,null,null]
+PASS family deck loads and its camera stays inside  {"views":48,"bad":0,"closest":1.8}
+PASS walking between decks twelve times does not pile up memory  {"before":42,"after":2}
+PASS going outside puts you back on the top deck beside the way in, valley drawn again, saved  {"y":11.25,"x":5.6,"z":-63.6,"inValley":true,"tris":273223,"sv":null,"stand":true}
+PASS outside, the goal is the first animals of Two by Two  "N04.sheep | 🐑 Pick clover for the sheep · 0/3 pairs"
+PASS finished v0.14.1 save: N04 and its six animals are kept, and N03 is offered next  "N03.enter | 🚪 Go up the ramp and inside the ark"
+PASS that player finishes N03 afterwards: four missions, animals not counted twice or lost  ["N01","N02","N04","N03"]
+PASS v0.14.1 save in the middle of N04: animals stay available while N03 is offered  "N03.enter | 🚪 Go up the ramp and inside the ark"
+PASS playing N03 again resets only N03 and does not close Two by Two  {"in":0,"meet":0,"bed":0,"water":0,"food":0,"done":0}
+PASS graphics step 0: deck loads, every mission object present  {"step":0,"tris":53582,"calls":37,"objs":8,"helper":true,"deck":"deck_animals.json"}
+PASS graphics step 1: deck loads, every mission object present  {"step":1,"tris":53582,"calls":37,"objs":8,"helper":true,"deck":"deck_animals.json"}
+PASS graphics step 2: deck loads, every mission object present  {"step":2,"tris":40651,"calls":37,"objs":8,"helper":true,"deck":"deck_animals_mobile.json"}
+PASS graphics step 3: deck loads, every mission object present  {"step":3,"tris":40651,"calls":37,"objs":8,"helper":true,"deck":"deck_animals_mobile.json"}
+PASS if the deck cannot be loaded: a plain message, still outside, still able to move and try again  "The inside of the ark could not be loaded. Please check the connection and try again."
+PASS trying again works once the connection is back
+PASS landscape phone (844×390): goal, gold button, jump and run all on screen and not overlapping  {"goal":[8,8,188,44],"act":[317,300,527,360],"jump":[744,282,828,366],"sprint":[756,208,818,270],"bBook":[734,8,782,56],"bPause":[788,8,836,56]}
+PASS portrait phone (390×844): the same  {"goal":[8,8,188,44],"act":[90,588,300,648],"jump":[290,736,374,820],"sprint":[302,662,364,724],"bBook":[280,8,328,56],"bPause":[334,8,382,56]}
+PASS portrait: the activity fits, with big Later and Show-me buttons that can be tapped
+PASS portrait: the activity can be finished
+PASS keyboard: raking with the arrow keys works
+PASS keyboard: pouring with the space bar works
+console problems during the run: none
+ALL PASSED

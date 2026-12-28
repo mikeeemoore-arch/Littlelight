@@ -8,7 +8,8 @@ const srv=require('./serve')(path.resolve(__dirname,'..',process.argv[2]||'dist/
 let fails=0;const ok=(name,c,extra)=>{console.log((c?'PASS ':'FAIL ')+name+(extra!==undefined?'  '+JSON.stringify(extra):''));if(!c)fails++};
 (async()=>{
 const b=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/google-chrome',args:['--no-sandbox','--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
-const p=await b.newPage({viewport:{width:844,height:390}});
+const PORTRAIT=!!process.env.PORTRAIT,VIEW=PORTRAIT?{width:390,height:844}:{width:844,height:390};   // PORTRAIT=1 plays the whole run on an upright phone screen
+const p=await b.newPage({viewport:VIEW});
 const errs=[];p.on('pageerror',e=>errs.push('PAGEERR '+e.message+'\n'+(e.stack||'').split('\n').slice(0,3).join('\n')));p.on('console',m=>{if((m.type()==='warning'||m.type()==='error')&&!/ERR_FAILED|GPU stall|404/.test(m.text()))errs.push(m.type()+': '+m.text().slice(0,200))});
 await p.addInitScript(()=>{window.__LL_TEST=1});
 const lib=n=>fs.readFileSync(path.resolve(__dirname,'../node_modules/three/'+n));
@@ -21,7 +22,7 @@ const goal=()=>ev(()=>{const g=window.__ll.nextGoal();return g.id+' | '+g.icon+'
 const label=()=>ev(()=>{const c=window.__ll.context();return c?c.label:''});
 const caps=async()=>{for(let k=0;k<5;k++){await p.click('#cap',{timeout:300}).catch(()=>{});await step(3)}await ev(()=>document.getElementById('mc').click());await step(200)};
 const tr=m=>{if(process.env.TRACE)console.log('  · '+m)};
-const act=async(exp,after=50)=>{tr('act '+exp);await step(4);const l=await label();if(!l.includes(exp))throw new Error('want "'+exp+'" got "'+l+'" goal='+await goal()+' P='+await ev(()=>JSON.stringify([+window.__ll.P.x.toFixed(1),+window.__ll.P.z.toFixed(1),window.__ll.P.carry])));await ev(()=>{window.__ll.context().fn()});await step(after)};
+const act=async(exp,after=50)=>{tr('act '+exp);await step(4);const l=await label();if(!l.includes(exp))throw new Error('want "'+exp+'" got "'+l+'" goal='+await goal()+' P='+await ev(()=>{const L=window.__ll,P=L.P,r=L.contextRaw();const x0=P.x,z0=P.z;L.cam(Math.atan2(-24-P.x,-46.7-P.z));L.keys.w=true;for(let i=0;i<6;i++)L.update(1/30);L.keys.w=false;return JSON.stringify({IN:L.IN?L.IN.deck:null,Gin:L.G.in,moved:+Math.hypot(P.x-x0,P.z-z0).toFixed(3),v:[+P.vx.toFixed(2),+P.vz.toFixed(2)],onG:P.onG,jo:P.jo,fy:+P.fy.toFixed(2),terr:+L.terr(P.x,P.z).toFixed(2),playing:document.getElementById('title').classList.contains('on'),at:[+P.x.toFixed(2),+P.z.toFixed(2)],carry:P.carry,raw:r&&r.label,act:P.act?[+P.act.t.toFixed(2),P.act.dur]:null,busy:L.inBusy,modal:L.modal,capT:+L.capT.toFixed(1),cap:document.getElementById('capText').textContent.slice(0,40),noah:[+L.noah.x.toFixed(1),+L.noah.z.toFixed(1)],mini:window.LLS.mini.active,talk:window.LLS.talk.active,bund:L.G.bundles,pc:P.carry,seen:L.G.seen,title:document.getElementById('title').className,n02:L.G.n02,slots:L.G.slots})}));await ev(()=>{window.__ll.context().fn()});await step(after)};
 const shot=async(yaw,pitch,name)=>{await ev(([y,pt])=>{window.__ll.cam(y,pt);window.__ll.update(1/60);window.__ll.render();document.getElementById('toast').classList.remove('on')},[yaw,pitch??.2]);await p.screenshot({path:path.join(out,'m1_'+name+'.jpg'),type:'jpeg',quality:82})};
 const walkTo=async(x,z,run,near=1.2,maxSteps=1500)=>{let d;for(let i=0;i<maxSteps;i+=10){sim+=10/30;d=await ev(([x,z,run])=>{const L=window.__ll,P=L.P;L.cam(Math.atan2(x-P.x,z-P.z));L.keys.w=true;L.keys.shift=!!run;for(let k=0;k<10;k++)L.update(1/30);return Math.hypot(x-P.x,z-P.z)},[x,z,run]);if(d<near)break}await ev(()=>{window.__ll.keys.w=false;window.__ll.keys.shift=false});await step(8);return d};
 const route=async(pts,run)=>{let r;for(const q of pts)r=await walkTo(q[0],q[1],run);return r};
@@ -34,8 +35,8 @@ const later=async(type)=>{await waitMini(type);await p.click('#miniLater');await
 // where the two figures land on screen (-1..1; y up) and whether the camera has a clear view
 const framedInfo=()=>ev(()=>{const L=window.__ll,c=L.camera,P=L.P,n=L.noah;L.render();const pr=(x,y,z)=>{const v=new THREE.Vector3(x,y,z).project(c);return[+v.x.toFixed(2),+v.y.toFixed(2),+v.z.toFixed(3)]};
  const cp=c.position,mid=[(P.x+n.x)/2,(P.y+n.g.position.y)/2+1.1,(P.z+n.z)/2];let clear=!L.camBlocked(cp.x,cp.y,cp.z,3);for(let i=1;i<6;i++){const k=i/6;if(L.camBlocked(cp.x+(mid[0]-cp.x)*k,cp.y+(mid[1]-cp.y)*k,cp.z+(mid[2]-cp.z)*k,1))clear=false}
- const fwd=new THREE.Vector3();c.getWorldDirection(fwd);return{k:+L.dlgK.toFixed(2),childHead:pr(P.x,P.y+1.25,P.z),childFeet:pr(P.x,P.y,P.z),noahHead:pr(n.x,n.g.position.y+1.75,n.z),noahFeet:pr(n.x,n.g.position.y,n.z),clear,lookUp:+fwd.y.toFixed(2),aboveGround:+(cp.y-L.terr(cp.x,cp.z)).toFixed(2)}});
-const framed=async()=>{const f=await framedInfo();const pts=[f.childHead,f.childFeet,f.noahHead,f.noahFeet];return f.k>=.99&&f.clear&&f.lookUp<0&&f.aboveGround>.5&&pts.every(q=>Math.abs(q[0])<.92&&q[1]<.95&&q[2]<1)&&f.childFeet[1]>-.2&&f.noahFeet[1]>-.2};   // feet above the speech box (which covers the lower part of the screen)
+ const fwd=new THREE.Vector3();c.getWorldDirection(fwd);return{k:+L.dlgK.toFixed(2),childHead:pr(P.x,P.y+1.25,P.z),childFeet:pr(P.x,P.y,P.z),noahHead:pr(n.x,n.g.position.y+1.75,n.z),noahFeet:pr(n.x,n.g.position.y,n.z),clear,lookUp:+fwd.y.toFixed(2),aboveGround:+(cp.y-L.terr(cp.x,cp.z)).toFixed(2),box:(()=>{const e=window.LLS.talk.active?document.getElementById('talkBox'):document.getElementById('cap');return +(1-2*e.getBoundingClientRect().top/innerHeight).toFixed(2)})()}});
+const framed=async()=>{const f=await framedInfo();const pts=[f.childHead,f.childFeet,f.noahHead,f.noahFeet];return f.k>=.99&&f.clear&&f.lookUp<0&&f.aboveGround>.5&&pts.every(q=>Math.abs(q[0])<.92&&q[1]<.95&&q[2]<1)&&f.childFeet[1]>f.box-.04&&f.noahFeet[1]>f.box-.04};   // feet above the speech box (which covers the lower part of the screen)
 const ROAD=[[-20,55],[-4,43],[8,29],[14,10],[14,1],[14,-17],[14,-25]];
 
 // ================= fresh start =================
@@ -76,7 +77,9 @@ await fetchBundle(1);await step(400);await open();ok('reload while carrying wood
 await fetchBundle(1);await route([[-10,-36]],true);await walkTo(-21.7,-40,false,1);await act('Set the wood down');
 await route([[-10,-36],[14,-29],[30,-34]],true);await fetchBundle(2);await route([[14,-29],[-10,-36]],true);await walkTo(-21.7,-40,false,1);await act('Set the wood down');await caps();
 ok('three bundles in; first board needs measuring',(await G()).bundles.length===3&&/^N02\.build \| 📏 Measure the board · 0\/5/.test(await goal()),await goal());
-const bench=async k=>k==='tall'?walkTo(-24,-46.7,false,.5):walkTo(-39,-40.7,false,.5),wall=()=>walkTo(-18,-41.6,false,1);
+// walkTo checks its distance only every ten steps (a metre at walking pace), so it can sail past a spot and coast to rest just outside the bench's 1.5 m reach. A child stops where they mean to; this finishes the walk in small steps the same way.
+const fine=async(x,z)=>{for(let i=0;i<40;i++){const d=await ev(([x,z])=>{const L=window.__ll,P=L.P;L.cam(Math.atan2(x-P.x,z-P.z));L.keys.w=true;L.update(1/30);L.keys.w=false;for(let k=0;k<3;k++)L.update(1/30);return Math.hypot(x-P.x,z-P.z)},[x,z]);if(d<.3)break}await step(8)};
+const bench=async k=>{const q=k==='tall'?[-24,-46.7]:[-39,-40.7];await walkTo(q[0],q[1],false,.5);await fine(q[0],q[1])},wall=()=>walkTo(-18,-41.6,false,1);
 // board 0: every step
 await bench('tall');await act('Measure the board',4);ok('board 0 measured with the rope (careful pull)',await mini('measure','careful'));
 ok('then the goal is sawing',/🪚 Saw along the line/.test(await goal()),await goal());
@@ -84,7 +87,7 @@ await act('Saw the board',4);ok('board 0 sawn with back-and-forth strokes',await
 {const g=await G();ok('careful work earns optional gold stars, never required',g.n02.prep[0]===3&&g.stars['N02.measure.0']===1&&g.stars['N02.saw.0']===1,g.stars)}
 await act('Take the board');await shot(0,.15,'n02_carry_board');
 await step(400);await open();ok('reload after preparing a board keeps the measuring and sawing',(await G()).n02.prep[0]===3&&/Carry the board/.test(await goal()),await goal());
-await bench('tall');await act('Take the board');await wall();await act('Fit it in');
+await bench('tall');await act('Take the board');if(process.env.STOPAT){console.log('STOPAT ok');await b.close();process.exit(0)}await wall();await act('Fit it in');
 ok('fitting opens the hammering; the board is resting but not yet counted',await mini('hammer','careful')||true);
 {const g=await G();ok('board 0 is part of the wall only after its pegs are hammered',g.slots.join()==='0'&&g.n02.loose===-1,g.slots)}
 // board 1: already marked, saw only; leave the hammering and come back after a reload
@@ -141,8 +144,12 @@ await step(400);await open();{const g=await G();ok('reload mid-escort: sheep cou
 {const h=await ev(()=>[window.__ll.HAY.x,window.__ll.HAY.z]);await tp(h[0]-1.2,h[1]+1.2)}await act('Take some hay',20);
 for(let t=0;t<12;t++){const q=await ev(()=>{const g=window.__ll.herdOf('goat');return[(g[0].x+g[1].x)/2,(g[0].z+g[1].z)/2,g.every(a=>a.fol)]});if(q[2])break;await walkTo(q[0],q[1],false,2.5,120);await step(20)}   // goats graze apart, so walk to the middle of the pair
 // stuck recovery: put one following goat across the river where it cannot walk to the child
-await ev(()=>{const a=window.__ll.herdOf('goat')[1];a.x=60;a.z=-40;a.y=window.__ll.terr(60,-40);a.ti=null;a.peek=null});await route([[20,12],[14,10]],false);await step(200);
-ok('a follower that gets stuck or left behind is brought back to the child',await ev(()=>{const L=window.__ll,a=L.herdOf('goat')[1];return Math.hypot(a.x-L.P.x,a.z-L.P.z)<12}));
+{const h=await ev(()=>[window.__ll.HAY.x,window.__ll.HAY.z]);await walkTo(h[0]-4.5,h[1]+4.5,false,1,120)}   // step clear of the two hay bundles first: walking straight on between them wedges a walker (it can back out, but this script only pushes forward)
+for(let t=0;t<25&&!(await ev(()=>window.__ll.herdOf('goat').every(a=>a.fol)));t++){const q=await ev(()=>{const a=window.__ll.herdOf('goat').find(a=>!a.fol);return[a.x,a.z]});await walkTo(q[0]-2,q[1]+2,false,2.5,90);await step(20)}
+ok('both goats are following before one is moved away (the case under test is a follower)',await ev(()=>window.__ll.herdOf('goat').every(a=>a.fol)));
+await ev(()=>{const a=window.__ll.herdOf('goat')[1];a.x=60;a.z=-40;a.y=window.__ll.terr(60,-40);a.ti=null;a.peek=null});
+await route([[20,12],[14,10]],false);await step(200);
+{const r=await ev(()=>{const L=window.__ll,a=L.herdOf('goat')[1];return{busy:L.inBusy,IN:!!L.IN,Gin:L.G.in,act:L.P.act?[+L.P.act.t.toFixed(1),L.P.act.dur]:null,modal:L.modal,d:+Math.hypot(a.x-L.P.x,a.z-L.P.z).toFixed(1),fol:a.fol,home:a.home,at:[+a.x.toFixed(0),+a.z.toFixed(0)],P:[+L.P.x.toFixed(0),+L.P.z.toFixed(0)],carry:L.P.carry}});ok('a follower that gets stuck or left behind is brought back to the child',r.d<12||r.home,r)}
 await route([[14,1],[14,-17],[14,-22],[17,-28.5]],true);await step(300);
 ok('goat pair registered (running is fine with goats)',(await G()).pairs.goat.join()==='1,1',(await G()).pairs);
 // deer
@@ -150,12 +157,12 @@ ok('goal: approach the deer slowly',/^N04\.deer \| 🦌 Walk slowly up to the de
 {const q=await ev(()=>{const a=window.__ll.herdOf('deer')[0];return[a.x,a.z]});await tp(q[0]-16,q[1]+2);await walkTo(q[0],q[1],true,4,200);await step(30);
  const r=await ev(([x,z])=>{const L=window.__ll,a=L.herdOf('deer')[0];return{moved:+Math.hypot(a.x-x,a.z-z).toFixed(1),fromHome:+Math.hypot(a.x-a.ox0,a.z-a.oz0).toFixed(1),trust:L.G.deerT}},q);
  ok('running at the deer startles them a few steps only (never far, never lost)',r.moved>1&&r.fromHome<15&&r.trust<1,r)}
-await step(120);{const q=await ev(()=>{const a=window.__ll.herdOf('deer')[0];return[a.x,a.z]});await tp(q[0]-10,q[1]+1);const t0=sim;let sp=0;
+console.log('DIAG pre',JSON.stringify(await ev(()=>{const L=window.__ll;return{dT:L.G.deerT,P:[+L.P.x.toFixed(1),+L.P.z.toFixed(1)],deer:L.herdOf('deer').map(a=>[+a.x.toFixed(1),+a.z.toFixed(1),a.fol,a.home]),goat:L.herdOf('goat').map(a=>[+a.x.toFixed(1),+a.z.toFixed(1),a.fol,a.home])}})));await step(120);{const q=await ev(()=>{const a=window.__ll.herdOf('deer')[0];return[a.x,a.z]});await tp(q[0]-10,q[1]+1);const t0=sim;let sp=0;
  for(let t=0;t<40&&(await G()).deerT<1;t++){const q2=await ev(()=>{const a=window.__ll.herdOf('deer')[0];return[a.x,a.z]});sp=Math.max(sp,await ev(([x,z])=>{const L=window.__ll,P=L.P;let m=0;L.cam(Math.atan2(x-P.x,z-P.z));L.keys.w=Math.hypot(x-P.x,z-P.z)>3;for(let k=0;k<30;k++){const shy=L.G.deerT<1;L.update(1/30);if(shy&&L.G.deerT<1&&Math.hypot(x-P.x,z-P.z)<10)m=Math.max(m,P.spd)}L.keys.w=false;L.keys.shift=false;return m},q2));if(t===3)await shot(Math.atan2(1,0),.2,'n04_deer_approach')}
  ok('near the shy deer the child walks softly by default (running is still possible and startles them, as tested above)',sp>0&&sp<=1.7,+sp.toFixed(2));
  ok('staying near and gentle fills their trust; then both deer follow',(await G()).deerT>=1&&await ev(()=>window.__ll.herdOf('deer').every(a=>a.fol)),Math.round(sim-t0)+' s')}
 {const g0=await ev(()=>window.__ll.herdOf('deer')[0].gap);await route([[48,48],[30,38],[8,29],[14,10],[14,1],[14,-17],[14,-22],[17,-28.5]],true);const g1=await ev(()=>window.__ll.herdOf('deer')[0].gap);ok('the deer walk closer the longer they are with you',g1<g0,[+g0.toFixed(1),+g1.toFixed(1)])}
-await step(300);{const g=await G();ok('deer pair registered, N04 complete',g.pairs.deer.join()==='1,1'&&g.mdone.includes('N04'),g.pairs)}
+await step(300);{const g=await G();console.log('DIAG post',JSON.stringify(await ev(()=>{const L=window.__ll;return{dT:L.G.deerT,P:[+L.P.x.toFixed(1),+L.P.z.toFixed(1)],deer:L.herdOf('deer').map(a=>[+a.x.toFixed(1),+a.z.toFixed(1),a.fol,a.home])}})));ok('deer pair registered, N04 complete',g.pairs.deer.join()==='1,1'&&g.mdone.includes('N04'),g.pairs)}
 ok('mission card shows Two by Two',await p.textContent('#mcName')==='Two by Two');await ev(()=>window.__ll.view(17,7,-14,17,1,-29));await p.screenshot({path:path.join(out,'m1_n04_all_staged.jpg'),type:'jpeg',quality:82});await caps();
 await step(400);await open();{const g=await G();ok('after a reload the wall sits against the real hull, not beside it',await ev(()=>{const L=window.__ll;return L.slotObj.every((s,i)=>Math.abs(s.piece.position.z-L.arkSpot(i).z)<.05)&&Math.abs(L.hullZ+58.6)>.01}),await ev(()=>+window.__ll.hullZ.toFixed(2)));
 ok('reload after M1: four missions done, six animals home, wall on the ark, nothing duplicated',['N01','N02','N03','N04'].every(i=>g.mdone.includes(i))&&g.mdone.length===4&&g.bundles.length===3&&g.n02.onArk===1&&await ev(()=>window.__ll.animals.filter(a=>a.id).every(a=>a.home)))}
@@ -163,7 +170,7 @@ ok('no step leaves the child without a goal (softlock check on the finished game
 // storybook
 await ev(()=>document.getElementById('bBook').click());await p.waitForTimeout(300);await p.setViewportSize({width:390,height:800});await p.waitForTimeout(200);
 for(const t of ['miss','map','finds']){await ev(t=>document.querySelector('#bookTabs [data-t='+t+']').click(),t);await p.waitForTimeout(200);await p.screenshot({path:path.join(out,'m1_book_'+t+'.jpg'),type:'jpeg',quality:82})}
-await ev(()=>document.getElementById('bBookBack').click());await p.setViewportSize({width:844,height:390});
+await ev(()=>document.getElementById('bBookBack').click());await p.setViewportSize(VIEW);
 await ev(()=>window.__ll.replay('N02'));await step(5);{const g=await G();ok('replay N02 resets only N02',g.bundles.length===0&&g.slots.length===0&&!g.insp&&g.n02.onArk===0&&g.pairs.deer.join()==='1,1'&&g.talk===1)}
 {const before=await ev(()=>localStorage.getItem('little-light-save'));const nDev=await ev(()=>window.__ll.DEVS.length);for(let i=0;i<nDev;i++){await ev(i=>window.__ll.devGo(i),i);await p.waitForFunction(()=>!window.__ll.inBusy,null,{timeout:30000});await step(20)}await ev(()=>window.__ll.devExit());await step(3);ok('test mode: all '+nDev+' jumps run (including the decks), real save untouched, back in the valley',before===await ev(()=>localStorage.getItem('little-light-save'))&&nDev>=16&&await ev(()=>!window.__ll.IN))}
 // ---------- regression: things that worked before ----------

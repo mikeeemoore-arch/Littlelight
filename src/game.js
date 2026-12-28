@@ -1,5 +1,5 @@
 "use strict";
-const $=id=>document.getElementById(id),VER='0.15.1',SAVE='little-light-save',TAU=Math.PI*2;
+const $=id=>document.getElementById(id),VER='0.15.2-art',SAVE='little-light-save',TAU=Math.PI*2;
 const rnd=(a,b)=>a+Math.random()*(b-a),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),hyp=Math.hypot;
 let seed=11;const R=()=>(seed=(seed*16807)%2147483647)/2147483647;
 
@@ -562,18 +562,19 @@ function contextRaw(){
   if(P.carry==='rope'&&G.talk&&dBench(PICK.tall)<1.5)return{label:'📏 Measure the board',fn:measureWithNoah};
   if(P.carry==='bundle'&&dP(DROP)<2.4)return{label:'🪵 Set the wood down',fn:()=>startAct('Place',1.6,.52,()=>{const id=BUNDLES[P.carryId].id;if(!G.bundles.includes(id))G.bundles.push(id);setCarry(null);sfx.thunk();puff('dust',DROP.x,terr(DROP.x,DROP.z)+.3,DROP.z-.5,6,.8,1,.3);save();
       if(G.bundles.length>=3){cap('Noah',['Three bundles! Now we make boards. Come to my bench.']);noah.wave=1.6;once(noah.rig,'Wave')}else toast('Wood delivered: '+G.bundles.length+' of 3')},DROP.x,DROP.z-.5)};
-  if(hyp(P.x-noah.x,P.z-noah.z)<2.8)return{label:'👋 Talk to Noah',fn:talk};
+  const talkN=hyp(P.x-noah.x,P.z-noah.z)<2.8?{label:'👋 Talk to Noah',fn:talk}:null;   // offered only when there is no job to do right here: Noah often stands at his bench, and the board on it must still be reachable
   if(!twoHand()){
     if(!G.n01.give){const r=props.rope.position;if(hyp(P.x-r.x,P.z-r.z)<(props.rope.userData.loose?1.7:2.1))return{label:'🪢 Pick up the rope',fn:()=>pickUp('rope',null,r.x,r.z,()=>{props.rope.userData.loose=false;if(!G.talk)toast('A measuring rope! Noah will want this.')})}}
     if(G.n01.give&&G.bundles.length<3)for(let i=0;i<3;i++){if(G.bundles.includes(BUNDLES[i].id))continue;const b=props.bundles[i].position;if(hyp(P.x-b.x,P.z-b.z)<1.7)return{label:'🪵 Pick up the wood',fn:()=>pickUp('bundle',i,b.x,b.z)}}
     if(B&&G.n02.loose<0&&dBench(PICK[B.kind])<1.5){const pr=G.n02.prep[B.slot]||0;
       if(B.measure&&!(pr&1))return{label:'📏 Measure the board',fn:()=>benchWork(B)};if(B.saw&&!(pr&2))return{label:'🪚 Saw the board',fn:()=>benchWork(B)};
       return{label:B.kind==='tall'?'🤲 Take the board':'🤲 Take the beam',fn:()=>pickUp(B.kind,null,PICK[B.kind].x,PICK[B.kind].z)}}
+    if(talkN)return talkN;
     if(dP(CLOVER)<2.6&&P.carry!=='clover'&&!pairIn('sheep'))return{label:'🍀 Pick clover',fn:()=>{setCarry('clover');sfx.pick();once(P.rig,'Reach',1.4);toast('Sheep love clover. Take it to one!',true)}};
     if(n04Open()&&!pairIn('goat')&&P.carry!=='hay'&&dP(HAY)<2.3)return{label:'🌾 Take some hay',fn:()=>{setCarry('hay');sfx.pick();once(P.rig,'Reach',1.4);toast('Goats love hay. Show it to them!',true)}};
     let best=null,bd=1.9;for(const a of animals){if(a.kind==='rabbit'&&(a.amb?!a.tame:(!G.friend||a.hide>0)))continue;if(a.kind==='deer'&&G.deerT<1)continue;const d=hyp(P.x-a.x,P.z-a.z);if(d<bd&&Math.abs(P.y-a.y)<1.2){bd=d;best=a}}
     if(best)return{label:best.kind==='sheep'&&P.carry==='clover'&&!((G.trust[best.id]||0)&1)&&!best.home?'🍀 Feed the sheep':'🤚 Pet the '+best.kind,fn:()=>petAnimal(best)};
-  }else if(P.spd<.2&&P.onG)return{label:'Put it down',fn:P.carry==='tall'||P.carry==='beam'?()=>startAct('Place',1.6,.52,()=>{setCarry(null);toast('The board went back to its bench.',true)}):putDown};
+  }else{if(talkN)return talkN;if(P.spd<.2&&P.onG)return{label:'Put it down',fn:P.carry==='tall'||P.carry==='beam'?()=>startAct('Place',1.6,.52,()=>{setCarry(null);toast('The board went back to its bench.',true)}):putDown};}
   return null;
 }
 function checkCheer(){if(!G.cheer&&MISSIONS.every(m=>!m.id||m.done())){G.cheer=1;save();setTimeout(()=>{sfx.fanfare();puff('spark',P.x,P.y+1.7,P.z,16,2,2,.4);cap('Storyteller',['You finished every mission that is built so far! Keep exploring the valley. More of Noah\'s story is coming.'])},7000)}}
@@ -969,7 +970,7 @@ function start(d){document.querySelectorAll('.ver').forEach(e=>e.textContent='v'
   const pb=$('bPlay'),label=pb.textContent;pb.disabled=true;pb.textContent='Loading the valley…';
   setTimeout(()=>loadModels(()=>{pb.disabled=false;pb.textContent=label;if(!valleyOK){const f=new THREE.Mesh(new THREE.PlaneGeometry(250,200),M(0x7fbf58));f.rotation.x=-Math.PI/2;f.position.y=1.2;scene.add(f);toast('The valley art did not load on this device.',true)}}),60);
   try{window.claude&&window.claude.hot&&window.claude.hot.snapshot(()=>G)}catch(e){}
-  window.__ll={get renderer(){return renderer},get dlgNow(){return dlgK},setGfx,get pics(){return pics},get IN(){return IN},get inBusy(){return inBusy},inEnter,inLeave,inFree,inHit,M2D,N3,ENTR,get helper(){return helper},get inScene(){return inScene},goalRaw,n04Open,get camera(){return camera},camBlocked,get dlgK(){return dlgK},get wallT(){return wallT},get G(){return G},CTX,HAY,get modal(){return modal},arkSpot,slotObj,get hullZ(){return hullZ},gqNow:()=>gq,worldStats,lodCheck,kitVeg,farSwap,smallThings,cells,terrLod,devTeleport,devOpen,devStats,LOCS,PROFILE,get SOFT(){return SOFT},DEVS,plantFix,tiles,get scene(){return scene},get loaded(){return modelsLoaded+(valleyOK?1:0)},P,animals,noah,doves,rigs,context,update,render,nextGoal,MISSIONS,replay,PICK,piles,setCarry,props,BUNDLES,DROP,ROPE,CPS,STAGE,STAGE_C,HERD,herdOf,applySave,motes,pics,takePics,devGo,devExit,get dev(){return !!dev},get gq(){return gq},NAV,AN,terr,LIGHTS,PEN,RPEN,CLOVER,BURROW,trail,cam:(y,p)=>{camYaw=y;if(p!=null)camPitch=p},keys,jump:()=>{jumpQ=true},info:()=>({calls:renderer.info.render.calls,tris:renderer.info.render.triangles,motion:motion&&motion.stats}),get motion(){return motion},
+  window.__ll={contextRaw,get capT(){return capT},get renderer(){return renderer},get dlgNow(){return dlgK},setGfx,get pics(){return pics},get IN(){return IN},get inBusy(){return inBusy},inEnter,inLeave,inFree,inHit,M2D,N3,ENTR,get helper(){return helper},get inScene(){return inScene},goalRaw,n04Open,get camera(){return camera},camBlocked,get dlgK(){return dlgK},get wallT(){return wallT},get G(){return G},CTX,HAY,get modal(){return modal},arkSpot,slotObj,get hullZ(){return hullZ},gqNow:()=>gq,worldStats,lodCheck,kitVeg,farSwap,smallThings,cells,terrLod,devTeleport,devOpen,devStats,LOCS,PROFILE,get SOFT(){return SOFT},DEVS,plantFix,tiles,get scene(){return scene},get loaded(){return modelsLoaded+(valleyOK?1:0)},P,animals,noah,doves,rigs,context,update,render,nextGoal,MISSIONS,replay,PICK,piles,setCarry,props,BUNDLES,DROP,ROPE,CPS,STAGE,STAGE_C,HERD,herdOf,applySave,motes,pics,takePics,devGo,devExit,get dev(){return !!dev},get gq(){return gq},NAV,AN,terr,LIGHTS,PEN,RPEN,CLOVER,BURROW,trail,cam:(y,p)=>{camYaw=y;if(p!=null)camPitch=p},keys,jump:()=>{jumpQ=true},info:()=>({calls:renderer.info.render.calls,tris:renderer.info.render.triangles,motion:motion&&motion.stats}),get motion(){return motion},
     view:(px,py,pz,tx,ty,tz)=>{camera.position.set(px,py,pz);camera.lookAt(tx,ty,tz);cullTiles();renderer.render(scene,camera)},motionStep:dt=>motion&&motion.update(dt),groundChunks:()=>groundFx&&groundFx.chunks,dressObj,DRESS,get shadowsOn(){return shadowsOn}};
   if(!window.__LL_TEST)requestAnimationFrame(tick);
 }

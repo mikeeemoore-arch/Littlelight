@@ -1,0 +1,118 @@
+animals 0 {
+  calls: 36,
+  tris: 53574,
+  motion: {
+    tree: 105,
+    bush: 115,
+    grass: 277,
+    flower: 74,
+    water: 1,
+    oldGlints: 1,
+    instances: 5062
+  }
+}
+animals 1 {
+  calls: 21,
+  tris: 40828,
+  motion: {
+    tree: 105,
+    bush: 115,
+    grass: 277,
+    flower: 74,
+    water: 1,
+    oldGlints: 1,
+    instances: 5062
+  }
+}
+animals 2 {
+  calls: 32,
+  tris: 49742,
+  motion: {
+    tree: 105,
+    bush: 115,
+    grass: 277,
+    flower: 74,
+    water: 1,
+    oldGlints: 1,
+    instances: 5062
+  }
+}
+supplies 0 {
+  calls: 32,
+  tris: 67146,
+  motion: {
+    tree: 105,
+    bush: 115,
+    grass: 277,
+    flower: 74,
+    water: 1,
+    oldGlints: 1,
+    instances: 5062
+  }
+}
+supplies 1 {
+  calls: 22,
+  tris: 57134,
+  motion: {
+    tree: 105,
+    bush: 115,
+    grass: 277,
+    flower: 74,
+    water: 1,
+    oldGlints: 1,
+    instances: 5062
+  }
+}
+supplies 2 {
+  calls: 19,
+  tris: 44282,
+  motion: {
+    tree: 105,
+    bush: 115,
+    grass: 277,
+    flower: 74,
+    water: 1,
+    oldGlints: 1,
+    instances: 5062
+  }
+}
+family 0 {
+  calls: 27,
+  tris: 47586,
+  motion: {
+    tree: 105,
+    bush: 115,
+    grass: 277,
+    flower: 74,
+    water: 1,
+    oldGlints: 1,
+    instances: 5062
+  }
+}
+family 1 {
+  calls: 16,
+  tris: 33694,
+  motion: {
+    tree: 105,
+    bush: 115,
+    grass: 277,
+    flower: 74,
+    water: 1,
+    oldGlints: 1,
+    instances: 5062
+  }
+}
+family 2 {
+  calls: 16,
+  tris: 31394,
+  motion: {
+    tree: 105,
+    bush: 115,
+    grass: 277,
+    flower: 74,
+    water: 1,
+    oldGlints: 1,
+    instances: 5062
+  }
+}
+errors []

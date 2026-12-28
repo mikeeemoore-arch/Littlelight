@@ -1,0 +1,377 @@
+{
+  "schema": "little-light-ark-art-v2",
+  "units": "meters",
+  "coordinateSystem": "glTF +Y up, +Z front",
+  "assets": [
+    {
+      "file": "extras/full/family_bed.glb",
+      "sha256": "5d7832a1d2f0c50befe6122bd6cbe27e7f7d271a380b47e01b6ecdeece279418",
+      "bytes": 50036,
+      "triangles": 1452,
+      "meshes": 1,
+      "textures": 0
+    },
+    {
+      "file": "extras/full/portal_door.glb",
+      "sha256": "26bc59aa706682cca81a55a416c361a01085288883dccfca739c19e76ae0b157",
+      "bytes": 8660,
+      "triangles": 96,
+      "meshes": 1,
+      "textures": 0
+    },
+    {
+      "file": "extras/full/portal_hatch.glb",
+      "sha256": "57a62ef0122f7c758b1631de9f8d7c99e340449c100a3a9c7bf3ebb6aeca16e9",
+      "bytes": 13344,
+      "triangles": 156,
+      "meshes": 1,
+      "textures": 0
+    },
+    {
+      "file": "extras/full/portal_steps.glb",
+      "sha256": "572843212cadb896df196c4f640a1c42d3b78d9f7c2168f49b35f3e14479dce2",
+      "bytes": 17076,
+      "triangles": 204,
+      "meshes": 1,
+      "textures": 0
+    },
+    {
+      "file": "extras/full/supply_shelf.glb",
+      "sha256": "b2d756fd62143ebb72730c270200c8b4c9c76a5a6796a85523ce24b13c0b559d",
+      "bytes": 23656,
+      "triangles": 288,
+      "meshes": 1,
+      "textures": 0
+    },
+    {
+      "file": "extras/full/wall_lantern.glb",
+      "sha256": "d7126de0bc346dd48fce5fdffa07a890db22195823d0721163b9c58222252464",
+      "bytes": 8472,
+      "triangles": 280,
+      "meshes": 1,
+      "textures": 0
+    },
+    {
+      "file": "extras/full/woven_rug.glb",
+      "sha256": "511715774b539cd40db6680c42c1fc0bfba8107fe1b4e3159414e3c745c60523",
+      "bytes": 19912,
+      "triangles": 240,
+      "meshes": 1,
+      "textures": 0
+    },
+    {
+      "file": "extras/mobile/family_bed.glb",
+      "sha256": "d20b74a78af9e10c126e7d18870ca806ed5fad18b117b996877a3a5b9dd0503c",
+      "bytes": 32088,
+      "triangles": 772,
+      "meshes": 1,
+      "textures": 0
+    },
+    {
+      "file": "extras/mobile/portal_door.glb",
+      "sha256": "26bc59aa706682cca81a55a416c361a01085288883dccfca739c19e76ae0b157",
+      "bytes": 8660,
+      "triangles": 96,
+      "meshes": 1,
+      "textures": 0
+    },
+    {
+      "file": "extras/mobile/portal_hatch.glb",
+      "sha256": "57a62ef0122f7c758b1631de9f8d7c99e340449c100a3a9c7bf3ebb6aeca16e9",
+      "bytes": 13344,
+      "triangles": 156,
+      "meshes": 1,
+      "textures": 0
+    },
+    {
+      "file": "extras/mobile/portal_steps.glb",
+      "sha256": "572843212cadb896df196c4f640a1c42d3b78d9f7c2168f49b35f3e14479dce2",
+      "bytes": 17076,
+      "triangles": 204,
+      "meshes": 1,
+      "textures": 0
+    },
+    {
+      "file": "extras/mobile/supply_shelf.glb",
+      "sha256": "b2d756fd62143ebb72730c270200c8b4c9c76a5a6796a85523ce24b13c0b559d",
+      "bytes": 23656,
+      "triangles": 288,
+      "meshes": 1,
+      "textures": 0
+    },
+    {
+      "file": "extras/mobile/wall_lantern.glb",
+      "sha256": "d7126de0bc346dd48fce5fdffa07a890db22195823d0721163b9c58222252464",
+      "bytes": 8472,
+      "triangles": 280,
+      "meshes": 1,
+      "textures": 0
+    },
+    {
+      "file": "extras/mobile/woven_rug.glb",
+      "sha256": "511715774b539cd40db6680c42c1fc0bfba8107fe1b4e3159414e3c745c60523",
+      "bytes": 19912,
+      "triangles": 240,
+      "meshes": 1,
+      "textures": 0
+    },
+    {
+      "file": "props/full/bedding_bundle.glb",
+      "sha256": "69a0124e41de076171ce25f23c3216adb66e2166f519f6ae1f7b8a82c60a3289",
+      "bytes": 11040,
+      "triangles": 188,
+      "meshes": 1,
+      "textures": 0
+    },
+    {
+      "file": "props/full/bedding_mat.glb",
+      "sha256": "b3ec77be9f811964f14e0e28fdc6638f085a3ebd44bcc3faac0a612aa2ce6417",
+      "bytes": 19584,
+      "triangles": 236,
+      "meshes": 1,
+      "textures": 0
+    },
+    {
+      "file": "props/full/food_bin_empty.glb",
+      "sha256": "08c58a81c6960816973d60c82034e6551ec2868f92ba2a5483db6c986788e886",
+      "bytes": 9592,
+      "triangles": 108,
+      "meshes": 1,
+      "textures": 0
+    },
+    {
+      "file": "props/full/food_bin_full.glb",
+      "sha256": "af270eab37bf53174088a42368bd919174eaecbb208d99af63ef2842de6fe3f5",
+      "bytes": 26732,
+      "triangles": 720,
+      "meshes": 1,
+      "textures": 0
+    },
+    {
+      "file": "props/full/fruit_basket.glb",
+      "sha256": "93ce1f3e97b3301bfcb002c5badf6256a27c94a7ec5991e3be2937ceac04161d",
+      "bytes": 31284,
+      "triangles": 1194,
+      "meshes": 1,
+      "textures": 0
+    },
+    {
+      "file": "props/full/gate.glb",
+      "sha256": "f642612f1e97ffb417ee12b79f85fce09300bb7726ddba243982f2675000a0c4",
+      "bytes": 18252,
+      "triangles": 496,
+      "meshes": 1,
+      "textures": 0
+    },
+    {
+      "file": "props/full/grain_bag.glb",
+      "sha256": "56d118b5e9d0ea7f07166c0ea63cea3f8979944897464cd7df82d88087fe625a",
+      "bytes": 11256,
+      "triangles": 396,
+      "meshes": 1,
+      "textures": 0
+    },
+    {
+      "file": "props/full/lantern.glb",
+      "sha256": "d43afc38effb1d75f8ad5e3bbc5c4a77a1138170e1c047278d0b839d8af866b1",
+      "bytes": 8460,
+      "triangles": 280,
+      "meshes": 1,
+      "textures": 0
+    },
+    {
+      "file": "props/full/loose_basket.glb",
+      "sha256": "49c971946a28eb1aecb20fc99601baa39aab0f576b2f40f25aa85daddbfd0fdc",
+      "bytes": 19044,
+      "triangles": 714,
+      "meshes": 1,
+      "textures": 0
+    },
+    {
+      "file": "props/full/supply_crate.glb",
+      "sha256": "9297dca783f561f443c5213ff8e7f0e8ff8b6ec872afae6994ddc4341281e3b4",
+      "bytes": 17108,
+      "triangles": 204,
+      "meshes": 1,
+      "textures": 0
+    },
+    {
+      "file": "props/full/trough_empty.glb",
+      "sha256": "a41000fc7085edf9ac5a38e70a194c1bc8329254068737baaa81eb5c1a888c6b",
+      "bytes": 13344,
+      "triangles": 156,
+      "meshes": 1,
+      "textures": 0
+    },
+    {
+      "file": "props/full/trough_full.glb",
+      "sha256": "4e55576d721a67877824e4bc80f5e385ef79fcb1699143e6591e67e28ed09063",
+      "bytes": 17088,
+      "triangles": 204,
+      "meshes": 1,
+      "textures": 0
+    },
+    {
+      "file": "props/full/water_jug.glb",
+      "sha256": "a6cbf6b0e063f8c2f8b29683b0a4ac8dca1b12c561e00d844fe3125a266da86d",
+      "bytes": 13752,
+      "triangles": 500,
+      "meshes": 1,
+      "textures": 0
+    },
+    {
+      "file": "props/mobile/bedding_bundle.glb",
+      "sha256": "9ef8795cac3984740438aa28b68d6ebcc071937545d303f03a7e1898c9771146",
+      "bytes": 8232,
+      "triangles": 152,
+      "meshes": 1,
+      "textures": 0
+    },
+    {
+      "file": "props/mobile/bedding_mat.glb",
+      "sha256": "5ff252c70d00b7c601ac7bbddaf96c193eda7a2d00c34b98ad934848cc2bba87",
+      "bytes": 10844,
+      "triangles": 124,
+      "meshes": 1,
+      "textures": 0
+    },
+    {
+      "file": "props/mobile/food_bin_empty.glb",
+      "sha256": "08c58a81c6960816973d60c82034e6551ec2868f92ba2a5483db6c986788e886",
+      "bytes": 9592,
+      "triangles": 108,
+      "meshes": 1,
+      "textures": 0
+    },
+    {
+      "file": "props/mobile/food_bin_full.glb",
+      "sha256": "d654a7802ae07e3fd7e30a44f8c189036c3ea06bc7673fafa5b9a2938e0fa875",
+      "bytes": 18308,
+      "triangles": 408,
+      "meshes": 1,
+      "textures": 0
+    },
+    {
+      "file": "props/mobile/fruit_basket.glb",
+      "sha256": "e64e23136b35298c0df959dfce099f121b149492477d5e92451e91730a8018c7",
+      "bytes": 17060,
+      "triangles": 627,
+      "meshes": 1,
+      "textures": 0
+    },
+    {
+      "file": "props/mobile/gate.glb",
+      "sha256": "f642612f1e97ffb417ee12b79f85fce09300bb7726ddba243982f2675000a0c4",
+      "bytes": 18252,
+      "triangles": 496,
+      "meshes": 1,
+      "textures": 0
+    },
+    {
+      "file": "props/mobile/grain_bag.glb",
+      "sha256": "da5046e9dfe3cdc5cc68c4d2088de463ced9d83dedc6ef0b899f349823cb295f",
+      "bytes": 7796,
+      "triangles": 252,
+      "meshes": 1,
+      "textures": 0
+    },
+    {
+      "file": "props/mobile/lantern.glb",
+      "sha256": "d43afc38effb1d75f8ad5e3bbc5c4a77a1138170e1c047278d0b839d8af866b1",
+      "bytes": 8460,
+      "triangles": 280,
+      "meshes": 1,
+      "textures": 0
+    },
+    {
+      "file": "props/mobile/loose_basket.glb",
+      "sha256": "317c57035a08d873b5ee459bdc8684410a2a739d4e6cd727912945888557207f",
+      "bytes": 10940,
+      "triangles": 387,
+      "meshes": 1,
+      "textures": 0
+    },
+    {
+      "file": "props/mobile/supply_crate.glb",
+      "sha256": "9297dca783f561f443c5213ff8e7f0e8ff8b6ec872afae6994ddc4341281e3b4",
+      "bytes": 17108,
+      "triangles": 204,
+      "meshes": 1,
+      "textures": 0
+    },
+    {
+      "file": "props/mobile/trough_empty.glb",
+      "sha256": "a41000fc7085edf9ac5a38e70a194c1bc8329254068737baaa81eb5c1a888c6b",
+      "bytes": 13344,
+      "triangles": 156,
+      "meshes": 1,
+      "textures": 0
+    },
+    {
+      "file": "props/mobile/trough_full.glb",
+      "sha256": "4e55576d721a67877824e4bc80f5e385ef79fcb1699143e6591e67e28ed09063",
+      "bytes": 17088,
+      "triangles": 204,
+      "meshes": 1,
+      "textures": 0
+    },
+    {
+      "file": "props/mobile/water_jug.glb",
+      "sha256": "f951560491caa8bd6e96ee66feb490495b354af1e16d167c8a58c774bd23bcc5",
+      "bytes": 9728,
+      "triangles": 340,
+      "meshes": 1,
+      "textures": 0
+    },
+    {
+      "file": "world/ark_animals.glb",
+      "sha256": "c9f55fd038c60c9b921bf6c6414c737e2e845a6a1882296b49415ac1d5f53792",
+      "bytes": 2735180,
+      "triangles": 39234,
+      "meshes": 40,
+      "textures": 1
+    },
+    {
+      "file": "world/ark_animals_mobile.glb",
+      "sha256": "cde0728f573655224567587c5a5ef048e8b1862a0d5d35aea7b0e5f9638855c8",
+      "bytes": 2180808,
+      "triangles": 30397,
+      "meshes": 40,
+      "textures": 1
+    },
+    {
+      "file": "world/ark_family.glb",
+      "sha256": "792008b75a1d55d21c830d32a23c2192e0d14c0ae0ce01b2c5f609647067030a",
+      "bytes": 2775440,
+      "triangles": 57588,
+      "meshes": 40,
+      "textures": 1
+    },
+    {
+      "file": "world/ark_family_mobile.glb",
+      "sha256": "3bf37c26b7f0401561cc9b83c14a67567e3b5fb9d4d152a2033377f9e0929780",
+      "bytes": 2263440,
+      "triangles": 39666,
+      "meshes": 40,
+      "textures": 1
+    },
+    {
+      "file": "world/ark_supplies.glb",
+      "sha256": "5b178c9300836f944f1c34019bbeae1a8eff27b654a6bd933972bf40921780cd",
+      "bytes": 3434616,
+      "triangles": 78712,
+      "meshes": 40,
+      "textures": 1
+    },
+    {
+      "file": "world/ark_supplies_mobile.glb",
+      "sha256": "154097ca7bcef007d760ac156b2a3673b5791607b036744aa864bbbe4b234374",
+      "bytes": 2727628,
+      "triangles": 52333,
+      "meshes": 40,
+      "textures": 1
+    }
+  ],
+  "layoutReferenceSha256": "e285387f49acff2f1588565bb68b34e712ec8c25f4fc7b5a80872706b1e70f84",
+  "artCollidersSha256": "c5bb1cd6e5060ae7aba9dd663c25d61683d809e7cbd224cfa533454c6e91e36a"
+}
