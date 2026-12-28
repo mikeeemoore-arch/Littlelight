@@ -31,6 +31,9 @@ import audio_assets, shutil
 aud_cfg, _ = audio_assets.config('audio/'); shutil.rmtree(os.path.join(R, 'dist/audio'), ignore_errors=True)
 for rel, pth in audio_assets.files().items(): os.makedirs(os.path.dirname(os.path.join(R, 'dist/audio', rel)), exist_ok=True); shutil.copyfile(pth, os.path.join(R, 'dist/audio', rel))
 m2_files = m2_assets.prepare()
+# Valley Complete Art 02 makes the valley too big to sit inside the page (the page must stay under 16 MiB): it is fetched as its own file, like the decks
+os.makedirs(os.path.join(R, 'dist/world'), exist_ok=True)
+open(os.path.join(R, 'dist/world/valley.json'), 'w').write('["' + b64('assets/world/noahs-valley-world-mobile.slim.glb') + '"]\n')
 # storybook illustrations (Noah Claude Delivery 01): eight small pictures beside the page, fetched one at a time when a page is opened
 story_man = json.load(open(os.path.join(R, 'assets/storybook/noah/manifest.json')))['pages']
 os.makedirs(os.path.join(R, 'dist/story'), exist_ok=True)
@@ -41,7 +44,7 @@ for old in os.listdir(os.path.join(R, 'dist/m2')): os.remove(os.path.join(R, 'di
 for n, pth in m2_files.items(): open(os.path.join(R, 'dist/m2', n + '.json'), 'w').write('["' + base64.b64encode(open(pth, 'rb').read()).decode() + '"]\n')
 data = ("<script>/* embedded game data: the world placement file, the valley scene, and the four rigged characters */\n"
         "window.LL_WORLD=" + json.dumps(w, separators=(',', ':')) + ";\n"
-        "window.LL_VALLEY=\"" + b64('assets/world/noahs-valley-world-mobile.slim.glb') + "\";\n"
+        "window.LL_VALLEY=\"json:world/valley.json\";\n"
         "window.LL_MODELS={" + ",".join(f'{n}:"{b64("assets/models/" + n + ".glb")}"' for n in ['explorer', 'noah', 'sheep', 'rabbit', 'goat', 'deer']) + "};\n"
         "window.LL_GROUND=\"data:image/jpeg;base64," + ground_jpeg() + "\";\n"
         "window.LL_KIT={" + ",".join(f'{m}:"{b64("assets/kit91/mobile/" + m.split("_")[0] + "/" + m + ".glb")}"' for m in sorted({d[0] for d in dress} | {'tree_02_olive_ancient', 'tree_10_cypress_young', 'tree_12_juniper', 'grass_06_dry_foxtail', 'grass_08_damp_meadow'})) + "};\n"
