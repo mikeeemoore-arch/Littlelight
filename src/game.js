@@ -1,5 +1,5 @@
 "use strict";
-const $=id=>document.getElementById(id),VER='0.16.0-audio',SAVE='little-light-save',TAU=Math.PI*2;
+const $=id=>document.getElementById(id),VER='0.21.0',SAVE='little-light-save',TAU=Math.PI*2;
 const rnd=(a,b)=>a+Math.random()*(b-a),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),hyp=Math.hypot;
 let seed=11;const R=()=>(seed=(seed*16807)%2147483647)/2147483647;
 
@@ -501,7 +501,8 @@ const MISSIONS=[
 let mcT=0;
 function checkMissions(){if(capT>0||mcT>0)return;for(const m of MISSIONS){if(m.done&&m.done()&&!G.mshown.includes(m.id)){G.mshown.push(m.id);if(!G.mdone.includes(m.id))G.mdone.push(m.id);save();
   $('mcName').textContent=m.n;$('mcSub').textContent='📖 New storybook page: '+m.page;$('mc').classList.add('on');mcT=5;sfx.fanfare();puff('spark',P.x,P.y+1.8,P.z,14,1.8,1.8,.4);$('bBook').classList.add('new');say('Mission complete! '+m.n+'.','Storyteller',2);break}}}
-function replay(id){if(dev)return toast('Leave test mode first.');AUD.stopVoice();if(id==='N01'){G.talk=0;G.n01={cp:[],give:0,friend:0}}if(id==='N02'){G.slots=[];G.bundles=[];G.insp=0;G.n02={prep:[0,0,0,0,0],loose:-1,onArk:0}}if(id==='N05'){G.n05=N5NEW()}if(id==='N06'){G.n06=N6NEW()}if(id==='N07'){G.n07=N7NEW()}if(id==='N08'){G.n08=N8NEW()}if(id==='N03'){G.n04old=n04Open()?1:0;G.n03={in:0,meet:0,bed:0,water:0,food:0,done:0}}if(id==='N04'){G.pairs={sheep:[0,0],goat:[0,0],deer:[0,0]};G.deer=0;G.deerT=0;G.trust={};G.board=0}G.cheer=0;G.mshown=G.mshown.filter(x=>x!==id);save();applySave();closeScreen('book');toast('Playing "'+MISSIONS.find(m=>m.id===id).n+'" again!')}
+function replay(id){if(dev)return toast('Leave test mode first.');AUD.stopVoice();if((G.n06&&G.n06.rain&&id<'N06')||(G.n07&&G.n07.dry&&id<'N08'))return toast('That part of the story is behind us now. To play it again, use Start over.',true);   // the valley is under water (or the flood is over): earlier parts cannot be replayed in place yet
+  if(id==='N01'){G.talk=0;G.n01={cp:[],give:0,friend:0}}if(id==='N02'){G.slots=[];G.bundles=[];G.insp=0;G.n02={prep:[0,0,0,0,0],loose:-1,onArk:0}}if(id==='N05'){G.n05=N5NEW()}if(id==='N06'){G.n06=N6NEW()}if(id==='N07'){G.n07=N7NEW()}if(id==='N08'){G.n08=N8NEW()}if(id==='N03'){G.n04old=n04Open()?1:0;G.n03={in:0,meet:0,bed:0,water:0,food:0,done:0}}if(id==='N04'){G.pairs={sheep:[0,0],goat:[0,0],deer:[0,0]};G.deer=0;G.deerT=0;G.trust={};G.board=0}G.cheer=0;G.mshown=G.mshown.filter(x=>x!==id);save();applySave();closeScreen('book');toast('Playing "'+MISSIONS.find(m=>m.id===id).n+'" again!')}
 
 /* ================= goals and actions ================= */
 const dP=(o)=>hyp(P.x-o.x,P.z-o.z);
