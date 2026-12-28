@@ -60,8 +60,8 @@ const mat={};
 const b64buf=b=>{const t=atob(b),u=new Uint8Array(t.length);for(let i=0;i<t.length;i++)u[i]=t.charCodeAt(i);return u.buffer};
 // Assets come in one of two forms, chosen by the build: text embedded in the page (single-file build) or 'url:<path>' fetched when first needed (modular build).
 // Everything downstream is the same code for both.
-function loadBuf(v){if(typeof v==='string'&&v.slice(0,5)==='json:')return fetch(v.slice(5)).then(r=>{if(!r.ok)throw new Error(r.status+' '+v.slice(5));return r.json()}).then(j=>b64buf(j[0]));   // a model kept beside the page as a small data file
-  return typeof v==='string'&&v.slice(0,4)==='url:'?fetch(v.slice(4)).then(r=>{if(!r.ok)throw new Error(r.status+' '+v.slice(4));return r.arrayBuffer()}):new Promise(res=>res(b64buf(v)))}
+function loadBuf(v){if(typeof v==='string'&&v.slice(0,5)==='json:')return fetch(v.slice(5),{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(r.status+' '+v.slice(5));return r.json()}).then(j=>b64buf(j[0]));   // a model kept beside the page as a small data file
+  return typeof v==='string'&&v.slice(0,4)==='url:'?fetch(v.slice(4),{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(r.status+' '+v.slice(4));return r.arrayBuffer()}):new Promise(res=>res(b64buf(v)))}
 function parseAsset(L,v,ok,err){const bad=err||(e=>console.warn('asset not loaded:',e&&e.message||e));loadBuf(v).then(buf=>L.parse(buf,'',ok,bad)).catch(bad)}
 // In the modular build the things a child does not need in the first seconds (animals, props, far versions) are requested only after the valley is on screen.
 const lazyQ=[];function lazy(fn){if(window.LL_LAZY&&!valleyOK)lazyQ.push(fn);else fn()}function runLazy(){while(lazyQ.length)lazyQ.shift()()}
@@ -902,6 +902,7 @@ function migrate(){ // a save from before v0.11 keeps everything it earned and g
   const old={m1:'N01',m2:'N02',m4:'N04'};for(const k of ['mdone','mshown'])G[k]=[...new Set((G[k]||[]).map(id=>old[id]||id))].filter(id=>id!=='N04'||animalsDone());   // Two by Two now needs goats and deer, so it reopens
 }
 function applySave(){
+  try{if(G.ver!==VER){const raw=localStorage.getItem(SAVE);if(raw&&G.seen)localStorage.setItem(SAVE+'-prev',JSON.stringify({from:G.ver||'before 0.21',at:Date.now(),save:raw}));G.ver=VER}}catch(e){G.ver=VER}   // a build update: the save as it was is kept once, in case the new build has to be rolled back
   migrate();migrate014();migrate015();voyMigrate();
   if(G.preAud){delete G.preAud;G.voice=1}   // the old switch turned a robot voice on (it was off unless chosen). The robot voice is gone; recorded voices start on, and Sound on/off is kept exactly as it was
   let s=NAV.canStand(G.px,G.pz,G.py);for(let r=.4;!s&&r<=6;r+=.4)for(let k=0;k<12&&!s;k++){const x=G.px+Math.sin(k*TAU/12)*r,z=G.pz+Math.cos(k*TAU/12)*r,q=NAV.canStand(x,z,G.py);if(q){s=q;G.px=x;G.pz=z}}   // saved right up against something: step to the nearest free spot instead of going back to the start

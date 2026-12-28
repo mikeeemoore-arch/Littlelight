@@ -22,7 +22,7 @@ window.LLS = window.LLS || {};
   function applyVol() { if (!A.ctx) return; const t = A.ctx.currentTime, v = A.set.vol; A.master.gain.setTargetAtTime(A.set.on ? 1 : 0, t, .05);
     A.bus.voice.gain.setTargetAtTime(clamp(v.voice, 0, 1), t, .05); A.bus.sfx.gain.setTargetAtTime(clamp(v.sfx, 0, 1), t, .05); A.bus.amb.gain.setTargetAtTime(clamp(v.amb, 0, 1) * A.duck, t, .12); A.bus.music.gain.setTargetAtTime(clamp(v.music, 0, 1), t, .05) }
   function load(id) { const e = entry(id); if (!e || !A.ctx) return Promise.reject(new Error('no recording: ' + id)); if (A.buf.has(id)) return A.buf.get(id);
-    const p = fetch(A.cfg.base + e.p).then(r => { if (!r.ok) throw new Error(r.status + ' ' + e.p); return r.arrayBuffer() }).then(ab => new Promise((ok, no) => { try { const q = A.ctx.decodeAudioData(ab, ok, no); if (q && q.catch) q.catch(no) } catch (x) { no(x) } }));
+    const p = fetch(A.cfg.base + e.p, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(r.status + ' ' + e.p); return r.arrayBuffer() }).then(ab => new Promise((ok, no) => { try { const q = A.ctx.decodeAudioData(ab, ok, no); if (q && q.catch) q.catch(no) } catch (x) { no(x) } }));
     p.catch(() => A.buf.delete(id)); A.buf.set(id, p); return p }
   function endVoice(v, natural) { if (!v || v.done) return; v.done = true; try { v.src && v.src.stop() } catch (e) { } if (A.voice === v) { A.voice = null; A.duck = 1; applyVol() } if (A.onVoiceEnd) try { A.onVoiceEnd(v.id, !!natural) } catch (e) { } }
 

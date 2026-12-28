@@ -142,8 +142,8 @@ await inject(Object.assign({},base,{mdone:['N01','N02','N03'],mshown:['N01','N02
 await ev(()=>window.__ll.replay('N03'));await step(5);{const g=await G();ok('playing N03 again resets only N03 and does not close Two by Two',g.n03.done===0&&g.n03.bed===0&&g.slots.length===5&&await ev(()=>window.__ll.n04Open()),g.n03)}
 // ================= graphics steps and loading =================
 for(const q of [0,1,2,3]){fetched.length=0;await ev(q=>sessionStorage.setItem('gq',q),q);await inject(Object.assign({},base,{n03:N3({in:1,meet:1,bed:2,water:1}),n04old:0,in:{d:'animals',x:-3,z:0}}));
- const r=await ev(()=>{const L=window.__ll;L.cam(Math.PI*.3,.25);L.render();return{step:L.gqNow(),tris:L.renderer.info.render.triangles,calls:L.renderer.info.render.calls,objs:Object.keys(L.IN.objs).length,helper:!!(L.helper&&L.helper.g.parent)}});
- ok('graphics step '+q+': deck loads, every mission object present',r.step===q&&r.objs===8&&r.helper&&fetched.some(f=>f.startsWith(q>=2?'deck_animals_mobile':'deck_animals.')),Object.assign(r,{deck:fetched.find(f=>/^deck_/.test(f))}));await shot('gq'+q,Math.PI*.3,.25)}
+ const r=await ev(()=>{const L=window.__ll;L.cam(Math.PI*.3,.25);L.render();return{step:L.gqNow(),tris:L.renderer.info.render.triangles,calls:L.renderer.info.render.calls,objs:Object.keys(L.IN.objs).length,must:['pick_bed','pick_water','pick_food','placed_bed','placed_water','done_bed','done_water','done_food'].every(k=>!!L.IN.objs[k]),helper:!!(L.helper&&L.helper.g.parent)}});
+ ok('graphics step '+q+': deck loads, every mission object present',r.step===q&&r.objs>=8&&r.must&&r.helper&&fetched.some(f=>f.startsWith(q>=2?'deck_animals_mobile':'deck_animals.')),Object.assign(r,{deck:fetched.find(f=>/^deck_/.test(f))}));await shot('gq'+q,Math.PI*.3,.25)}
 await ev(()=>sessionStorage.removeItem('gq'));
 // a deck that cannot be fetched must not trap the player
 await inject(Object.assign({},base,{n03:N3(),n04old:0,in:null,px:4.6,pz:-65,py:11.25}));block=/deck_animals/;await act('Go inside the ark',0);await p.waitForFunction(()=>!window.__ll.inBusy,null,{timeout:20000});await step(10);

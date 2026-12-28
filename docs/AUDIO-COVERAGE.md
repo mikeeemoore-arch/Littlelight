@@ -1,38 +1,31 @@
-# Audio coverage, build v0.16.0-audio (27 Dec 2026)
+# Audio coverage, build v0.21.0 (27 Dec 2026)
 
-Nobody has listened to any of this on a device yet. "In use" means the game plays it; it does not mean a person has approved how it sounds.
+Nobody has listened to any of this on a device yet. "In use" means the game plays it, not that a person has approved how it sounds.
 
 | Group | Count |
 |---|---|
-| In use in play (Audio Pack 01) | 82 |
-| Candidates: audition list only, off in play (Audio Pack 02) | 30 |
-| Recorded but held back (draft script, or its scene is not built) | 39 |
+| In use in play (Audio Pack 01) | 83 |
+| Candidates: audition list only, off in play (Audio Pack 02) | 39 |
+| Recorded but held back | 29 |
 | No recording: caption only | 15 |
 
-## Candidates (listen on the grown-ups page, then tell me which to approve)
+New since v0.16.0-audio: the rain bed (`amb_rain`, Pack 01) now plays quietly inside the ark during the flood. Pack 02 candidates for N05-N08 are wired and off: `ledger.page`, `jug.place`, `latch.wood`, `amb_ark_storm`, `raven.call`, `seed.dig`, `seed.plant`, `seed.water`, `amb_dry_land`.
+
+All of the new N05-N08 captions are caption-only: see `docs/N05-N08-CUE-SHEET.md`.
+
+## Candidates
 
 **voice (22):** `N02.praise.builder`, `N02.praise.done`, `N02.praise.fit`, `N02.praise.strong`, `book.shelter`, `guide.bedding.done`, `guide.cut`, `guide.deer.first`, `guide.deer.trust`, `guide.firefly`, `guide.goat.first`, `guide.n03`, `guide.pour`, `guide.rabbit.hint`, `guide.rabbit.trust`, `guide.rabbit.wait`, `guide.rake`, `guide.replay.n02`, `guide.replay.n03`, `guide.sheep.first`, `guide.wall.done`, `guide.waterfresh`
 
-**sfx (5):** `footstep.grass.v2`, `grain.scoop`, `pour.trough`, `rabbit.rustle`, `rake.straw`
+**sfx (12):** `footstep.grass.v2`, `grain.scoop`, `jug.place`, `latch.wood`, `ledger.page`, `pour.trough`, `rabbit.rustle`, `rake.straw`, `raven.call`, `seed.dig`, `seed.plant`, `seed.water`
 
-**ambience (1):** `amb_forest`
+**ambience (3):** `amb_ark_storm`, `amb_dry_land`, `amb_forest`
 
 **music (2):** `music_noah_explore`, `music_noah_hope`
 
-Where each is wired once approved (or with the trial switch on):
-
-- New Storyteller lines and Noah's four praise lines: by exact caption. Noah's praise plays as Noah, at dialogue importance.
-- `book.shelter`: the Listen button on the storybook page "A Place for Everyone".
-- `rake.straw`: one stroke at most every 0.65 s while raking the bedding. `pour.trough`: starts when the pour is held, stops on release, one copy. `grain.scoop`: once when the food bin is set down.
-- `footstep.grass.v2`: replaces the grass footstep (whole clip, no slices). `rabbit.rustle`: when a rabbit darts away nearby. `amb_forest`: crossfades with the valley bed inside the forest.
-- `music_noah_explore`, `music_noah_hope`: audition only. No music plays in the game and the Music slider stays disabled until you approve them.
-
 ## Held back
 
-- `amb_ark_storm`: scene not built yet
-- `amb_dry_land`: scene not built yet
 - `amb_flood_water`: scene not built yet
-- `amb_rain`: scene not built yet
 - `draft.book.dove`: draft script, not approved
 - `draft.book.flood`: draft script, not approved
 - `draft.book.n05`: draft script, not approved
@@ -60,16 +53,9 @@ Where each is wired once approved (or with the trial switch on):
 - `draft.wife.supplies`: draft script, not approved
 - `draft.wife.welcome`: draft script, not approved
 - `hatch.open`: scene not built yet
-- `jug.place`: scene not built yet
-- `latch.wood`: scene not built yet
 - `leaf.return`: scene not built yet
-- `ledger.page`: scene not built yet
-- `raven.call`: scene not built yet
-- `seed.dig`: scene not built yet
-- `seed.plant`: scene not built yet
-- `seed.water`: scene not built yet
 
-## No recording (caption only; these still need an approved recording)
+## No recording in either pack (caption only)
 
 - `N02.inspect` (Noah): Let me look… Straight and strong!
 - `N02.wall` (Noah): God said to put a door in the side of the ark. Watch: your wall will h
@@ -89,4 +75,4 @@ Where each is wired once approved (or with the trial switch on):
 
 ## In use (Audio Pack 01)
 
-`N01.ark`, `N01.big`, `N01.hello`, `N01.help`, `N01.measured`, `N01.menu`, `N01.rope_bench`, `N01.rope_other`, `N01.why`, `N02.board0`, `N02.board1`, `N02.board2`, `N02.board3`, `N02.board4`, `N02.last`, `N02.nearly`, `N02.need_wood`, `amb_ark`, `amb_river`, `amb_valley`, `basket`, `book.animals`, `book.ark`, `book.noah`, `deer`, `discovery`, `dove`, `footstep.dirt`, `footstep.grass`, `footstep.wood`, `gate`, `goat`, `guide.clover`, `guide.feed`, `guide.friend`, `guide.hammer`, `guide.m1_finished`, `guide.measure`, `guide.measure3`, `guide.measure4`, `guide.n01`, `guide.n02`, `guide.n04`, `guide.road`, `guide.saw`, `guide.star`, `guide.win`, `guide.win3`, `guide.win4`, `hammer`, `hint`, `hint.board_carry`, `hint.board_measure`, `hint.deck`, `hint.deer`, `hint.escort`, `hint.fit`, `hint.goat_escort`, `hint.goat_hay`, `hint.goat_lure`, `hint.hammer`, `hint.inspect`, `hint.lights`, `hint.measure`, `hint.noah`, `hint.rope`, `hint.saw`, `hint.sheep_clover`, `hint.sheep_pet`, `hint.wood`, `nudge`, `pickup`, `place.wood`, `rabbit`, `rope`, `saw`, `sheep`, `songbird`, `star`, `task.complete`, `ui.tap`, `wings`
+`N01.ark`, `N01.big`, `N01.hello`, `N01.help`, `N01.measured`, `N01.menu`, `N01.rope_bench`, `N01.rope_other`, `N01.why`, `N02.board0`, `N02.board1`, `N02.board2`, `N02.board3`, `N02.board4`, `N02.last`, `N02.nearly`, `N02.need_wood`, `amb_ark`, `amb_rain`, `amb_river`, `amb_valley`, `basket`, `book.animals`, `book.ark`, `book.noah`, `deer`, `discovery`, `dove`, `footstep.dirt`, `footstep.grass`, `footstep.wood`, `gate`, `goat`, `guide.clover`, `guide.feed`, `guide.friend`, `guide.hammer`, `guide.m1_finished`, `guide.measure`, `guide.measure3`, `guide.measure4`, `guide.n01`, `guide.n02`, `guide.n04`, `guide.road`, `guide.saw`, `guide.star`, `guide.win`, `guide.win3`, `guide.win4`, `hammer`, `hint`, `hint.board_carry`, `hint.board_measure`, `hint.deck`, `hint.deer`, `hint.escort`, `hint.fit`, `hint.goat_escort`, `hint.goat_hay`, `hint.goat_lure`, `hint.hammer`, `hint.inspect`, `hint.lights`, `hint.measure`, `hint.noah`, `hint.rope`, `hint.saw`, `hint.sheep_clover`, `hint.sheep_pet`, `hint.wood`, `nudge`, `pickup`, `place.wood`, `rabbit`, `rope`, `saw`, `sheep`, `songbird`, `star`, `task.complete`, `ui.tap`, `wings`
