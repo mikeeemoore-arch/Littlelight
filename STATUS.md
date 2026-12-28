@@ -1,10 +1,10 @@
 # Status
 
-Build: **v0.15.3** on branch `v0.15.3` (stability checkpoint: steering by the displayed camera, calmer interior camera, deer-failure investigation). M2-B is not started. Audio (`audio-pack-01`, and Audio Pack 02 which is not yet integrated) is separate and not in this build. Report: `docs/V0.15.3-REPORT.md`.
+Build: **v0.16.0-audio** on branch `audio-v0.16` (v0.15.3 + audio system + Audio Pack 02 as unapproved candidates). M2-B is not started. Report: `docs/V0.16.0-AUDIO-REPORT.md`; per-cue list: `docs/AUDIO-COVERAGE.md`.
 
-Kept untouched: v0.15.2-art (`ark-art-v2`, artwork approved), v0.15.1, v0.15.0, v0.14.1 (`baseline/v0.14.1-approved`), v0.13.2 (public "Little Light" page).
+Kept untouched: v0.15.3 (approved baseline), v0.15.2-art, v0.15.0-audio, v0.14.1, v0.13.2 (public "Little Light" page).
 
-All test results come from headless Chrome with software rendering. v0.15.3 has not been played by a person or on a phone.
+All test results come from headless Chrome with software rendering. Nobody has played or listened to v0.16.0-audio on a device.
 
 Legend: **Verified** = implemented and passes its test · **Partial** = playable but short of the design · **Planned** = not started · **Blocked** = needs art or a decision.
 
