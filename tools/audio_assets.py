@@ -10,7 +10,7 @@ Ambience for scenes that do not exist yet (rain, flood water) is not shipped eit
 import json, os, sys
 R = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); SRC = os.path.join(R, 'assets/audio')
 NOT_YET = {'amb_flood_water',          # their scenes are later missions
-           'amb_dry_land', 'raven.call', 'hatch.open', 'seed.dig', 'seed.plant', 'seed.water', 'leaf.return'}   # Audio Pack 02 cues for N05-N08
+           'amb_dry_land', 'seed.dig', 'seed.plant', 'seed.water', 'leaf.return'}   # Audio Pack 02 cues for N05-N08
 PACK2 = set(json.load(open(os.path.join(SRC, 'pack02.manifest.patch.json')))['entries'])     # every cue that arrived with Audio Pack 02
 _ap = json.load(open(os.path.join(SRC, 'approved.json'))); APPROVED = set(_ap.get('approved', [])); REJECTED = set(_ap.get('rejected', []))
 

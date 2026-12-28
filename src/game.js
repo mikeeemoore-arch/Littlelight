@@ -5,7 +5,7 @@ let seed=11;const R=()=>(seed=(seed*16807)%2147483647)/2147483647;
 
 /* ================= save ================= */
 // v4: the world is now the big open valley, so older saves start fresh at the new spawn.
-function fresh(){const s=window.LL_WORLD.anchors.spawn;return{v:4,lights:[],slots:[],sheep:[0,0,0],rab:[0,0],friend:0,talk:0,deck:0,cheer:0,seen:0,px:s.x,pz:s.z,py:s.y,voice:1,sound:1,aud:{voice:.85,sfx:.7,amb:.45,music:.3},grass:1,sens:1,mdone:[],mshown:[],flies:[],met:{},gfx:'auto',n01:{cp:[],give:0,friend:0},bundles:[],insp:0,pairs:{sheep:[0,0],goat:[0,0],deer:[0,0]},deer:0,n02:{prep:[0,0,0,0,0],loose:-1,onArk:0},trust:{},deerT:0,board:0,n05:{led:0,del:[],gates:[],done:0},n06:{rain:0,pet:0,care:[],basket:0,fam:0,done:0},calm:0,stars:{},n03:{in:0,meet:0,bed:0,water:0,food:0,done:0},n04old:0,in:null}}
+function fresh(){const s=window.LL_WORLD.anchors.spawn;return{v:4,lights:[],slots:[],sheep:[0,0,0],rab:[0,0],friend:0,talk:0,deck:0,cheer:0,seen:0,px:s.x,pz:s.z,py:s.y,voice:1,sound:1,aud:{voice:.85,sfx:.7,amb:.45,music:.3},grass:1,sens:1,mdone:[],mshown:[],flies:[],met:{},gfx:'auto',n01:{cp:[],give:0,friend:0},bundles:[],insp:0,pairs:{sheep:[0,0],goat:[0,0],deer:[0,0]},deer:0,n02:{prep:[0,0,0,0,0],loose:-1,onArk:0},trust:{},deerT:0,board:0,n05:{led:0,del:[],gates:[],done:0},n06:{rain:0,pet:0,care:[],basket:0,fam:0,done:0},n07:{wl:0,br:0,bird:0,sort:0,brace:0,dry:0,done:0},calm:0,stars:{},n03:{in:0,meet:0,bed:0,water:0,food:0,done:0},n04old:0,in:null}}
 function load(){try{const d=JSON.parse(localStorage.getItem(SAVE));if(d&&d.v===4&&Array.isArray(d.lights)&&Array.isArray(d.slots)&&Array.isArray(d.sheep)&&Array.isArray(d.rab)){const s=Object.assign(fresh(),d);if(!d.n01)s.legacy=1;if(!d.n02)s.pre14=1;if(!d.n03)s.pre15=1;if(!d.aud){s.preAud=1;s.aud={voice:.85,sfx:.7,amb:.45,music:.3}}return s}}catch(e){}return null}
 let G=fresh();
 let dev=null;   // test mode: while it is on, nothing is saved
@@ -423,7 +423,8 @@ const PAGES=[
  {n:'A Place for Everyone',has:()=>!!G.n03.done,how:'Get three stalls ready inside the ark.',t:['The ark needed room for Noah\'s family and for living creatures.','Noah made preparations for them, including food for the journey.','In our adventure, we help make the animals comfortable.'],v:'Genesis 6:19–21'},
  {n:'The Animals',has:()=>animalsDone(),how:'Bring the sheep, goats and deer to the ark.',t:['God said that two of every kind of animal would come to Noah, a male and a female, to be kept alive.','God told Noah to bring every kind of food too, for his family and for the animals.','Noah did everything just as God told him.'],v:'Genesis 6:19–22'},
  {n:'Supplies for the Voyage',has:()=>!!G.n05.done,how:'Carry the food and water to their shelves and close the gates.',t:['Noah was told to gather food for the journey.','Preparing takes patience and teamwork.','In our adventure, every basket and water jug has a place.'],v:'Genesis 6:21'},
- {n:'Safe Inside',has:()=>!!G.n06.done,how:'Look after the animals while it rains, then visit the family.',t:()=>G.calm?['The rain came, and the flood covered the land.','Noah, his family and the animals aboard were kept safe.','They waited while the waters covered the land.']:['The rain came, and the flood covered the land.','The Bible describes a terrible loss of life outside the ark. Noah, his family, and the animals aboard were kept safe.','They waited while the waters covered the land.'],v:'Genesis 7'}
+ {n:'Safe Inside',has:()=>!!G.n06.done,how:'Look after the animals while it rains, then visit the family.',t:()=>G.calm?['The rain came, and the flood covered the land.','Noah, his family and the animals aboard were kept safe.','They waited while the waters covered the land.']:['The rain came, and the flood covered the land.','The Bible describes a terrible loss of life outside the ark. Noah, his family, and the animals aboard were kept safe.','They waited while the waters covered the land.'],v:'Genesis 7'},
+ {n:'Looking for Land',has:()=>!!G.n07.done,how:'Watch from the lookout with Noah.',t:['Noah opened a window and sent out a raven. Later he sent a dove, but it came back because it could not find a place to rest.','After waiting, he sent it again. This time it returned with a fresh olive leaf.','Noah waited again. The dove went out and did not return. Noah knew the waters were going down.'],v:'Genesis 8:6–12'}
 ];
 let bookTab='story',bookPage=0;
 const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
@@ -459,7 +460,7 @@ function drawBook(tab){if(tab)bookTab=tab;AUD.stopVoice();takePics();const body=
     [['sheep','🐑','Sheep','Soft and woolly. They love clover and follow whoever has some.'],['goat','🐐','Goat','Curious and playful. Pet one and they follow, as long as you walk calmly.'],['deer','🦌','Deer','Very shy. Stand still and let them decide to trust you.'],['rabbit','🐇','Rabbit','Shy and quick. Stand very still and they will come to trust you.'],['dove','🕊️','Dove','Gentle birds that flutter away when you come close.'],['butterfly','🦋','Butterfly','They dance over the flowers all across the valley.']].forEach(a=>{const ok=G.met[a[0]],c=el('div','mcard'+(ok?' done':' soon'));c.appendChild(el('div','mnum',ok?a[1]:'?'));const d=el('div','mtxt');d.appendChild(el('b','',ok?a[2]:'? ? ?'));d.appendChild(el('div','',ok?a[3]:'Not met yet.'));c.appendChild(d);body.appendChild(c)})}
 }
 function openScreen(id){if(id==='pause')AUD.pause();else AUD.stopVoice();modal=true;joy.id=null;joy.x=joy.y=0;$('stick').classList.remove('on');$(id).classList.add('on')}
-function closeScreen(id){if(id==='pause')AUD.resume();$(id).classList.remove('on');modal=['book','pause','grown','confirm','dev','ledger','story'].some(s=>$(s).classList.contains('on'))}
+function closeScreen(id){if(id==='pause')AUD.resume();$(id).classList.remove('on');modal=['book','pause','grown','confirm','dev','ledger','story','sort'].some(s=>$(s).classList.contains('on'))}
 
 /* ================= missions =================
    Only missions that are really built can be played. The rest are listed honestly as not built yet. */
@@ -467,7 +468,7 @@ const pairIn=k=>G.pairs[k][0]&&G.pairs[k][1],pairsIn=()=>PAIRS.filter(pairIn).le
 // Missions are data (src/missions/noah.js). The game hands every step this context and never names a species or a board itself.
 const SP=LLM.species,trusted=a=>{const need=SP[a.kind]&&SP[a.kind].need;if(!need)return true;if(a.kind==='deer')return G.deerT>=1;if(a.kind==='goat')return P.carry==='hay';return (G.trust[a.id]||0)===3};
 const CTX={get G(){return G},P,CLOVER,DROP,get noah(){return noah},pairIn,
-  arkDoor(){return P.fy>ARK.deckY-1.2?ENTR:AN.ark_ramp_start},helper(){return helper||M2D.animals.anchors.family_helper},canBoard(){return !!M2},boardAt(){return parOn||hyp(P.x-STAGE_C.x,P.z-STAGE_C.z)<11?CTX.arkDoor():STAGE_C},n03Step(){return n3Step()},n05Step(){return n5Step()},n05GateAt(){return n5GateAt()},n05Ledger(){return M2D.supplies.anchors.ledger_interact},n05AllIn(){return n5AllIn()},n06Step(){return n6Step()},n06BasketAt(){return n6BasketAt()},n06Noah(){return M2D.family.anchors.npc_noah},n03Ready(){return n3Ready()},
+  arkDoor(){return P.fy>ARK.deckY-1.2?ENTR:AN.ark_ramp_start},helper(){return helper||M2D.animals.anchors.family_helper},canBoard(){return !!M2},boardAt(){return parOn||hyp(P.x-STAGE_C.x,P.z-STAGE_C.z)<11?CTX.arkDoor():STAGE_C},n03Step(){return n3Step()},n05Step(){return n5Step()},n05GateAt(){return n5GateAt()},n05Ledger(){return M2D.supplies.anchors.ledger_interact},n05AllIn(){return n5AllIn()},n06Step(){return n6Step()},n06BasketAt(){return n6BasketAt()},n06Noah(){return M2D.family.anchors.npc_noah},n07Step(){return n7Step()},n03Ready(){return n3Ready()},
   nearestOf(kind){let b=null,bd=1e9;for(const a of animals){if(a.kind!==kind)continue;const d=hyp(P.x-a.x,P.z-a.z);if(d<bd){bd=d;b=a}}return b||CLOVER},
   nextLandmark(){return CPS.find(c=>!G.n01.cp.includes(c.id))||{n:'Noah',x:noah.x,z:noah.z}},
   ropeSpot(){const r=props.rope.position,l=props.rope.userData.loose;return{x:r.x,z:r.z+(l?0:1.2)}},
@@ -494,17 +495,18 @@ const MISSIONS=[
  {id:'N04',n:'Two by Two',d:'Win the trust of the sheep, the goats and the deer, lead each pair to the ark, and take them aboard.',page:'The Animals',done:()=>LLM.missions.N04.steps.every(s=>s.done(CTX))},
  {id:'N05',n:'Supplies for the Voyage',d:'Read the supply list, carry grain, fruit and water to their shelves, and close the stall gates.',page:'Supplies for the Voyage',done:()=>LLM.missions.N05.steps.every(s=>s.done(CTX))},
  {id:'N06',n:'Safe Inside',d:'The rain begins. Calm the sheep, fill the water and the food, tidy a loose basket and visit Noah\'s family.',page:'Safe Inside',done:()=>LLM.missions.N06.steps.every(s=>s.done(CTX))},
- {n:'Looking for Land',d:'Not built yet.'},{n:'The Rainbow Promise',d:'Not built yet.'}];
+ {id:'N07',n:'Looking for Land',d:'From the lookout: the water mark, a floating branch, and the raven and the dove. Then put the clues in order.',page:'Looking for Land',done:()=>LLM.missions.N07.steps.every(s=>s.done(CTX))},
+ {n:'The Rainbow Promise',d:'Not built yet.'}];
 let mcT=0;
 function checkMissions(){if(capT>0||mcT>0)return;for(const m of MISSIONS){if(m.done&&m.done()&&!G.mshown.includes(m.id)){G.mshown.push(m.id);if(!G.mdone.includes(m.id))G.mdone.push(m.id);save();
   $('mcName').textContent=m.n;$('mcSub').textContent='📖 New storybook page: '+m.page;$('mc').classList.add('on');mcT=5;sfx.fanfare();puff('spark',P.x,P.y+1.8,P.z,14,1.8,1.8,.4);$('bBook').classList.add('new');say('Mission complete! '+m.n+'.','Storyteller',2);break}}}
-function replay(id){if(dev)return toast('Leave test mode first.');AUD.stopVoice();if(id==='N01'){G.talk=0;G.n01={cp:[],give:0,friend:0}}if(id==='N02'){G.slots=[];G.bundles=[];G.insp=0;G.n02={prep:[0,0,0,0,0],loose:-1,onArk:0}}if(id==='N05'){G.n05=N5NEW()}if(id==='N06'){G.n06=N6NEW()}if(id==='N03'){G.n04old=n04Open()?1:0;G.n03={in:0,meet:0,bed:0,water:0,food:0,done:0}}if(id==='N04'){G.pairs={sheep:[0,0],goat:[0,0],deer:[0,0]};G.deer=0;G.deerT=0;G.trust={};G.board=0}G.cheer=0;G.mshown=G.mshown.filter(x=>x!==id);save();applySave();closeScreen('book');toast('Playing "'+MISSIONS.find(m=>m.id===id).n+'" again!')}
+function replay(id){if(dev)return toast('Leave test mode first.');AUD.stopVoice();if(id==='N01'){G.talk=0;G.n01={cp:[],give:0,friend:0}}if(id==='N02'){G.slots=[];G.bundles=[];G.insp=0;G.n02={prep:[0,0,0,0,0],loose:-1,onArk:0}}if(id==='N05'){G.n05=N5NEW()}if(id==='N06'){G.n06=N6NEW()}if(id==='N07'){G.n07=N7NEW()}if(id==='N03'){G.n04old=n04Open()?1:0;G.n03={in:0,meet:0,bed:0,water:0,food:0,done:0}}if(id==='N04'){G.pairs={sheep:[0,0],goat:[0,0],deer:[0,0]};G.deer=0;G.deerT=0;G.trust={};G.board=0}G.cheer=0;G.mshown=G.mshown.filter(x=>x!==id);save();applySave();closeScreen('book');toast('Playing "'+MISSIONS.find(m=>m.id===id).n+'" again!')}
 
 /* ================= goals and actions ================= */
 const dP=(o)=>hyp(P.x-o.x,P.z-o.z);
 const herdOf=k=>animals.filter(a=>a.pair===k);
 const n04Open=()=>!!(G.n03.done||G.n04old);   // Two by Two opens after the stalls are ready (or was already open in a save from before v0.15)
-const MORDER=['N01','N02','N03','N04','N05','N06'];   // the missions that exist, in order
+const MORDER=['N01','N02','N03','N04','N05','N06','N07'];   // the missions that exist, in order
 function goalRaw(){
   for(const id of MORDER){if(id==='N03'&&!M2)continue;if(id>'N04'&&!M2)break;if(id==='N04'&&!n04Open()&&M2)continue;const M=LLM.missions[id],s=M.steps.find(s=>!s.done(CTX));if(!s)continue;const at=val(s.at,CTX)||noah;return{id:s.id,mission:id,icon:val(s.icon,CTX),t:val(s.text,CTX),hint:val(s.hint,CTX)||'',x:at.x,z:at.z,deck:s.deck||null,ring:val(s.ring,CTX)||0}}
   if(!G.deck)return{id:'free.deck',icon:'⛵',t:'Walk up the long ramp onto the ark',hint:'The ramp is the long wooden slope in the middle of the ark.',x:AN.ark_ramp_start.x,z:AN.ark_ramp_start.z};
@@ -513,7 +515,7 @@ function goalRaw(){
 }
 // A goal lives either in the valley or on one deck. The arrow always points at something in the space you are in: the goal itself, or the way towards it.
 function nextGoal(){const g=goalRaw(),want=g.deck||null,here=IN?IN.deck:null;if(want===here)return g;g.ring=0;
-  if(here){const A=IN.D.anchors,a=want?A['to_'+want]:A.exit;g.x=a.x;g.z=a.z;return g}
+  if(here){const A=IN.D.anchors,a=(want&&A['to_'+want])||(!want&&A.exit)||A.to_family||A.exit||A.entry;g.x=a.x;g.z=a.z;return g}   // the lookout is reached through the family deck, and the way out through the animal deck
   const d=CTX.arkDoor();g.x=d.x;g.z=d.z;return g}
 function setCarry(c,id){P.carry=c;P.carryId=c?(id==null?null:id):null;P.hTall.visible=c==='tall';P.hBeam.visible=c==='beam';P.hClover.visible=c==='clover';if(P.hHay)P.hHay.visible=c==='hay';if(!P.hItem){P.hItem=new THREE.Group();P.held.add(P.hItem)}P.hItem.visible=c==='item';
   if(c==='item'){const t=N3.find(q=>q.id===id)||voyItem(id)||{item:'loose_basket',carryScale:.6},hold=P.hItem;while(hold.children.length)hold.remove(hold.children[0]);m2Prop(t.item).then(o=>{if(P.carry!=='item'||P.carryId!==id)return;o.scale.setScalar(t.carryScale);o.position.set(0,-.2*t.carryScale,0);hold.add(o)}).catch(()=>{})}   // only the copy in the hands is made smaller; the thing itself keeps its real size

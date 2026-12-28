@@ -83,5 +83,8 @@ LLM.missions = {
     { id: 'N06.rain', icon: '👋', text: 'Talk to Shem', deck: 'animals', at: c => c.helper(), done: c => c.G.n06.rain || c.G.n06.done, hint: 'Shem is on the animal deck. Stand next to him and press the gold button.' },
     { id: 'N06.care', icon: c => c.n06Step().icon, text: c => c.n06Step().text, deck: 'animals', at: c => c.n06Step().at, ring: c => c.n06Step().ring, done: c => c.G.n06.care.length >= 3 || c.G.n06.done, hint: c => c.n06Step().hint },
     { id: 'N06.basket', icon: '🧺', text: c => c.P.carry === 'item' ? 'Set the basket on the rack' : 'Pick up the loose basket', deck: 'animals', at: c => c.n06BasketAt(), ring: 1.3, done: c => c.G.n06.basket || c.G.n06.done, hint: 'A basket has slid loose near the far stairs. Pick it up and set it on the rack by the wall.' },
-    { id: 'N06.family', icon: '👪', text: 'Visit Noah and his family', deck: 'family', at: c => c.n06Noah(), done: c => c.G.n06.done, hint: 'Go up the stairs to the family deck. Noah is there with his family. Stand next to him and press the gold button.' }] }
+    { id: 'N06.family', icon: '👪', text: 'Visit Noah and his family', deck: 'family', at: c => c.n06Noah(), done: c => c.G.n06.done, hint: 'Go up the stairs to the family deck. Noah is there with his family. Stand next to him and press the gold button.' }] },
+  // N07 (v0.20): the lookout. The child watches; the birds and the water are never the child's doing.
+  N07: { name: 'Looking for Land', page: 'Looking for Land', steps: [
+    { id: 'N07.look', icon: c => c.n07Step().icon, text: c => c.n07Step().text, deck: 'observation', at: c => c.n07Step().at, ring: 1.2, done: c => c.G.n07.done, hint: c => c.n07Step().hint }] }
 };

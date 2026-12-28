@@ -60,6 +60,7 @@ const inWalk=async(x,z,near=.5)=>{const pth=await ev(([x,z])=>{const L=window.__
    const out=[];for(let c=end;c;c=from[key(c[0],c[1])])out.push([c[0]*S,c[1]*S]);out.reverse();const cor=[];for(let i=1;i<out.length-1;i++){const a=out[i-1],b=out[i],c=out[i+1];if(Math.abs((b[0]-a[0])-(c[0]-b[0]))>1e-6||Math.abs((b[1]-a[1])-(c[1]-b[1]))>1e-6)cor.push(b)}if(out.length)cor.push(out[out.length-1]);return cor},[x,z]);
   let d=9;for(const c of pth)d=await walkTo(c[0],c[1],false,.3,400);return walkTo(x,z,false,near,60)};
 const N5DONE={led:1,del:['n05_grain_1','n05_grain_2','n05_fruit_1','n05_fruit_2','n05_water_1','n05_water_2'],gates:['sheep','goat','deer'],done:1};
+const S5N=()=>Object.assign({},ABOARD,{n05:N5DONE,mdone:['N01','N02','N03','N04','N05'],mshown:['N01','N02','N03','N04','N05']});
 const story=async()=>{await p.waitForFunction(()=>document.getElementById('story').classList.contains('on'),null,{timeout:60000});const t=await ev(()=>({title:document.getElementById('stTitle').textContent,lines:[...document.querySelectorAll('#stLines div')].map(d=>d.textContent),pic:!!document.querySelector('#stPic img'),rain:document.getElementById('stPic').className}));await ev(()=>document.getElementById('stGo').click());await p.waitForTimeout(150);await step(10);return t};
 if(part('n05')){ // ================= v0.18 N05 Supplies for the Voyage =================
 const sup=()=>ev(()=>window.__ll.M2D.supplies.anchors);
@@ -142,6 +143,44 @@ ok('going down again: Noah is not left behind in two places, the six animals are
 await step(400);await open();{const g=await G();ok('reload after N06: done, still raining, still shut in',g.n06.done===1&&await ev(()=>window.__ll.flood()&&!!window.__ll.IN))}
 {await open(Object.assign({},S5,{calm:1}));await ev(()=>{const L=window.__ll;L.P.x=L.helper.x+1.2;L.P.z=L.helper.z});await step(5);await ev(()=>window.__ll.context().fn());const t=await story();await caps();ok('"Calmer flood": a shorter card with no rain animation, and no rocking',t.lines.length===2&&!/rain/.test(t.rain)&&await ev(()=>{const L=window.__ll;let m=0;for(let i=0;i<120;i++){L.update(1/30);m=Math.max(m,Math.abs(L.IN.group.rotation.z))}return m===0}),t)}
 {await open(Object.assign({},S5,{n06:{rain:1,pet:3,care:['sheep'],basket:0,fam:0,done:0},in:null,px:14,pz:-22,py:2.3}));ok('a save that says "raining" but stands outside is put inside the ark',await ev(()=>!!window.__ll.IN&&window.__ll.IN.deck==='animals'))}
+}
+
+if(part('n07')){ // ================= v0.20 N07 Looking for Land =================
+const N6DONE={rain:1,pet:3,care:['sheep','goat','deer'],basket:1,fam:1,done:1};
+const S6=Object.assign({},ABOARD,{n05:N5DONE,n06:N6DONE,mdone:['N01','N02','N03','N04','N05','N06'],mshown:['N01','N02','N03','N04','N05','N06']});
+await open(S6);
+ok('after N06 the goal is at the lookout, and from the animal deck the arrow points to the stairs up',/^N07\.look \| 💧 Look at the water mark/.test(await goal())&&await ev(()=>{const L=window.__ll,g=L.nextGoal(),a=L.IN.D.anchors.to_family;return Math.hypot(g.x-a.x,g.z-a.z)<.1}),await goal());
+await ev(()=>{const L=window.__ll;L.P.x=4;L.P.z=2.4});await deckTo('family');await p.waitForTimeout(300);
+ok('on the family deck the arrow points to the lookout stairs',await ev(()=>{const L=window.__ll,g=L.nextGoal(),a=L.IN.D.anchors.to_observation;return Math.hypot(g.x-a.x,g.z-a.z)<.1}));
+{const a=await ev(()=>window.__ll.IN.D.anchors.to_observation);await inWalk(a.x+1.3,a.z+.3,.5);await step(6);ok('stairs to the lookout are offered',/Stairs to the lookout/.test(await label()),await label());await press();await p.waitForTimeout(500);await step(10)}
+const O=await ev(()=>window.__ll.M2D.observation.anchors);
+{const r=await ev(()=>{const L=window.__ll,K=L.IN.lookout;return{deck:L.IN.deck,sea:!!K.sea,branch:!!K.branch,gauge:!!K.gauge,noah:L.noah.g.parent===L.IN.group,seaY:K.sea?K.sea.position.y:0,exit:!!L.IN.D.anchors.exit}});ok('the lookout: the sea is outside and well below the floor, a branch floats, Noah is here, and there is no way outside',r.deck==='observation'&&r.sea&&r.branch&&r.noah&&r.seaY<-5&&!r.exit,r)}
+ok('the child stays inside the room: the window wall holds',await ev(()=>{const L=window.__ll,b=L.IN.D.bounds;return L.inHit(0,b[3]+.5,.3)&&L.inHit(b[1]+.5,0,.3)}));
+await inWalk(O.observe_dove.x,O.observe_dove.z-.3,.4);ok('the birds cannot be watched before the water mark and the branch',!/Watch/.test(await label()),await label());
+await inWalk(O.observe_waterline.x,O.observe_waterline.z-.3,.4);ok('first: the water mark',/Look at the water mark/.test(await label()),await label());await press();await caps();
+await inWalk(O.observe_branch.x,O.observe_branch.z-.3,.4);ok('then: the floating branch',/Look out at the water/.test(await label()),await label());await press();await caps();
+{const g=await G();ok('both are recorded and the goal moves to the birds',g.n07.wl===1&&g.n07.br===1&&/Watch the birds with Noah · 0\/4/.test(await goal()),await goal())}
+await inWalk(O.observe_dove.x,O.observe_dove.z-.3,.4);
+const beat=async()=>{if(!/Watch with Noah/.test(await label()))throw new Error('no watch prompt: '+await label());await ev(()=>window.__ll.context().fn());await p.waitForFunction(()=>window.__ll.IN.lookout.fly,null,{timeout:20000});const f=await ev(()=>{const L=window.__ll,K=L.IN.lookout;return{who:K.bird.who,back:K.fly.back,leaf:K.fly.leaf,busy:L.context()}});
+  let far=0,leafSeen=false;for(let i=0;i<80&&await ev(()=>!!window.__ll.IN.lookout.fly);i++){const s=await ev(()=>{const L=window.__ll,K=L.IN.lookout;L.update(1/30);return{z:K.bird.g.position.z,leaf:!!(K.leaf&&K.leaf.visible)}});far=Math.max(far,s.z);leafSeen=leafSeen||s.leaf}
+  const cap=await ev(()=>document.getElementById('capText').textContent);await caps();let card=null;if(await ev(()=>window.__ll.G.n07.bird)<4){await p.waitForTimeout(900);card=await story()}return{who:f.who,back:f.back,leaf:f.leaf,far:+far.toFixed(0),leafSeen,cap,card:card&&card.title,busy:f.busy}};
+const b1=await beat();ok('1. a raven is sent out and flies away over the water (the child only watches; no button during the flight)',b1.who==='raven'&&!b1.back&&b1.far>30&&b1.busy===null&&/raven/.test(b1.cap)&&b1.card==='Noah waited',b1);
+const b2=await beat();ok('2. a dove is sent out and comes back with nothing',b2.who==='dove'&&b2.back&&!b2.leafSeen&&/dove/.test(b2.cap)&&b2.card==='Seven days later',b2);
+await step(400);await open();{const g=await G();ok('reload after two birds: back in the lookout at exactly that point of the story',g.n07.bird===2&&await ev(()=>window.__ll.IN&&window.__ll.IN.deck)==='observation'&&/Watch the birds with Noah · 2\/4/.test(await goal()),await goal())}
+await inWalk(O.observe_dove.x,O.observe_dove.z-.3,.4);
+const b3=await beat();ok('3. seven days later the dove comes back carrying the olive leaf',b3.who==='dove'&&b3.back&&b3.leaf&&b3.leafSeen&&b3.card==='Seven days later',b3);
+const b4=await beat();ok('4. seven days later the dove goes out and does not return (no leaf, no card after)',b4.who==='dove'&&!b4.back&&!b4.leafSeen&&b4.card===null&&await ev(()=>!window.__ll.IN.lookout.bird.g.visible),b4);
+{const g=await G();ok('four beats in the Bible\'s order, counted once each; the sea has gone down',g.n07.bird===4&&await ev(()=>window.__ll.IN.lookout.sea.position.y)<-9,g.n07)}
+await p.waitForTimeout(700);ok('a storybook picture was taken at the window',await ev(()=>!!window.__ll.pics['Looking for Land']));
+await inWalk(O.sort_clues.x+.2,O.sort_clues.z+.9,.5);ok('the clue table offers the sorting',/Put the clues in order/.test(await label()),await label());await ev(()=>window.__ll.context().fn());await p.waitForTimeout(100);
+{const r=await ev(()=>{const t=[...document.querySelectorAll('#sortTiles button')];const wrong=t.find(b=>b.dataset.e==='🕊️');wrong.click();const afterWrong={slots:document.querySelectorAll('#sortSlots .on').length,msg:document.getElementById('sortMsg').textContent};for(const e of ['💧','🌿','🕊️'])t.find(b=>b.dataset.e===e).click();return{afterWrong,slots:document.querySelectorAll('#sortSlots .on').length}});
+ ok('a wrong tile is gently refused (nothing lost); water, branch, dove in order finishes it',r.afterWrong.slots===0&&/Not that one yet/.test(r.afterWrong.msg)&&r.slots===3,r);await p.waitForTimeout(400);await caps();ok('sorting is saved',(await G()).n07.sort===1)}
+await inWalk(O.ramp_brace.x-.3,O.ramp_brace.z+.9,.5);ok('the brace can be fitted only now',/Fit the ramp brace/.test(await label()),await label());await ev(()=>window.__ll.context().fn());
+{const t=await story();ok('first a card: the earth was dry and God told Noah to come out (the child did not cause it)',t.title==='The earth was dry'&&t.pic&&/God told Noah/.test(t.lines.join(' ')),t);await step(90);await caps();await step(260);await ev(()=>{const m=document.getElementById('mc');if(m)m.click()});await step(40)}
+{const g=await G();ok('Looking for Land is complete; the flood is over and the way out is open again',g.n07.done===1&&g.n07.brace===1&&g.n07.dry===1&&g.mdone.includes('N07')&&await ev(()=>!window.__ll.flood()&&window.__ll.IN.lookout.brace.visible),g.mdone)}
+await ev(()=>{const L=window.__ll,a=L.IN.D.anchors.to_family;L.P.x=a.x+1.2;L.P.z=a.z+.4});await step(6);ok('stairs lead back down to the family deck',/Stairs to the family deck/.test(await label()),await label());await press();await p.waitForTimeout(300);
+ok('back on the family deck; Noah is in one place only',await ev(()=>{const L=window.__ll;return L.IN.deck==='family'&&L.noah.g.parent===L.IN.group}));
+{await open(S5N());ok('before N06 is finished the lookout stairs only say "later"',await ev(async()=>{const L=window.__ll;await L.inEnter('family',{x:0,z:0,face:0});return true}));await p.waitForTimeout(300);await settle();await ev(()=>{const L=window.__ll,a=L.IN.D.anchors.to_observation;L.P.x=a.x+1.2;L.P.z=a.z+.3});await step(6);await press();ok('and the child stays on the family deck',await ev(()=>window.__ll.IN.deck)==='family')}
 }
 ok('no errors on the page',errs.length===0,errs.slice(0,4));
 console.log(fail?'FAILED: '+fail:'ALL PASSED');await b.close();srv.close();process.exit(fail?1:0)})().catch(e=>{console.log('TEST CRASH',e.message);process.exit(1)});

@@ -25,7 +25,7 @@ function m2Load(name){if(inGltf[name])return inGltf[name];return inGltf[name]=ne
 function m2Try(name,n){return m2Load(name).catch(e=>{if((n||0)>=2)throw e;return new Promise(r=>setTimeout(r,window.__LL_TEST?60:700)).then(()=>m2Try(name,(n||0)+1))})}
 function m2Prop(name){return m2Try('prop_'+name).then(g=>{const o=g.scene.clone(true);o.traverse(m=>{if(m.isMesh)lambert(m)});return o})}
 const inLite=()=>(window.__GQ!=null?window.__GQ:(G.gfx==='low'||SOFT)?3:gq)>=2;   // also right when the game is opened straight onto a deck, before the automatic graphics step has settled
-const inDeckFile=d=>'deck_'+d+(inLite()?'_mobile':'');   // the two lighter graphics steps use the pack's mobile decks
+const inDeckFile=d=>d==='observation'?'world_observation':'deck_'+d+(inLite()?'_mobile':'');   // the two lighter graphics steps use the pack's mobile decks
 function inFadeTo(v,msg){if(!inFade){inFade=document.createElement('div');inFade.id='inFade';inFade.style.cssText='position:fixed;inset:0;z-index:30;background:#1c120a;opacity:0;pointer-events:none;transition:opacity .26s;display:flex;align-items:center;justify-content:center;color:#ffe9c4;font:800 22px system-ui,sans-serif;text-align:center;padding:24px';document.body.appendChild(inFade)}
   inFade.textContent=msg||'';inFade.style.pointerEvents=v?'auto':'none';inFade.style.opacity=v;return new Promise(r=>setTimeout(r,v?280:40))}
 function inEnsureScene(){if(inScene)return;inScene=new THREE.Scene();inScene.background=lin(0x6b5540);inScene.fog=new THREE.Fog(lin(0x6b5540),26,150);
@@ -55,8 +55,8 @@ const inFree=(x,z)=>!inHit(x,z,.36);
 const inStall=()=>{if(!IN||IN.deck!=='animals'||P.z<3.45)return null;for(const t of N3){const g=IN.D.anchors[t.stall+'_gate'];if(Math.abs(P.x-g.x)<5.3)return t.stall}return null};
 // ---- stairs and hatches: every marked way between decks, and the way out, is a built thing you can see from across the deck.
 // They are put together from the pack's own timber beam (ramp_brace), fence panel (gate) and lantern, so they match the rest of the ship.
-function inPortals(){const D=IN.D,A=D.anchors,me=DECK_LEVEL[IN.deck],list=[{a:A.exit,to:'out',up:true,dir:-1}];
-  for(const k of ['supplies','animals','family']){if(k===IN.deck||!A['to_'+k])continue;const a=A['to_'+k];list.push({a,to:k,up:DECK_LEVEL[k]>me,dir:a.x<-.5?-1:1})}return list}
+function inPortals(){const D=IN.D,A=D.anchors,me=DECK_LEVEL[IN.deck],list=A.exit?[{a:A.exit,to:'out',up:true,dir:-1}]:[];
+  for(const k of ['supplies','animals','family','observation']){if(k===IN.deck||!A['to_'+k])continue;const a=A['to_'+k];list.push({a,to:k,up:DECK_LEVEL[k]>me,dir:a.x<-.5?-1:1})}return list}
 function inBuildPortals(G0){const D=IN.D,H=D.wallHeight;IN.portals=inPortals();
   const beam=(par,x,y,z,len,thick,wide,turn)=>m2Prop('ramp_brace').then(o=>{o.scale.set(len/1.3,thick/.22,wide/.24);o.position.set(x,y,z);o.rotation.y=turn||0;par.add(o)}).catch(()=>{});
   IN.portals.forEach(p=>{const g=new THREE.Group(),s=p.dir;g.position.set(p.a.x,D.floorY,p.a.z);G0.add(g);const x0=.75*s,len=2.7,cx=x0+s*len/2;
@@ -93,7 +93,7 @@ function inPopulate(){const D=IN.D,G0=IN.group,A=D.anchors;IN.cols=D.colliders.m
   D.gates.forEach(g=>{jobs.push(put('gate',g.hinge.x,g.hinge.y,g.hinge.z,g.openYaw,g.id));const co=Math.cos(g.openYaw),si=Math.sin(g.openYaw);IN.cols.push({id:g.id,x:g.hinge.x+co*g.width/2,z:g.hinge.z-si*g.width/2,halfX:g.width/2,halfZ:.09,yaw:g.openYaw,low:true})});   // gates stand open in M2-A; closing them belongs to a later mission
   D.placements.forEach(p=>{if(p.objective==='N03')return;jobs.push(put(p.prop,p.x,p.y,p.z,p.yaw,p.id))});            // things that belong to later missions are shown where they will be used, not yet touchable
   D.lights.forEach(l=>{const s=new THREE.Sprite(new THREE.SpriteMaterial({map:inGlowTex,color:lin(DECK_LOOK[IN.deck].lamp),blending:THREE.AdditiveBlending,depthWrite:false,transparent:true,opacity:.75}));const k=DECK_LOOK[IN.deck].glow;s.scale.set(k,k,1);s.position.set(l.x,l.y-.1,l.z*.965);G0.add(s)});   // every lamp glows, near or far, so the deck never ends in darkness
-  inBuildPortals(G0);inDress(G0);boardPlace();voyDress(G0);famPlace(G0).forEach(j=>jobs.push(j));
+  inBuildPortals(G0);inDress(G0);boardPlace();voyDress(G0);famPlace(G0).forEach(j=>jobs.push(j));n7Dress(G0).forEach(j=>jobs.push(j));
   if(IN.deck==='animals'){
     N3.forEach(t=>{const p=D.placements.find(q=>q.id===t.pickup),f=A[t.stall+'_fixture'];jobs.push(put(t.item,p.x,p.y,p.z,p.yaw,'pick_'+t.id,true));
       if(t.placed)jobs.push(put(t.placed,f.x,f.y,f.z,0,'placed_'+t.id,true));jobs.push(put(t.result,f.x,f.y,f.z,0,'done_'+t.id,true));
@@ -221,7 +221,7 @@ function inContext(){if(inBusy||!IN.ready||IN.failed.length)return null;{const v
     if(G.n03.meet)for(const t of N3){if((G.n03[t.id]||0)!==0||!IN.objs['pick_'+t.id])continue;const p=IN.D.placements.find(q=>q.id===t.pickup);if(near(p,1.5))return{label:'🤲 '+t.take,fn:()=>pickUp('item',t.id,p.x,p.z,()=>{toast(t.carry,true)})}}
   }
   if(P.carry)return null;
-  for(const k of ['supplies','animals','family']){if(k===IN.deck)continue;if(near(A['to_'+k],1.5))return{label:(DECK_LEVEL[k]>DECK_LEVEL[IN.deck]?'⬆️':'⬇️')+' Stairs to the '+DECK_NAME[k],fn:()=>{const from=IN.deck,a=M2D[k].anchors['to_'+from]||M2D[k].anchors.entry;inEnter(k,{x:a.x,z:a.z,face:P.face})}}}
+  for(const k of ['supplies','animals','family','observation']){if(k===IN.deck||!M2D[k])continue;if(near(A['to_'+k],1.5))return{label:(DECK_LEVEL[k]>DECK_LEVEL[IN.deck]?'⬆️':'⬇️')+' Stairs to the '+DECK_NAME[k],fn:()=>{if(k==='observation'&&!n7Open()){sfx.nope();return toast('The lookout is for later. Noah will go up when the rain has stopped.',true)}const from=IN.deck,a=M2D[k].anchors['to_'+from]||M2D[k].anchors.entry;inEnter(k,{x:a.x,z:a.z,face:P.face})}}}
   if(near(A.exit,1.4))return flood()?{label:'🚪 The door is shut',fn:()=>{sfx.nope();toast('The door is shut. Everyone is safe inside while the water is high.',true)}}:{label:'☀️ Go outside',fn:inLeave};
   if(IN.deck==='animals'&&helper&&helper.g.parent&&near(helper,2.4))return{label:'👋 Talk to '+HELPER,fn:n3Talk};   // stairs come first where both are in reach: Shem can always be talked to from his other side
   return null}
