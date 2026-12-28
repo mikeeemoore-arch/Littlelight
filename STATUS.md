@@ -1,10 +1,10 @@
 # Status
 
-Build: **v0.15.1** on branch `m2a-v0.15.1` (M2-A stabilisation). **Awaiting approval.** M2-B is not started. The audio branch (`audio-pack-01`) and Art Pack 02 are separate and not in this build.
+Build: **v0.15.2-art** on branch `ark-art-v2` (Ark Interior Art Pack 02, interior camera, stairs). **Awaiting review.** M2-B is not started. Audio (`audio-pack-01`, and Audio Pack 02 which is not yet integrated) is separate and not in this build. Report: `docs/V0.15.2-ART-REPORT.md`.
 
-Kept untouched: v0.15.0 (`m2a-v0.15`), v0.14.1 (`baseline/v0.14.1-approved`), v0.13.2 (public "Little Light" page).
+Kept untouched: v0.15.1 (`m2a-v0.15.1`), v0.15.0 (`m2a-v0.15`), v0.14.1 (`baseline/v0.14.1-approved`), v0.13.2 (public "Little Light" page).
 
-All test results come from headless Chrome with software rendering. v0.15.1 has not been played by a person or on a phone.
+All test results come from headless Chrome with software rendering. v0.15.2-art has not been played by a person or on a phone.
 
 Legend: **Verified** = implemented and passes its test · **Partial** = playable but short of the design · **Planned** = not started · **Blocked** = needs art or a decision.
 
