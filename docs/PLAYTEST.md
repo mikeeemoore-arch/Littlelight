@@ -1,6 +1,6 @@
 # The permanent playtest page
 
-One private page, always the latest tested build: **"Little Light Playtest"**, https://claude.ai/artifact/LHGS7d1A3KN3fP6RPdtRkG (slug `9c230bb8-9a6e-4115-abcc-38c3d12f19a5`). Private to Mike.
+One private page, always the latest tested build: **"Little Light Playtest"**, https://claude.ai/artifact/LHGS7d1A3KN3fP6RPdtRkG (slug `9c230bb8-9a6e-4115-abcc-38c3d12f19a5`). Mike switched link sharing on (27 Dec 2026): anyone with the link can open it. Updates need `shared_live: public` and the title.
 
 ## Releasing a build to it
 
