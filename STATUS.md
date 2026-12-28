@@ -1,10 +1,10 @@
 # Status
 
-Build: **v0.21.0** on branch `noah-v0.17`: all eight Noah missions playable (boarding, N05, N06, N07, N08 added). **Chapter candidate, not finished:** no device test, no child test, nobody has listened to the audio. Report: `docs/V0.21.0-REPORT.md`. Final device checks: `docs/FINAL-TEST-CHECKLIST.md`.
+Build: **v0.22.0** on branch `noah-v0.22`: the final Noah device-testing checkpoint. All eight missions, real-loop fixes for the bird flights and the rainbow, resumable ending, free play after the end, visible keepsake, replay of any mission. On the permanent playtest page (`docs/PLAYTEST.md`). Report: `docs/V0.22.0-REPORT.md`.
 
-The permanent private playtest page "Little Light Playtest" always carries the latest tested build; earlier builds stay as their own pages and branches.
+Not finished: device test, child test, listening, the storybook and animation package (never received). The Stage 1 Valley Art Candidate is separate and not in this build.
 
-Kept untouched: v0.16.0-audio, v0.15.3 (approved baseline), v0.15.2-art, v0.14.1, v0.13.2 (public "Little Light" page).
+Kept untouched: v0.21.0, v0.16.0-audio, v0.15.3, v0.15.2-art, v0.14.1, v0.13.2 (public "Little Light" page).
 
 Legend: **Verified** = implemented and passes its test · **Partial** = playable but short of the design · **Planned** = not started · **Blocked** = needs art or a decision.
 

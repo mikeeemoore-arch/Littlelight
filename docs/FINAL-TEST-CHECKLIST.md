@@ -11,6 +11,9 @@ Nothing below has been checked on hardware. Each item is open until a person has
 5. **Steering against the camera** near stairs (v0.15.3) and on the ramp top on dry land (the camera looks down from above there) need a thumb to judge.
 6. **Memory over a long session:** many deck changes plus the flood and dry-land scenes in one sitting.
 
+7. **The watched moments** (four bird flights in N07, the rainbow in N08) now run on the real game clock; confirm on the phone that each plays through and the game carries on.
+8. **Replay:** from the finished game, play one early and one late mission again and come back; confirm your own game returns untouched.
+
 ## Play-through to do on the Duo (and one iPhone, one Android, one Fire tablet before any store build)
 
 - New game to the rainbow in one sitting; note anywhere a child would not know what to do next.
