@@ -139,6 +139,7 @@ function inLeave(){if(!IN||inBusy)return;inBusy=true;inFadeTo(1,'').then(()=>{in
 // ---- every frame while inside
 function inLamps(){const L=IN.D.lights.map(l=>({l,d:hyp(l.x-P.x,l.z-P.z)})).sort((a,b)=>a.d-b.d),n=IN.nLights||4;for(let i=0;i<inLights.length;i++){const q=L[i];if(q&&i<n){inLights[i].position.set(q.l.x,q.l.y-.3,q.l.z*.9);inLights[i].visible=true}else inLights[i].visible=false}}
 function updInterior(dt){
+  inCamStep(dt);
   if((IN.lampT-=dt)<=0){IN.lampT=.35;inLamps()}
   if(helper&&helper.g.parent){const d=hyp(P.x-helper.x,P.z-helper.z);if(d<7)helper.yaw=turn(helper.yaw,Math.atan2(P.x-helper.x,P.z-helper.z),dt*4);helper.g.rotation.y=helper.yaw;loop(helper.rig,capT>0&&$('capWho').textContent===HELPER?'Talk':'Idle')}
   if((IN.ringT-=dt)<=0){IN.ringT=.2;const g=nextGoal();inRing.visible=!!g.ring;if(g.ring)inRing.position.set(g.x,IN.D.floorY+.04,g.z)}
@@ -151,11 +152,39 @@ const _sv=new THREE.Vector3(),_sp2=new THREE.Vector3();
    It never ends up pressed against the back of the child's head. Its movement is eased so a change of place is a glide, not a jump. */
 const CAM_TRY=[[4.6,0],[4.6,.32],[4.6,-.32],[3.8,0],[3.8,.5],[3.8,-.5],[3.1,0],[3.1,.7],[3.1,-.7],[2.5,0],[2.5,.95],[2.5,-.95],[2.2,1.35],[2.2,-1.35]];
 function inCamClear(x,y,z,ty){if(inCamBlocked(x,y,z))return false;for(let i=1;i<5;i++){const q=i/5;if(inCamBlocked(P.x+(x-P.x)*q,ty+(y-ty)*q,P.z+(z-P.z)*q))return false}return true}
-function renderInside(){const cp=Math.cos(camPitch),sp=Math.sin(camPitch),top=IN.D.floorY+IN.D.wallHeight-.55,ty=P.y+1.0;let cx,cy,cz,found=false;
-  for(let k=0;k<CAM_TRY.length&&!found;k++){const d=CAM_TRY[k][0],yw=camYaw+CAM_TRY[k][1];cx=P.x-Math.sin(yw)*cp*d;cz=P.z-Math.cos(yw)*cp*d;cy=Math.max(Math.min(ty+sp*d+.35,top),IN.D.floorY+1.35);found=inCamClear(cx,cy,cz,ty)}
-  if(!found){cy=top;let ok=false;for(const d of [1.9,1.3,.7]){cx=P.x-Math.sin(camYaw)*d;cz=P.z-Math.cos(camYaw)*d;if(!inHit(cx,cz,.28,true)){ok=true;break}}if(!ok){cx=P.x-Math.sin(camYaw)*.25;cz=P.z-Math.cos(camYaw)*.25}}   // from above: at least 2.5 m from the child's head
-  const C=IN.cam||(IN.cam={x:cx,y:cy,z:cz}),jump=hyp(cx-C.x,cz-C.z)>6||!!window.__LL_TEST,k=jump?1:.28;C.x+=(cx-C.x)*k;C.y+=(cy-C.y)*k;C.z+=(cz-C.z)*k;
-  if(!jump&&(inHit(C.x,C.z,.2,true)||hyp(C.x-P.x,C.z-P.z)+Math.abs(C.y-ty)<1.5)){C.x=cx;C.y=cy;C.z=cz}   // never glide through a wall or across the child
+/* v0.15.3: the camera is worked out once per game step (not per drawn frame), so the game knows where it really is.
+   - It is kept as a swing to one side (off), a distance (d) and a height (y) around the child, and each of those is eased in seconds. A change of place is
+     therefore a swing round the child at arm's length, never a straight line across the child's head, and it is the same at 30 and 60 frames a second.
+   - It stays with the place it has. A post passing between camera and child is put up with for under half a second; a better place (further back, or straight
+     behind) must stay clear for over half a second; the look-down view is only left after the way is clear for 0.4 s. When it must move it prefers the same side.
+   - If the swing itself would pass through a post, the camera pulls in closer (and higher) along the way. There are no cuts except on arriving somewhere.
+   - IN.shown is the direction the picture is really looking along the deck. The stick steers by that (see mvYaw), so "up" on the stick is always "away from the camera". */
+const camTier=k=>k<0?9:k/3|0, camMid=k=>k>=0&&CAM_TRY[k][1]===0;
+function inCamStep(dt,force){const cp=Math.cos(camPitch),sp=Math.sin(camPitch),top=IN.D.floorY+IN.D.wallHeight-.55,ty=P.y+1.0,fl=IN.D.floorY+1.35;
+  const at=k=>{const d=CAM_TRY[k][0],off=CAM_TRY[k][1],yw=camYaw+off,x=P.x-Math.sin(yw)*cp*d,z=P.z-Math.cos(yw)*cp*d,y=Math.max(Math.min(ty+sp*d+.35,top),fl),pos=!inCamBlocked(x,y,z);let sight=pos;
+    for(let i=1;i<5&&sight;i++){const q=i/5;if(inCamBlocked(P.x+(x-P.x)*q,ty+(y-ty)*q,P.z+(z-P.z)*q))sight=false}return{off,d:cp*d,y,pos,sight,ok:pos&&sight}};
+  const L=IN.camAt,tele=!L||hyp(P.x-L.x,P.z-L.z)>3,snap=!!force||tele||IN.camK==null||!IN.cs||(!!window.__LL_TEST&&!window.__LL_CAMEASE);IN.camAt={x:P.x,z:P.z};
+  const side=!snap&&IN.cs?Math.sign(Math.abs(IN.cs.off)>.12?IN.cs.off:0):0;
+  const pick=()=>{let b=-1,bc=1e9;for(let i=0;i<CAM_TRY.length;i++){const o=CAM_TRY[i][1],c=camTier(i)+(o===0?0:side&&Math.sign(o)!==side?1.5:.2);if(c<bc&&at(i).ok){b=i;bc=c}}return b};
+  let k=snap?null:IN.camK;IN.camDw=(IN.camDw||0)+dt;
+  if(k==null)k=pick();
+  else if(k>=0){const c=at(k);if(!c.ok){IN.camBad=(IN.camBad||0)+dt;if(IN.camBad>.45&&IN.camDw>.5)k=pick()}else{IN.camBad=0;
+      const b=pick();if(b>=0&&b!==k&&IN.camDw>.6&&(camTier(b)<camTier(k)||(camTier(b)===camTier(k)&&camMid(b)))){IN.camBet=(IN.camBet||0)+dt;if(IN.camBet>.6)k=b}else IN.camBet=0}}
+  else{const b=pick();if(b>=0){IN.camBet=(IN.camBet||0)+dt;if(IN.camBet>.4&&IN.camDw>.5)k=b}else IN.camBet=0}
+  if(IN.camK!==k){if(IN.camK!=null)IN.camSw=(IN.camSw||0)+1;IN.camK=k;IN.camBet=0;IN.camBad=0;IN.camDw=0}
+  let T;if(k>=0){const c=at(k);T={off:c.off,d:c.d,y:c.y}}
+  else{T={off:0,d:.25,y:top};for(const d of [1.9,1.3,.7]){if(!inHit(P.x-Math.sin(camYaw)*d,P.z-Math.cos(camYaw)*d,.28,true)){T.d=d;break}}}   // from above: at least 2.5 m from the child's head; still looking the way the camera was turned
+  const S=IN.cs||(IN.cs={off:T.off,d:T.d,y:T.y}),e=snap?1:1-Math.exp(-7*dt);{const w=(T.off-S.off)*e,lim=snap?9:2.4*dt;S.off+=clamp(w,-lim,lim)}{const m=snap?99:5*dt,out=snap||!(IN.camHold>0)?m:0;S.d+=clamp((T.d-S.d)*e,-m,out);S.y+=clamp((T.y-S.y)*e,-m,m)}   // after stepping in for a post, it waits until the way out has been clear for 0.4 s   // the swing to one side is never faster than about 140 degrees a second
+  // spring arm: along the way the camera is now looking, it never stands beyond the first solid thing behind the child. It steps in at once when something
+  // comes between (counted in IN.camPull) and eases back out as the way clears. Close in, it rises, so it is never nearer than about 1.7 m to the child's head;
+  // right against a wall that makes it the look-down view, reached without a cut.
+  const sy=Math.sin(camYaw+S.off),cy=Math.cos(camYaw+S.off),head=P.y+1.45;let dm=.25;
+  if(!snap||k<0){const far=Math.max(S.d,T.d);let hit=0;for(let d=.45;d<far+.15;d+=.15){const q=Math.min(d,far);if(inHit(P.x-sy*q,P.z-cy*q,.28,true)){hit=q;break}dm=q}
+    if(hit){IN.camHold=.4;for(let i=0;i<5;i++){const m=(dm+hit)/2;if(inHit(P.x-sy*m,P.z-cy*m,.28,true))hit=m;else dm=m}}else{dm=far;IN.camHold=Math.max(0,(IN.camHold||0)-dt)}}else{dm=S.d;IN.camHold=0}   // found to the centimetre, so closing in on a wall is a glide, not steps
+  if(dm<S.d)S.d=dm;IN.camPT=(IN.camPT||0)+dt;if(!snap&&IN.camD!=null&&IN.camD-S.d>.2){if(IN.camPT>.25)IN.camPull=(IN.camPull||0)+1;IN.camPT=0}IN.camD=S.d;   // one step in, however many frames it takes, is counted once
+  const y=Math.min(top,Math.max(S.y,head+Math.sqrt(Math.max(0,2.9-S.d*S.d))));
+  const C=IN.cam||(IN.cam={x:0,y:0,z:0});C.x=P.x-sy*S.d;C.y=y;C.z=P.z-cy*S.d;IN.shown=camYaw+S.off}
+function renderInside(){const ty=P.y+1.0;if(!IN.cam||(window.__LL_TEST&&!window.__LL_CAMEASE))inCamStep(0,true);const C=IN.cam;let cx,cy,cz;
   cx=C.x;cy=C.y;cz=C.z;camera.position.set(cx,cy,cz);camera.lookAt(P.x,ty,P.z);
   // picture signs never get in the way: one close to the camera, or sitting between the camera and the child, fades out
   const S=IN.signs||[],pd=hyp(cx-P.x,cz-P.z);_sp2.set(P.x-cx,ty-cy,P.z-cz).normalize();for(let i=0;i<S.length;i++){const s=S[i];_sv.set(s.position.x-cx,s.position.y-cy,s.position.z-cz);const sd=_sv.length();let o=clamp((sd-2.4)/2.6,0,1);if(sd<pd+1.2&&_sv.normalize().dot(_sp2)>.86)o*=.12;s.material.opacity=o;s.visible=o>.02}
