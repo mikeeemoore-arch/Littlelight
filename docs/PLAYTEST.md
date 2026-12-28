@@ -23,3 +23,13 @@ Every earlier build stays as its own private page (v0.13.2 public "Little Light"
 ## Not verified
 
 Tested here: Chrome, old build then new build at one address, browser fully closed in between (`tests/update.js`). **Not tested: Safari, an iPhone, or the Claude page itself.** Whether Safari keeps this page's storage between visits (and for how long) can only be seen on the phone. If it does not, the fallback is a plain hosted address (for example Netlify, which is connected), which needs Mike's approval because the address would be reachable by anyone who has it.
+
+## Hosted address (added 27 Dec 2026, after a save was lost on the Claude page)
+
+Mike reported: did the rope step, closed the game, reopened, and it started fresh. Cause not proven from here. The two likely ones are both outside the game: Safari not keeping storage for a page shown inside the Claude page's frame, or the page having been updated between his two visits. Mike had asked for a hosted address if the Claude page could not hold a save, so:
+
+- **https://little-light-playtest.netlify.app** (Netlify project `little-light-playtest`, id `09baa79c-9c92-4d04-ba98-76d2cc280e93`, in Mike's own Netlify team). It is private: Netlify asks for a sign-in with Mike's Netlify account. The game is the page itself there, not a frame inside another site, so its storage is ordinary first-party storage.
+- Release: copy `dist/index.html`, `dist/m2`, `dist/audio`, `dist/story` and `netlify.toml` (no-cache headers) to a folder and deploy it to that project. The address never changes.
+- Saves made on the Claude page do not move to this address (different address, different storage).
+- The Claude page stays as the copy ChatGPT can open; keep both on the same build.
+- Still to be confirmed on the phone: close Safari, reopen, progress is there.
