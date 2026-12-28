@@ -1,5 +1,5 @@
 "use strict";
-const $=id=>document.getElementById(id),VER='0.23.0-valley3',SAVE='little-light-save',TAU=Math.PI*2;
+const $=id=>document.getElementById(id),VER='0.23.1',SAVE='little-light-save',TAU=Math.PI*2;
 const rnd=(a,b)=>a+Math.random()*(b-a),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),hyp=Math.hypot;
 let seed=11;const R=()=>(seed=(seed*16807)%2147483647)/2147483647;
 
@@ -73,7 +73,7 @@ const DRESS=window.LL_DRESS||[],SCAT=window.LL_SCATTER||{grass:[],ferns:[],trees
 DRESS.forEach((d,i)=>{const c=d[4];if(!c)return;window.LL_WORLD.colliders.push(typeof c==='number'?{id:'dress_'+i,type:'circle',x:d[1],z:d[2],radius:c,kind:'prop'}:{id:'dress_'+i,type:'box',x:d[1],z:d[2],halfX:c[0],halfZ:c[1],yaw:0,kind:'prop'})});
 SCAT.treeColliders.forEach(c=>window.LL_WORLD.colliders.push(c));
 /* Valley Complete Art 02: a few landmark pieces, placed by hand to frame the opening view, the river and the way to the ark. Each has a round obstacle so nobody walks through a trunk. */
-const ART=window.LL_ART||null,HEROES=ART?[['tree_01_olive_spreading_hero',-33.5,51.5,.4,.6],['tree_03_oak_round_hero',-16,50.5,2.1,.6],['hero_mossy_rock_cluster',-29.5,45.5,1,1.0],['tree_08_willow_river_hero',22.5,7.5,0,.6],['tree_07_acacia_flat_hero',24.5,-22.5,1.3,.6]].filter(h=>ART.hero[h[0]]):[];
+const ART=window.LL_ART||null,HEROES=ART?[['tree_01_olive_spreading_hero',-33.5,51.5,.4,.6],['tree_03_oak_round_hero',-14.5,49,2.1,.6],['hero_mossy_rock_cluster',-29.5,45.5,1,1.0],['tree_08_willow_river_hero',22.5,7.5,0,.6],['tree_07_acacia_flat_hero',24.5,-22.5,1.3,.6]].filter(h=>ART.hero[h[0]]):[];
 HEROES.forEach((h,i)=>window.LL_WORLD.colliders.push({id:'hero_'+i,type:'circle',x:h[1],z:h[2],radius:h[4],kind:'tree'}));
 const W=window.LL_WORLD,AN=W.anchors,NAV=createValleyNavigation(W),terr=NAV.terrainY,ARK=W.ark;
 const surfY=(x,z,y)=>NAV.surfaceAt(x,z,y).y;

@@ -38,7 +38,7 @@ if os.path.isdir(os.path.join(R, 'assets/valley-art-02/hero')):
     shutil.copyfile(os.path.join(R, 'assets/valley-art-02/sky/storybook_sky_equirect.jpg'), os.path.join(R, 'dist/art/sky.jpg'))
     art_cfg = {'sky': 'art/sky.jpg', 'hero': {}}
     for f in sorted(os.listdir(os.path.join(R, 'assets/valley-art-02/hero'))):
-        shutil.copyfile(os.path.join(R, 'assets/valley-art-02/hero', f), os.path.join(R, 'dist/art', f)); art_cfg['hero'][f[:-4]] = 'url:art/' + f
+        open(os.path.join(R, 'dist/art', f[:-4] + '.json'), 'w').write('["' + b64('assets/valley-art-02/hero/' + f) + '"]\n'); art_cfg['hero'][f[:-4]] = 'json:art/' + f[:-4] + '.json'
 # Valley Complete Art 02 makes the valley too big to sit inside the page (the page must stay under 16 MiB): it is fetched as its own file, like the decks
 os.makedirs(os.path.join(R, 'dist/world'), exist_ok=True)
 open(os.path.join(R, 'dist/world/valley.json'), 'w').write('["' + b64('assets/world/noahs-valley-world-mobile.slim.glb') + '"]\n')
