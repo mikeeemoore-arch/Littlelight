@@ -47,7 +47,7 @@ const ROAD=[[-20,55],[-4,43],[8,29],[14,10],[14,1],[14,-17],[14,-25]];
 await open();await ev(()=>localStorage.clear());await open();sim=0;
 console.log('console problems at load:',errs.length?errs:'none');
 ok('fresh game: first goal is a picture and a short task near the start',/^N01\.clover \| 🍀 Pick some clover/.test(await goal()),await goal());
-ok('reusable systems are present and separate from the mission data',await ev(()=>window.LLS.mini.types.join()==='measure,saw,hammer,spread,pour'&&!!window.LLS.talk&&!!window.LLS.hints&&Object.keys(window.LLM.missions).join()==='N01,N02,N03,N04'&&window.LLM.n03.length===3&&window.LLM.boards.length===5&&Object.keys(window.LLM.species).join()==='sheep,goat,deer'));
+ok('reusable systems are present and separate from the mission data',await ev(()=>window.LLS.mini.types.join()==='measure,saw,hammer,spread,pour'&&!!window.LLS.talk&&!!window.LLS.hints&&Object.keys(window.LLM.missions).slice(0,4).join()==='N01,N02,N03,N04'&&window.LLM.n03.length===3&&window.LLM.boards.length===5&&Object.keys(window.LLM.species).join()==='sheep,goat,deer'));
 // ---------- N01: a friend in the first minute ----------
 {const q=await goalAt();await walkTo(q[0],q[1],false,1.6)}await act('Pick clover');
 ok('goal moves to the lamb',/^N01\.lamb \| 🐑 Feed the lamb/.test(await goal()),await goal());
@@ -177,7 +177,7 @@ await ev(()=>window.__ll.inLeave());await p.waitForFunction(()=>!window.__ll.IN&
 ok('mission card shows Two by Two',await p.textContent('#mcName')==='Two by Two');await ev(()=>window.__ll.view(17,7,-14,17,1,-29));await p.screenshot({path:path.join(out,'m1_n04_all_staged.jpg'),type:'jpeg',quality:82});await caps();
 await step(400);await open();{const g=await G();ok('after a reload the wall sits against the real hull, not beside it',await ev(()=>{const L=window.__ll;return L.slotObj.every((s,i)=>Math.abs(s.piece.position.z-L.arkSpot(i).z)<.05)&&Math.abs(L.hullZ+58.6)>.01}),await ev(()=>+window.__ll.hullZ.toFixed(2)));
 ok('reload after M1: four missions done, six animals home, wall on the ark, nothing duplicated',['N01','N02','N03','N04'].every(i=>g.mdone.includes(i))&&g.mdone.length===4&&g.bundles.length===3&&g.n02.onArk===1&&await ev(()=>window.__ll.animals.filter(a=>a.id).every(a=>a.home)))}
-ok('no step leaves the child without a goal (softlock check on the finished game)',/^free\./.test(await goal()),await goal());
+ok('no step leaves the child without a goal (after M1 the next mission is offered)',/^(free\.|N05\.)/.test(await goal()),await goal());
 // storybook
 await ev(()=>document.getElementById('bBook').click());await p.waitForTimeout(300);await p.setViewportSize({width:390,height:800});await p.waitForTimeout(200);
 for(const t of ['miss','map','finds']){await ev(t=>document.querySelector('#bookTabs [data-t='+t+']').click(),t);await p.waitForTimeout(200);await p.screenshot({path:path.join(out,'m1_book_'+t+'.jpg'),type:'jpeg',quality:82})}

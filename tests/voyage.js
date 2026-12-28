@@ -52,7 +52,6 @@ await open(BASE);await ev(()=>{const L=window.__ll,P=L.P;P.x=5.6;P.z=-63.2;const
 {await open(Object.assign({},BASE,{board:1,mdone:['N01','N02','N03','N04'],mshown:['N01','N02','N03','N04']}));await ev(()=>window.__ll.replay('N04'));await step(30);const s=await six(),g=await G();ok('playing Two by Two again puts the six back in the valley and asks for them again',g.board===0&&s.every(a=>a.inValley)&&/^N04\.sheep/.test(await goal()),await goal())}
 }
 
-if(part('n05')){ // ================= v0.18 N05 Supplies for the Voyage =================
 const ABOARD=Object.assign({},BASE,{board:1,mdone:['N01','N02','N03','N04'],mshown:['N01','N02','N03','N04'],in:{d:'animals',x:0,z:1.5}});
 const deckTo=async d=>{await ev(d=>{const L=window.__ll,a=L.IN.D.anchors['to_'+d];L.P.x=a.x;L.P.z=a.z+(a.z<0?1.2:-1.2)},d);await step(6);const l=await label();if(!/Stairs/.test(l))throw new Error('no stairs prompt: '+l);await press()};
 // walk on a deck the way a child would: a route round the furniture is found on the deck's own collision map, then walked with the stick
@@ -60,6 +59,9 @@ const inWalk=async(x,z,near=.5)=>{const pth=await ev(([x,z])=>{const L=window.__
    while(q.length){const[c,k]=q.shift();const d=Math.hypot(c*S-x,k*S-z);if(d<best){best=d;end=[c,k]}if(d<.2)break;for(const[dc,dk]of[[1,0],[-1,0],[0,1],[0,-1]]){const n=key(c+dc,k+dk);if(n in from)continue;if(L.inHit((c+dc)*S,(k+dk)*S,.42))continue;from[n]=[c,k];q.push([c+dc,k+dk])}}
    const out=[];for(let c=end;c;c=from[key(c[0],c[1])])out.push([c[0]*S,c[1]*S]);out.reverse();const cor=[];for(let i=1;i<out.length-1;i++){const a=out[i-1],b=out[i],c=out[i+1];if(Math.abs((b[0]-a[0])-(c[0]-b[0]))>1e-6||Math.abs((b[1]-a[1])-(c[1]-b[1]))>1e-6)cor.push(b)}if(out.length)cor.push(out[out.length-1]);return cor},[x,z]);
   let d=9;for(const c of pth)d=await walkTo(c[0],c[1],false,.3,400);return walkTo(x,z,false,near,60)};
+const N5DONE={led:1,del:['n05_grain_1','n05_grain_2','n05_fruit_1','n05_fruit_2','n05_water_1','n05_water_2'],gates:['sheep','goat','deer'],done:1};
+const story=async()=>{await p.waitForFunction(()=>document.getElementById('story').classList.contains('on'),null,{timeout:60000});const t=await ev(()=>({title:document.getElementById('stTitle').textContent,lines:[...document.querySelectorAll('#stLines div')].map(d=>d.textContent),pic:!!document.querySelector('#stPic img'),rain:document.getElementById('stPic').className}));await ev(()=>document.getElementById('stGo').click());await p.waitForTimeout(150);await step(10);return t};
+if(part('n05')){ // ================= v0.18 N05 Supplies for the Voyage =================
 const sup=()=>ev(()=>window.__ll.M2D.supplies.anchors);
 await open(ABOARD);
 ok('after boarding the next goal is the supply list, and the arrow points to the stairs down',/^N05\.ledger \| 📜 Look at the supply list/.test(await goal()),await goal());
@@ -105,6 +107,41 @@ for(const k of ['goat','deer']){await inWalk(B[k+'_gate'].x,B[k+'_gate'].z-.9,.4
 ok('its storybook page is open, with its picture',await ev(()=>{document.getElementById('bBook').click();let found=false;for(let k=0;k<8&&!found;k++){const b=document.getElementById('bookBody');found=/Supplies for the Voyage/.test(b.textContent)&&/Noah was told to gather food/.test(b.textContent)&&!!b.querySelector('.pic img');if(!found){const nx=[...b.querySelectorAll('button')].find(q=>q.getAttribute('aria-label')==='Next page');if(!nx||nx.disabled)break;nx.click()}}document.querySelectorAll('.screen.on').forEach(s=>s.classList.remove('on'));window.__ll.modal=false;return found}));
 await step(400);await open();{const g=await G();ok('reload after N05: everything kept, six animals aboard behind closed gates',g.n05.done===1&&g.board===1&&(await six()).every(a=>a.onDeck)&&await ev(()=>['sheep','goat','deer'].every(k=>Math.abs(window.__ll.IN.objs[k+'_gate'].rotation.y)<.01)))}
 {await ev(()=>window.__ll.replay('N05'));await step(20);const g=await G();ok('playing N05 again resets only N05 (animals stay aboard, gates open again)',g.n05.del.length===0&&g.n05.gates.length===0&&g.board===1&&g.mdone.includes('N04')&&/^N05\.ledger/.test(await goal()),await goal())}
+}
+
+if(part('n06')){ // ================= v0.19 N06 Safe Inside =================
+const S5=Object.assign({},ABOARD,{n05:N5DONE,mdone:['N01','N02','N03','N04','N05'],mshown:['N01','N02','N03','N04','N05']});
+await open(S5);const B=await ev(()=>window.__ll.M2D.animals.anchors);
+ok('after N05 the goal is to talk to Shem; it is not raining yet and the way out is open',/^N06\.rain \| 👋 Talk to Shem/.test(await goal())&&!(await ev(()=>window.__ll.flood())),await goal());
+{const h=await ev(()=>[window.__ll.helper.x,window.__ll.helper.z]);await inWalk(h[0]+1.2,h[1],.6);ok('Shem can be talked to',/Talk to Shem/.test(await label()),await label());await ev(()=>window.__ll.context().fn());const t=await story();
+ ok('the rain begins as a story card with a picture of the ark on the water (no scene of danger)',t.title==='The rain came'&&t.pic&&t.lines.length===3&&/rain/.test(t.rain)&&/safe/.test(t.lines.join(' ')),t);await caps()}
+{const g=await G();ok('it is raining now: saved, and the flood has begun',g.n06.rain===1&&await ev(()=>window.__ll.flood()))}
+ok('the deck rocks very slightly (and only slightly)',await ev(()=>{const L=window.__ll;let m=0;for(let i=0;i<200;i++){L.update(1/30);m=Math.max(m,Math.abs(L.IN.group.rotation.z))}return m>0.001&&m<0.01}));
+await ev(()=>{const L=window.__ll,a=L.IN.D.anchors.exit;L.P.x=a.x+.6;L.P.z=a.z+.6});await step(6);ok('the way out says the door is shut',/The door is shut/.test(await label()),await label());await press();ok('pressing it keeps the child inside',await ev(()=>!!window.__ll.IN));
+ok('the goats\' trough is empty again and the goal is the sheep',await ev(()=>{const o=window.__ll.IN.objs;return o.placed_water.visible&&!o.done_water.visible})&&/^N06\.care \| 🐑 Stroke the sheep/.test(await goal()),await goal());
+await inWalk(B.sheep_care_aisle.x,B.sheep_care_aisle.z-.3,.4);ok('in the aisle by the sheep: stroke them',/Stroke the sheep/.test(await label()),await label());
+await press();await step(50);{const g=await G();ok('one stroke is not enough',g.n06.pet===1&&g.n06.care.length===0,g.n06)}await press();await step(50);await press();await step(50);
+{const g=await G();ok('three gentle strokes calm the sheep, counted once',g.n06.pet===3&&g.n06.care.join()==='sheep',g.n06)}
+await inWalk(B.goat_care_aisle.x,B.goat_care_aisle.z-.3,.4);ok('by the goats: fill the water',/Fill the water trough/.test(await label()),await label());
+{await ev(()=>{window.__ll.context().fn()});await p.waitForFunction(()=>window.LLS.mini.active==='pour',null,{timeout:8000});await ev(()=>window.LLS.mini.testSolve('careful'));await p.waitForFunction(()=>!window.LLS.mini.active,null,{timeout:15000});await step(20);const g=await G();ok('pouring fills the trough: the full trough is shown',g.n06.care.includes('goat')&&await ev(()=>{const o=window.__ll.IN.objs;return o.done_water.visible&&!o.placed_water.visible}),g.n06.care)}
+await step(400);await open();{const g=await G();ok('reload with two animals cared for: kept, still raining, trough still full',g.n06.care.join()==='sheep,goat'&&g.n06.rain===1&&await ev(()=>window.__ll.IN&&window.__ll.IN.deck==='animals'&&window.__ll.IN.objs.done_water.visible&&window.__ll.flood()),g.n06)}
+await inWalk(B.deer_care_aisle.x,B.deer_care_aisle.z-.3,.4);ok('by the deer: fill the food bin',/Fill the food bin/.test(await label()),await label());await press();await step(80);await p.waitForTimeout(400);await step(5);
+{const g=await G();ok('the deer\'s bin is full (the full bin replaces the empty one)',g.n06.care.length===3&&await ev(()=>{const o=window.__ll.IN.objs;return !!o.n6food&&!o.done_food.visible}),g.n06.care)}
+ok('the goal is the loose basket',/^N06\.basket \| 🧺 Pick up the loose basket/.test(await goal()),await goal());
+{const pl=await ev(()=>window.__ll.M2D.animals.placements.find(q=>q.id==='n06_loose_basket'));await inWalk(pl.x-.9,pl.z+.2,.5);ok('the basket can be picked up',/Pick up the loose basket/.test(await label()),await label());await press();await step(60);
+ await step(400);await open();ok('reload while carrying the basket: it is back on the floor, not counted',(await G()).n06.basket===0&&await ev(()=>!window.__ll.P.carry&&window.__ll.IN.objs.n06_loose_basket.visible));
+ await inWalk(pl.x-.9,pl.z+.2,.5);await press();await step(60);await inWalk(B.secure_rack.x-.6,B.secure_rack.z,.6);ok('at the rack: set it down',/Set it on the rack/.test(await label()),await label());await press();await step(70);
+ const g=await G();ok('the basket sits on its rack, counted once',g.n06.basket===1&&await ev(()=>{const L=window.__ll,m=L.IN.objs.n06_loose_basket,s=L.IN.D.anchors.n06_basket_socket;return Math.hypot(m.position.x-s.x,m.position.z-s.z)<.05&&m.visible}))}
+ok('the goal sends the child up to the family',/^N06\.family \| 👪 Visit Noah and his family/.test(await goal()),await goal());
+await ev(()=>{const L=window.__ll;L.P.x=4;L.P.z=2.4});await deckTo('family');await p.waitForTimeout(500);await step(10);
+{const r=await ev(()=>{const L=window.__ll;return{n:L.IN.fam?L.IN.fam.length:0,noah:L.noah.g.parent===L.IN.group,names:L.IN.fam.map(f=>f.name||'noah')}});ok('Noah and six of his family are on the family deck (Shem is below with the animals)',r.n===7&&r.noah,r)}
+{const N=await ev(()=>window.__ll.M2D.family.anchors.npc_noah);await inWalk(N.x+1.3,N.z+.4,.6);ok('Noah can be talked to',/Talk to Noah/.test(await label()),await label());await press();await caps();await step(260);await ev(()=>{const m=document.getElementById('mc');if(m)m.click()});await step(40);await p.waitForTimeout(600)}
+{const g=await G();ok('Safe Inside is complete, with its storybook picture',g.n06.done===1&&g.mdone.includes('N06')&&await ev(()=>!!window.__ll.pics['Safe Inside']),g.mdone)}
+await ev(()=>{const L=window.__ll;L.P.x=1;L.P.z=-2.6});await ev(()=>window.__ll.inEnter('animals',{x:0,z:2.4,face:0}));await p.waitForTimeout(200);await settle();
+ok('going down again: Noah is not left behind in two places, the six animals are in their stalls',await ev(()=>{const L=window.__ll;return !L.noah.g.parent||L.noah.g.parent===L.scene})&&(await six()).every(a=>a.onDeck));
+await step(400);await open();{const g=await G();ok('reload after N06: done, still raining, still shut in',g.n06.done===1&&await ev(()=>window.__ll.flood()&&!!window.__ll.IN))}
+{await open(Object.assign({},S5,{calm:1}));await ev(()=>{const L=window.__ll;L.P.x=L.helper.x+1.2;L.P.z=L.helper.z});await step(5);await ev(()=>window.__ll.context().fn());const t=await story();await caps();ok('"Calmer flood": a shorter card with no rain animation, and no rocking',t.lines.length===2&&!/rain/.test(t.rain)&&await ev(()=>{const L=window.__ll;let m=0;for(let i=0;i<120;i++){L.update(1/30);m=Math.max(m,Math.abs(L.IN.group.rotation.z))}return m===0}),t)}
+{await open(Object.assign({},S5,{n06:{rain:1,pet:3,care:['sheep'],basket:0,fam:0,done:0},in:null,px:14,pz:-22,py:2.3}));ok('a save that says "raining" but stands outside is put inside the ark',await ev(()=>!!window.__ll.IN&&window.__ll.IN.deck==='animals'))}
 }
 ok('no errors on the page',errs.length===0,errs.slice(0,4));
 console.log(fail?'FAILED: '+fail:'ALL PASSED');await b.close();srv.close();process.exit(fail?1:0)})().catch(e=>{console.log('TEST CRASH',e.message);process.exit(1)});

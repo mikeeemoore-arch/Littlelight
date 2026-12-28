@@ -86,6 +86,7 @@ button.mini{font-size:15px;padding:4px 12px;box-shadow:0 3px 0 var(--ink)}button
 #stick{width:112px;height:112px;border-radius:50%;border:4px solid rgba(255,255,255,.85);background:rgba(255,255,255,.2);pointer-events:none}
 #knob{position:absolute;left:50%;top:50%;width:48px;height:48px;margin:-24px;border-radius:50%;background:#fff;border:3px solid var(--ink)}
 #fps{left:max(4px,env(safe-area-inset-left));bottom:0;padding:8px 6px 5px;font-size:11px;font-weight:800;color:#fff;text-shadow:0 1px 0 #000;opacity:.75}
+.stpic{position:relative;overflow:hidden;border-radius:14px;border:3px solid #8a5a2b;margin:0 auto 8px;max-width:520px;aspect-ratio:7/4;background:#9fb1ba}.stpic img{width:100%;height:100%;object-fit:cover;display:block}.stpic.slow img{animation:stpan 14s ease-in-out infinite alternate}@keyframes stpan{from{transform:scale(1.06) translateX(-2%)}to{transform:scale(1.14) translateX(2%)}}.stpic.rain::after{content:'';position:absolute;inset:-40px;background:repeating-linear-gradient(100deg,transparent 0 14px,rgba(255,255,255,.22) 14px 15px);animation:strain .7s linear infinite;pointer-events:none}@keyframes strain{from{transform:translateY(-30px)}to{transform:translateY(0)}}.stlines div{font-weight:700;font-size:17px;margin:5px 0;line-height:1.3}@media (prefers-reduced-motion:reduce){.stpic.slow img,.stpic.rain::after{animation:none}}
 .ledrow{display:flex;align-items:center;gap:12px;justify-content:center;margin:8px 0;font-weight:800;font-size:20px}.ledpic{font-size:34px}.ledname{min-width:90px;text-align:left}.ledbox{width:34px;height:34px;border:3px solid #8a5a2b;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;background:#fff;color:#2f8a3e;font-size:24px}.ledbox.on{background:#e4f6df}
 .vols{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px 16px;margin:4px 0 6px}.vols label{display:flex;flex-direction:column;font-weight:800;font-size:14px;gap:2px}.vols input{width:100%;height:30px;accent-color:#d98a1c}.vols .off{opacity:.5}
 @media (max-height:480px){#cap{bottom:96px}#toast{top:56px}#arrow{top:54px}}
@@ -134,6 +135,8 @@ button.mini{font-size:15px;padding:4px 12px;box-shadow:0 3px 0 var(--ink)}button
   <div class="small">Noah walked with God (6:9). The earth was full of violence and it grieved God (6:5–6, 6:11). God told Noah to build an ark of gopher wood with rooms, pitch inside and out, 300 by 50 by 30 cubits, with a roof, a door in the side and three decks (6:14–16). Two of every kind of animal would come to Noah (6:19–20). Noah did all that God commanded (6:22). The ark in the game is built to that size, 300 by 50 by 30 cubits, using an 18-inch cubit: about 137 by 23 by 14 meters next to the characters.</div>
   <h3>What is make-believe</h3>
   <div class="small">The child explorer, everything Noah says in the game, the pens, leading animals with clover, the village, fitting boards into the door wall, the ramp, and the little lights. The ark's boat shape is a guess too: Genesis gives its size, not its shape. Genesis says the animals came to Noah. It does not describe pens or helpers. A cubit's length (about 18 inches) comes from history, not the text.</div>
+  <h3>🌧️ The flood</h3>
+  <label class="small" style="display:flex;gap:8px;align-items:center;margin:6px 0;font-weight:800"><input type="checkbox" id="calmBox" style="width:22px;height:22px"> Calmer flood: no rocking, quieter rain, and a shorter storybook page</label>
   <h3>🎧 New recordings to listen to</h3>
   <div class="small">These recordings are new and nobody has approved them yet, so the game does not use them. Tap ▶ to hear one, then mark it 👍 or 👎. "Copy my choices" makes a short list you can paste into a message.</div>
   <label class="small" style="display:flex;gap:8px;align-items:center;margin:6px 0;font-weight:800"><input type="checkbox" id="audTry" style="width:22px;height:22px"> Try the new recordings while playing (trial only)</label>
@@ -147,6 +150,14 @@ button.mini{font-size:15px;padding:4px 12px;box-shadow:0 3px 0 var(--ink)}button
   <div class="small">Carry each thing to the shelf with the same picture.</div>
   <div id="ledRows"></div>
   <button id="bLedOk" style="margin-top:10px">OK</button>
+</div></div>
+
+<div class="screen" id="story"><div class="panel" style="text-align:center;max-width:560px">
+  <div id="stPic" class="stpic"></div>
+  <h2><span id="stIcon"></span> <span id="stTitle"></span></h2>
+  <div id="stLines" class="stlines"></div>
+  <div class="small" id="stRef" style="opacity:.75;margin-top:4px"></div>
+  <button id="stGo" style="margin-top:10px">Continue ▶</button>
 </div></div>
 
 <div class="screen" id="confirm"><div class="panel" style="text-align:center">

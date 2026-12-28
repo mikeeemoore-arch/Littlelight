@@ -93,7 +93,7 @@ function inPopulate(){const D=IN.D,G0=IN.group,A=D.anchors;IN.cols=D.colliders.m
   D.gates.forEach(g=>{jobs.push(put('gate',g.hinge.x,g.hinge.y,g.hinge.z,g.openYaw,g.id));const co=Math.cos(g.openYaw),si=Math.sin(g.openYaw);IN.cols.push({id:g.id,x:g.hinge.x+co*g.width/2,z:g.hinge.z-si*g.width/2,halfX:g.width/2,halfZ:.09,yaw:g.openYaw,low:true})});   // gates stand open in M2-A; closing them belongs to a later mission
   D.placements.forEach(p=>{if(p.objective==='N03')return;jobs.push(put(p.prop,p.x,p.y,p.z,p.yaw,p.id))});            // things that belong to later missions are shown where they will be used, not yet touchable
   D.lights.forEach(l=>{const s=new THREE.Sprite(new THREE.SpriteMaterial({map:inGlowTex,color:lin(DECK_LOOK[IN.deck].lamp),blending:THREE.AdditiveBlending,depthWrite:false,transparent:true,opacity:.75}));const k=DECK_LOOK[IN.deck].glow;s.scale.set(k,k,1);s.position.set(l.x,l.y-.1,l.z*.965);G0.add(s)});   // every lamp glows, near or far, so the deck never ends in darkness
-  inBuildPortals(G0);inDress(G0);boardPlace();voyDress(G0);
+  inBuildPortals(G0);inDress(G0);boardPlace();voyDress(G0);famPlace(G0).forEach(j=>jobs.push(j));
   if(IN.deck==='animals'){
     N3.forEach(t=>{const p=D.placements.find(q=>q.id===t.pickup),f=A[t.stall+'_fixture'];jobs.push(put(t.item,p.x,p.y,p.z,p.yaw,'pick_'+t.id,true));
       if(t.placed)jobs.push(put(t.placed,f.x,f.y,f.z,0,'placed_'+t.id,true));jobs.push(put(t.result,f.x,f.y,f.z,0,'done_'+t.id,true));
@@ -116,7 +116,7 @@ function inShowN03(){if(!IN||IN.deck!=='animals')return;const o=IN.objs,n=G.n03;
   N3.forEach(t=>{const st=n[t.id]||0,carried=P.carry==='item'&&P.carryId===t.id,pk=o['pick_'+t.id],pl=o['placed_'+t.id],dn=o['done_'+t.id];
     if(pk){pk.visible=st===0&&!carried;if(pk.visible)IN.cols.push({item:1,low:true,x:pk.position.x,z:pk.position.z,halfX:.3,halfZ:.3})}
     if(pl)pl.visible=st===1;if(dn)dn.visible=st>=2;if(st>=1){const f=IN.D.anchors[t.stall+'_fixture'];IN.cols.push({item:1,low:true,x:f.x,z:f.z,halfX:.55,halfZ:.4})}})}
-function inDropDeck(){if(!IN)return;inFailHide();boardLift();if(helper&&helper.g.parent)helper.g.parent.remove(helper.g);if(helper)helper.g.visible=false;inScene.remove(IN.group);
+function inDropDeck(){if(!IN)return;inFailHide();boardLift();famLift();if(helper&&helper.g.parent)helper.g.parent.remove(helper.g);if(helper)helper.g.visible=false;inScene.remove(IN.group);
   if(IN.root)IN.root.traverse(o=>{if(o.isMesh){o.geometry.dispose();const m=o.material;if(m&&m!==inLampMat){if(m.map){m.map.dispose();m.map=null}m.dispose()}if(o.userData.src){lambertCache.delete(o.userData.src);if(o.userData.src.map)o.userData.src.map.dispose();o.userData.src.dispose();o.userData.src=null}}});   // the deck owns its geometry, its materials and its wood texture: all are released, and forgotten by the material cache
   IN.group.traverse(o=>{if(o.isSprite&&o.material){if(o.material.map&&o.material.map!==inGlowTex)o.material.map.dispose();o.material.dispose()}else if(o.isMesh&&o.geometry&&o.geometry.type==='PlaneGeometry'){o.geometry.dispose();o.material.dispose()}});delete inGltf[IN.file]}   // the deck's meshes are released; props and the helper are tiny and stay ready
 // ---- going in, between decks, and out
@@ -222,7 +222,7 @@ function inContext(){if(inBusy||!IN.ready||IN.failed.length)return null;{const v
   }
   if(P.carry)return null;
   for(const k of ['supplies','animals','family']){if(k===IN.deck)continue;if(near(A['to_'+k],1.5))return{label:(DECK_LEVEL[k]>DECK_LEVEL[IN.deck]?'⬆️':'⬇️')+' Stairs to the '+DECK_NAME[k],fn:()=>{const from=IN.deck,a=M2D[k].anchors['to_'+from]||M2D[k].anchors.entry;inEnter(k,{x:a.x,z:a.z,face:P.face})}}}
-  if(near(A.exit,1.4))return{label:'☀️ Go outside',fn:inLeave};
+  if(near(A.exit,1.4))return flood()?{label:'🚪 The door is shut',fn:()=>{sfx.nope();toast('The door is shut. Everyone is safe inside while the water is high.',true)}}:{label:'☀️ Go outside',fn:inLeave};
   if(IN.deck==='animals'&&helper&&helper.g.parent&&near(helper,2.4))return{label:'👋 Talk to '+HELPER,fn:n3Talk};   // stairs come first where both are in reach: Shem can always be talked to from his other side
   return null}
 // ---- the way in, on the ark's top deck: a framed hatch with a rail, steps going down, two lanterns and a door sign.

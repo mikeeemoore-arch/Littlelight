@@ -9,8 +9,8 @@ Ambience for scenes that do not exist yet (rain, flood water) is not shipped eit
     python3 tools/audio_assets.py --measure  print where the loud parts of each effect file are (how assets/audio/slices.json was made)"""
 import json, os, sys
 R = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); SRC = os.path.join(R, 'assets/audio')
-NOT_YET = {'amb_rain', 'amb_flood_water',          # their scenes are later missions
-           'amb_dry_land', 'amb_ark_storm', 'raven.call', 'hatch.open', 'seed.dig', 'seed.plant', 'seed.water', 'leaf.return'}   # Audio Pack 02 cues for N05-N08
+NOT_YET = {'amb_flood_water',          # their scenes are later missions
+           'amb_dry_land', 'raven.call', 'hatch.open', 'seed.dig', 'seed.plant', 'seed.water', 'leaf.return'}   # Audio Pack 02 cues for N05-N08
 PACK2 = set(json.load(open(os.path.join(SRC, 'pack02.manifest.patch.json')))['entries'])     # every cue that arrived with Audio Pack 02
 _ap = json.load(open(os.path.join(SRC, 'approved.json'))); APPROVED = set(_ap.get('approved', [])); REJECTED = set(_ap.get('rejected', []))
 

@@ -12,7 +12,10 @@ DECKS = ['animals', 'supplies', 'family']
 PROPS = ['bedding_bundle', 'bedding_mat', 'trough_empty', 'trough_full', 'food_bin_empty', 'gate', 'lantern',
          'grain_bag', 'fruit_basket', 'water_jug', 'ledger', 'loose_basket',
          'ramp_brace', 'supply_crate', 'rope_coil', 'folded_blanket']   # the timber beam builds the stairs and hatches; the rest furnish the supplies and family decks
-CHARS = ['shem']
+CHARS = ['shem', 'noahs_wife', 'ham', 'ham_wife', 'japheth', 'japheth_wife', 'shem_wife', 'dove', 'raven']   # the family for N06, the birds for N07
+LATER_PROPS = ['food_bin_full', 'olive_branch', 'waterline_gauge', 'seedling', 'planting_soil', 'ark_miniature']   # N06-N08
+WORLDS = {'world_flood_sea': 'world/flood_sea.glb', 'world_flood_sea_mobile': 'world/flood_sea_mobile.glb', 'world_roof': 'world/ark_completed_roof.glb', 'world_roof_mobile': 'world/ark_completed_roof_mobile.glb',
+          'world_observation': 'world/ark_observation.glb', 'world_dry_land': 'world/dry_land.glb', 'world_dry_land_mobile': 'world/dry_land_mobile.glb', 'world_hull': 'source/m1-hull-source.glb'}   # the flood, the lookout and dry land
 
 ART = os.path.join(R, 'assets/ark-art-v2')            # Ark Interior Art Pack 02: replaces the six deck models and thirteen props; assets/m2 itself is untouched
 ART_PROPS = ['bedding_bundle', 'bedding_mat', 'trough_empty', 'trough_full', 'food_bin_empty', 'gate', 'lantern', 'grain_bag', 'fruit_basket', 'water_jug', 'loose_basket', 'supply_crate']
@@ -26,8 +29,10 @@ def wanted():
     for p in PROPS: w['prop_' + p] = (f'props/full/{p}.glb', True)      # props are tiny; one version serves every graphics step
     for c in CHARS:
         w['char_' + c] = (f'characters/full/{c}.glb', False); w['char_' + c + '_mobile'] = (f'characters/mobile/{c}.glb', False)
+    for p in LATER_PROPS: w['prop_' + p] = (f'props/full/{p}.glb', True)
+    for k, f in WORLDS.items(): w[k] = (f, True)
     if os.path.isdir(ART):
-        for unused in ('ramp_brace', 'supply_crate', 'rope_coil', 'folded_blanket'): w.pop('prop_' + unused, None)   # v0.15.1 built stairs and furnishing from these; the art pack's decks and portal pieces replace that
+        for unused in ('supply_crate', 'rope_coil', 'folded_blanket'): w.pop('prop_' + unused, None)   # v0.15.1 built stairs and furnishing from these; the art pack's decks and portal pieces replace that
         for d in DECKS:
             w['deck_' + d] = (os.path.join(ART, f'world/ark_{d}.glb'), True); w['deck_' + d + '_mobile'] = (os.path.join(ART, f'world/ark_{d}_mobile.glb'), True)
         for pr in ART_PROPS:
@@ -61,7 +66,9 @@ def layout():
             have = {c['id'] for c in L['decks'][k]['colliders']}
             for c in boxes:
                 assert c['id'] not in have, 'duplicate collider id ' + c['id']; L['decks'][k]['colliders'].append(c); have.add(c['id'])
-    return rnd({'decks': {k: {f: D[f] for f in ('bounds', 'floorY', 'wallHeight', 'colliders', 'anchors', 'placements', 'gates', 'lights', 'roofNodes')} for k, D in L['decks'].items()}})
+    ph = json.load(open(os.path.join(SRC, 'world/phase-layout.json')))     # the flood, the lookout room and dry land (N06-N08)
+    g = ph['phases']['dry_land']['groundGrid']; g['heights'] = [round(h, 2) for h in g['heights']]
+    return rnd({'decks': {k: {f: D[f] for f in ('bounds', 'floorY', 'wallHeight', 'colliders', 'anchors', 'placements', 'gates', 'lights', 'roofNodes')} for k, D in L['decks'].items()}, 'phases': ph['phases'], 'hull': ph['hull']})
 
 if __name__ == '__main__':
     tot = 0

@@ -77,5 +77,11 @@ LLM.missions = {
     { id: 'N05.ledger', icon: '📜', text: 'Look at the supply list', deck: 'supplies', at: c => c.n05Ledger(), ring: 1.4, done: c => c.G.n05.led || c.G.n05.done, hint: 'Go down the stairs to the supplies deck. The list lies on the table in the middle. Stand next to it and press the gold button.' },
     { id: 'N05.carry', icon: c => c.n05Step().icon, text: c => c.n05Step().text, deck: 'supplies', at: c => c.n05Step().at, ring: c => c.n05Step().ring, done: c => c.n05AllIn() || c.G.n05.done, hint: c => c.n05Step().hint },
     { id: 'N05.gates', icon: '🚪', text: c => 'Close the stall gates · ' + c.G.n05.gates.length + '/3', deck: 'animals', at: c => c.n05GateAt(), ring: 1.4, done: c => c.G.n05.gates.length >= 3 || c.G.n05.done, hint: 'Go back up to the animal deck. Stand in the aisle in front of an open gate and press the gold button to close it.' },
-    { id: 'N05.tell', icon: '⭐', text: 'Tell Shem everything is ready', deck: 'animals', at: c => c.helper(), done: c => c.G.n05.done, hint: 'Talk to Shem on the animal deck.' }] }
+    { id: 'N05.tell', icon: '⭐', text: 'Tell Shem everything is ready', deck: 'animals', at: c => c.helper(), done: c => c.G.n05.done, hint: 'Talk to Shem on the animal deck.' }] },
+  // N06 (v0.19): the rain, caring for the animals from the aisle, one loose basket, and the family
+  N06: { name: 'Safe Inside', page: 'Safe Inside', steps: [
+    { id: 'N06.rain', icon: '👋', text: 'Talk to Shem', deck: 'animals', at: c => c.helper(), done: c => c.G.n06.rain || c.G.n06.done, hint: 'Shem is on the animal deck. Stand next to him and press the gold button.' },
+    { id: 'N06.care', icon: c => c.n06Step().icon, text: c => c.n06Step().text, deck: 'animals', at: c => c.n06Step().at, ring: c => c.n06Step().ring, done: c => c.G.n06.care.length >= 3 || c.G.n06.done, hint: c => c.n06Step().hint },
+    { id: 'N06.basket', icon: '🧺', text: c => c.P.carry === 'item' ? 'Set the basket on the rack' : 'Pick up the loose basket', deck: 'animals', at: c => c.n06BasketAt(), ring: 1.3, done: c => c.G.n06.basket || c.G.n06.done, hint: 'A basket has slid loose near the far stairs. Pick it up and set it on the rack by the wall.' },
+    { id: 'N06.family', icon: '👪', text: 'Visit Noah and his family', deck: 'family', at: c => c.n06Noah(), done: c => c.G.n06.done, hint: 'Go up the stairs to the family deck. Noah is there with his family. Stand next to him and press the gold button.' }] }
 };
