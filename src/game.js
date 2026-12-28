@@ -1,5 +1,5 @@
 "use strict";
-const $=id=>document.getElementById(id),VER='0.22.0',SAVE='little-light-save',TAU=Math.PI*2;
+const $=id=>document.getElementById(id),VER='0.23.0',SAVE='little-light-save',TAU=Math.PI*2;
 const rnd=(a,b)=>a+Math.random()*(b-a),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),hyp=Math.hypot;
 let seed=11;const R=()=>(seed=(seed*16807)%2147483647)/2147483647;
 
@@ -428,13 +428,15 @@ const PAGES=[
  {n:'The Rainbow Promise',has:()=>!!G.n08.done,how:'Lead the animals out and climb the hill to Noah.',t:['When it was time, Noah, his family and the animals came out of the ark.','God made a covenant with Noah and every living creature. The rainbow was a sign of that promise.','In our adventure, we plant a little seedling to remember hope and new beginnings.'],v:'Genesis 8:15–19; 9:8–17'}
 ];
 let bookTab='story',bookPage=0;
+const STORY=window.LL_STORY||{},PAGEART={'Noah':'N01','The Ark':'N02','A Place for Everyone':'N03','The Animals':'N04','Supplies for the Voyage':'N05','Safe Inside':'N06','Looking for Land':'N07','The Rainbow Promise':'N08'},storyArt=n=>STORY[PAGEART[n]]||null;
 const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
 const BOOKCUE={'Noah':'book.noah','The Ark':'book.ark','The Animals':'book.animals','A Place for Everyone':'book.shelter'};   // pages with an approved recording; others show their text only
 AUD.onVoiceEnd=()=>{const b=$('bListen');if(b&&!b.disabled)b.textContent='🔊 Listen';if(!AUD.auditioning||AUD.speaking!==AUD.auditioning)document.querySelectorAll('#audList button[data-aud]').forEach(q=>q.textContent='▶')};
 function drawBook(tab){if(tab)bookTab=tab;AUD.stopVoice();takePics();const body=$('bookBody');body.innerHTML='';
   document.querySelectorAll('#bookTabs button').forEach(b=>b.classList.toggle('sel',b.dataset.t===bookTab));
   if(bookTab==='story'){const p=PAGES[bookPage],open=p.has(),leaf=el('div','leaf');
-    const pic=el('div','pic'+(open?'':' lockpic'));if(open&&pics[p.n]){const im=el('img');im.src=pics[p.n];im.alt='A picture from the valley: '+p.n;pic.appendChild(im)}else pic.appendChild(el('span','',open?'':'?'));leaf.appendChild(pic);
+    const art=storyArt(p.n),pic=el('div','pic'+(open?(art?' art':''):' lockpic'));if(open&&art)leaf.classList.add('artleaf');   // v0.23: the page's own illustration; if it does not load, the picture taken in the game is shown instead, and the words are always there
+    if(open&&(art||pics[p.n])){const im=el('img');if(art){im.alt=art.alt;im.onerror=()=>{im.onerror=null;pic.classList.remove('art');leaf.classList.remove('artleaf');if(pics[p.n]){im.src=pics[p.n];im.alt='A picture from the game: '+p.n}else im.remove()};im.src=art.f}else{im.src=pics[p.n];im.alt='A picture from the game: '+p.n}pic.appendChild(im)}else pic.appendChild(el('span','',open?'':'?'));leaf.appendChild(pic);
     leaf.appendChild(el('div','pgn','Page '+(bookPage+1)+' of '+PAGES.length));leaf.appendChild(el('h3','ptitle',open?p.n:'A page still to find'));
     if(open){val(p.t).forEach((t,i)=>leaf.appendChild(el('p',i?'':'dc',t)));const row=el('div','prow');row.appendChild(el('span','verse',p.v));
       const cue=BOOKCUE[p.n],b=el('button','plain mini',cue&&AUD.has(cue)?'🔊 Listen':'🔇 No recording yet');b.id='bListen';if(!cue||!AUD.has(cue))b.disabled=true;
@@ -502,7 +504,7 @@ const MISSIONS=[
  {id:'N08',n:'The Rainbow Promise',d:'Lead the animals out onto dry land, plant a seedling, and climb the hill to Noah.',page:'The Rainbow Promise',done:()=>LLM.missions.N08.steps.every(s=>s.done(CTX))}];
 let mcT=0;
 function checkMissions(){if(capT>0||mcT>0)return;for(const m of MISSIONS){if(m.done&&m.done()&&!G.mshown.includes(m.id)){G.mshown.push(m.id);if(!G.mdone.includes(m.id))G.mdone.push(m.id);save();
-  $('mcName').textContent=m.n;$('mcSub').textContent='📖 New storybook page: '+m.page;$('mc').classList.add('on');mcT=5;sfx.fanfare();puff('spark',P.x,P.y+1.8,P.z,14,1.8,1.8,.4);$('bBook').classList.add('new');say('Mission complete! '+m.n+'.','Storyteller',2);break}}}
+  $('mcName').textContent=m.n;$('mcSub').textContent='📖 New storybook page: '+m.page;{const a=storyArt(m.page),im=$('mcPic');if(im){im.style.display='none';if(a){im.onload=()=>{im.style.display=''};im.onerror=()=>{im.style.display='none'};im.alt=a.alt;im.src=a.f}}}$('mc').classList.add('on');mcT=5;sfx.fanfare();puff('spark',P.x,P.y+1.8,P.z,14,1.8,1.8,.4);$('bBook').classList.add('new');say('Mission complete! '+m.n+'.','Storyteller',2);break}}}
 function replay(id){if(dev)return toast('Leave test mode first.');AUD.stopVoice();if(G.replay||(G.n06&&G.n06.rain)||(G.n07&&G.n07.dry))return replayStart(id);   // once the rain has begun the valley is gone: a mission is played again in a copy, and the real game is put back afterwards (v0.22)
   if(id==='N01'){G.talk=0;G.n01={cp:[],give:0,friend:0}}if(id==='N02'){G.slots=[];G.bundles=[];G.insp=0;G.n02={prep:[0,0,0,0,0],loose:-1,onArk:0}}if(id==='N05'){G.n05=N5NEW()}if(id==='N06'){G.n06=N6NEW()}if(id==='N07'){G.n07=N7NEW()}if(id==='N08'){G.n08=N8NEW()}if(id==='N03'){G.n04old=n04Open()?1:0;G.n03={in:0,meet:0,bed:0,water:0,food:0,done:0}}if(id==='N04'){G.pairs={sheep:[0,0],goat:[0,0],deer:[0,0]};G.deer=0;G.deerT=0;G.trust={};G.board=0}G.cheer=0;G.mshown=G.mshown.filter(x=>x!==id);save();applySave();closeScreen('book');toast('Playing "'+MISSIONS.find(m=>m.id===id).n+'" again!')}
 

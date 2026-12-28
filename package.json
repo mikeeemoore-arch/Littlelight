@@ -1,6 +1,6 @@
 {
   "name": "little-light",
-  "version": "0.22.0",
+  "version": "0.23.0",
   "private": true,
   "description": "Little Light: a family-friendly third-person Bible adventure. Noah's Valley production slice.",
   "scripts": {

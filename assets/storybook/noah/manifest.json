@@ -1,0 +1,113 @@
+{
+  "pack": "Little Light — Noah Storybook Artwork 01",
+  "schema_version": 1,
+  "design_source": "Little-Light-Master-Game-Design-Document.md, Chapter 2; Little-Light-Project-Handoff.md",
+  "chapter": "Noah’s Valley: The Ark",
+  "note": "Proposed asset paths. Bind to actual storybook registry and preserve existing page IDs, copy and state.",
+  "pages": [
+    {
+      "mission_id": "N01",
+      "title": "Meet Noah",
+      "scripture_reference": "Genesis 6:9–22",
+      "image_path": "assets/storybook/noah/N01-meet-noah.webp",
+      "alt": "The child offers a coiled measuring rope to Noah beside the unfinished ark.",
+      "width": 627,
+      "height": 627,
+      "format": "webp",
+      "bytes": 156200,
+      "sha256": "35314c8e997851ec4887e800c3d3dd18ad7ec171c53c76c0a85783e0f9741e3b",
+      "unlock_when": "existing mission completion; do not create or alter saves or unlock logic"
+    },
+    {
+      "mission_id": "N02",
+      "title": "Builder’s Helper",
+      "scripture_reference": "Genesis 6:14–22",
+      "image_path": "assets/storybook/noah/N02-builders-helper.webp",
+      "alt": "Noah works a wooden joint with a mallet while the child helps hold the frame.",
+      "width": 627,
+      "height": 627,
+      "format": "webp",
+      "bytes": 131226,
+      "sha256": "896706ee9f43e8718dd2b4874ad7098834880a16fbf189aa85447c44991b7c19",
+      "unlock_when": "existing mission completion; do not create or alter saves or unlock logic"
+    },
+    {
+      "mission_id": "N03",
+      "title": "A Place for Everyone",
+      "scripture_reference": "Genesis 6:19–21",
+      "image_path": "assets/storybook/noah/N03-a-place-for-everyone.webp",
+      "alt": "The child and Shem spread fresh straw bedding in a wooden ark stall.",
+      "width": 627,
+      "height": 627,
+      "format": "webp",
+      "bytes": 150268,
+      "sha256": "74cb98de2336cd215498e8942429726d05352dd21d200b25b76e5134f422a089",
+      "unlock_when": "existing mission completion; do not create or alter saves or unlock logic"
+    },
+    {
+      "mission_id": "N04",
+      "title": "Two by Two",
+      "scripture_reference": "Genesis 6:19–20",
+      "image_path": "assets/storybook/noah/N04-two-by-two.webp",
+      "alt": "The child guides sheep and goats up the ark ramp while deer wait nearby.",
+      "width": 627,
+      "height": 627,
+      "format": "webp",
+      "bytes": 142848,
+      "sha256": "3f9ed9c4dc3fd0a5b6bbb8729cc583b2347e993ee4b5fb900fe8669e47871216",
+      "unlock_when": "existing mission completion; do not create or alter saves or unlock logic"
+    },
+    {
+      "mission_id": "N05",
+      "title": "Supplies for the Voyage",
+      "scripture_reference": "Genesis 6:21",
+      "image_path": "assets/storybook/noah/N05-supplies-for-the-voyage.webp",
+      "alt": "The child carries a basket of food to Shem on the ark supply deck.",
+      "width": 627,
+      "height": 627,
+      "format": "webp",
+      "bytes": 146438,
+      "sha256": "855b0d04c8a3e5e08a52ee252b628ac4c1d2b82e1fc22909844d2783e0a2d96a",
+      "unlock_when": "existing mission completion; do not create or alter saves or unlock logic"
+    },
+    {
+      "mission_id": "N06",
+      "title": "Safe Inside",
+      "scripture_reference": "Genesis 7",
+      "image_path": "assets/storybook/noah/N06-safe-inside.webp",
+      "alt": "Noah comforts the child as the child pours water for a sheep inside the ark during rain.",
+      "width": 627,
+      "height": 627,
+      "format": "webp",
+      "bytes": 141036,
+      "sha256": "c30a9282921ebd910404b8270bf71405bb64ba2c6f9a42fe602717ecc72c6eb7",
+      "unlock_when": "existing mission completion; do not create or alter saves or unlock logic"
+    },
+    {
+      "mission_id": "N07",
+      "title": "Looking for Land",
+      "scripture_reference": "Genesis 8:6–12",
+      "image_path": "assets/storybook/noah/N07-looking-for-land.webp",
+      "alt": "Noah and the child watch a white dove return with an olive leaf above receding water.",
+      "width": 627,
+      "height": 627,
+      "format": "webp",
+      "bytes": 133778,
+      "sha256": "c261a208609ffe7757d8f2eb955d1ad4c08e2fbc8e488c411b4d2c90af9f5010",
+      "unlock_when": "existing mission completion; do not create or alter saves or unlock logic"
+    },
+    {
+      "mission_id": "N08",
+      "title": "The Rainbow Promise",
+      "scripture_reference": "Genesis 9:8–17",
+      "image_path": "assets/storybook/noah/N08-the-rainbow-promise.webp",
+      "alt": "The child plants a seedling with Noah and his family beneath a rainbow on dry land.",
+      "width": 627,
+      "height": 627,
+      "format": "webp",
+      "bytes": 147156,
+      "sha256": "ecbd81a3e5075208398a8db67282dbdb7dd17320dc271b270710ee4d26b13800",
+      "unlock_when": "existing mission completion; do not create or alter saves or unlock logic"
+    }
+  ]
+}

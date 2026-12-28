@@ -47,6 +47,7 @@ import audio_assets
 aud_cfg, _ = audio_assets.config('assets/audio/')
 for rel, pth in audio_assets.files().items(): put(os.path.relpath(pth, R), 'assets/audio/' + rel)
 manifest['LL_AUDIO'] = aud_cfg
+manifest['LL_STORY'] = {p['mission_id']: {'f': put(p['image_path'], 'assets/storybook/' + p['mission_id'] + '.webp'), 'alt': p['alt']} for p in json.load(open(os.path.join(R, 'assets/storybook/noah/manifest.json')))['pages']}
 manifest['LL_M2'] = {'layout': m2_assets.layout(), 'files': {n: url(put(os.path.relpath(pth, R), 'assets/m2/' + n + '.glb')) for n, pth in m2_assets.prepare().items()}}
 shell = rd('src/shell.html')
 a = shell.index('%%DATA%%'); b = shell.rindex('</script>') + len('</script>')

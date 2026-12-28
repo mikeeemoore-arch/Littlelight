@@ -243,5 +243,19 @@ await ev(()=>{const L=window.__ll;L.G.sens=1.4;L.G.n06={rain:1,pet:3,care:['shee
 {const g=await G();const same=JSON.parse(real);ok('when the replayed mission is finished the real game comes back exactly as it was (eight missions, lights, star, keepsake once, same place)',!g.replay&&!g.main&&g.mdone.length===8&&g.lights.join()===same.lights.join()&&g.stars['N02.saw.0']===1&&g.rew.join()==='ark_miniature'&&g.n08.end===1&&await ev(()=>window.__ll.IN&&window.__ll.IN.deck)==='dry',[g.mdone.length,g.lights,g.rew]);
  ok('a setting changed during the replay is kept',g.sens===1.4,g.sens);ok('and the six animals are back in their meadows',(await six()).every(a=>a.onDeck))}
 }
+
+if(part('story')){ // ================= v0.23 the eight illustrated storybook pages =================
+const N6D={rain:1,pet:3,care:['sheep','goat','deer'],basket:1,fam:1,done:1},N7D={wl:1,br:1,bird:4,sort:1,brace:1,dry:1,done:1};
+const END=Object.assign({},ABOARD,{n05:N5DONE,n06:N6D,n07:N7D,n08:{out:['sheep','goat','deer'],plant:1,bow:1,done:1,end:1},rew:['ark_miniature'],mdone:['N01','N02','N03','N04','N05','N06','N07','N08'],mshown:['N01','N02','N03','N04','N05','N06','N07','N08'],in:{d:'dry',x:30,z:50}});
+const pages=async()=>ev(async()=>{document.getElementById('bBook').click();const out=[];for(let k=0;k<8;k++){const b=document.getElementById('bookBody'),im=b.querySelector('.pic img');if(im&&!im.complete)await new Promise(r=>{im.addEventListener('load',r);im.addEventListener('error',()=>setTimeout(r,50));setTimeout(r,4000)});await new Promise(r=>setTimeout(r,60));const im2=b.querySelector('.pic img');
+   out.push({title:(b.querySelector('h2,h3,.ptitle')||{}).textContent||'',src:im2?im2.getAttribute('src').slice(0,40):null,w:im2?im2.naturalWidth:0,alt:im2?im2.alt:'',art:!!b.querySelector('.pic.art'),locked:!!b.querySelector('.lockpic'),words:b.querySelectorAll('p').length});const nx=[...b.querySelectorAll('button')].find(q=>q.getAttribute('aria-label')==='Next page');if(!nx||nx.disabled)break;nx.click()}document.querySelectorAll('.screen.on').forEach(s=>s.classList.remove('on'));window.__ll.modal=false;return out});
+await open(END);{const P=await pages();ok('all eight pages show their own illustration, each loads and is 627 pixels wide, each has its description for screen readers',P.length===8&&P.every((q,i)=>q.art&&q.w===627&&new RegExp('N0'+(i+1)+'\\.webp').test(q.src)&&q.alt.length>20&&q.words>=3),P.map(q=>[q.src,q.w]))}
+await open(Object.assign({},BASE,{mdone:['N01','N02','N03'],mshown:['N01','N02','N03'],in:null}));{const P=await pages();ok('pages not yet earned stay locked and fetch no picture (page 4 opens, as before, when the three pairs are at the ark)',P.slice(0,4).every(q=>q.art)&&P.slice(4).every(q=>q.locked&&!q.src),P.map(q=>q.locked))}
+await p.route('**/story/**',r=>r.abort());await p.route('**/assets/storybook/**',r=>r.abort());await open(END);
+{const P=await pages();ok('if the illustrations cannot be fetched the words are all still there, and the picture taken in the game is used where there is one',P.length===8&&P.every(q=>q.words>=3&&!q.art)&&P.every(q=>q.src===null||/^data:image/.test(q.src)),P.map(q=>[q.words,q.src&&q.src.slice(0,10)]))}
+await p.unroute('**/story/**');await p.unroute('**/assets/storybook/**');
+await open(Object.assign({},ABOARD,{n05:Object.assign({},N5DONE,{done:0})}));await ev(()=>{window.__ll.G.n05.done=1});await step(20);await p.waitForTimeout(600);
+ok('the mission-complete card shows the new page\'s illustration',await ev(()=>{const im=document.getElementById('mcPic');return document.getElementById('mc').classList.contains('on')&&im.style.display!=='none'&&im.naturalWidth===627&&/N05/.test(im.getAttribute('src'))}));
+}
 ok('no errors on the page',errs.length===0,errs.slice(0,4));
 console.log(fail?'FAILED: '+fail:'ALL PASSED');await b.close();srv.close();process.exit(fail?1:0)})().catch(e=>{console.log('TEST CRASH',e.message);process.exit(1)});

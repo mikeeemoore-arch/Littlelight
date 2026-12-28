@@ -31,6 +31,11 @@ import audio_assets, shutil
 aud_cfg, _ = audio_assets.config('audio/'); shutil.rmtree(os.path.join(R, 'dist/audio'), ignore_errors=True)
 for rel, pth in audio_assets.files().items(): os.makedirs(os.path.dirname(os.path.join(R, 'dist/audio', rel)), exist_ok=True); shutil.copyfile(pth, os.path.join(R, 'dist/audio', rel))
 m2_files = m2_assets.prepare()
+# storybook illustrations (Noah Claude Delivery 01): eight small pictures beside the page, fetched one at a time when a page is opened
+story_man = json.load(open(os.path.join(R, 'assets/storybook/noah/manifest.json')))['pages']
+os.makedirs(os.path.join(R, 'dist/story'), exist_ok=True)
+for p in story_man: shutil.copyfile(os.path.join(R, p['image_path']), os.path.join(R, 'dist/story', p['mission_id'] + '.webp'))
+story_cfg = {p['mission_id']: {'f': 'story/' + p['mission_id'] + '.webp', 'alt': p['alt']} for p in story_man}
 os.makedirs(os.path.join(R, 'dist/m2'), exist_ok=True)
 for old in os.listdir(os.path.join(R, 'dist/m2')): os.remove(os.path.join(R, 'dist/m2', old))
 for n, pth in m2_files.items(): open(os.path.join(R, 'dist/m2', n + '.json'), 'w').write('["' + base64.b64encode(open(pth, 'rb').read()).decode() + '"]\n')
@@ -46,6 +51,7 @@ data = ("<script>/* embedded game data: the world placement file, the valley sce
         "window.LL_FAR={world:{" + ",".join(f'"{os.path.basename(p)[:-4]}":"{b64(os.path.relpath(p, R))}"' for p in sorted(__import__('glob').glob(os.path.join(R, 'assets/world/far/*.glb')))) + "},chars:{" + ",".join(f'{n}:"{b64("assets/models/lod/" + n + "_far.glb")}"' for n in ['noah', 'sheep', 'rabbit', 'goat', 'deer']) + "}};\n"
         "window.LL_PROPS={" + ",".join(f'{n}:"{b64("assets/props/" + n + ".glb")}"' for n in ['rope', 'bundle']) + "};\n"
         "window.LL_M2=" + json.dumps({'layout': m2_assets.layout(), 'files': {n: 'json:m2/' + n + '.json' for n in m2_files}}, separators=(',', ':')) + ";\n"
+        "window.LL_STORY=" + json.dumps(story_cfg, separators=(',', ':'), ensure_ascii=False) + ";\n"
         "window.LL_AUDIO=" + json.dumps(aud_cfg, separators=(',', ':')) + ";</script>\n")
 assert shell.count('%%DATA%%') == 1
 os.makedirs(os.path.join(R, 'dist'), exist_ok=True)
