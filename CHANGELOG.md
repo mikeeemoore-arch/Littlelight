@@ -27,7 +27,10 @@
 - **v0.4** Rigged, animated characters.
 - **v0.3** Static character models.
 - **v0.2** First "fun test": kid explorer, sheep, rabbits, boards, hidden lights. Simple shapes.
-- **v0.1** "Build the Ark": a quiz-gated building game. Replaced.## v0.27.0 — Opening area refinement (candidate)
+- **v0.1** "Build the Ark": a quiz-gated building game. Replaced.## v0.28.0-nature3 — Valley Nature 03, opening area (development build)
+See docs/V0.28-NATURE-03.md. 22 trees, 17 bushes, 74 rocks and 118 flowers in the opening area replaced with Nature 03 models (cutout leaves, textured bark and stone); textures shipped once.
+
+## v0.27.0 — Opening area refinement (candidate)
 See docs/V0.27-REFINEMENT.md. Softer ground, feathered path edges, rounded canopy shading, warmer light and softer shadows, far mountain ranges, smaller flowers and guiding lights. Fixes a v0.26 stone group placed on the road; build now guards against it.
 
 ## v0.26.0 — Opening area art pass (candidate)
