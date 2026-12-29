@@ -11,6 +11,7 @@ r update node tests/update.js /tmp/old153/Little-Light-v0.15.3/dist dist/index.h
 r lod node tests/lod.js dist/index.html
 r assist node tests/assist.js
 r backup node tests/backup.js
+r inside node tests/inside.js
 r tour node tests/tour.js dist/index.html x0 gq0
 r tour3 node tests/tour.js dist/index.html x0 gq3
 echo DONE

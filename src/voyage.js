@@ -204,7 +204,7 @@ if(M2&&DRY){const r=DRY.ramp,hb=(M2.layout.hull&&M2.layout.hull.beam||22.86)/2,c
     {id:'rail_w',x:r.x-r.halfWidth-.15,z:(hb+zr)/2,halfX:.12,halfZ:(zr-hb)/2,low:true},{id:'rail_e',x:r.x+r.halfWidth+.15,z:(hb+zr)/2,halfX:.12,halfZ:(zr-hb)/2,low:true});
   DRY.colliders.forEach((c,i)=>{if(c.type==='circle'&&c.x>-45&&c.x<85&&c.z>hb&&c.z<92)cols.push({id:'rock_'+i,x:c.x,z:c.z,halfX:c.radius,halfZ:c.radius})});
   M2D.dry={bounds:[-40,80,r.zStart-1.6,90],floorY:0,wallHeight:60,ground:dryGround,colliders:cols,anchors:Object.assign({},DRY.anchors,{entry:{x:r.x,z:r.zStart+.6},to_animals:{x:r.x,z:r.zStart-.4}}),placements:[],gates:[],lights:[],roofNodes:[]};
-  DECK_LEVEL.dry=1;DECK_NAME.dry='dry land';DECK_LOOK.dry=Object.assign({},DECK_LOOK.family,{sky:0xffffff,ground:0xb9c7a0,hemi:1.25,amb:.45,ambC:0xffffff,haze:0xa9d3ee,near:140,far:620,lampI:0,lights:1})}
+  DECK_LEVEL.dry=1;DECK_NAME.dry='dry land';DECK_LOOK.dry=Object.assign({},DECK_LOOK.family,{sky:0xfff3e0,ground:0xbfae84,hemi:1.18,amb:.42,ambC:0xfff1dc,haze:0xbfd3d6,near:120,far:560,lampI:0,lights:1})}
 const inFloorAt=(x,z)=>IN&&IN.D.ground?IN.D.ground(x,z):IN.D.floorY;
 function n8Mid(k){const A=M2D.dry.anchors,a=A[k+'_a'],b=A[k+'_b'];return{x:(a.x+b.x)/2,z:(a.z+b.z)/2}}
 const n8Next=()=>PAIRS.find(k=>!G.n08.out.includes(k)),N8ICON={sheep:'🐑',goat:'🐐',deer:'🦌'},N8NAME={sheep:'sheep',goat:'goats',deer:'deer'};
@@ -252,9 +252,9 @@ function n8Plant(){const A=IN.D.anchors;AUD.sfx('seed.dig',{gain:.7});startAct('
      end=1   the "Noah's story is complete" card has been seen
    Coming back at any stage carries on from there: see n8Context (the hill) and voyEnding (the last card). */
 function n8Bow(){const n=G.n08;if(IN.dry.busy)return;IN.dry.busy=1;P.face=0;camYaw=0;camPitch=.08;P.vx=P.vz=0;const first=!n.bow;if(first){n.bow=1;save();if(noah.rig)once(noah.rig,'Talk');AUD.sfx('discovery',{gain:.5})}
-  IN.dry.cardT=first?(window.__LL_TEST?.5:4.2):.6}      // the card comes after the rainbow has had time to appear; updDry counts this down in game time
+  IN.dry.cardT=first?((window.__LL_TEST&&!window.__LL_FILM)?.5:4.2):.6}      // the card comes after the rainbow has had time to appear; updDry counts this down in game time
 function n8Promise(){const A=IN.D.anchors,gy=dryGround(A.overlook.x,A.overlook.z);inPhoto('The Rainbow Promise',[A.overlook.x-3,gy+2.6,A.overlook.z-7],[A.overlook.x+12,gy+14,A.overlook.z+120]);
-  storyCard({icon:'🌈',title:'God\'s promise',pic:pics['The Rainbow Promise'],slow:1,ref:'Genesis 9:8–17',lines:['God made a promise to Noah, to his family and to every living creature.','Never again would a flood destroy all the earth.','God set a rainbow in the clouds as the sign of that promise.']}).then(()=>{if(IN&&IN.dry)IN.dry.busy=0;G.n08.done=1;if(!Array.isArray(G.rew))G.rew=[];if(!G.rew.includes('ark_miniature'))G.rew.push('ark_miniature');save();sfx.fanfare();voyShow()})}
+  storyCard({icon:'🌈',title:'God\'s promise',pic:(storyArt('The Rainbow Promise')||{}).f||pics['The Rainbow Promise'],slow:1,ref:'Genesis 9:8–17',lines:['God made a promise to Noah, to his family and to every living creature.','Never again would a flood destroy all the earth.','God set a rainbow in the clouds as the sign of that promise.']}).then(()=>{if(IN&&IN.dry)IN.dry.busy=0;G.n08.done=1;if(!Array.isArray(G.rew))G.rew=[];if(!G.rew.includes('ark_miniature'))G.rew.push('ark_miniature');save();sfx.fanfare();voyShow()})}
 let voyEndBusy=false;
 function voyEnding(){if(voyEndBusy||!G.n08||!G.n08.done||G.n08.end||G.replay||!G.mshown.includes('N08')||modal||capT>0||mcT>0||inBusy||P.act)return;voyEndBusy=true;miniPic().then(pic=>storyCard({icon:'⭐',title:'Noah\'s story is complete',pic,lines:['All eight pages are in your storybook.','This little wooden ark is yours to keep. Look for it on the hill.','Walk where you like, visit the animals, or play any part again from the storybook.']})).then(()=>{G.n08.end=1;save();voyEndBusy=false})}
 /* the keepsake: a little wooden ark. Shown as a picture on the last card and in the storybook, and standing on the hill beside the seedling path once the story is complete. */

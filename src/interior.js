@@ -35,6 +35,7 @@ function inEnsureScene(){if(inScene)return;inScene=new THREE.Scene();inScene.bac
   inGlowTex=tex((x,s)=>{const g=x.createRadialGradient(s/2,s/2,0,s/2,s/2,s/2);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.25,'rgba(255,255,255,.55)');g.addColorStop(.6,'rgba(255,255,255,.14)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,s,s)},64);
   inRing=new THREE.Mesh(new THREE.RingGeometry(.62,.8,28),new THREE.MeshBasicMaterial({color:lin(0xffd23a),transparent:true,opacity:.7,depthWrite:false}));inRing.rotation.x=-Math.PI/2;inRing.visible=false;inScene.add(inRing)}
 function inApplyLook(deck){const L=DECK_LOOK[deck],hz=lin(L.haze);inScene.background=hz;inScene.fog.color.copy(hz);inScene.fog.near=L.near;inScene.fog.far=L.far;
+
   inHemi.color.copy(lin(L.sky));inHemi.groundColor.copy(lin(L.ground));inHemi.intensity=L.hemi;inAmb.color.copy(lin(L.ambC||L.sky));inAmb.intensity=L.amb;const n=L.lights||(inLite()?4:6);
   inLights.forEach((l,i)=>{l.color.copy(lin(L.lamp));l.intensity=L.lampI;l.distance=L.lampR;l.decay=L.decay||1.5;l.visible=i<n});IN.nLights=n}
 /* Natural wood: the pack paints each deck in a few flat browns, which reads as one orange surface under warm light.
@@ -139,6 +140,7 @@ function inLeave(){if(!IN||inBusy)return;inBusy=true;AUD.stopVoice();inFadeTo(1,
 // ---- every frame while inside
 function inLamps(){const L=IN.D.lights.map(l=>({l,d:hyp(l.x-P.x,l.z-P.z)})).sort((a,b)=>a.d-b.d),n=IN.nLights||4;for(let i=0;i<inLights.length;i++){const q=L[i];if(q&&i<n){inLights[i].position.set(q.l.x,q.l.y-.3,q.l.z*.9);inLights[i].visible=true}else inLights[i].visible=false}}
 function updInterior(dt){
+  if(IN.deck==='dry'&&artSky&&artSky.isTexture&&inScene.background!==artSky)inScene.background=artSky;   /* v0.34: dry land is under the same painted sky as the valley (set here because the sky may finish loading after the scene is built); the haze colour still tints the distance */
   inCamStep(dt);updAboard(dt);updVoyage(dt);
   if((IN.lampT-=dt)<=0){IN.lampT=.35;inLamps()}
   if(helper&&helper.g.parent){const d=hyp(P.x-helper.x,P.z-helper.z);if(d<7)helper.yaw=turn(helper.yaw,Math.atan2(P.x-helper.x,P.z-helper.z),dt*4);helper.g.rotation.y=helper.yaw;loop(helper.rig,capT>0&&$('capWho').textContent===HELPER?'Talk':'Idle')}
@@ -186,6 +188,8 @@ function inCamStep(dt,force){const cp=Math.cos(camPitch),sp=Math.sin(camPitch),b
   const C=IN.cam||(IN.cam={x:0,y:0,z:0});C.x=P.x-sy*S.d;C.y=y;C.z=P.z-cy*S.d;IN.shown=camYaw+S.off}
 function renderInside(){const ty=P.y+1.0;if(!IN.cam||(window.__LL_TEST&&!window.__LL_CAMEASE))inCamStep(0,true);const C=IN.cam;let cx,cy,cz;
   cx=C.x;cy=C.y;cz=C.z;camera.position.set(cx,cy,cz);camera.lookAt(P.x,ty,P.z);
+  /* v0.34: a person standing right at the lens (Shem, Noah, the family) is left out of the picture for that moment, so a head never fills the corner of the screen */
+  {const ppl=[helper,noah].concat(IN.fam||[]);for(const f of ppl){const o=f&&f.g;if(!o||o.parent==null)continue;const near=hyp(o.position.x-cx,o.position.z-cz)<1.15;if(near&&o.visible){o.visible=false;o.userData.camHid=1}else if(!near&&o.userData.camHid){o.visible=true;o.userData.camHid=0}}}
   // picture signs never get in the way: one close to the camera, or sitting between the camera and the child, fades out
   const S=IN.signs||[],pd=hyp(cx-P.x,cz-P.z);_sp2.set(P.x-cx,ty-cy,P.z-cz).normalize();for(let i=0;i<S.length;i++){const s=S[i];_sv.set(s.position.x-cx,s.position.y-cy,s.position.z-cz);const sd=_sv.length();let o=clamp((sd-2.4)/2.6,0,1);if(sd<pd+1.2&&_sv.normalize().dot(_sp2)>.86)o*=.12;s.material.opacity=o;s.visible=o>.02}
   renderer.render(inScene,camera)}

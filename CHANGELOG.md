@@ -27,7 +27,10 @@
 - **v0.4** Rigged, animated characters.
 - **v0.3** Static character models.
 - **v0.2** First "fun test": kid explorer, sheep, rabbits, boards, hidden lights. Simple shapes.
-- **v0.1** "Build the Ark": a quiz-gated building game. Replaced.## v0.33.0 — Animation Pack 01 for the child and Noah
+- **v0.1** "Build the Ark": a quiz-gated building game. Replaced.## v0.34.0 — comfort inside the ark, and the ending
+Steering help inside the ark; people at the lens hidden; mission-complete banner clears by itself inside (bug); dry land under the painted sky; promise card uses the storybook art; tools/film3.js plays toward the goal and films it; tests/inside.js.
+
+## v0.33.0 — Animation Pack 01 for the child and Noah
 Sidecar clip data (assets/anim01), validated joint by joint. Noah: hammer, carry walk/idle, talk, celebrate; plank only while carrying and never when the child is with him. Child: celebrate on task completion.
 
 ## v0.32.0 — overnight pass, checkpoint 1

@@ -1,5 +1,5 @@
 "use strict";
-const $=id=>document.getElementById(id),VER='0.33.0',SAVE='little-light-save',TAU=Math.PI*2;
+const $=id=>document.getElementById(id),VER='0.34.0',SAVE='little-light-save',TAU=Math.PI*2;
 const rnd=(a,b)=>a+Math.random()*(b-a),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),hyp=Math.hypot;
 let seed=11;const R=()=>(seed=(seed*16807)%2147483647)/2147483647;
 
@@ -950,9 +950,9 @@ function update(dt){
   let wx=0,wz=0;if(m>.14){if(m>1){jx/=m;jy/=m;m=1}const my=mvYaw(),fx=Math.sin(my),fz=Math.cos(my),sp=(run?(two?4.6:5.8):(nearShy?1.6:3.4))*Math.min(1,m*1.15)*(dev&&devFast?3:1);wx=(fx*jy-fz*jx)/m*sp;wz=(fz*jy+fx*jx)/m*sp}
   const rev=m>.14&&wx*P.vx+wz*P.vz<0,k=1-Math.exp(-dt*(m>.14?(rev?16:9):13)),pvx=P.vx,pvz=P.vz;P.vx+=(wx-P.vx)*k;P.vz+=(wz-P.vz)*k;                 // ease in and out instead of snapping to full speed
   if(hyp(P.vx,P.vz)>.05){let f=IN?inMove(P,P.vx*dt,P.vz*dt):NAV.moveGrounded({x:P.x,y:P.fy,z:P.z},P.vx*dt,P.vz*dt);
-    /* Forgiving steering (valley only): when a tree, rock or wall corner stops most of a step and the stick is still pushed, try the same step turned a little to either side and take the one that gets furthest the way the child wants to go. A young child pushes "that way" and walks round the obstacle instead of running on the spot. */
-    if(!IN&&m>.3&&P.onG&&(!window.__LL_TEST||window.__LL_ASSIST)){const sp0=hyp(P.vx,P.vz),ux=P.vx/sp0,uz=P.vz/sp0,prog=q=>((q.x-P.x)*ux+(q.z-P.z)*uz)/(sp0*dt);let best=prog(f);
-      if(best<.55){let bs=best;for(const a of [.5,-.5,1.0,-1.0,1.45,-1.45]){const cs=Math.cos(a),sn=Math.sin(a),q=NAV.moveGrounded({x:P.x,y:P.fy,z:P.z},(P.vx*cs+P.vz*sn)*dt,(-P.vx*sn+P.vz*cs)*dt),mv=hyp(q.x-P.x,q.z-P.z)/(sp0*dt),
+    /* Forgiving steering (valley and, from v0.34, inside the ark): when a tree, rock or wall corner stops most of a step and the stick is still pushed, try the same step turned a little to either side and take the one that gets furthest the way the child wants to go. A young child pushes "that way" and walks round the obstacle instead of running on the spot. */
+    if(m>.3&&P.onG&&(!window.__LL_TEST||window.__LL_ASSIST)){const sp0=hyp(P.vx,P.vz),ux=P.vx/sp0,uz=P.vz/sp0,prog=q=>((q.x-P.x)*ux+(q.z-P.z)*uz)/(sp0*dt);let best=prog(f);
+      if(best<.55){let bs=best;for(const a of [.5,-.5,1.0,-1.0,1.45,-1.45]){const cs=Math.cos(a),sn=Math.sin(a),dx=(P.vx*cs+P.vz*sn)*dt,dz=(-P.vx*sn+P.vz*cs)*dt,q=IN?inMove(P,dx,dz):NAV.moveGrounded({x:P.x,y:P.fy,z:P.z},dx,dz),mv=hyp(q.x-P.x,q.z-P.z)/(sp0*dt),
             sc=prog(q)+.35*mv+(P.assist&&Math.sign(a)===Math.sign(P.assist)?.3:0)-Math.abs(a)*.05;   /* sideways progress counts when the way ahead is shut; the side already chosen is preferred, so the child does not dither at a trunk */
           if(mv>.4&&sc>bs+.1){bs=sc;f=q;P.assistNew=a}}P.assist=P.assistNew||0;P.assistNew=0;P.assistT=.5}else if((P.assistT=(P.assistT||0)-dt)<=0)P.assist=0}
     P.spd=hyp(f.x-P.x,f.z-P.z)/dt;P.x=f.x;P.z=f.z;P.fy=f.y;if(P.spd<hyp(P.vx,P.vz)*.5){P.vx*=.5;P.vz*=.5}       // bumped into something
@@ -975,6 +975,7 @@ function update(dt){
       if(cw)loop(P.rig,'CarryWalk',clamp(P.spd/1.0,.7,2.3),true);else if(P.gait==='walk')loop(P.rig,'Walk',clamp(P.spd/1.08,.65,2.3),true);else loop(P.rig,'Run',clamp(1.35+(P.spd-3.4)*.125,1.15,1.65),true)}else if(P.onG)loop(P.rig,cw?'CarryIdle':'Idle',1,false,.24)}
   else{const sw=moving&&P.onG?Math.sin(P.walk)*.8:0;P.legL.rotation.x=sw;P.legR.rotation.x=-sw;P.armL.rotation.x=-sw;P.armR.rotation.x=sw}
   P.sh.position.y=.04-P.jo/1.45;P.sh.scale.setScalar(clamp(1-P.jo*.35,.4,1));
+  if(mcT>0&&(mcT-=dt)<=0)$('mc').classList.remove('on');   /* v0.34: counted here so the banner also clears by itself inside the ark (it used to stay until tapped there) */
   if(IN)updInterior(dt);else updOutside(dt);
   updCommon(dt)}
 function updOutside(dt){updEntrance();updBoarding(dt);
@@ -1012,7 +1013,7 @@ function updOutside(dt){updEntrance();updBoarding(dt);
       const n=G.flies.length;if(n===motes.length){toast('🌟 Every firefly! One of them has decided to stay with you.');sfx.fanfare()}else if(n===1)toast('A firefly! They light the way along the roads.');else if(n%10===0)toast('🌟 '+n+' of '+motes.length+' fireflies')}}
   if(pal.visible){pal.position.set(P.x+Math.cos(tNow*1.7)*.7,P.y+1.5+Math.sin(tNow*2.6)*.2,P.z+Math.sin(tNow*1.7)*.7)}else if(motes.length&&G.flies.length>=motes.length)pal.visible=true;
   if(!G.met.butterfly)for(let i=0;i<flies.length;i+=3){const p=flies[i].h.position;if(hyp(p.x-P.x,p.z-P.z)<1.3){met('butterfly','Butterfly');break}}
-  if(mcT>0&&(mcT-=dt)<=0)$('mc').classList.remove('on');
+
   if((chirpT-=dt)<=0){chirpT=rnd(2.5,7);sfx.chirp()}
   // ---- far nature tiles rest while they are out in the fog
   if((visT-=dt)<=0){visT=.5;showTiles()}

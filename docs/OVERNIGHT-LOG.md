@@ -9,7 +9,7 @@ Rules I am holding myself to: finish and test each stage before the next; playte
 | 2 Movement and camera | partly (v0.31) | Forgiving steering round trees, rocks and corners with a test (tests/assist.js: without it the child stops dead at all three). Movement/camera work from v0.24–v0.25 kept. Not done: foot sliding still about 1.25x at normal pace (needs longer-stride walk/run art); interior camera not revisited |
 | 3 Opening five minutes | started (v0.32) | First-start opening view: camera opens high over the valley and settles behind the child in about 4 s. Mission flow, hints and narration unchanged |
 | 4 Ark exterior | partly (v0.33) | Animation Pack 01 clips for the child and Noah now load as sidecars (11 and 10 clips, rig-checked). Noah hammers at the frame, carries the plank in a carry pose only on the way there, sets it down when the child comes, gestures while talking, and cheers with the child when a task is finished. Not done: ramp/entrance, boarding moment, animal clips from the pack |
-| 5 Ark interior | pending | |
+| 5 Ark interior | partly (v0.34) | Steering help now works inside the ark (a straight push from the doorway to Shem used to stop dead at the stair foot); a person standing at the lens is left out of the picture; the mission-complete banner now clears by itself inside the ark (it used to stay over the middle of the screen until tapped: found by filming a full play-through). Not done: more animals, lighting pass, family introductions |
 | 6 Missions review | pending | |
 | 7 Storybook and presentation | pending | |
 | 8 Flood, birds, rainbow | pending | |
@@ -25,3 +25,4 @@ Rules I am holding myself to: finish and test each stage before the next; playte
 ## Checkpoints
 - v0.32.0 → candidate artifact version 1798529612-3553.
 - v0.33.0: full suite passes (M1 82, N03 82, voyage 152, real 18, touch 22, audio 64, camsteer 34, update 7, lod 6, assist 4, backup 9, tour gq0/gq3). The run was split by a worker restart after `update`; lod, assist, backup and both tours were run again afterwards.
+- v0.34.0: full suite passes, including the new tests/inside.js (4).
