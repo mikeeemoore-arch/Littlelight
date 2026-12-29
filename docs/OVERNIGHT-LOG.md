@@ -27,3 +27,4 @@ Rules I am holding myself to: finish and test each stage before the next; playte
 - v0.33.0: full suite passes (M1 82, N03 82, voyage 152, real 18, touch 22, audio 64, camsteer 34, update 7, lod 6, assist 4, backup 9, tour gq0/gq3). The run was split by a worker restart after `update`; lod, assist, backup and both tours were run again afterwards.
 - v0.34.0: full suite passes, including the new tests/inside.js (4).
 - v0.35.0: full suite passes (M1 82, N03 82, voyage 152, real 18, touch 22, audio 64, camsteer 34, update 7, lod 6, assist 4, backup 9, inside 4, tours clean). Camera lift over banks and near-lens cut. Summary for Mike: docs/V0.35-OVERNIGHT.md.
+- v0.35.1 → candidate artifact version 1798539078-1d06. Deliverables: Little-Light-v0.35-gameplay.mp4, Little-Light-v0.35-before-after.jpg, Little-Light-v0.35.1-source-and-assets.zip. Netlify and the public link left at v0.27.0.
