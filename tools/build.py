@@ -23,7 +23,7 @@ def ground_jpeg():
     o = io.BytesIO(); Image.open(os.path.join(R, 'assets/world/ground-detail-rgb.png')).convert('RGB').save(o, 'JPEG', quality=92); return base64.b64encode(o.getvalue()).decode()
 import sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import m2_assets
 game_js = rd('src/game.js'); assert game_js.count('/*%%INTERIOR%%*/') == 1; game_js = game_js.replace('/*%%INTERIOR%%*/', rd('src/interior.js') + '\n' + rd('src/voyage.js'))
-shell = rd('src/shell.html').replace('%%GAME%%', game_js).replace('%%NAV%%', rd('src/navigation.js')).replace('%%MOTION%%', rd('src/environment-motion.js')).replace('%%POLISH%%', rd('src/noah-polish.js')).replace('%%SYSTEMS%%', '\n'.join(rd(os.path.relpath(p, R)) for p in sorted(__import__('glob').glob(os.path.join(R, 'src/systems/*.js'))) + sorted(__import__('glob').glob(os.path.join(R, 'src/missions/*.js')))))
+shell = rd('src/shell.html').replace('%%GAME%%', game_js).replace('%%NAV%%', rd('src/navigation.js')).replace('%%MOTION%%', rd('src/environment-motion.js')).replace('%%POLISH%%', rd('src/noah-polish.js') + '\n' + rd('src/valley-environment-04.js')).replace('%%SYSTEMS%%', '\n'.join(rd(os.path.relpath(p, R)) for p in sorted(__import__('glob').glob(os.path.join(R, 'src/systems/*.js'))) + sorted(__import__('glob').glob(os.path.join(R, 'src/missions/*.js')))))
 # The M2 interior does not fit in the 16 MiB page, and does not need to: each model sits beside the page as a small data file
 # (a JSON array holding the model as base64, the form the artifact host serves and reviews) and is fetched when a deck is first entered.
 import audio_assets, shutil
@@ -46,6 +46,9 @@ for _t in opening['trees']: assert _road_d(_t[1], _t[2]) > 3.2, ('opening tree t
 for _w in opening['walls']:
     for _p in _w: assert _road_d(_p[0], _p[1]) > 2.2, ('opening wall on the road', _p)
 for _p in opening['signposts'] + opening['logs']: assert _road_d(_p[0], _p[1]) > 2.2, ('opening prop on the road', _p)
+def kit_src(m):
+    p = 'assets/env04/environment/groundcover/mobile/' + m.split('_')[0] + '/' + m + '.glb'
+    return p if os.path.exists(os.path.join(R, p)) else 'assets/kit91/mobile/' + m.split('_')[0] + '/' + m + '.glb'
 compose_ids = {i for v in json.load(open(os.path.join(R, 'assets/world/compose.json')))['kits'].values() for i in v}
 # Valley Complete Art 02 extras that are switched on: the painted sky and five landmark pieces, each its own small file
 art_cfg = None
@@ -63,6 +66,14 @@ if os.path.isdir(os.path.join(R, 'assets/valley-art-02/hero')):
             'plant_01_white_daisy', 'plant_02_gold_wildflower', 'plant_04_pink_poppies', 'plant_05_blue_flax', 'plant_07_wild_lavender', 'plant_08_fern']
     n3_h = [i for i in n3_m if i.startswith('tree_')]
     n3_cfg, n3_bytes = nature03.prepare(n3_m, n3_h, os.path.join(R, 'dist'))
+    env_dir = os.path.join(R, 'assets/env04/environment')
+    for sub, names in (('terrain', ['meadow-albedo.jpg', 'footpath-albedo.jpg', 'riverbank-albedo.jpg']), ('water', ['river-ripple-rgb.png']), ('sky', ['warm-valley-sky.jpg'])):
+        os.makedirs(os.path.join(R, 'dist/env4', sub), exist_ok=True)
+        for f in names: shutil.copyfile(os.path.join(env_dir, sub, f), os.path.join(R, 'dist/env4', sub, f))
+    os.makedirs(os.path.join(R, 'dist/env4/mountains'), exist_ok=True)
+    for f in ('foothills', 'middle-ridges', 'far-mountains'):
+        open(os.path.join(R, 'dist/env4/mountains', f + '-mobile.json'), 'w').write('["' + b64('assets/env04/environment/mountains/' + f + '-mobile.glb') + '"]\n')
+    art_cfg['env4'] = 'env4'
     art_cfg['amb'] = {}
     for f in sorted(os.listdir(os.path.join(R, 'assets/valley-art-02/ambient'))):
         open(os.path.join(R, 'dist/art', 'amb_' + f[:-4] + '.json'), 'w').write('["' + b64('assets/valley-art-02/ambient/' + f) + '"]\n'); art_cfg['amb'][f[:-4]] = 'json:art/amb_' + f[:-4] + '.json'
@@ -82,7 +93,7 @@ data = ("<script>/* embedded game data: the world placement file, the valley sce
         "window.LL_VALLEY=\"json:world/valley.json\";\n"
         "window.LL_MODELS={" + ",".join(f'{n}:"{b64("assets/models/" + n + ".glb")}"' for n in ['explorer', 'noah', 'sheep', 'rabbit', 'goat', 'deer']) + "};\n"
         "window.LL_GROUND=\"data:image/jpeg;base64," + ground_jpeg() + "\";\n"
-        "window.LL_KIT={" + ",".join(f'{m}:"{b64("assets/kit91/mobile/" + m.split("_")[0] + "/" + m + ".glb")}"' for m in sorted({d[0] for d in dress} | {'tree_02_olive_ancient', 'tree_10_cypress_young', 'tree_12_juniper', 'grass_06_dry_foxtail', 'grass_08_damp_meadow'} | compose_ids)) + "".join(f',{m}:"{b64("assets/kit91/full/plant/" + m[5:] + ".glb")}"' for m in full_ids) + "};\n"
+        "window.LL_KIT={" + ",".join(f'{m}:"{b64(kit_src(m))}"' for m in sorted({d[0] for d in dress} | {'tree_02_olive_ancient', 'tree_10_cypress_young', 'tree_12_juniper', 'grass_06_dry_foxtail', 'grass_08_damp_meadow'} | compose_ids | {'grass_01_fresh_meadow', 'grass_03_short_verge', 'grass_04_mixed_tufts'})) + "".join(f',{m}:"{b64("assets/kit91/full/plant/" + m[5:] + ".glb")}"' for m in full_ids) + "};\n"
         "window.LL_DRESS=" + json.dumps(dress, separators=(',', ':')) + ";\n"
         "window.LL_N3=" + (json.dumps(n3_cfg, separators=(',', ':')) if art_cfg else "null") + ";\n"
         "window.LL_OPENING=" + rd('assets/world/opening.json') + ";\n"

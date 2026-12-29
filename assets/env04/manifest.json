@@ -1,0 +1,831 @@
+{
+  "package": "Little Light Valley Environment 04",
+  "glb_files": 118,
+  "files": [
+    {
+      "file": "START-HERE.md",
+      "bytes": 14302,
+      "sha256": "58ab769c781f7bd5203176400897ad4cf1152ef3a4263a1af5f812efbbe8a40e"
+    },
+    {
+      "file": "environment/groundcover/hero/grass/grass_01_fresh_meadow.glb",
+      "bytes": 12472,
+      "sha256": "27a9da6db5d57e87ceca51f127d83055b3d113b98e2a06039b66dc43deb1d9b5"
+    },
+    {
+      "file": "environment/groundcover/hero/grass/grass_02_golden_meadow.glb",
+      "bytes": 12468,
+      "sha256": "3532a6f71c7d8c548beb91063f26076a9d73d48c0ce0e945942ff1584ca17ebd"
+    },
+    {
+      "file": "environment/groundcover/hero/grass/grass_03_short_verge.glb",
+      "bytes": 12472,
+      "sha256": "aca2abfaa8c3826f79c1852f7787821e7a732720ef05b744bc9dca6723da2a5f"
+    },
+    {
+      "file": "environment/groundcover/hero/grass/grass_04_mixed_tufts.glb",
+      "bytes": 12468,
+      "sha256": "0c6d3d35604bfdc7e07e5bf9494612f34d2fec91db6c44529abcd99d0349e6e7"
+    },
+    {
+      "file": "environment/groundcover/hero/grass/grass_05_tall_seedgrass.glb",
+      "bytes": 20392,
+      "sha256": "16a1dd57a0c79b9a5f2557c6251fdbc5dc9c108020472e709e3e3ab12af666ea"
+    },
+    {
+      "file": "environment/groundcover/hero/grass/grass_06_dry_foxtail.glb",
+      "bytes": 20388,
+      "sha256": "0e5e0376928b756b444d4962f8aa2be0adecc0d1499accd599da142a9f581de8"
+    },
+    {
+      "file": "environment/groundcover/hero/grass/grass_07_woodland_sedge.glb",
+      "bytes": 12472,
+      "sha256": "2ead13d5fb9bb86f418705ce1f8a0c614d656d0bf3ef730d6eb2e597abcadb5e"
+    },
+    {
+      "file": "environment/groundcover/hero/grass/grass_08_damp_meadow.glb",
+      "bytes": 12472,
+      "sha256": "9da8b04c1a00aa3b34a3ad5990592ba624725f56653a74aa9fbd0155bf4a38a2"
+    },
+    {
+      "file": "environment/groundcover/hero/river/river_01_reed_cluster.glb",
+      "bytes": 9448,
+      "sha256": "59ff7c251ae547e71235091bf587d43484851e70f3e99fd170193ef50a075d48"
+    },
+    {
+      "file": "environment/groundcover/hero/river/river_02_cattails.glb",
+      "bytes": 15800,
+      "sha256": "71f9eca715f8faa3cdf25ad6258b86bcb04cb54dc119fd727ea8eeae1d834ed9"
+    },
+    {
+      "file": "environment/groundcover/hero/river/river_03_river_rushes.glb",
+      "bytes": 9448,
+      "sha256": "ec40f699d536163ff936fc453c7b23b1a0f9b6d9c229d4c6c4cc4ba3806e75c8"
+    },
+    {
+      "file": "environment/groundcover/hero/river/river_04_sedge_bank.glb",
+      "bytes": 9440,
+      "sha256": "34936c1a80bca7c3edd35b97f694ae82d8b1ed3adc15f99373caf422f02009e5"
+    },
+    {
+      "file": "environment/groundcover/hero/river/river_05_water_lilies.glb",
+      "bytes": 7608,
+      "sha256": "a7657c765b480b2232741f55e4d215629134757b11b00a82eb955d4308164869"
+    },
+    {
+      "file": "environment/groundcover/hero/river/river_08_riverbank_grass_mat.glb",
+      "bytes": 9452,
+      "sha256": "7f4edb7694a6451bf35c7d6eef544ce2f369a430376dd2af1fd660a86f7bb51b"
+    },
+    {
+      "file": "environment/groundcover/mobile/grass/grass_01_fresh_meadow.glb",
+      "bytes": 5100,
+      "sha256": "46f229d91bfe650282293382f674c480d2dd4efa279ae1dae436fd0001b8c0fb"
+    },
+    {
+      "file": "environment/groundcover/mobile/grass/grass_02_golden_meadow.glb",
+      "bytes": 5096,
+      "sha256": "7c067cc1c94630fbbb7bdea6420794a27ba76ad50e3fabb68e6d9ca0944d4611"
+    },
+    {
+      "file": "environment/groundcover/mobile/grass/grass_03_short_verge.glb",
+      "bytes": 5100,
+      "sha256": "5d5f52e53eb54cf3479adeba571c7947c663e603e38f39610af645afd10c9950"
+    },
+    {
+      "file": "environment/groundcover/mobile/grass/grass_04_mixed_tufts.glb",
+      "bytes": 5100,
+      "sha256": "1a9982e2bc40c13847e0da3578b6f24c2a154dac48afc0b034a5795decba3f6b"
+    },
+    {
+      "file": "environment/groundcover/mobile/grass/grass_05_tall_seedgrass.glb",
+      "bytes": 11436,
+      "sha256": "3d4737d21db9bd32bdc4123e9ae0b854c64728ee92f61c8886c4ba2e29531923"
+    },
+    {
+      "file": "environment/groundcover/mobile/grass/grass_06_dry_foxtail.glb",
+      "bytes": 11432,
+      "sha256": "e71caac7fdb9eff43a4bc72973476b8b04af53d2dc36a07ad5eaff2b9b82a124"
+    },
+    {
+      "file": "environment/groundcover/mobile/grass/grass_07_woodland_sedge.glb",
+      "bytes": 5100,
+      "sha256": "eed632456f1011955e371ffd5ea3a939affd50f49754f98958eabbad02f789f9"
+    },
+    {
+      "file": "environment/groundcover/mobile/grass/grass_08_damp_meadow.glb",
+      "bytes": 5100,
+      "sha256": "88e977e72b4032ddb2f6e411fbf6663f16cb44e3d3c383213883dd04045dacd6"
+    },
+    {
+      "file": "environment/groundcover/mobile/river/river_01_reed_cluster.glb",
+      "bytes": 4352,
+      "sha256": "7aa2b283055b111f3d28857e6d49e18aca5c4eb1913b8f4662ced243e32e7ccf"
+    },
+    {
+      "file": "environment/groundcover/mobile/river/river_02_cattails.glb",
+      "bytes": 9124,
+      "sha256": "d9530694ba461bb46091d5d9e49202b54d1f3dc3d708db5bc326483670dff06d"
+    },
+    {
+      "file": "environment/groundcover/mobile/river/river_03_river_rushes.glb",
+      "bytes": 4352,
+      "sha256": "cb541a8dca0a29592a1d23b924b34b0d13470f0440a67309b02d01ddab69f117"
+    },
+    {
+      "file": "environment/groundcover/mobile/river/river_04_sedge_bank.glb",
+      "bytes": 4344,
+      "sha256": "1e8f43155440d379590f39dc745d3cc58dc38eab43e9235f3e2f0fbd711c1cc0"
+    },
+    {
+      "file": "environment/groundcover/mobile/river/river_05_water_lilies.glb",
+      "bytes": 5048,
+      "sha256": "75992764c9264cdd3a0c84f43d729204ecaf5e14fedc28282c29489c60cf1a72"
+    },
+    {
+      "file": "environment/groundcover/mobile/river/river_08_riverbank_grass_mat.glb",
+      "bytes": 4352,
+      "sha256": "65ca128b542d3612d780f93b9eec37d0bab3c1e6ff4e197628ae93d76b7d42af"
+    },
+    {
+      "file": "environment/mountains/far-mountains-hero.glb",
+      "bytes": 536824,
+      "sha256": "0cccc4149ea6f3ccbc0d76594016f989e96c5c1e449653151e24f5d89cc35216"
+    },
+    {
+      "file": "environment/mountains/far-mountains-mobile.glb",
+      "bytes": 158956,
+      "sha256": "01aa2e02205aea8953d72b089705a2685e99a47f52cc6956b41d4429694fb1c3"
+    },
+    {
+      "file": "environment/mountains/foothills-hero.glb",
+      "bytes": 536808,
+      "sha256": "c8e921d22cea05d201d20709700ee8f5ad8ed59371dde3f50c57d2715731a01c"
+    },
+    {
+      "file": "environment/mountains/foothills-mobile.glb",
+      "bytes": 158948,
+      "sha256": "c5a5155b913dfe6603f1d0f268ac6366934fe3a51af71f4159e7890f38bb4820"
+    },
+    {
+      "file": "environment/mountains/middle-ridges-hero.glb",
+      "bytes": 536824,
+      "sha256": "58c1c1def5393ab9f3c0890aeabce2c17482cce750ac8018e16233e034de45b7"
+    },
+    {
+      "file": "environment/mountains/middle-ridges-mobile.glb",
+      "bytes": 158960,
+      "sha256": "4541f3a9410e74d1d7a67b60f6cdf927ca492a15ca092100742505dae2ffa99c"
+    },
+    {
+      "file": "environment/sky/warm-valley-sky.jpg",
+      "bytes": 86224,
+      "sha256": "79bfe03a7df07e3e5fa54e56b5971e4474f774f542d317b154476e9dd83f626f"
+    },
+    {
+      "file": "environment/terrain/footpath-albedo.jpg",
+      "bytes": 197621,
+      "sha256": "8e71378a3582c124c23e5c9c43afa90bfd1df2e13e02a7d8141cfa0c4308d27a"
+    },
+    {
+      "file": "environment/terrain/footpath-normal.png",
+      "bytes": 1072677,
+      "sha256": "2244b67c27b0d3a7abc15bf1ee53bccdc16e1776a9d59e2e2f53338aa0268869"
+    },
+    {
+      "file": "environment/terrain/ground-detail-rgb.png",
+      "bytes": 1705543,
+      "sha256": "390ab0ea04001a2693b010d1151fbf1a88ba70e2a6bcab41127459e4ffad92a0"
+    },
+    {
+      "file": "environment/terrain/meadow-albedo.jpg",
+      "bytes": 262085,
+      "sha256": "bc86275d272281d557944833ef7155972a0cd114b2ba4f7cf5ace0956ffcf4c4"
+    },
+    {
+      "file": "environment/terrain/meadow-normal.png",
+      "bytes": 1236498,
+      "sha256": "17c734de4a1564a32ab9d186c46deebdd1b816286750286b4b03cbb23a34f0e6"
+    },
+    {
+      "file": "environment/terrain/reference-layout-mask.png",
+      "bytes": 181551,
+      "sha256": "5ab6ae15cc8f641e749f89edc5b394ee83728bbd16ed0e291daa4b1c893fc8a0"
+    },
+    {
+      "file": "environment/terrain/riverbank-albedo.jpg",
+      "bytes": 164195,
+      "sha256": "ae11f1130841089645f30cf84a3f0c7a71484053d28dc5108aab7c042e5efc5d"
+    },
+    {
+      "file": "environment/terrain/valley-macro-reference-layout.jpg",
+      "bytes": 356989,
+      "sha256": "b09418d239374e6966ae59a772c5822b1457fe04795919dc966c4df128a9cb0f"
+    },
+    {
+      "file": "environment/water/river-normal.png",
+      "bytes": 102598,
+      "sha256": "461cdbe82ad503e13024e06e5984679331f5b666662ed6206dcb62cbbb8eb868"
+    },
+    {
+      "file": "environment/water/river-ripple-rgb.png",
+      "bytes": 323000,
+      "sha256": "f2ecee53de2e55e943565cc16013172b9d4ae7b5db5e9a444a426152226c6005"
+    },
+    {
+      "file": "environment/water/river-still-albedo.jpg",
+      "bytes": 24738,
+      "sha256": "433ef0d0e1ef311e759a4089d5dc98feee7bdb33f8db51f27917037566160dd9"
+    },
+    {
+      "file": "nature/NATURE-DETAILS.md",
+      "bytes": 7420,
+      "sha256": "f9829c912dc1222018b9a978f549269a2eb2480a7381e959953a082d19c5c9ed"
+    },
+    {
+      "file": "nature/manifest.json",
+      "bytes": 40590,
+      "sha256": "4da1c4f57c18306ef2a0d4616facff6c7c92bcb517d78b33cef2a2f505748fd3"
+    },
+    {
+      "file": "nature/models/hero/bush/bush_01_rosemary.glb",
+      "bytes": 300404,
+      "sha256": "02a2b719c50b66c83c2020dc91c2c67ba024cdf445affdc3324536f9016c8bfb"
+    },
+    {
+      "file": "nature/models/hero/bush/bush_02_sage.glb",
+      "bytes": 300392,
+      "sha256": "c517f1df6a38e8c031d3cf77111444774d376ebd2fc9dcbab370f1360ce2693e"
+    },
+    {
+      "file": "nature/models/hero/bush/bush_03_wild_berry.glb",
+      "bytes": 300408,
+      "sha256": "e5f675ac6d121efd31c9ed50969da78c910567b6cde5a5f6a47d89710b23b2a9"
+    },
+    {
+      "file": "nature/models/hero/bush/bush_04_rounded_myrrh.glb",
+      "bytes": 300412,
+      "sha256": "87f8e87212469d8db1be4fbd91a7929c7f5f4fa4f981d0ee43dedb6bc698312f"
+    },
+    {
+      "file": "nature/models/hero/bush/bush_05_flowering_cistus.glb",
+      "bytes": 300416,
+      "sha256": "eca12f23608b95b4d1783dfb0356ba6e7bec20e2f5fcd3bdeed170f552c22a8c"
+    },
+    {
+      "file": "nature/models/hero/bush/bush_06_low_thyme.glb",
+      "bytes": 300408,
+      "sha256": "35fa83554b5a9d3debbdbaed6949401ecace2ec30a2e38ea6ab9d897bf5a69ef"
+    },
+    {
+      "file": "nature/models/hero/bush/bush_07_thornless_hawthorn.glb",
+      "bytes": 300424,
+      "sha256": "fc4292fde9c802eb1c30a1faf8d85ced64a904c835667905bc1f8eea57bba50e"
+    },
+    {
+      "file": "nature/models/hero/bush/bush_08_river_shrub.glb",
+      "bytes": 300408,
+      "sha256": "72256a9716b388c4610317d58c8466c1bab6fc0ffcbc51335354122972db72b4"
+    },
+    {
+      "file": "nature/models/hero/plant/plant_01_white_daisy.glb",
+      "bytes": 35136,
+      "sha256": "58a17674da35c55d85aee80370e3ce9cbe02950fdb438b84ede7c5c6c99f374e"
+    },
+    {
+      "file": "nature/models/hero/plant/plant_02_gold_wildflower.glb",
+      "bytes": 29988,
+      "sha256": "d90d1f5f63e7712e87bd2d3dff34016e0440eddad118dcddcccddcc74e9b5317"
+    },
+    {
+      "file": "nature/models/hero/plant/plant_03_violet_bloom.glb",
+      "bytes": 29976,
+      "sha256": "f506c5d35c5ac4563efe325f7bcf18fd153be7a446550acbc9949a520fd0edf3"
+    },
+    {
+      "file": "nature/models/hero/plant/plant_04_pink_poppies.glb",
+      "bytes": 29984,
+      "sha256": "28eab6775e8aaaccdba4982d08aee35a19952617b6caaa0d7d8107000601d4ae"
+    },
+    {
+      "file": "nature/models/hero/plant/plant_05_blue_flax.glb",
+      "bytes": 29976,
+      "sha256": "344190491578f7e43290e8c20966f361a36746dc6d4f50774319a2ac336c3025"
+    },
+    {
+      "file": "nature/models/hero/plant/plant_06_red_anemone.glb",
+      "bytes": 29980,
+      "sha256": "d0fed33bcc33e2f5702d0d6ad75bc6bf7d9e0cb482d7769fefb722f81b05a501"
+    },
+    {
+      "file": "nature/models/hero/plant/plant_07_wild_lavender.glb",
+      "bytes": 29988,
+      "sha256": "d5b40d4123f6c17b69da3d273c39a0bff6f56640b44871efe4a35bed89c0d488"
+    },
+    {
+      "file": "nature/models/hero/plant/plant_08_fern.glb",
+      "bytes": 18316,
+      "sha256": "b483a5c087bb1e7a7158a169e312441dc5b094d5c20c877dddd582f37b7e6ce3"
+    },
+    {
+      "file": "nature/models/hero/plant/plant_09_plantain.glb",
+      "bytes": 18328,
+      "sha256": "a84aae2533e2a7462a2c5830b97a631f099b8048c0922cbb2fb82efb78600c1b"
+    },
+    {
+      "file": "nature/models/hero/plant/plant_10_yellow_mustard.glb",
+      "bytes": 29984,
+      "sha256": "f6c08003f244680d186df8143612641aea82c4953d472be94fedeea25137798b"
+    },
+    {
+      "file": "nature/models/hero/rock/rock_01_sandstone_boulder.glb",
+      "bytes": 78896,
+      "sha256": "f2cbe6fb78481e01f7626b5abc02f63027d60e8102f358cd79ef9bc4e8c146db"
+    },
+    {
+      "file": "nature/models/hero/rock/rock_02_limestone_ledge.glb",
+      "bytes": 78880,
+      "sha256": "5ff6e189066a91236c420c5097cc671da8420eac0c2dc006080f8ad2bf644ed1"
+    },
+    {
+      "file": "nature/models/hero/rock/rock_03_moss_boulder.glb",
+      "bytes": 78888,
+      "sha256": "4d7c2b47208bd331f76e0d76f9f539393ede50308d28715ec10e7319e44ca364"
+    },
+    {
+      "file": "nature/models/hero/rock/rock_04_weathered_slab.glb",
+      "bytes": 78892,
+      "sha256": "b840e2a3d6f9e8fa03bcd42cbe0b7fbf5a76268271da81818a6f7195f7838ba3"
+    },
+    {
+      "file": "nature/models/hero/rock/rock_05_river_roundstone.glb",
+      "bytes": 78896,
+      "sha256": "ac6e1a9595d859e1a0c728855e1dd559cbb45e2afe926706f4d2e70ec052d463"
+    },
+    {
+      "file": "nature/models/hero/rock/rock_06_river_flatstone.glb",
+      "bytes": 78892,
+      "sha256": "23d76c27008960e45355d98ea11f1fcf3a4226eb419607184405cc7454289771"
+    },
+    {
+      "file": "nature/models/hero/rock/rock_07_basalt_cluster.glb",
+      "bytes": 150760,
+      "sha256": "72a80d12a0946dc94688b3f201aaa22a6e8af210c577db2414994106ceef1650"
+    },
+    {
+      "file": "nature/models/hero/rock/rock_08_chalk_stone.glb",
+      "bytes": 78884,
+      "sha256": "9c620c3237b2cf734acc9591cb82cbda35644fd606597154e199d933e7e15925"
+    },
+    {
+      "file": "nature/models/hero/rock/rock_09_striated_sandstone.glb",
+      "bytes": 78896,
+      "sha256": "ff125561e918defe90f595e78efb0e687abe5f5a6b9730574ca9df2b9278fb2b"
+    },
+    {
+      "file": "nature/models/hero/rock/rock_10_cracked_granite.glb",
+      "bytes": 150760,
+      "sha256": "23c13a2ff73cf2a34dc6bf8c40d81902637171ee2214392364cb520ee4d79fd2"
+    },
+    {
+      "file": "nature/models/hero/rock/rock_11_pebble_cluster.glb",
+      "bytes": 150760,
+      "sha256": "5fb451c585bab45f2960527f7a59ac36f8778f6f75a1b8895280633ad533559f"
+    },
+    {
+      "file": "nature/models/hero/rock/rock_12_small_rubble.glb",
+      "bytes": 150760,
+      "sha256": "bbaf41f4f819769f9f0d0480065a1749d5a0a05764f62075ab2a442a07a5ae24"
+    },
+    {
+      "file": "nature/models/hero/tree/tree_01_olive_spreading.glb",
+      "bytes": 472872,
+      "sha256": "e50cfba805e7b78b93e75603b9ba6bdcadef12bc15353f6c6c17d6a5f07b60fe"
+    },
+    {
+      "file": "nature/models/hero/tree/tree_02_olive_ancient.glb",
+      "bytes": 472884,
+      "sha256": "725030c38233208344f5aab20ce05291643c79ce09e458d373b34a602c404f00"
+    },
+    {
+      "file": "nature/models/hero/tree/tree_03_oak_round.glb",
+      "bytes": 472848,
+      "sha256": "a357c26b84e05ee69dfad4798dd8170af315cb01209f9dfa0d42e73e19745212"
+    },
+    {
+      "file": "nature/models/hero/tree/tree_04_oak_broad.glb",
+      "bytes": 472848,
+      "sha256": "71c4a6fd8403fbd077dcb0bc919d6c42886d0febcb8a328ffbfb00e93adb3c96"
+    },
+    {
+      "file": "nature/models/hero/tree/tree_05_fig_tree.glb",
+      "bytes": 472844,
+      "sha256": "dc251c4c0fac845a0eb52d4c5e06dfca1888e5c8872b68ee88a6357d381e0864"
+    },
+    {
+      "file": "nature/models/hero/tree/tree_06_almond_tree.glb",
+      "bytes": 472856,
+      "sha256": "5e1a0e1685b5e099077f0a27535ec26c994a72667708334a6af3fddbc5fd5adb"
+    },
+    {
+      "file": "nature/models/hero/tree/tree_07_acacia_flat.glb",
+      "bytes": 472856,
+      "sha256": "3fe6a4667af640ed7f6416c8f64b4d832336a21a26773aa48e7bb3fef7c5cc8a"
+    },
+    {
+      "file": "nature/models/hero/tree/tree_08_willow_river.glb",
+      "bytes": 472888,
+      "sha256": "2cca2684020ab10f5b3421eb121c0ef3611f82238b9f7ccdb7521131520fb3f4"
+    },
+    {
+      "file": "nature/models/hero/tree/tree_09_cypress_tall.glb",
+      "bytes": 450964,
+      "sha256": "3cae037f48275587a8fd71be9776f97dd98742fcda1a02f7cc78d5210f521c2b"
+    },
+    {
+      "file": "nature/models/hero/tree/tree_10_cypress_young.glb",
+      "bytes": 450968,
+      "sha256": "903ab837369d39f9c29f6c5cafb478ea27e1d41e82d6a333df7bde20541c065a"
+    },
+    {
+      "file": "nature/models/hero/tree/tree_11_date_palm.glb",
+      "bytes": 187764,
+      "sha256": "99380b5e04cd193a6c587587e96d6aa6012e29f703df15519fdef678b81fe957"
+    },
+    {
+      "file": "nature/models/hero/tree/tree_12_juniper.glb",
+      "bytes": 450952,
+      "sha256": "31dd53c0c24edad225077e0059e1f3065ec8dbd87b32971bd6788af3769dc2b8"
+    },
+    {
+      "file": "nature/models/mobile/bush/bush_01_rosemary.glb",
+      "bytes": 282400,
+      "sha256": "a194a16baeb2cc72134718df564b513e5c80c437d8b4c656e3001a8c335f918b"
+    },
+    {
+      "file": "nature/models/mobile/bush/bush_02_sage.glb",
+      "bytes": 282392,
+      "sha256": "65bd6161cfca415e93a98622d968f5f5cdaaa98236c446110b58327dfe5b1846"
+    },
+    {
+      "file": "nature/models/mobile/bush/bush_03_wild_berry.glb",
+      "bytes": 282404,
+      "sha256": "3178f8596c8ef41501a2beca4d571ff6a5e72f39decc7f1ba456bedde6e4743d"
+    },
+    {
+      "file": "nature/models/mobile/bush/bush_04_rounded_myrrh.glb",
+      "bytes": 282408,
+      "sha256": "3edf765b9299ea38f252403eabc908112cc7fcf51d17929b81262e324a8d0fab"
+    },
+    {
+      "file": "nature/models/mobile/bush/bush_05_flowering_cistus.glb",
+      "bytes": 282416,
+      "sha256": "83e5da2166725348b3ff5cb56ab5df96e60c7dae8c49b47f3f67b6f145386330"
+    },
+    {
+      "file": "nature/models/mobile/bush/bush_06_low_thyme.glb",
+      "bytes": 282408,
+      "sha256": "506a83201f42b84a59ea4b9ac8bfe8c0f10f68fbe09cb6f9e431b1e1fb733481"
+    },
+    {
+      "file": "nature/models/mobile/bush/bush_07_thornless_hawthorn.glb",
+      "bytes": 282416,
+      "sha256": "81e9a30ad0671a44031cc4ad29ca0f7c7e309a1a7dbcc91e11425f4abf06e410"
+    },
+    {
+      "file": "nature/models/mobile/bush/bush_08_river_shrub.glb",
+      "bytes": 282404,
+      "sha256": "a443f5791ffaf1782a159f673233048420eabf7c64c57d79e253826ef6ba3034"
+    },
+    {
+      "file": "nature/models/mobile/plant/plant_01_white_daisy.glb",
+      "bytes": 17216,
+      "sha256": "cdfd56300f62b9b8402ec085e07ad922e4c2c86c693c54a3b3a9f01112b729d9"
+    },
+    {
+      "file": "nature/models/mobile/plant/plant_02_gold_wildflower.glb",
+      "bytes": 14128,
+      "sha256": "9b5243d89e4760537c9ef76ae9b72ea0b96f2043e40f1a4367980a631d5ae54e"
+    },
+    {
+      "file": "nature/models/mobile/plant/plant_03_violet_bloom.glb",
+      "bytes": 14120,
+      "sha256": "218fda8895cbe3f5bf2fb5032ebd7c1a17af08f2437f02e9494a8fb38182d9b7"
+    },
+    {
+      "file": "nature/models/mobile/plant/plant_04_pink_poppies.glb",
+      "bytes": 14128,
+      "sha256": "97df5cab3d7ee7d6a828001a7474be38e46d52a730b7d13e724570693ac1cb43"
+    },
+    {
+      "file": "nature/models/mobile/plant/plant_05_blue_flax.glb",
+      "bytes": 14120,
+      "sha256": "fc376ee23ae6426c1ca905217483cc9882497cccac9c94720c0f39145b6c42e3"
+    },
+    {
+      "file": "nature/models/mobile/plant/plant_06_red_anemone.glb",
+      "bytes": 14124,
+      "sha256": "142d1c0e0105e8efae98779795957d57eea483934c0b9162a99bc848529f2d5f"
+    },
+    {
+      "file": "nature/models/mobile/plant/plant_07_wild_lavender.glb",
+      "bytes": 14128,
+      "sha256": "e6655892c9d79c1de1d5f6e85f657e9b3f7a829e95a5698d2cbd9177b4625428"
+    },
+    {
+      "file": "nature/models/mobile/plant/plant_08_fern.glb",
+      "bytes": 11612,
+      "sha256": "07e3d1055117080b468e664397c8975235a0f6c83c28eb00f60b3155b81753f4"
+    },
+    {
+      "file": "nature/models/mobile/plant/plant_09_plantain.glb",
+      "bytes": 11624,
+      "sha256": "143964cabb353b0242d8d7613b274da9f746aa42c1b99e8ac8bb98037a4f8f46"
+    },
+    {
+      "file": "nature/models/mobile/plant/plant_10_yellow_mustard.glb",
+      "bytes": 14128,
+      "sha256": "f5360d42caab872f17e1dacbe3f629eb7fd6800907ddb257119b98db83e3dfbd"
+    },
+    {
+      "file": "nature/models/mobile/rock/rock_01_sandstone_boulder.glb",
+      "bytes": 52016,
+      "sha256": "e44f96f55d93162d101a714eb176f96a86cd5d436daf916aae3ba0e0cdcdb3f8"
+    },
+    {
+      "file": "nature/models/mobile/rock/rock_02_limestone_ledge.glb",
+      "bytes": 51996,
+      "sha256": "f11f3b76a72b03218e920e93b4fea6963cb978d0959360b69e36200f9ec0b80b"
+    },
+    {
+      "file": "nature/models/mobile/rock/rock_03_moss_boulder.glb",
+      "bytes": 52004,
+      "sha256": "5657fc847b4b0b2d46e1f0055f7c8e710b78197ee09867afdd5deaa0787e9214"
+    },
+    {
+      "file": "nature/models/mobile/rock/rock_04_weathered_slab.glb",
+      "bytes": 52016,
+      "sha256": "3b0920af4e6ff699291d6042dedb712a8ae323882726815837316e84a9eda560"
+    },
+    {
+      "file": "nature/models/mobile/rock/rock_05_river_roundstone.glb",
+      "bytes": 52016,
+      "sha256": "0e9a9084631fec4732d84ac7a43c7e8de0d358f3b1df8ec92ee85665dd639bd1"
+    },
+    {
+      "file": "nature/models/mobile/rock/rock_06_river_flatstone.glb",
+      "bytes": 52008,
+      "sha256": "713c42606aa0c6efdb413598902e8d9feb5c57b6b56c00b5f5aee24d0218adb7"
+    },
+    {
+      "file": "nature/models/mobile/rock/rock_07_basalt_cluster.glb",
+      "bytes": 70108,
+      "sha256": "1365d38e5bef452f5c3ab87537e95444d091a78a3b42be49232f1d807f4369fc"
+    },
+    {
+      "file": "nature/models/mobile/rock/rock_08_chalk_stone.glb",
+      "bytes": 52004,
+      "sha256": "bf89d86f46786e8a87371ff57c6bf38b07341d026ed75b3a0c3565bcc93cd93e"
+    },
+    {
+      "file": "nature/models/mobile/rock/rock_09_striated_sandstone.glb",
+      "bytes": 52020,
+      "sha256": "19dfa70033cd2776861b9642c9aee63a321ccac1652b3d7ba2296a62a4594333"
+    },
+    {
+      "file": "nature/models/mobile/rock/rock_10_cracked_granite.glb",
+      "bytes": 70108,
+      "sha256": "9af810db1cb4b5ccaf2331601702ce8004e320feaf30e9e1b975dbdc6cfae611"
+    },
+    {
+      "file": "nature/models/mobile/rock/rock_11_pebble_cluster.glb",
+      "bytes": 70108,
+      "sha256": "1337bdbd393eeacb9ad0e350b79adaf592e4be143622218f2df376d8fec4a2a5"
+    },
+    {
+      "file": "nature/models/mobile/rock/rock_12_small_rubble.glb",
+      "bytes": 70104,
+      "sha256": "6183c2b20556e86d4a645b96950ad183a7b36e6cbbd29bf45c00961a4d14daff"
+    },
+    {
+      "file": "nature/models/mobile/tree/tree_01_olive_spreading.glb",
+      "bytes": 337876,
+      "sha256": "55afcb76cafa0a1aaf25c2811623a3d2c5379ad8fd4fc04d61839d54c66c8d8f"
+    },
+    {
+      "file": "nature/models/mobile/tree/tree_02_olive_ancient.glb",
+      "bytes": 337872,
+      "sha256": "643f6d666f15ca55d4d70e2ad9db4902940d8b08e58f53ddb2c9e0058a6174de"
+    },
+    {
+      "file": "nature/models/mobile/tree/tree_03_oak_round.glb",
+      "bytes": 337836,
+      "sha256": "26f78acccbbe5c6a432d49d9b003a57030f0989a5170a03133e38a607be4b134"
+    },
+    {
+      "file": "nature/models/mobile/tree/tree_04_oak_broad.glb",
+      "bytes": 337848,
+      "sha256": "810c6aa3c5216fefef80f4de1e88fc6727384b3a494d252b8ed23fd1fd63bcff"
+    },
+    {
+      "file": "nature/models/mobile/tree/tree_05_fig_tree.glb",
+      "bytes": 337848,
+      "sha256": "497e4ed7ff6052a52cac6f7fca72a3fa731610e26b48e1bd149a80a785ae3215"
+    },
+    {
+      "file": "nature/models/mobile/tree/tree_06_almond_tree.glb",
+      "bytes": 337840,
+      "sha256": "1078bea3a4e6b285432abc1584542013f7f795a9a9d985bfce9fd622a9fbe25a"
+    },
+    {
+      "file": "nature/models/mobile/tree/tree_07_acacia_flat.glb",
+      "bytes": 337844,
+      "sha256": "94cf1ffeaf9e4675f892ca115d5593312e24ac6e2355111ea6db2b9193ed6b3e"
+    },
+    {
+      "file": "nature/models/mobile/tree/tree_08_willow_river.glb",
+      "bytes": 337876,
+      "sha256": "034aab9c8cbe4724e11db20add1f461f979cc33073f3e11bd36605fc218fec94"
+    },
+    {
+      "file": "nature/models/mobile/tree/tree_09_cypress_tall.glb",
+      "bytes": 326756,
+      "sha256": "e46def5e269b9daa323a123d753e579e9b72165d79ec92847d6a9215cf7bc28d"
+    },
+    {
+      "file": "nature/models/mobile/tree/tree_10_cypress_young.glb",
+      "bytes": 326756,
+      "sha256": "af81163c0049977ee784f8457d068ba0ac1370ff2a2b618f3969a491c9840a20"
+    },
+    {
+      "file": "nature/models/mobile/tree/tree_11_date_palm.glb",
+      "bytes": 127852,
+      "sha256": "ca1ba5b2ecd4c3475bc6ba4f3487d0fa7f5d79f265cc7d3c555ca396e69f6d13"
+    },
+    {
+      "file": "nature/models/mobile/tree/tree_12_juniper.glb",
+      "bytes": 326740,
+      "sha256": "1e07ecaefd24556a0d4ffe037e206b1be1b17e8e2293947cd5f5499b7dcb7767"
+    },
+    {
+      "file": "nature/review/actual-models-path.png",
+      "bytes": 1492669,
+      "sha256": "83fe68649c9edf92df5d6d5f77b9915d4dde5deef809a7ad67af1bf3cb6f4cb2"
+    },
+    {
+      "file": "nature/review/verification.json",
+      "bytes": 218,
+      "sha256": "f38048c3dc103c0d722931c63e6a26a19d34bc1e7bb72f1d0ba98ca085cca619"
+    },
+    {
+      "file": "nature/source-bounds.json",
+      "bytes": 10353,
+      "sha256": "1d15698aa64386e257207d66ab88dd52d079339c8006e611fb09d16b12630254"
+    },
+    {
+      "file": "nature/textures/bark.jpg",
+      "bytes": 60810,
+      "sha256": "df386d54f9c4935636a3900f2febfb6be6016372531fca127d1e9cfe1cc5ac7e"
+    },
+    {
+      "file": "nature/textures/leaf.png",
+      "bytes": 198294,
+      "sha256": "ba9f191a95a5e3565874221cec04277fc25042ba2bafc98978d3c2ef04e8f39c"
+    },
+    {
+      "file": "nature/textures/stone.jpg",
+      "bytes": 41115,
+      "sha256": "167f0efe023f9bf2d5c56652c930502146d7b88a3c12ea0ca20fec9d3fc5fdea"
+    },
+    {
+      "file": "nature/tools/glb_helpers.py",
+      "bytes": 866,
+      "sha256": "239fe718681b42878053dac52ee368cfce632d27947000af57d99e384c3b8a62"
+    },
+    {
+      "file": "nature/tools/make_nature.py",
+      "bytes": 19454,
+      "sha256": "6ef1def20a09b9bb1a72e86cc942403b402350f306ebc82bac65b7c6c3ede116"
+    },
+    {
+      "file": "nature/tools/nature.py",
+      "bytes": 12079,
+      "sha256": "c5a9ca9c4b2d04001de580c144080b87fee7f8579f4964af88fe1a42f27d7bd2"
+    },
+    {
+      "file": "nature/tools/render_preview.py",
+      "bytes": 3862,
+      "sha256": "fb55d3b2083f59600598d09284cd074227cf9cac8733161f073c4ef1339748d4"
+    },
+    {
+      "file": "nature/tools/verify.py",
+      "bytes": 2970,
+      "sha256": "151845b82c9b86b98eec1b63c815678c8e6926e8467bb8fed6eabac65e435266"
+    },
+    {
+      "file": "reference/VALLEY-VISUAL-TARGET.png",
+      "bytes": 3390730,
+      "sha256": "1616d1901a6180e735bb1f8ec51c28146dc8426113fa93f8f15dd3475b9ee6df"
+    },
+    {
+      "file": "reference/storybook-art-direction.webp",
+      "bytes": 156200,
+      "sha256": "35314c8e997851ec4887e800c3d3dd18ad7ec171c53c76c0a85783e0f9741e3b"
+    },
+    {
+      "file": "review/environment-verification.json",
+      "bytes": 18478,
+      "sha256": "89538836a76b9b881f5ce6307c1d3825ee424f6ad929cc18e228e7d6b367b10e"
+    },
+    {
+      "file": "review/gles-shader-verification.json",
+      "bytes": 312,
+      "sha256": "6ad3a670612e7b1359fb9812321ef1fc8eb930b7e6331a2397098a049999d0ce"
+    },
+    {
+      "file": "review/river-lookup-verification.json",
+      "bytes": 152,
+      "sha256": "4189178134f2983b1e5f631545de265fcbde4af5d14edd52a99e0b9cfcc52002"
+    },
+    {
+      "file": "review/shader-test-input.json",
+      "bytes": 12364,
+      "sha256": "dbd7ed366af996a28418279654a7307b3c12fe04212ce4a5980373d2b24f18bd"
+    },
+    {
+      "file": "review/staged-opening.png",
+      "bytes": 1191818,
+      "sha256": "9729220fe73547fa6be4e8cf48786933cfe22556535c4a953c33ac00bd762b89"
+    },
+    {
+      "file": "review/staged-river.png",
+      "bytes": 1225491,
+      "sha256": "eb0f8d2124c0c513e3968666f129b9afb1d9a99a3b1af894e7f7ac1c951c47a9"
+    },
+    {
+      "file": "review/test-status.md",
+      "bytes": 487,
+      "sha256": "e5ded41582e24949c691fb6c9abcf4556f8b70d5a35cb653b50158eaea6cd73f"
+    },
+    {
+      "file": "runtime/INTEGRATION-EXAMPLE.js",
+      "bytes": 1596,
+      "sha256": "568b35e9c229d300df6fc149d81d468fa36ba32640cd5fe2850d56241f714c27"
+    },
+    {
+      "file": "runtime/valley-environment-04.js",
+      "bytes": 14467,
+      "sha256": "43d89345e15b754582cef17e2523e11a614ab25e268bf240838302965f0fa60c"
+    },
+    {
+      "file": "tools/baseline-terrain-reference.json",
+      "bytes": 290536,
+      "sha256": "281645f28f26cf00095ff9d193e73860cb6708dba21a48125f91d4eb27e4609a"
+    },
+    {
+      "file": "tools/build_environment.py",
+      "bytes": 12402,
+      "sha256": "bd66ae28124182366b48dd7b6cd44faa4e6a5e24d023e4d71bdb4c43f7f60939"
+    },
+    {
+      "file": "tools/build_groundcover.py",
+      "bytes": 4708,
+      "sha256": "f2039d11a5f3fa5e9925c9ed803e556a57ddb99e218672e97367bccc09887303"
+    },
+    {
+      "file": "tools/glb_helpers.py",
+      "bytes": 866,
+      "sha256": "239fe718681b42878053dac52ee368cfce632d27947000af57d99e384c3b8a62"
+    },
+    {
+      "file": "tools/groundcover-bounds.json",
+      "bytes": 2983,
+      "sha256": "105f50fea159f7a233f2429cdc9caf63c7387038fa8dadd727bdd8815cf38650"
+    },
+    {
+      "file": "tools/render_environment.py",
+      "bytes": 9258,
+      "sha256": "69cb2ce6cfc49e51e3824186fd00132d303fbd12e1b05d644ad748aab9916547"
+    },
+    {
+      "file": "tools/test-runtime.mjs",
+      "bytes": 1753,
+      "sha256": "ec879a77411edbe2a03139103aa668337141f8baf10a3007bcd0d7948622f9f0"
+    },
+    {
+      "file": "tools/test_gles.py",
+      "bytes": 3959,
+      "sha256": "f4c78f1a569ae1f0343c56acde4ad5c93ddb8aab6a4015e3f9412d40bc50b54d"
+    },
+    {
+      "file": "tools/test_webgl.py",
+      "bytes": 6247,
+      "sha256": "9e76b768350d511c828d9fea255b1c5929e163a624bb0c85184fdc39713c943a"
+    },
+    {
+      "file": "tools/verify_environment.py",
+      "bytes": 3159,
+      "sha256": "838bb0adc1ac7ea035fcaa080b09dde304b77208f95192260a8c5eaece379afc"
+    }
+  ]
+}
