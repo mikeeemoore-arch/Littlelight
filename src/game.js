@@ -1,5 +1,5 @@
 "use strict";
-const $=id=>document.getElementById(id),VER='0.26.0',SAVE='little-light-save',TAU=Math.PI*2;
+const $=id=>document.getElementById(id),VER='0.27.0',SAVE='little-light-save',TAU=Math.PI*2;
 const rnd=(a,b)=>a+Math.random()*(b-a),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),hyp=Math.hypot;
 let seed=11;const R=()=>(seed=(seed*16807)%2147483647)/2147483647;
 
@@ -136,7 +136,7 @@ function buildWorld(){
   camera=new THREE.PerspectiveCamera(58,1,.2,900);
   // One warm sun and a cool sky bounce from the world kit's lighting module; the old two-light rig is gone, not added to.
   renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
-  const LT=window.__L||{};daylight=createNoahLighting({THREE,scene,mobile:COARSE,shadows:false,hemiIntensity:LT.h!=null?LT.h:.78,sunIntensity:LT.s!=null?LT.s:1.72});
+  const LT=window.__L||{};daylight=createNoahLighting({THREE,scene,mobile:COARSE,shadows:false,hemiIntensity:LT.h!=null?LT.h:.86,sunIntensity:LT.s!=null?LT.s:1.72});
   Object.assign(mat,{wood:M(0xc58a4a),wood2:M(0xa86f38),plank:M(0xb97a3e),dark:M(0x7a4a22),
     wool:M(0xfff3dc),tan:M(0xe3bd8f),pink:M(0xeaa6a0),hoof:M(0x5b4636),eye:M(0x3a2618),white:M(0xffffff),
     rab:M(0xc9a06c),cream:M(0xf6e7c8),dove:M(0xfbfbf7),gray:M(0xaab3bd),orange:M(0xf08a3c),skin:M(0xc98a5e),nskin:M(0xb9825a),robe:M(0xe9dab4),sash:M(0x6f7f3a),belt:M(0x8a5a3a),beard:M(0xe6e3dc),nhair:M(0xb9b6b0),
@@ -159,13 +159,13 @@ function buildWorld(){
   const cm=new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.9,fog:false});
   for(let i=0;i<8;i++){const g=new THREE.Group();ball(9,cm,0,0,0,g,1,1.6,.5,1);ball(7,cm,9,.8,2,g,1,1.3,.5,1);ball(6,cm,-9,.3,-2,g,1,1.3,.5,1);g.position.set(-320+i*90,95+(i%3)*14,-260+((i*137)%480));scene.add(g);clouds.push(g)}
   // little lights
-  const glow=new THREE.SpriteMaterial({map:tex((c,s)=>{const g=c.createRadialGradient(s/2,s/2,2,s/2,s/2,s/2);g.addColorStop(0,'rgba(255,240,170,1)');g.addColorStop(.4,'rgba(255,214,90,.45)');g.addColorStop(1,'rgba(255,214,90,0)');c.fillStyle=g;c.fillRect(0,0,s,s)}),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,fog:false});
+  const glow=new THREE.SpriteMaterial({map:tex((c,s)=>{const g=c.createRadialGradient(s/2,s/2,2,s/2,s/2,s/2);g.addColorStop(0,'rgba(255,240,170,.8)');g.addColorStop(.4,'rgba(255,214,90,.26)');g.addColorStop(1,'rgba(255,214,90,0)');c.fillStyle=g;c.fillRect(0,0,s,s)}),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,fog:false});
   const core=new THREE.MeshBasicMaterial({color:lin(0xfff2b0),fog:false});
-  LIGHTS.forEach(l=>{l[2]=NAV.surfaceAt(l[0],l[1],99).y+1.3;const g=new THREE.Group();g.position.set(l[0],l[2],l[1]);ball(.2,core,0,0,0,g,1);const s=new THREE.Sprite(glow);s.scale.set(2,2,1);g.add(s);scene.add(g);lightObj.push(g)});
+  LIGHTS.forEach(l=>{l[2]=NAV.surfaceAt(l[0],l[1],99).y+1.3;const g=new THREE.Group();g.position.set(l[0],l[2],l[1]);ball(.2,core,0,0,0,g,1);const s=new THREE.Sprite(glow);s.scale.set(1.15,1.15,1);g.add(s);scene.add(g);lightObj.push(g)});
   // firefly trails: little green lights strung along the roads between places
-  const fglow=new THREE.SpriteMaterial({map:tex((c,s)=>{const g=c.createRadialGradient(s/2,s/2,1,s/2,s/2,s/2);g.addColorStop(0,'rgba(240,255,190,1)');g.addColorStop(.35,'rgba(170,240,90,.55)');g.addColorStop(1,'rgba(170,240,90,0)');c.fillStyle=g;c.fillRect(0,0,s,s)}),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,fog:false});
-  FLYPATH.forEach(path=>{let carry=3.5,side=1;for(let i=0;i<path.length-1;i++){const a=path[i],b=path[i+1],L=hyp(b[0]-a[0],b[1]-a[1]),ux=(b[0]-a[0])/L,uz=(b[1]-a[1])/L;let t=carry;for(;t<L;t+=7){let x=a[0]+ux*t-uz*side*1.1,z=a[1]+uz*t+ux*side*1.1;side=-side;if(!NAV.canStand(x,z,terr(x,z))){x=a[0]+ux*t;z=a[1]+uz*t}if(!NAV.canStand(x,z,terr(x,z)))continue;const s=new THREE.Sprite(fglow);s.scale.set(.75,.75,1);s.position.set(x,terr(x,z)+.95,z);scene.add(s);motes.push({s,x,z,y:terr(x,z)+.95,ph:R()*6})}carry=t-L}});
-  pal=new THREE.Sprite(fglow);pal.scale.set(.6,.6,1);pal.visible=false;scene.add(pal);
+  const fglow=new THREE.SpriteMaterial({map:tex((c,s)=>{const g=c.createRadialGradient(s/2,s/2,1,s/2,s/2,s/2);g.addColorStop(0,'rgba(240,255,190,.85)');g.addColorStop(.35,'rgba(170,240,90,.3)');g.addColorStop(1,'rgba(170,240,90,0)');c.fillStyle=g;c.fillRect(0,0,s,s)}),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,fog:false});
+  FLYPATH.forEach(path=>{let carry=3.5,side=1;for(let i=0;i<path.length-1;i++){const a=path[i],b=path[i+1],L=hyp(b[0]-a[0],b[1]-a[1]),ux=(b[0]-a[0])/L,uz=(b[1]-a[1])/L;let t=carry;for(;t<L;t+=7){let x=a[0]+ux*t-uz*side*1.1,z=a[1]+uz*t+ux*side*1.1;side=-side;if(!NAV.canStand(x,z,terr(x,z))){x=a[0]+ux*t;z=a[1]+uz*t}if(!NAV.canStand(x,z,terr(x,z)))continue;const s=new THREE.Sprite(fglow);s.scale.set(.5,.5,1);s.position.set(x,terr(x,z)+.95,z);scene.add(s);motes.push({s,x,z,y:terr(x,z)+.95,ph:R()*6})}carry=t-L}});
+  pal=new THREE.Sprite(fglow);pal.scale.set(.42,.42,1);pal.visible=false;scene.add(pal);
   // particle textures
   const pt={heart:tex(c=>{c.fillStyle='#ff5d7a';c.beginPath();c.moveTo(32,54);c.bezierCurveTo(4,34,10,8,32,22);c.bezierCurveTo(54,8,60,34,32,54);c.fill()}),
     spark:tex(c=>{c.fillStyle='#ffe37a';c.beginPath();for(let i=0;i<8;i++){const a=i*Math.PI/4,r=i%2?8:30;c.lineTo(32+Math.cos(a)*r,32+Math.sin(a)*r)}c.fill()}),
@@ -351,7 +351,7 @@ function growWorld(root){
       const q=new THREE.BufferGeometry();q.setAttribute('position',new THREE.BufferAttribute(new Float32Array(P3),3));q.setAttribute('normal',new THREE.BufferAttribute(new Float32Array(P3.length).map((v,i)=>i%3===1?1:0),3));q.setAttribute('color',new THREE.BufferAttribute(new Float32Array(C3),3));return upN(q)};
     {const geos=COMP.kits.flowers.map(id=>blossomGeo(kitVeg[id]?petal(kitVeg[id]):[1,1,1]));COMP.flowers.forEach(q=>add(q[0],q[1],'cf'+q[4],q));
       for(const c of cells)for(let t=0;t<geos.length;t++){const L=c.items['cf'+t];if(!L)continue;const m=new THREE.InstancedMesh(geos[t],flowerSrc.material,L.length),M4=new THREE.Matrix4(),qt=new THREE.Quaternion(),up=new THREE.Vector3(0,1,0);
-        L.forEach((q,i)=>{qt.setFromAxisAngle(up,q[3]);const s2=q[2]*1.2;M4.compose(new THREE.Vector3(q[0],terr(q[0],q[1])-.01,q[1]),qt,new THREE.Vector3(s2,s2*(.85+(i*37%10)/28),s2));m.setMatrixAt(i,M4)});
+        L.forEach((q,i)=>{qt.setFromAxisAngle(up,q[3]);const s2=q[2]*.82;M4.compose(new THREE.Vector3(q[0],terr(q[0],q[1])-.01,q[1]),qt,new THREE.Vector3(s2,s2*(.85+(i*37%10)/28),s2));m.setMatrixAt(i,M4)});
         m.userData={mn:'Wildflower_variant_compose',littleLightMotion:'flower',full:L.length};m.frustumCulled=false;c.mid.add(m);made.compose.cf=(made.compose.cf||0)+L.length}}
     const lay=(list,kits,pre,group,mat,motionKind,opt)=>{if(!mat)return;list.forEach(q=>add(q[0],q[1],pre+q[4],q));kits.forEach((id,t)=>{const g0=kitVeg[id];if(!g0)return;let geo=opt.clump?mergeGeo(opt.clump.map(p=>[g0,p[0],p[1],p[2],p[3],p[4]])):opt.up?g0.clone():g0;if(opt.up)upN(geo);if(opt.vivid){const c=geo.attributes.color;for(let i=0;i<c.count;i++){const r=c.getX(i),gg=c.getY(i),b=c.getZ(i);if(gg>r*1.08&&gg>b*1.08){c.setXYZ(i,Math.min(1,r*1.7+.02),Math.min(1,gg*1.7+.04),Math.min(1,b*1.5));continue}const l=(r+gg+b)/3,k=opt.vivid;c.setXYZ(i,Math.min(1,(l+(r-l)*k)*1.18),Math.min(1,(l+(gg-l)*k)*1.18),Math.min(1,(l+(b-l)*k)*1.18))}}
         for(const c of cells){const L=c.items[pre+t];if(!L)continue;const m=new THREE.InstancedMesh(geo,mat.material,L.length),M4=new THREE.Matrix4(),qt=new THREE.Quaternion(),up=new THREE.Vector3(0,1,0);
@@ -363,7 +363,7 @@ function growWorld(root){
     lay(COMP.rocks,COMP.kits.rocks,'cr','big',stone,null,{mn:'Stone_variant_compose',shadow:1,scale:1.15,sink:.06});
     lay(COMP.lilies,COMP.kits.lilies,'cl','mid',flowerSrc,null,{mn:'Wildflower_variant_lilies',up:1,y:W.water.y+.03})}
   {const cv=document.createElement('canvas');cv.width=cv.height=64;const x=cv.getContext('2d'),gr=x.createRadialGradient(32,32,2,32,32,31);gr.addColorStop(0,'rgba(0,0,0,.9)');gr.addColorStop(.55,'rgba(0,0,0,.55)');gr.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=gr;x.fillRect(0,0,64,64);
-    const tx=new THREE.CanvasTexture(cv),bm=new THREE.MeshBasicMaterial({map:tx,color:lin(0x1d3a2a),transparent:true,opacity:.34,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2}),pg=new THREE.PlaneGeometry(1,1,3,3);pg.rotateX(-Math.PI/2);
+    const tx=new THREE.CanvasTexture(cv),bm=new THREE.MeshBasicMaterial({map:tx,color:lin(0x1d3a2a),transparent:true,opacity:.24,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2}),pg=new THREE.PlaneGeometry(1,1,3,3);pg.rotateX(-Math.PI/2);
     const L=[];W.colliders.forEach(c=>{if(c.kind==='tree'&&c.type==='circle')L.push([c.x,c.z,/^compose/.test(c.id)&&c.radius<.34?1.5:2.5+((c.x*7+c.z*13)%10+10)%10*.07])});
     const per=new Map();L.forEach(q=>{const c=cellOf(q[0],q[1]);(per.get(c)||per.set(c,[]).get(c)).push(q)});
     per.forEach((list,c)=>{const m=new THREE.InstancedMesh(pg,bm,list.length),M4=new THREE.Matrix4(),qt=new THREE.Quaternion(),e=new THREE.Euler();
@@ -377,6 +377,16 @@ function growWorld(root){
     if(cloverG)cloverG.visible=false}
   if(OPEN)try{made.opening=openingArt(root,cellOf,src,upN0)}catch(e){console.warn('opening area art not added:',e)}
   for(const c of cells)delete c.items;return made}
+function treePolish(geo){const p=geo.attributes.position,c0=geo.attributes.color,n0=geo.attributes.normal;if(!c0||!n0||geo.userData.polished)return geo;geo.userData.polished=1;
+  const N=p.count,C=new Float32Array(N*3),Nn=new Float32Array(N*3),leaf=new Uint8Array(N);let y0=1e9,y1=-1e9,cx=0,cz=0,k=0;
+  for(let i=0;i<N;i++){const r=c0.getX(i),gg=c0.getY(i),b=c0.getZ(i);if(gg>r*1.04&&gg>b*1.04){leaf[i]=1;const y=p.getY(i);if(y<y0)y0=y;if(y>y1)y1=y;cx+=p.getX(i);cz+=p.getZ(i);k++}}
+  if(!k)return geo;cx/=k;cz/=k;const hh=Math.max(.01,y1-y0),py=y0-hh*.35;let rad=.01;for(let i=0;i<N;i++)if(leaf[i])rad=Math.max(rad,Math.hypot(p.getX(i)-cx,p.getZ(i)-cz));
+  for(let i=0;i<N;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i);let r=c0.getX(i),gg=c0.getY(i),b=c0.getZ(i),nx=n0.getX(i),ny=n0.getY(i),nz=n0.getZ(i);
+    if(leaf[i]){let sx=x-cx,sy=y-py,sz=z-cz;const sl=Math.hypot(sx,sy,sz)||1;sx/=sl;sy/=sl;sz/=sl;nx=nx*.25+sx*.75;ny=ny*.25+sy*.75;nz=nz*.25+sz*.75;const nl=Math.hypot(nx,ny,nz)||1;nx/=nl;ny/=nl;nz/=nl;
+      const t=clamp((y-y0)/hh,0,1),inner=1-clamp(Math.hypot(x-cx,z-cz)/rad,0,1),kk=(.66+.4*t)*(1-.18*inner*(1-t));r=Math.min(1,r*kk*(1+.13*t));gg=Math.min(1,gg*kk*(1+.04*t));b=Math.min(1,b*kk*(1-.18*t)+.025*(1-t))}
+    else{const t=clamp(y/Math.max(.2,y0),0,1.4),st=1+.07*Math.sin(Math.atan2(x,z)*11+y*2.3),kk=(.66+.36*Math.min(1,t))*st;r=Math.min(1,r*kk*1.1);gg=Math.min(1,gg*kk*.98);b=Math.min(1,b*kk*.82)}
+    C[i*3]=r;C[i*3+1]=gg;C[i*3+2]=b;Nn[i*3]=nx;Nn[i*3+1]=ny;Nn[i*3+2]=nz}
+  geo.setAttribute('color',new THREE.BufferAttribute(C,3));geo.setAttribute('normal',new THREE.BufferAttribute(Nn,3));return geo}
 const upN0=geo=>{const n=geo.attributes.normal;for(let i=0;i<n.count;i++)n.setXYZ(i,0,1,0);return geo};
 function openingArt(root,cellOf,grassSrc,up){
   const made={},M4=new THREE.Matrix4(),qt=new THREE.Quaternion(),e=new THREE.Euler(),col=new THREE.Color();let s=90210;const rr=()=>(s=(s*16807)%2147483647)/2147483647;
@@ -415,20 +425,20 @@ function openingArt(root,cellOf,grassSrc,up){
   const petalMat=new THREE.MeshLambertMaterial({vertexColors:true,side:THREE.DoubleSide});petalMat.name='Little Light opening flowers';
   OPEN.flowers.forEach(f=>{const g0=kitVeg[f[0]];if(!g0)return;const geo=g0.clone();up(geo);const p=geo.attributes.position,ix=geo.index;if(ix)for(let t=0;t<ix.count;t+=3){const a=ix.getX(t),b=ix.getX(t+1),c=ix.getX(t+2),ux=p.getX(b)-p.getX(a),uz=p.getZ(b)-p.getZ(a),vx=p.getX(c)-p.getX(a),vz=p.getZ(c)-p.getZ(a);if(uz*vx-ux*vz<0){ix.setX(t+1,c);ix.setX(t+2,b)}}
     const c=geo.attributes.color,C=new Float32Array(c.count*3);for(let i=0;i<c.count;i++){const r=c.getX(i),gg=c.getY(i),b=c.getZ(i),green=gg>r*1.08&&gg>b*1.08,l=(r+gg+b)/3,k=green?1:1.3,m=green?1.75:1.15;C[i*3]=Math.min(1,(l+(r-l)*k)*m);C[i*3+1]=Math.min(1,(l+(gg-l)*k)*m);C[i*3+2]=Math.min(1,(l+(b-l)*k)*m)}geo.setAttribute('color',new THREE.BufferAttribute(C,3));
-    const tall=/lavender/.test(f[0])?1.25:1,L=[];f[1].forEach(q=>{for(let k=0;k<3;k++){const a=rr()*TAU,d=k?.12+rr()*.2:0,x=q[0]+Math.cos(a)*d,z=q[1]+Math.sin(a)*d,sc=(1.15+rr()*.5)*(k?.85:1);L.push({x,z,y:terr(x,z)-.01,ry:rr()*TAU,sx:sc,sy:sc*tall,sz:sc})}});
+    const tall=/lavender/.test(f[0])?1.25:1,L=[];f[1].forEach(q=>{for(let k=0;k<3;k++){const a=rr()*TAU,d=k?.12+rr()*.2:0,x=q[0]+Math.cos(a)*d,z=q[1]+Math.sin(a)*d,sc=(.82+rr()*.3)*(k?.85:1);L.push({x,z,y:terr(x,z)-.01,ry:rr()*TAU,sx:sc,sy:sc*tall,sz:sc})}});
     inst(geo,petalMat,L,'mid',{mn:'Wildflower_variant_opening',littleLightMotion:'flower'});made.flowers=(made.flowers||0)+L.length});
   // 6. soft meadow grass: thick along the path edges and around every stone, wall and trunk, thinner in the open, none on the path
   {const P3=[],C3=[];for(let b=0;b<16;b++){const a=b/16*TAU+rr(),d=rr()*.17,x=Math.cos(a)*d,z=Math.sin(a)*d,h=.1+rr()*.15,lean=.03+rr()*.09,w=.011+rr()*.007,px=-Math.sin(a)*w,pz=Math.cos(a)*w,tx=x+Math.cos(a)*lean,tz=z+Math.sin(a)*lean;
       P3.push(x-px,0,z-pz, x+px,0,z+pz, tx,h,tz);C3.push(.1,.27,.07, .1,.27,.07, .44+rr()*.14,.68,.2)}
     const tg=new THREE.BufferGeometry();tg.setAttribute('position',new THREE.BufferAttribute(new Float32Array(P3),3));tg.setAttribute('normal',new THREE.BufferAttribute(new Float32Array(P3.length).map((v,i)=>i%3===1?1:0),3));tg.setAttribute('color',new THREE.BufferAttribute(new Float32Array(C3),3));
     const tm=new THREE.MeshLambertMaterial({vertexColors:true,side:THREE.DoubleSide});tm.name='Little Light soft grass';const focus=shade.map(q=>[q[0],q[1]]).concat(OPEN.trees.map(t=>[t[1],t[2]])),L=[],B=OPEN.box;
-    for(let x=B[0];x<B[1];x+=.5)for(let z=B[2];z<B[3];z+=.5){const px=x+rr()*.5,pz=z+rr()*.5;if(onRoad(px,pz))continue;const edge=Math.min(px-B[0],B[1]-px,pz-B[2],B[3]-pz),rd=roadDist(px,pz);let p=.3;if(rd<4)p+=.6*(1-(rd-1.4)/2.6);let nf=9;for(const f of focus){const d=hyp(f[0]-px,f[1]-pz);if(d<nf)nf=d}if(nf<1.6)p+=.55*(1-nf/1.6);p*=clamp(edge/6,0,1);if(hyp(px-CLOVER.x,pz-CLOVER.z)<1.9)p*=.3;
-      if(rr()>p)continue;const sc=.85+rr()*.55,w=rr();L.push({x:px,z:pz,y:terr(px,pz)-.01,ry:rr()*TAU,sx:sc*1.1,sy:sc*(rd<4?1.2:.95),sz:sc*1.1,c:[.86+w*.24,.92+w*.1,.84-w*.2]})}
+    for(let x=B[0];x<B[1];x+=.5)for(let z=B[2];z<B[3];z+=.5){const px=x+rr()*.5,pz=z+rr()*.5;const rd=roadDist(px,pz),lipT=onRoad(px,pz);if(lipT&&rd<1.22)continue;const edge=Math.min(px-B[0],B[1]-px,pz-B[2],B[3]-pz);let p=.3;if(rd<4)p+=.6*(1-(rd-1.4)/2.6);if(lipT)p=.55*clamp((rd-1.22)/.4,0,1);let nf=9;for(const f of focus){const d=hyp(f[0]-px,f[1]-pz);if(d<nf)nf=d}if(nf<1.6)p+=.55*(1-nf/1.6);p*=clamp(edge/6,0,1);if(hyp(px-CLOVER.x,pz-CLOVER.z)<1.9)p*=.3;
+      if(rr()>p)continue;const sc=(.85+rr()*.55)*(lipT?.62:1),w=rr();L.push({x:px,z:pz,y:terr(px,pz)-.01,ry:rr()*TAU,sx:sc*1.1,sy:sc*(rd<4?1.2:.95),sz:sc*1.1,c:[.86+w*.24,.92+w*.1,.84-w*.2]})}
     inst(tg,tm,L,'mid',{mn:'Grass_variant_opening',littleLightMotion:'grass',thin:1});made.softGrass=L.length}
   // 7. contact shadows: a soft dark patch under every stone, wall, post and log, so nothing looks as if it floats
   {const cv=document.createElement('canvas');cv.width=cv.height=64;const x=cv.getContext('2d'),gr=x.createRadialGradient(32,32,1,32,32,31);gr.addColorStop(0,'rgba(0,0,0,1)');gr.addColorStop(.6,'rgba(0,0,0,.5)');gr.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=gr;x.fillRect(0,0,64,64);
-    const bm=new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(cv),color:lin(0x16301f),transparent:true,opacity:.42,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-3}),pg=new THREE.PlaneGeometry(1,1);pg.rotateX(-Math.PI/2);
-    inst(pg,bm,shade.map(q=>({x:q[0]+q[2]*.14,z:q[1]-q[2]*.1,y:terr(q[0],q[1])+.035,ry:.7,sx:q[2]*2.3,sy:1,sz:q[2]*1.9})),'big',{mn:'opening_contact_shadow'});made.contact=shade.length}
+    const bm=new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(cv),color:lin(0x16301f),transparent:true,opacity:.31,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-3}),pg=new THREE.PlaneGeometry(1,1);pg.rotateX(-Math.PI/2);
+    inst(pg,bm,shade.map(q=>({x:q[0]+q[2]*.14,z:q[1]-q[2]*.1,y:terr(q[0],q[1])+.035,ry:.7,sx:q[2]*2.9,sy:1,sz:q[2]*2.4})),'big',{mn:'opening_contact_shadow'});made.contact=shade.length}
   return made}
 function roadDist(x,z){let best=99;for(const r of ROADS)for(let i=1;i<r.length;i++){const ax=r[i-1][0],az=r[i-1][1],bx=r[i][0]-ax,bz=r[i][1]-az,L=bx*bx+bz*bz||1,t=clamp(((x-ax)*bx+(z-az)*bz)/L,0,1),d=hyp(x-ax-bx*t,z-az-bz*t);if(d<best)best=d}return best}
 // Far-away ground: each 50 m terrain piece gets a second, much lighter mesh (a 5 m grid with a short skirt to hide seams) used beyond the profile's 'near' distance.
@@ -454,10 +464,16 @@ function buildTerrainLod(root){const list=[];root.traverse(o=>{if(o.isMesh&&/^Te
         const good=i<surf?N.y>0:(N.x*((A.x+B.x)/2-cx)+N.z*((A.z+B.z)/2-cz))>=0;if(i<surf)lodCheck.surface++;else lodCheck.skirt++;if(!good){const t=I[i+1];I[i+1]=I[i+2];I[i+2]=t;if(i<surf)lodCheck.surfaceFlipped++;else lodCheck.skirtFlipped++}}}
     geo.setIndex(I);geo.computeBoundingBox();geo.computeBoundingSphere();if(!farMat){farMat=o.material.clone();farMat.side=THREE.FrontSide;farMat.name='Painted valley ground (far)'}const lod=new THREE.Mesh(geo,farMat);lod.name='TerrainFar_'+o.name.slice(8);lod.visible=false;o.parent.add(lod);
     const b=q.boundingBox||(q.computeBoundingBox(),q.boundingBox);terrLod.push({full:o,lod,x0:b.min.x,x1:b.max.x,z0:b.min.z,z1:b.max.z})}}
-function artInstall(){if(!ART)return;   // the painted sky replaces the flat blue and the ball clouds, in the valley only; if it does not load, the old sky stays
-  new THREE.TextureLoader().load(ART.sky,t=>{t.mapping=THREE.EquirectangularReflectionMapping;t.encoding=THREE.sRGBEncoding;scene.background=t;const c=new THREE.Color(0xb5cdd6).convertSRGBToLinear();scene.fog=new THREE.FogExp2(c,gq>=3?.0037:.0028);clouds.forEach(o=>o.visible=false);artSky=t},undefined,()=>console.warn('painted sky not loaded'));
+function farRidges(){   // two pale blue ranges beyond the valley's own hills: each further and hazier than the last
+  [[360,118,0x86a6bd,0xbccdd2,3.1],[480,190,0xa7bfcf,0xcad7da,7.7]].forEach(([Rr,H,top,base,ph],li)=>{const S=120,P3=[],C3=[],I=[],ct=lin(top),cb=lin(base);
+    for(let i=0;i<=S;i++){const a=i/S*TAU,nz=.5+.5*(Math.sin(a*3+ph)*.5+Math.sin(a*7+ph*2.3)*.28+Math.sin(a*13+ph*.7)*.14+Math.sin(a*29+ph)*.08),h=H*(.38+.62*nz),x=Math.cos(a)*Rr,z=Math.sin(a)*Rr-10;
+      P3.push(x,-6,z,x,h,z);C3.push(cb.r,cb.g,cb.b,ct.r*(.94+.1*nz),ct.g*(.94+.1*nz),ct.b);if(i<S){const k=i*2;I.push(k,k+1,k+2,k+1,k+3,k+2)}}
+    const q=new THREE.BufferGeometry();q.setAttribute('position',new THREE.BufferAttribute(new Float32Array(P3),3));q.setAttribute('color',new THREE.BufferAttribute(new Float32Array(C3),3));q.setIndex(I);
+    const m=new THREE.Mesh(q,new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.DoubleSide,fog:false}));m.name='LL_far_ridge_'+li;m.frustumCulled=false;m.renderOrder=-5+li;scene.add(m)})}
+function artInstall(){if(!ART)return;farRidges();   // the painted sky replaces the flat blue and the ball clouds, in the valley only; if it does not load, the old sky stays
+  new THREE.TextureLoader().load(ART.sky,t=>{t.mapping=THREE.EquirectangularReflectionMapping;t.encoding=THREE.sRGBEncoding;scene.background=t;const c=new THREE.Color(0xc2d2d2).convertSRGBToLinear();scene.fog=new THREE.FogExp2(c,gq>=3?.0039:.0031);clouds.forEach(o=>o.visible=false);artSky=t},undefined,()=>console.warn('painted sky not loaded'));
   const L=new THREE.GLTFLoader(),all=HEROES.map(h=>[h[0],h[1],h[2],h[3],1]).concat(OPEN?OPEN.trees.map(t=>[t[0],t[1],t[2],t[3],t[4]]):[]);
-  [...new Set(all.map(h=>h[0]))].forEach(name=>{if(!ART.hero[name])return;parseAsset(L,ART.hero[name],g=>{g.scene.traverse(m=>{if(m.isMesh){lambert(m);m.castShadow=true;m.receiveShadow=false}});
+  [...new Set(all.map(h=>h[0]))].forEach(name=>{if(!ART.hero[name])return;parseAsset(L,ART.hero[name],g=>{g.scene.traverse(m=>{if(m.isMesh){lambert(m);if(/^tree_/.test(name))treePolish(m.geometry);m.castShadow=true;m.receiveShadow=false}});
       all.filter(h=>h[0]===name).forEach((h,i)=>{const o=i?g.scene.clone(true):g.scene;o.position.set(h[1],terr(h[1],h[2])-.05,h[2]);o.rotation.y=h[3];o.scale.setScalar(h[4]);scene.add(o);heroObj.push(o);smallThings.push(o)})})})}
 let artSky=null;const heroObj=[];
 /* ---- Ambient life (Valley Art 02 extras). Small believable groups, off the main paths. They are scenery: not quest animals, never counted, never saved. ---- */
@@ -501,7 +517,7 @@ function loadModels(done){artInstall();lazy(ambInstall);
   if(!THREE.GLTFLoader||!THREE.SkeletonUtils){done();return}const L=new THREE.GLTFLoader();
   const put=(holder,src,keep)=>{holder.children.forEach(c=>{if(!keep||!keep.includes(c))c.visible=false});holder.add(src)};
   const vegIds=['tree_02_olive_ancient','tree_10_cypress_young','tree_12_juniper','grass_06_dry_foxtail','grass_08_damp_meadow',...(COMP?Object.values(COMP.kits).flat():[]),...(OPEN?OPEN.flowers.map(f=>f[0]):[])].filter((id,i,a)=>a.indexOf(id)===i).filter(id=>(window.LL_KIT||{})[id]);
-  const vegReady=Promise.all(vegIds.map(id=>new Promise(res=>parseAsset(L,window.LL_KIT[id],q=>{q.scene.updateMatrixWorld(true);let geo=null;q.scene.traverse(o=>{if(o.isMesh&&!geo){geo=o.geometry.clone();geo.applyMatrix4(o.matrixWorld);geo.computeBoundingBox()}});kitVeg[id]=geo;res()},()=>res()))));
+  const vegReady=Promise.all(vegIds.map(id=>new Promise(res=>parseAsset(L,window.LL_KIT[id],q=>{q.scene.updateMatrixWorld(true);let geo=null;q.scene.traverse(o=>{if(o.isMesh&&!geo){geo=o.geometry.clone();geo.applyMatrix4(o.matrixWorld);geo.computeBoundingBox()}});kitVeg[id]=/^tree_/.test(id)?treePolish(geo):geo;res()},()=>res()))));
   const farGltf={},FAR=window.LL_FAR||{world:{},chars:{}};
   const farReady=Promise.all(Object.keys(FAR.world).map(k=>new Promise(res=>parseAsset(L,FAR.world[k],q=>{farGltf[k]=q;res()},()=>res()))));
   Object.keys(FAR.chars).forEach(k=>lazy(()=>parseAsset(L,FAR.chars[k],q=>{let geo=null;q.scene.traverse(o=>{if((o.isSkinnedMesh||o.isMesh)&&!geo)geo=o.geometry});lodGeo[k]=geo;(lodWait[k]||[]).forEach(attachFar);lodWait[k]=[]},e=>console.warn('far version of',k,'not loaded'))));

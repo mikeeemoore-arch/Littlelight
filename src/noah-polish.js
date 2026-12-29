@@ -41,17 +41,20 @@ async function installGroundDetail({THREE,gltf,textureURL,mobile=false,paint=nul
           float llEdgeRaw=diffuseColor.g-diffuseColor.r;
           diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*mix(vec3(.86,.97,.90),vec3(1.13,1.07,.78),llPatch),llGrass*.85);
           ${painted?`{float llA=1.0-smoothstep(llArea.z*.58,llArea.z,distance(llGroundWorld.xz,llArea.xy));
-            if(llA>0.0){vec3 gA=texture2D(llGrassTex,llGroundWorld.xz*.083).rgb;gA*=gA;vec3 gB=texture2D(llGrassTex,llGroundWorld.zx*.29+vec2(.37,.11)).rgb;gB*=gB;vec3 cT=texture2D(llClayTex,llGroundWorld.xz*.19).rgb;cT*=cT;
+            if(llA>0.0){vec2 uA=llGroundWorld.xz*.061,uB=llGroundWorld.zx*.23+vec2(.37,.11),uC=llGroundWorld.xz*.15;
+              // each surface is mixed with a blurred copy of itself: the painted patches stay, the gritty speckle goes
+              vec3 gA=mix(texture2D(llGrassTex,uA).rgb,texture2D(llGrassTex,uA,4.5).rgb,.5);gA*=gA;vec3 gB=mix(texture2D(llGrassTex,uB).rgb,texture2D(llGrassTex,uB,4.5).rgb,.65);gB*=gB;vec3 cT=mix(texture2D(llClayTex,uC).rgb,texture2D(llClayTex,uC,5.0).rgb,.68);cT*=cT;
               float llN=texture2D(llDetail,llGroundWorld.xz*.13+vec2(.2,.7)).g;
-              float llE=smoothstep(-.014,.014,llEdgeRaw-.018+(llN-.5)*.075);            // a firm, slightly wavering line where grass meets path
+              float llN2=texture2D(llDetail,llGroundWorld.xz*.83+vec2(.5,.1)).r;
+              float llE=smoothstep(-.034,.034,llEdgeRaw-.016+(llN-.5)*.085+(llN2-.5)*.06);   // grass feathers into the path over a hand's width, in small uneven tongues
               vec3 llG=mix(gA,gB,.42)*vec3(.86,.98,.62)*mix(.8,1.22,llPatch);
-              vec3 llC=cT*vec3(.98,.93,.84)*mix(.9,1.05,llN);
+              vec3 llC=mix(cT,vec3(dot(cT,vec3(.34))),.22)*vec3(.95,.92,.84)*mix(.95,1.03,llN);
               float llLip=llE*(1.0-llE)*4.0;
-              diffuseColor.rgb=mix(diffuseColor.rgb,mix(llC,llG,llE)*(1.0-llLip*.2),llA);}}`:''}
+              diffuseColor.rgb=mix(diffuseColor.rgb,mix(llC,mix(llG,llG*vec3(.92,.9,.78),(1.0-llE)*.0+llLip*.35),llE)*(1.0-llLip*.06),llA);}}`:''}
         `);
       };
       const key=source.customProgramCacheKey?.()??'';
-      mat.customProgramCacheKey=()=>key+'|little-light-ground-detail-v3|'+(mobile?'mobile':'full')+(painted?'|painted':'');
+      mat.customProgramCacheKey=()=>key+'|little-light-ground-detail-v4|'+(mobile?'mobile':'full')+(painted?'|painted':'');
       mat.needsUpdate=true;materials.set(source,mat);
     }
     terrain.push({o,source});o.material=mat;
@@ -65,8 +68,8 @@ async function installGroundDetail({THREE,gltf,textureURL,mobile=false,paint=nul
 function createNoahLighting({THREE,scene,mobile=false,shadows=true,hemiIntensity=1.25,sunIntensity=2.1}) {
   const C=h=>new THREE.Color(h).convertSRGBToLinear();   // three.js 0.147: colours are converted by hand
   const group=new THREE.Group();group.name='NoahArtDaylight';
-  const hemi=new THREE.HemisphereLight(C(0xcfe2ff),C(0xb39a6c),hemiIntensity);   // Stage 2: cooler sky fill and warmer ground bounce, so shade reads blue and sunlit sides read gold, as in the storybook pages
-  const sun=new THREE.DirectionalLight(C(0xffdca6),sunIntensity);
+  const hemi=new THREE.HemisphereLight(C(0xd2e2ff),C(0xbf9f6a),hemiIntensity);   // Stage 2: cooler sky fill and warmer ground bounce, so shade reads blue and sunlit sides read gold, as in the storybook pages
+  const sun=new THREE.DirectionalLight(C(0xffd092),sunIntensity);   // v0.27: a later, more golden sun
   group.add(hemi,sun,sun.target);scene.add(group);
   const sky=C(0xa9d1eb);
   scene.background=sky;scene.fog=new THREE.FogExp2(C(0xc5d8d5),mobile?.0033:.0026);
@@ -74,7 +77,7 @@ function createNoahLighting({THREE,scene,mobile=false,shadows=true,hemiIntensity
   sun.shadow.mapSize.set(mobile?1024:2048,mobile?1024:2048);
   const span=mobile?24:40;
   Object.assign(sun.shadow.camera,{left:-span,right:span,top:span,bottom:-span,near:1,far:140});
-  sun.shadow.bias=-.00025;sun.shadow.normalBias=.032;sun.shadow.radius=2;
+  sun.shadow.bias=-.00025;sun.shadow.normalBias=.032;sun.shadow.radius=4;
   let coveredX=Infinity,coveredZ=Infinity;
   function update(cameraPosition){
     const x=Math.round(cameraPosition.x/5)*5,z=Math.round(cameraPosition.z/5)*5;

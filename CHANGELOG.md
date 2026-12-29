@@ -27,7 +27,10 @@
 - **v0.4** Rigged, animated characters.
 - **v0.3** Static character models.
 - **v0.2** First "fun test": kid explorer, sheep, rabbits, boards, hidden lights. Simple shapes.
-- **v0.1** "Build the Ark": a quiz-gated building game. Replaced.## v0.26.0 — Opening area art pass (candidate)
+- **v0.1** "Build the Ark": a quiz-gated building game. Replaced.## v0.27.0 — Opening area refinement (candidate)
+See docs/V0.27-REFINEMENT.md. Softer ground, feathered path edges, rounded canopy shading, warmer light and softer shadows, far mountain ranges, smaller flowers and guiding lights. Fixes a v0.26 stone group placed on the road; build now guards against it.
+
+## v0.26.0 — Opening area art pass (candidate)
 See docs/V0.26-OPENING-AREA.md (includes the Art 02 asset audit). Start to first crossroads only: painted ground, hero trees, rounded stones, dry-stone walls, waymark, log seat, pack flowers, soft grass, contact shadows.
 
 ## v0.25.0 — Stage 2 valley refinement (candidate)

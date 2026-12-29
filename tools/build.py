@@ -33,6 +33,19 @@ for rel, pth in audio_assets.files().items(): os.makedirs(os.path.dirname(os.pat
 m2_files = m2_assets.prepare()
 opening = json.load(open(os.path.join(R, 'assets/world/opening.json')))
 full_ids = sorted({f[0] for f in opening['flowers']})
+# guard: nothing solid or stone-sized in the opening area may sit on a road (a stone group was once placed on the road by mistake)
+def _road_d(x, z, roads=json.load(open(os.path.join(R, 'assets/world/world-placement.json')))['roads']):
+    import math
+    best = 99
+    for r in roads:
+        for i in range(len(r) - 1):
+            ax, az = r[i]; bx, bz = r[i + 1]; dx, dz = bx - ax, bz - az; t = max(0, min(1, ((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz or 1))); best = min(best, math.hypot(x - ax - dx * t, z - az - dz * t))
+    return best
+for _s in opening['stones']: assert _road_d(_s[0], _s[1]) - _s[2] > (1.9 if _s[2] >= .48 else 1.75), ('opening stone on the road', _s)
+for _t in opening['trees']: assert _road_d(_t[1], _t[2]) > 3.5, ('opening tree too near the road', _t)
+for _w in opening['walls']:
+    for _p in _w: assert _road_d(_p[0], _p[1]) > 2.2, ('opening wall on the road', _p)
+for _p in opening['signposts'] + opening['logs']: assert _road_d(_p[0], _p[1]) > 2.2, ('opening prop on the road', _p)
 compose_ids = {i for v in json.load(open(os.path.join(R, 'assets/world/compose.json')))['kits'].values() for i in v}
 # Valley Complete Art 02 extras that are switched on: the painted sky and five landmark pieces, each its own small file
 art_cfg = None
