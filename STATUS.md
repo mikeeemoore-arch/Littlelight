@@ -1,4 +1,4 @@
-**Current candidate: v0.35.0 (branch `overnight`). Public playtest remains v0.27.0. See docs/V0.35-OVERNIGHT.md.**
+**Live playtest: v0.35.1 (Netlify and public link), since 2026-12-29. Rollback is v0.27.0. See docs/V0.35-OVERNIGHT.md.**
 
 # Development baseline: v0.29.0-env4 (branch valley-environment-04), set by Mike 2026-12-28
 Playtest addresses (Netlify and public Claude link) remain on v0.27.0 until Mike approves a candidate. Private candidate page carries v0.29.0-env4.
