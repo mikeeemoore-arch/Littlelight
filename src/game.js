@@ -1,5 +1,5 @@
 "use strict";
-const $=id=>document.getElementById(id),VER='0.31.0',SAVE='little-light-save',TAU=Math.PI*2;
+const $=id=>document.getElementById(id),VER='0.32.0',SAVE='little-light-save',TAU=Math.PI*2;
 const rnd=(a,b)=>a+Math.random()*(b-a),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),hyp=Math.hypot;
 let seed=11;const R=()=>(seed=(seed*16807)%2147483647)/2147483647;
 
@@ -9,7 +9,7 @@ function fresh(){const s=window.LL_WORLD.anchors.spawn;return{v:4,lights:[],slot
 function load(){try{const d=JSON.parse(localStorage.getItem(SAVE));if(d&&d.v===4&&Array.isArray(d.lights)&&Array.isArray(d.slots)&&Array.isArray(d.sheep)&&Array.isArray(d.rab)){const s=Object.assign(fresh(),d);if(!d.n01)s.legacy=1;if(!d.n02)s.pre14=1;if(!d.n03)s.pre15=1;if(!d.aud){s.preAud=1;s.aud={voice:.85,sfx:.7,amb:.45,music:.3}}return s}}catch(e){}return null}
 let G=fresh();
 let dev=null;   // test mode: while it is on, nothing is saved
-function save(){if(dev)return;if(IN)G.in={d:IN.deck,x:+P.x.toFixed(2),z:+P.z.toFixed(2)};else{G.in=null;G.px=+P.x.toFixed(2);G.pz=+P.z.toFixed(2);G.py=+P.fy.toFixed(2)}   // inside the ark the valley position is left alone: it is where you will come out
+function save(){if(dev||window.__noSaveOnExit)return;if(IN)G.in={d:IN.deck,x:+P.x.toFixed(2),z:+P.z.toFixed(2)};else{G.in=null;G.px=+P.x.toFixed(2);G.pz=+P.z.toFixed(2);G.py=+P.fy.toFixed(2)}   // inside the ark the valley position is left alone: it is where you will come out
   try{localStorage.setItem(SAVE,JSON.stringify(G))}catch(e){}}
 
 /* ================= sound and voice =================
@@ -1151,6 +1151,8 @@ function render(){if(IN)return renderInside();
     if(best){const k=dlgK*dlgK*(3-2*dlgK);cx+=(best[0]-cx)*k;cy+=(best[1]-cy)*k;cz+=(best[2]-cz)*k;const bx=LLS.talk.active?document.getElementById('talkBox'):$('cap'),bt=bx?bx.getBoundingClientRect().top:innerHeight*.6,yb=clamp(1-2*bt/innerHeight+.12,-.7,.25),dist=hyp(best[0]-mx,best[2]-mz),aim=my-yb*dist*Math.tan(camera.fov*Math.PI/360);   // aim so that their feet land just above the top edge of whichever speech box is showing
       lx+=(mx-lx)*k;ly+=(aim-ly)*k;lz+=(mz-lz)*k}}
   else dlgSide=0;
+  if(CAMS.intro!=null&&!IN){CAMS.intro+=cdt;const u=clamp(CAMS.intro/4.2,0,1),k=u*u*(3-2*u),fx2=Math.sin(camYaw),fz2=Math.cos(camYaw),sx=P.x-fx2*13+fz2*3,sy=P.y+8.5,sz=P.z-fz2*13-fx2*3,tx=P.x+fx2*26,ty2=P.y+2.5,tz=P.z+fz2*26;
+    cx=sx+(cx-sx)*k;cy=sy+(cy-sy)*k;cz=sz+(cz-sz)*k;lx=tx+(lx-tx)*k;ly=ty2+(ly-ty2)*k;lz=tz+(lz-tz)*k;if(u>=1)CAMS.intro=null}
   camera.position.set(cx,cy,cz);camera.lookAt(lx,ly,lz);cullTiles();if(daylight){daylight.update(camera.position);if(shadowsOn){const sh=daylight.sun.shadow;sh.autoUpdate=false;sh.needsUpdate=(shadowTick=1-shadowTick)===0}}renderer.render(scene,camera);   // the shadow picture is redrawn every second frame
 }
 let last=0,fpsN=0,fpsT=0,gq=0,gqLow=0,gqHigh=0,gqUps=0,gqWarm=0,gqCeil=0,gqUpT=-99;
@@ -1300,7 +1302,7 @@ addEventListener('keydown',e=>{if(e.key==='`'&&playing&&!$('dev').classList.cont
 let devTaps=0,devTapT=0;$('fps').onclick=()=>{const n=performance.now();devTaps=n-devTapT<1500?devTaps+1:1;devTapT=n;if(devTaps>=5){devTaps=0;devOpen()}};
 
 function play(){if(/dev/i.test(location.hash+location.search))setTimeout(devOpen,400);$('title').classList.remove('on');playing=true;modal=false;['goal','lights','bBook','bPause','jump','sprint','fps'].forEach(id=>$(id).classList.add('on'));
-  if(!G.seen){G.seen=1;toast('Look around! The ark is far ahead, and the meadow is full of life.',true)}}
+  if(!G.seen){G.seen=1;if(!IN&&(!window.__LL_TEST||window.__LL_INTRO))CAMS.intro=0;toast('Look around! The ark is far ahead, and the meadow is full of life.',true)}}
 $('bPlay').onclick=()=>{ambStart();sfx.tap();play()};
 $('act').onclick=()=>{if(ctx&&!modal)ctx.fn()};
 $('jump').addEventListener('pointerdown',e=>{e.preventDefault();jumpQ=true});
@@ -1326,7 +1328,15 @@ function drawAudition(){if($('calmBox'))$('calmBox').checked=!!G.calm;const box=
 function showVol(){[['vVoice','voice'],['vSfx','sfx'],['vAmb','amb'],['vMusic','music']].forEach(([id,k])=>{const e=$(id);if(e)e.value=Math.round((G.aud&&G.aud[k]!=null?G.aud[k]:AUDVOL[k])*100)})}
 $('audTry').onchange=()=>{G.aud.cand=$('audTry').checked?1:0;applyAudio();save()};$('audCopy').onclick=()=>{const t=audChoices();const done=()=>$('audNote').textContent='Copied. Paste it into a message.';if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,()=>{$('audNote').textContent=t});else $('audNote').textContent=t};
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible')AUD.pause();else if(!$('pause').classList.contains('on'))AUD.resume()});const SENS=[[.6,'slow'],[1,'normal'],[1.5,'fast']];function setSens(v){G.sens=v;$('bSens').textContent='🎥 Camera: '+(SENS.find(s=>s[0]===v)||SENS[1])[1]}
-$('bSens').onclick=()=>{const i=SENS.findIndex(s=>s[0]===G.sens);setSens(SENS[(i+1)%3][0]);save()};$('mc').onclick=()=>{mcT=0;$('mc').classList.remove('on')};$('bGrass').onclick=()=>{setGrass(G.grass===0);save()};const setFollow=on=>{G.follow=on?1:0;$('bFollow').textContent=on?'🎥 Camera follows: on':'🎥 Camera follows: off'};$('bFollow').onclick=()=>{setFollow(G.follow===0);save()};window.__setFollow=setFollow;
+$('bSens').onclick=()=>{const i=SENS.findIndex(s=>s[0]===G.sens);setSens(SENS[(i+1)%3][0]);save()};$('mc').onclick=()=>{mcT=0;$('mc').classList.remove('on')};$('bGrass').onclick=()=>{setGrass(G.grass===0);save()};
+function backupCode(){save();const raw=localStorage.getItem('little-light-save')||JSON.stringify(G);return 'LL1.'+btoa(unescape(encodeURIComponent(raw)))}
+function restoreCode(code){const m=/^\s*LL1\.([A-Za-z0-9+/=]+)\s*$/.exec(code||'');if(!m)return 'That does not look like a Little Light backup code.';let obj;try{obj=JSON.parse(decodeURIComponent(escape(atob(m[1]))))}catch(e){return 'That code is damaged or incomplete.'}
+  if(!obj||typeof obj!=='object'||obj.v!==4||!Array.isArray(obj.lights)||!Array.isArray(obj.slots)||!Array.isArray(obj.sheep)||!Array.isArray(obj.rab))return 'That code is not a saved game this version can open.';   /* the same test the game applies when it loads a save */
+  try{const cur=localStorage.getItem('little-light-save');if(cur)localStorage.setItem('little-light-save-before-restore',cur);localStorage.setItem('little-light-save',JSON.stringify(obj))}catch(e){return 'This browser would not store the saved game.'}return ''}
+if($('bBackup')){$('bBackup').onclick=()=>{const t=$('backupBox');t.value=backupCode();t.style.display='block';t.focus();t.select();let copied=false;try{copied=document.execCommand('copy')}catch(e){}if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t.value).then(()=>{$('backupMsg').textContent='Copied. Paste it somewhere safe, like a note or an email to yourself.'}).catch(()=>{});$('backupMsg').textContent=copied?'Copied. Paste it somewhere safe, like a note or an email to yourself.':'Select all of the code and copy it somewhere safe.'};
+  $('bRestore').onclick=()=>{const t=$('backupBox');if(t.style.display!=='block'||!/^\s*LL1\./.test(t.value)){t.style.display='block';t.value='';t.placeholder='Paste a backup code here, then press Restore again.';t.focus();$('backupMsg').textContent='Paste the code, then press Restore again.';return}
+    const err=restoreCode(t.value);if(err){$('backupMsg').textContent=err;return}$('backupMsg').textContent='Restored. Loading…';window.__noSaveOnExit=true;setTimeout(()=>location.reload(),600)}}
+window.__backup={backupCode,restoreCode};const setFollow=on=>{G.follow=on?1:0;$('bFollow').textContent=on?'🎥 Camera follows: on':'🎥 Camera follows: off'};$('bFollow').onclick=()=>{setFollow(G.follow===0);save()};window.__setFollow=setFollow;
 $('bVoice0').onclick=()=>setVoice(!G.voice);$('bVoice1').onclick=()=>{setVoice(!G.voice);save()};
 $('bGrown').onclick=()=>{$('grown').classList.add('on');drawAudition()};$('bGrown2').onclick=()=>{$('grown').classList.add('on');drawAudition()};$('calmBox').onchange=()=>{G.calm=$('calmBox').checked?1:0;save();ambUpdate()};$('bLedOk').onclick=()=>{closeScreen('ledger');sfx.tap()};$('bGrownBack').onclick=()=>{AUD.stopAudition();$('grown').classList.remove('on')};
 $('bReset').onclick=()=>$('confirm').classList.add('on');$('bNo').onclick=()=>$('confirm').classList.remove('on');

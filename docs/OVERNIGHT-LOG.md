@@ -5,15 +5,15 @@ Rules I am holding myself to: finish and test each stage before the next; playte
 | Stage | Status | Version / notes |
 |---|---|---|
 | v0.30 valley-wide Nature 03 | done | docs/V0.30-VALLEY-NATURE.md |
-| 1 Finish the valley | in progress | path edges valley-wide, village/workshop grounding, repetition |
-| 2 Movement and camera | pending | |
-| 3 Opening five minutes | pending | |
+| 1 Finish the valley | done for this pass (v0.31) | Nature 03 valley-wide with far tier; Environment 04; firm wavering path edges everywhere; grounding skirts round buildings, fences, props; flower fields thinned by about a third. Not done: village houses' far models are still plain blocks; fences and workshop models unchanged |
+| 2 Movement and camera | partly (v0.31) | Forgiving steering round trees, rocks and corners with a test (tests/assist.js: without it the child stops dead at all three). Movement/camera work from v0.24–v0.25 kept. Not done: foot sliding still about 1.25x at normal pace (needs longer-stride walk/run art); interior camera not revisited |
+| 3 Opening five minutes | started (v0.32) | First-start opening view: camera opens high over the valley and settles behind the child in about 4 s. Mission flow, hints and narration unchanged |
 | 4 Ark exterior | pending | |
 | 5 Ark interior | pending | |
 | 6 Missions review | pending | |
 | 7 Storybook and presentation | pending | |
 | 8 Flood, birds, rainbow | pending | |
-| 9 Performance, saving | pending | |
+| 9 Performance, saving | partly (v0.30–v0.32) | Per-cell batching, lowest-quality fallback, warmed-up cost table (docs/V0.30-VALLEY-NATURE.md). Grown-ups page: backup code and restore, with a 9-check test (tests/backup.js). Not done: Safari persistence cannot be investigated without the device |
 | 10 Delivery | pending | |
 
 ## Working notes for resuming

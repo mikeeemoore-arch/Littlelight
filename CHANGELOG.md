@@ -27,7 +27,13 @@
 - **v0.4** Rigged, animated characters.
 - **v0.3** Static character models.
 - **v0.2** First "fun test": kid explorer, sheep, rabbits, boards, hidden lights. Simple shapes.
-- **v0.1** "Build the Ark": a quiz-gated building game. Replaced.## v0.29.0-env4 — Valley Environment 04 (development candidate)
+- **v0.1** "Build the Ark": a quiz-gated building game. Replaced.## v0.32.0 — overnight pass, checkpoint 1
+- v0.30: Nature 03 across the whole valley (far tier, per-cell batching, lowest-quality fallback).
+- v0.31: firm path edges valley-wide, grounding skirts, thinner flower fields; forgiving steering round obstacles (tests/assist.js).
+- v0.32: first-start opening view; progress backup and restore for grown-ups (tests/backup.js).
+- Headless: M1 82/82 on 2 of 3 runs (the third failed the intermittent shy-deer check), N03 82, voyage 152, voyage-real 18, touch 22, audio 64, camsteer 34, update 7, lod 6, assist 4, backup 9, tour gq0/gq3.
+
+## v0.29.0-env4 — Valley Environment 04 (development candidate)
 See docs/V0.29-ENVIRONMENT-04.md. Sculpted mountain rings, pack sky and daylight, ground finish, animated river, pack groundcover; Nature 03 stays in the opening area. lod test updated for the removed hills entry.
 
 ## v0.28.0-nature3 — Valley Nature 03, opening area (development build)

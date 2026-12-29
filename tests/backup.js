@@ -1,0 +1,24 @@
+// Progress backup and restore: a code made from a save restores exactly that save after storage is wiped; bad codes are refused and change nothing.
+const {chromium}=require('playwright-core');const fs=require('fs'),path=require('path');const R=path.join(__dirname,'..');const srv=require('./serve')(path.join(R,'dist/index.html'),8793);
+let pass=0,fail=0;const ok=(n,c,x)=>{console.log((c?'PASS ':'FAIL ')+n+(x!==undefined?'  '+JSON.stringify(x).slice(0,200):''));c?pass++:fail++};
+(async()=>{const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox','--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});const p=await b.newPage({viewport:{width:844,height:390}});const lib=n=>fs.readFileSync(path.join(R,'node_modules/three',n));
+ await p.route('**/*',r=>{const u=r.request().url();if(u.includes('three.min.js'))return r.fulfill({body:lib('build/three.min.js'),contentType:'application/javascript'});if(u.includes('GLTFLoader.js'))return r.fulfill({body:lib('examples/js/loaders/GLTFLoader.js'),contentType:'application/javascript'});if(u.includes('SkeletonUtils.js'))return r.fulfill({body:lib('examples/js/utils/SkeletonUtils.js'),contentType:'application/javascript'});if(u.startsWith('http://localhost'))return r.continue();return r.abort()});
+ await p.addInitScript(()=>{window.__LL_TEST=1;window.__GQ=3});
+ const S={v:4,slots:[],lights:[1,3],sheep:[1,0,0],rab:[1,0],friend:1,deck:2,cheer:0,seen:1,voice:0,sound:0,grass:1,sens:1,flies:[],met:{noah:1},gfx:'auto',talk:1,mdone:['N01','N02'],mshown:['N01'],n01:{cp:[0,1,2],give:1,friend:1},px:-12,pz:-30,py:2};
+ const wait=async()=>{await p.waitForFunction(()=>window.__ll&&window.__ll.loaded>=7,null,{timeout:120000}).catch(()=>{});await p.waitForTimeout(600)};
+ await p.goto('http://localhost:8793/index.html');await p.evaluate(s=>localStorage.setItem('little-light-save',JSON.stringify(s)),S);await p.goto('http://localhost:8793/index.html');await wait();
+ const code=await p.evaluate(()=>window.__backup.backupCode());ok('a backup code is produced',/^LL1\.[A-Za-z0-9+/=]{100,}$/.test(code),code.length);
+ const before=await p.evaluate(()=>localStorage.getItem('little-light-save'));
+ const bad=await p.evaluate(()=>[window.__backup.restoreCode('hello'),window.__backup.restoreCode('LL1.!!!!'),window.__backup.restoreCode('LL1.'+btoa('{"v":4,"mdone":[],"lights":[]}')),window.__backup.restoreCode('LL1.'+btoa('not json'))]);
+ ok('four kinds of bad code are refused with a plain message',bad.every(m=>typeof m==='string'&&m.length>10),bad);
+ ok('a refused code leaves the save untouched',before===await p.evaluate(()=>localStorage.getItem('little-light-save')));
+ await p.evaluate(()=>{window.__noSaveOnExit=true;localStorage.clear()});await p.goto('http://localhost:8793/index.html');await wait();
+ ok('after wiping storage the game starts fresh',await p.evaluate(()=>!localStorage.getItem('little-light-save')||!JSON.parse(localStorage.getItem('little-light-save')).mdone.length));
+ const err=await p.evaluate(c=>{const e=window.__backup.restoreCode(c);window.__noSaveOnExit=true;return e},code);ok('the good code restores without an error',err==='',err);
+ await p.goto('http://localhost:8793/index.html');await wait();
+ const after=await p.evaluate(()=>JSON.parse(localStorage.getItem('little-light-save')));
+ ok('missions, lights, friends and position are back exactly',JSON.stringify(after.mdone)==='["N01","N02"]'&&JSON.stringify(after.lights)==='[1,3]'&&after.friend===1&&after.talk===1&&Math.abs(after.px+12)<.01&&Math.abs(after.pz+30)<.01,{mdone:after.mdone,lights:after.lights,px:after.px,pz:after.pz});
+ ok('the title offers to keep playing',await p.evaluate(()=>/Keep playing/.test(document.getElementById('bPlay').textContent)));
+ await p.click('#bPlay');await p.waitForTimeout(1200);ok('the restored game opens in play',await p.evaluate(()=>window.__ll.playing===true||!document.getElementById('title').classList.contains('on')));
+ const ui=await p.evaluate(()=>({b:!!document.getElementById('bBackup'),r:!!document.getElementById('bRestore'),t:!!document.getElementById('backupBox')}));ok('the grown-ups page has the backup and restore buttons',ui.b&&ui.r&&ui.t,ui);
+ console.log(fail?'FAILED '+fail:'ALL PASSED');await b.close();srv.close();process.exit(fail?1:0)})().catch(e=>{console.log('CRASH',e.message);process.exit(1)});
