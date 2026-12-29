@@ -2,7 +2,7 @@
 // and three small adaptations for three.js 0.147, each marked below.
 // Integrate into the existing Three.js build; caller supplies the same THREE.
 // Terrain detail is physical world scale; no asset URL is hard-coded.
-async function installGroundDetail({THREE,gltf,textureURL,mobile=false}) {
+async function installGroundDetail({THREE,gltf,textureURL,mobile=false,paint=null}) {
   if(!gltf?.scene)throw Error('Original GLTF result required');
   const detail=await new THREE.TextureLoader().loadAsync(textureURL);
   detail.wrapS=detail.wrapT=THREE.RepeatWrapping;
@@ -10,6 +10,10 @@ async function installGroundDetail({THREE,gltf,textureURL,mobile=false}) {
   detail.anisotropy=mobile?2:4;
   detail.generateMipmaps=true;
   detail.minFilter=THREE.LinearMipmapLinearFilter;
+  // Stage 3 (opening area): the pack's painted grass and clay-path surfaces, laid over the ground inside one circle. If either picture fails to load the ground stays as it was.
+  let pGrass=null,pClay=null;
+  if(paint){try{[pGrass,pClay]=await Promise.all([paint.grass,paint.clay].map(u=>new THREE.TextureLoader().loadAsync(u)));for(const t of [pGrass,pClay]){t.wrapS=t.wrapT=THREE.RepeatWrapping;t.encoding=THREE.LinearEncoding;t.anisotropy=mobile?2:4;t.generateMipmaps=true;t.minFilter=THREE.LinearMipmapLinearFilter}}catch(e){console.warn('painted ground not loaded:',e&&e.message);pGrass=pClay=null}}
+  const painted=!!(pGrass&&pClay);
   const terrain=[], materials=new Map();
   gltf.scene.traverse(o=>{
     if(!o.isMesh||!/^Terrain_\d+_\d+/.test(o.name))return;
@@ -20,10 +24,10 @@ async function installGroundDetail({THREE,gltf,textureURL,mobile=false}) {
       mat=source.clone();const before=source.onBeforeCompile;
       mat.onBeforeCompile=function(shader,renderer){
         before?.call(this,shader,renderer);
-        shader.uniforms.llDetail={value:detail};
+        shader.uniforms.llDetail={value:detail};if(painted){shader.uniforms.llGrassTex={value:pGrass};shader.uniforms.llClayTex={value:pClay};shader.uniforms.llArea={value:new THREE.Vector3(paint.area[0],paint.area[1],paint.area[2])}}
         shader.vertexShader=shader.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 llGroundWorld;');
         shader.vertexShader=shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nllGroundWorld=(modelMatrix*vec4(transformed,1.0)).xyz;');
-        shader.fragmentShader=shader.fragmentShader.replace('#include <common>','#include <common>\nuniform sampler2D llDetail; varying vec3 llGroundWorld;');
+        shader.fragmentShader=shader.fragmentShader.replace('#include <common>','#include <common>\nuniform sampler2D llDetail; varying vec3 llGroundWorld;'+(painted?'\nuniform sampler2D llGrassTex;uniform sampler2D llClayTex;uniform vec3 llArea;':''));
         shader.fragmentShader=shader.fragmentShader.replace('#include <map_fragment>',`#include <map_fragment>
           vec2 llUV=llGroundWorld.xz*.65;
           vec3 llTex=texture2D(llDetail,llUV).rgb;
@@ -34,11 +38,20 @@ async function installGroundDetail({THREE,gltf,textureURL,mobile=false}) {
           // Stage 2: broad painted patches across the meadow (sunny yellow-green against deeper cool green), from the same texture read very large
           float llMac=texture2D(llDetail,llGroundWorld.xz*.0123+vec2(.13,.57)).g*.6+texture2D(llDetail,llGroundWorld.zx*.0371+vec2(.61,.22)).r*.4;
           float llPatch=smoothstep(.40,.62,llMac);
+          float llEdgeRaw=diffuseColor.g-diffuseColor.r;
           diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*mix(vec3(.86,.97,.90),vec3(1.13,1.07,.78),llPatch),llGrass*.85);
+          ${painted?`{float llA=1.0-smoothstep(llArea.z*.58,llArea.z,distance(llGroundWorld.xz,llArea.xy));
+            if(llA>0.0){vec3 gA=texture2D(llGrassTex,llGroundWorld.xz*.083).rgb;gA*=gA;vec3 gB=texture2D(llGrassTex,llGroundWorld.zx*.29+vec2(.37,.11)).rgb;gB*=gB;vec3 cT=texture2D(llClayTex,llGroundWorld.xz*.19).rgb;cT*=cT;
+              float llN=texture2D(llDetail,llGroundWorld.xz*.13+vec2(.2,.7)).g;
+              float llE=smoothstep(-.014,.014,llEdgeRaw-.018+(llN-.5)*.075);            // a firm, slightly wavering line where grass meets path
+              vec3 llG=mix(gA,gB,.42)*vec3(.86,.98,.62)*mix(.8,1.22,llPatch);
+              vec3 llC=cT*vec3(.98,.93,.84)*mix(.9,1.05,llN);
+              float llLip=llE*(1.0-llE)*4.0;
+              diffuseColor.rgb=mix(diffuseColor.rgb,mix(llC,llG,llE)*(1.0-llLip*.2),llA);}}`:''}
         `);
       };
       const key=source.customProgramCacheKey?.()??'';
-      mat.customProgramCacheKey=()=>key+'|little-light-ground-detail-v2|'+(mobile?'mobile':'full');
+      mat.customProgramCacheKey=()=>key+'|little-light-ground-detail-v3|'+(mobile?'mobile':'full')+(painted?'|painted':'');
       mat.needsUpdate=true;materials.set(source,mat);
     }
     terrain.push({o,source});o.material=mat;

@@ -31,6 +31,8 @@ import audio_assets, shutil
 aud_cfg, _ = audio_assets.config('audio/'); shutil.rmtree(os.path.join(R, 'dist/audio'), ignore_errors=True)
 for rel, pth in audio_assets.files().items(): os.makedirs(os.path.dirname(os.path.join(R, 'dist/audio', rel)), exist_ok=True); shutil.copyfile(pth, os.path.join(R, 'dist/audio', rel))
 m2_files = m2_assets.prepare()
+opening = json.load(open(os.path.join(R, 'assets/world/opening.json')))
+full_ids = sorted({f[0] for f in opening['flowers']})
 compose_ids = {i for v in json.load(open(os.path.join(R, 'assets/world/compose.json')))['kits'].values() for i in v}
 # Valley Complete Art 02 extras that are switched on: the painted sky and five landmark pieces, each its own small file
 art_cfg = None
@@ -40,6 +42,7 @@ if os.path.isdir(os.path.join(R, 'assets/valley-art-02/hero')):
     art_cfg = {'sky': 'art/sky.jpg', 'hero': {}}
     for f in sorted(os.listdir(os.path.join(R, 'assets/valley-art-02/hero'))):
         open(os.path.join(R, 'dist/art', f[:-4] + '.json'), 'w').write('["' + b64('assets/valley-art-02/hero/' + f) + '"]\n'); art_cfg['hero'][f[:-4]] = 'json:art/' + f[:-4] + '.json'
+    shutil.copyfile(os.path.join(R, 'assets/valley-art-02/surface/grass_meadow_albedo.jpg'), os.path.join(R, 'dist/art/grass.jpg')); shutil.copyfile(os.path.join(R, 'assets/valley-art-02/surface/clay_path_albedo.jpg'), os.path.join(R, 'dist/art/clay.jpg')); art_cfg['ground'] = {'grass': 'art/grass.jpg', 'clay': 'art/clay.jpg'}
     art_cfg['amb'] = {}
     for f in sorted(os.listdir(os.path.join(R, 'assets/valley-art-02/ambient'))):
         open(os.path.join(R, 'dist/art', 'amb_' + f[:-4] + '.json'), 'w').write('["' + b64('assets/valley-art-02/ambient/' + f) + '"]\n'); art_cfg['amb'][f[:-4]] = 'json:art/amb_' + f[:-4] + '.json'
@@ -59,8 +62,9 @@ data = ("<script>/* embedded game data: the world placement file, the valley sce
         "window.LL_VALLEY=\"json:world/valley.json\";\n"
         "window.LL_MODELS={" + ",".join(f'{n}:"{b64("assets/models/" + n + ".glb")}"' for n in ['explorer', 'noah', 'sheep', 'rabbit', 'goat', 'deer']) + "};\n"
         "window.LL_GROUND=\"data:image/jpeg;base64," + ground_jpeg() + "\";\n"
-        "window.LL_KIT={" + ",".join(f'{m}:"{b64("assets/kit91/mobile/" + m.split("_")[0] + "/" + m + ".glb")}"' for m in sorted({d[0] for d in dress} | {'tree_02_olive_ancient', 'tree_10_cypress_young', 'tree_12_juniper', 'grass_06_dry_foxtail', 'grass_08_damp_meadow'} | compose_ids)) + "};\n"
+        "window.LL_KIT={" + ",".join(f'{m}:"{b64("assets/kit91/mobile/" + m.split("_")[0] + "/" + m + ".glb")}"' for m in sorted({d[0] for d in dress} | {'tree_02_olive_ancient', 'tree_10_cypress_young', 'tree_12_juniper', 'grass_06_dry_foxtail', 'grass_08_damp_meadow'} | compose_ids)) + "".join(f',{m}:"{b64("assets/kit91/full/plant/" + m[5:] + ".glb")}"' for m in full_ids) + "};\n"
         "window.LL_DRESS=" + json.dumps(dress, separators=(',', ':')) + ";\n"
+        "window.LL_OPENING=" + rd('assets/world/opening.json') + ";\n"
         "window.LL_COMPOSE=" + rd('assets/world/compose.json') + ";\n"
         "window.LL_SCATTER=" + rd('assets/world/scatter.json') + ";\n"
         "window.LL_BUSH=" + rd('assets/veg/bushes.json') + ";\n"
