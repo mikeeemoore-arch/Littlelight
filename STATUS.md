@@ -1,3 +1,7 @@
+# Development baseline: v0.29.0-env4 (branch valley-environment-04), set by Mike 2026-12-28
+Playtest addresses (Netlify and public Claude link) remain on v0.27.0 until Mike approves a candidate. Private candidate page carries v0.29.0-env4.
+Not to start: Eden, new missions, map redesign.
+
 # Status
 
 Build: **v0.23.0** on branch `polish-v0.23`: v0.22.0 plus the eight illustrated storybook pages (stage 1 of the visual and movement polish pass). On the permanent playtest page. Stage notes: `docs/V0.23-STAGE1-STORYBOOK.md`.
