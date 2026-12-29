@@ -1,5 +1,5 @@
 "use strict";
-const $=id=>document.getElementById(id),VER='0.34.0',SAVE='little-light-save',TAU=Math.PI*2;
+const $=id=>document.getElementById(id),VER='0.35.0',SAVE='little-light-save',TAU=Math.PI*2;
 const rnd=(a,b)=>a+Math.random()*(b-a),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),hyp=Math.hypot;
 let seed=11;const R=()=>(seed=(seed*16807)%2147483647)/2147483647;
 
@@ -1150,7 +1150,7 @@ function render(){if(IN)return renderInside();
   // pulled in at once when something is in the way, let back out slowly: no pumping in and out beside trees and fences
   if(CAMS.d===null||d<CAMS.d||cdt===0)CAMS.d=d;else{CAMS.d+=(d-CAMS.d)*(1-Math.exp(-cdt*2.2));d=CAMS.d;cx=P.x-fx*cp*d;cz=P.z-fz*cp*d;cy=ty+sp*d+.35}
   {const want=58+clamp((P.spd-3.6)/2.2,0,1)*4;if(Math.abs(camera.fov-want)>.05){camera.fov+=(want-camera.fov)*(cdt?1-Math.exp(-cdt*3):1);camera.updateProjectionMatrix()}}
-  const floorY=(P.fy>ARK.deckY-1.5?-99:terr(cx,cz))+.4;if(cy<floorY)cy=floorY;
+  const tC=terr(cx,cz),floorY=(P.fy>ARK.deckY-1.5?-99:tC)+.4+clamp((tC-P.fy-.3)/1.2,0,1)*1.15;if(cy<floorY)cy=floorY;if(P.fy<=ARK.deckY-1.5){let need=cy;for(let i=1;i<5;i++){const q=i/5,gy=terr(cx+(P.x-cx)*q,cz+(P.z-cz)*q)+.45;need=Math.max(need,(gy-ty*q)/(1-q))}cy=Math.min(need,cy+4)}   /* and it is lifted until it can see the child over the lip of a bank (the child wading in the stream is no longer hidden behind the bank) */   /* v0.35: when the camera stands on ground higher than the child (a stream bank, a slope behind), it is lifted clear of the reeds and grass there instead of sitting in them */
   let lx=P.x,ly=ty,lz=P.z;
   if(dlgK>0&&noah){ // conversation: stand to one side so the child and Noah are both in the picture, above the speech box
     const mx=(P.x+noah.x)/2,mz=(P.z+noah.z)/2,my=(P.y+noah.g.position.y)/2,ax=noah.x-P.x,az=noah.z-P.z,al=Math.max(.01,hyp(ax,az)),nx=az/al,nz=-ax/al;
@@ -1163,7 +1163,10 @@ function render(){if(IN)return renderInside();
   else dlgSide=0;
   if(CAMS.intro!=null&&!IN){CAMS.intro+=cdt;const u=clamp(CAMS.intro/4.2,0,1),k=u*u*(3-2*u),fx2=Math.sin(camYaw),fz2=Math.cos(camYaw),sx=P.x-fx2*13+fz2*3,sy=P.y+8.5,sz=P.z-fz2*13-fx2*3,tx=P.x+fx2*26,ty2=P.y+2.5,tz=P.z+fz2*26;
     cx=sx+(cx-sx)*k;cy=sy+(cy-sy)*k;cz=sz+(cz-sz)*k;lx=tx+(lx-tx)*k;ly=ty2+(ly-ty2)*k;lz=tz+(lz-tz)*k;if(u>=1)CAMS.intro=null}
-  camera.position.set(cx,cy,cz);camera.lookAt(lx,ly,lz);cullTiles();if(daylight){daylight.update(camera.position);if(shadowsOn){const sh=daylight.sun.shadow;sh.autoUpdate=false;sh.needsUpdate=(shadowTick=1-shadowTick)===0}}renderer.render(scene,camera);   // the shadow picture is redrawn every second frame
+  camera.position.set(cx,cy,cz);camera.lookAt(lx,ly,lz);
+  /* v0.35: nothing closer than about a metre to the lens is drawn, so reeds, tall grass and twigs right at the camera no longer fill the screen. The cut is kept shorter than the camera's height over the ground (and a third of its distance to the child), so the ground and the child are never cut. */
+  {const gH=Math.max(terr(cx,cz),P.fy>terr(P.x,P.z)+.5?P.fy:-99),nr=clamp(Math.min(hyp(cx-P.x,cz-P.z)*.3,(cy-gH)*.95),.2,1.25);if(Math.abs(nr-camera.near)>.03){camera.near=nr;camera.updateProjectionMatrix()}}
+  cullTiles();if(daylight){daylight.update(camera.position);if(shadowsOn){const sh=daylight.sun.shadow;sh.autoUpdate=false;sh.needsUpdate=(shadowTick=1-shadowTick)===0}}renderer.render(scene,camera);   // the shadow picture is redrawn every second frame
 }
 let last=0,fpsN=0,fpsT=0,gq=0,gqLow=0,gqHigh=0,gqUps=0,gqWarm=0,gqCeil=0,gqUpT=-99;
 const GQ=[1,.8,.64,.5];   // share of the device's full sharpness at each quality step
