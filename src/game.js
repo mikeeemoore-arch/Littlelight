@@ -1,5 +1,5 @@
 "use strict";
-const $=id=>document.getElementById(id),VER='0.27.0',SAVE='little-light-save',TAU=Math.PI*2;
+const $=id=>document.getElementById(id),VER='0.28.0-nature3',SAVE='little-light-save',TAU=Math.PI*2;
 const rnd=(a,b)=>a+Math.random()*(b-a),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),hyp=Math.hypot;
 let seed=11;const R=()=>(seed=(seed*16807)%2147483647)/2147483647;
 
@@ -72,11 +72,14 @@ const lazyQ=[];function lazy(fn){if(window.LL_LAZY&&!valleyOK)lazyQ.push(fn);els
 const DRESS=window.LL_DRESS||[],SCAT=window.LL_SCATTER||{grass:[],ferns:[],trees:[],shrubs:[],treeColliders:[]};
 DRESS.forEach((d,i)=>{const c=d[4];if(!c)return;window.LL_WORLD.colliders.push(typeof c==='number'?{id:'dress_'+i,type:'circle',x:d[1],z:d[2],radius:c,kind:'prop'}:{id:'dress_'+i,type:'box',x:d[1],z:d[2],halfX:c[0],halfZ:c[1],yaw:0,kind:'prop'})});
 SCAT.treeColliders.forEach(c=>window.LL_WORLD.colliders.push(c));
-const COMP=window.LL_COMPOSE||null,OPEN=window.LL_ART&&window.LL_OPENING||null;
+const COMP=window.LL_COMPOSE||null,OPEN=window.LL_ART&&window.LL_OPENING||null,NAT3=OPEN&&window.LL_N3||null;
 /* The opening area (start to the first crossroads) is dressed by hand from assets/world/opening.json. Inside its box the simple trees and the three scattered boulders give way to the detailed pieces. */
 const inOpen=(x,z)=>OPEN&&x>OPEN.box[0]&&x<OPEN.box[1]&&z>OPEN.box[2]&&z<OPEN.box[3];
 if(OPEN&&COMP){const gone=COMP.rocks.filter(q=>inOpen(q[0],q[1])&&q[4]!==4);COMP.rocks=COMP.rocks.filter(q=>!gone.includes(q));COMP.colliders=COMP.colliders.filter(c=>!(c.kind==='rock'&&gone.some(q=>hyp(q[0]-c.x,q[1]-c.z)<.2)));
   COMP.trees=COMP.trees.filter(q=>!OPEN.hide_trees.some(h=>hyp(h[0]-q[0],h[1]-q[1])<.3));SCAT.trees=SCAT.trees.filter(q=>!OPEN.hide_trees.some(h=>hyp(h[0]-q[0],h[1]-q[1])<.3))}
+const N3X={trees:[],bushes:[]};
+if(NAT3&&COMP){N3X.trees=COMP.trees.filter(q=>inOpen(q[0],q[1]));COMP.trees=COMP.trees.filter(q=>!inOpen(q[0],q[1]));N3X.bushes=COMP.bushes.filter(q=>inOpen(q[0],q[1])).map(q=>[q[0],q[1],q[2]]);COMP.bushes=COMP.bushes.filter(q=>!inOpen(q[0],q[1]));
+  SCAT.shrubs.filter(q=>inOpen(q[0],q[1])).forEach(q=>N3X.bushes.push([q[0],q[1],1]));SCAT.shrubs=SCAT.shrubs.filter(q=>!inOpen(q[0],q[1]))}
 if(COMP)COMP.colliders.forEach(c=>window.LL_WORLD.colliders.push(c));
 if(OPEN){const C=window.LL_WORLD.colliders;OPEN.trees.forEach((t,i)=>{if(t[5])C.push({id:'open_tree_'+i,type:'circle',x:t[1],z:t[2],radius:t[5],kind:'tree'})});
   OPEN.stones.forEach((s,i)=>{if(s[2]>=.48)C.push({id:'open_stone_'+i,type:'circle',x:s[0],z:s[1],radius:+(s[2]*.82).toFixed(2),kind:'rock'})});
@@ -397,6 +400,10 @@ function openingArt(root,cellOf,grassSrc,up){
   root.traverse(o=>{if(!/^Tree/.test(o.userData.mn||''))return;const hit=(x,z)=>OPEN.hide_trees.some(h=>hyp(h[0]-x,h[1]-z)<1.3);
     if(o.isInstancedMesh){let ch=false;const v=new THREE.Vector3();for(let i=0;i<o.count;i++){o.getMatrixAt(i,M4);v.setFromMatrixPosition(M4).applyMatrix4(o.matrixWorld);if(hit(v.x,v.z)){M4.makeScale(0,0,0);o.setMatrixAt(i,M4);ch=true;made.hidden=(made.hidden||0)+1}}if(ch)o.instanceMatrix.needsUpdate=true}
     else if(o.isMesh){const v=new THREE.Vector3();o.getWorldPosition(v);if(hit(v.x,v.z)){o.visible=false;made.hidden=(made.hidden||0)+1}}});
+  const old={bush:[],stone:[]};
+  if(NAT3)root.traverse(o=>{const mn=o.userData.mn||'',kind=/^Bush/.test(mn)?'bush':/^Stone/.test(mn)&&mn!=='Stone_variant_compose'?'stone':null;if(!kind||!o.isInstancedMesh)return;let ch=false;const v=new THREE.Vector3(),sc=new THREE.Vector3(),qq=new THREE.Quaternion(),W4=new THREE.Matrix4();
+    for(let i=0;i<o.count;i++){o.getMatrixAt(i,M4);W4.multiplyMatrices(o.matrixWorld,M4).decompose(v,qq,sc);if(sc.x>1e-4&&inOpen(v.x,v.z)&&hyp(v.x-BURROW.x,v.z-BURROW.z)>2.5){old[kind].push([v.x,v.z,sc.x,v.y]);M4.makeScale(0,0,0);o.setMatrixAt(i,M4);ch=true}}if(ch)o.instanceMatrix.needsUpdate=true});
+  made.oldBush=old.bush.length;made.oldStone=old.stone.length;
   // 2. rounded field stones: smooth, speckled, mossy on top, darker where they meet the ground
   const stoneGeo=seed=>{const g0=new THREE.IcosahedronGeometry(1,2),p=g0.attributes.position,C=new Float32Array(p.count*3),ph=seed*1.7;
     for(let i=0;i<p.count;i++){let x=p.getX(i),y=p.getY(i),z=p.getZ(i);const n=1+.13*Math.sin(x*2.3+ph)*Math.cos(z*2.1-ph)+.09*Math.sin(y*3.1+x*1.7+ph*2)+.05*Math.cos(z*4.3+y*2+ph);x*=n*(1+.12*Math.sin(ph));z*=n*(.86+.1*Math.cos(ph));y=y*n*.62+.26;if(y<-.05)y=-.05+(y+.05)*.25;p.setXYZ(i,x,y,z);
@@ -413,7 +420,7 @@ function openingArt(root,cellOf,grassSrc,up){
         if(k<n){const x2=ax+(bx-ax)*(t+.5/n)+(rr()-.5)*.06,z2=az+(bz-az)*(t+.5/n)+(rr()-.5)*.06,r2=.24+rr()*.06;SL[(k+1)%3].push({x:x2,z:z2,y:y+.34,ry:rr()*TAU,sx:r2,sy:r2*.8,sz:r2})}
         if(rr()<.4){const a=rr()*TAU;SL[(k+2)%3].push({x:x+Math.cos(a)*.42,z:z+Math.sin(a)*.42,y:y-.02,ry:rr()*TAU,sx:.1,sy:.08,sz:.1})}
         shade.push([x,z,.62])}}});
-  SL.forEach((L,i)=>inst(SG[i],stoneMat,L,'big',{mn:'Stone_variant_opening'},true));made.stones=SL[0].length+SL[1].length+SL[2].length;
+  if(!NAT3)SL.forEach((L,i)=>inst(SG[i],stoneMat,L,'big',{mn:'Stone_variant_opening'},true));made.stones=SL[0].length+SL[1].length+SL[2].length;
   // 4. a waymark where the path divides, and a log to sit on under the olive
   OPEN.signposts.forEach(p=>{const G2=new THREE.Group(),y=terr(p[0],p[1]),post=new THREE.Mesh(new THREE.CylinderGeometry(.07,.09,1.75,7),mat.dark);post.position.y=.875;G2.add(post);
     [[1.42,-1.35,.62],[1.12,.35,.5]].forEach(b=>{const sh=new THREE.Shape();sh.moveTo(0,-.11);sh.lineTo(b[2],-.11);sh.lineTo(b[2]+.16,0);sh.lineTo(b[2],.11);sh.lineTo(0,.11);sh.closePath();const m=new THREE.Mesh(new THREE.ExtrudeGeometry(sh,{depth:.035,bevelEnabled:false}),mat.plank);m.position.set(0,b[0],-.018);const h=new THREE.Group();h.add(m);h.rotation.y=b[1]+p[2];G2.add(h)});
@@ -423,7 +430,7 @@ function openingArt(root,cellOf,grassSrc,up){
     const st=new THREE.Mesh(new THREE.CylinderGeometry(.2,.24,.34,8),mat.wood2);st.position.set(.3,.17,.75);G2.add(st);G2.traverse(o=>{if(o.isMesh)o.castShadow=true});G2.rotation.y=l[2];G2.position.set(l[0],y,l[1]);cellOf(l[0],l[1]).big.add(G2);shade.push([l[0],l[1],1.1]);shade.push([l[0]+.75*Math.sin(l[2])+.3*Math.cos(l[2]),l[1]+.75*Math.cos(l[2])-.3*Math.sin(l[2]),.4])});
   // 5. the pack's own full-detail flowers, placed one by one beside the path, the walls and the stones
   const petalMat=new THREE.MeshLambertMaterial({vertexColors:true,side:THREE.DoubleSide});petalMat.name='Little Light opening flowers';
-  OPEN.flowers.forEach(f=>{const g0=kitVeg[f[0]];if(!g0)return;const geo=g0.clone();up(geo);const p=geo.attributes.position,ix=geo.index;if(ix)for(let t=0;t<ix.count;t+=3){const a=ix.getX(t),b=ix.getX(t+1),c=ix.getX(t+2),ux=p.getX(b)-p.getX(a),uz=p.getZ(b)-p.getZ(a),vx=p.getX(c)-p.getX(a),vz=p.getZ(c)-p.getZ(a);if(uz*vx-ux*vz<0){ix.setX(t+1,c);ix.setX(t+2,b)}}
+  if(!NAT3)OPEN.flowers.forEach(f=>{const g0=kitVeg[f[0]];if(!g0)return;const geo=g0.clone();up(geo);const p=geo.attributes.position,ix=geo.index;if(ix)for(let t=0;t<ix.count;t+=3){const a=ix.getX(t),b=ix.getX(t+1),c=ix.getX(t+2),ux=p.getX(b)-p.getX(a),uz=p.getZ(b)-p.getZ(a),vx=p.getX(c)-p.getX(a),vz=p.getZ(c)-p.getZ(a);if(uz*vx-ux*vz<0){ix.setX(t+1,c);ix.setX(t+2,b)}}
     const c=geo.attributes.color,C=new Float32Array(c.count*3);for(let i=0;i<c.count;i++){const r=c.getX(i),gg=c.getY(i),b=c.getZ(i),green=gg>r*1.08&&gg>b*1.08,l=(r+gg+b)/3,k=green?1:1.3,m=green?1.75:1.15;C[i*3]=Math.min(1,(l+(r-l)*k)*m);C[i*3+1]=Math.min(1,(l+(gg-l)*k)*m);C[i*3+2]=Math.min(1,(l+(b-l)*k)*m)}geo.setAttribute('color',new THREE.BufferAttribute(C,3));
     const tall=/lavender/.test(f[0])?1.25:1,L=[];f[1].forEach(q=>{for(let k=0;k<3;k++){const a=rr()*TAU,d=k?.12+rr()*.2:0,x=q[0]+Math.cos(a)*d,z=q[1]+Math.sin(a)*d,sc=(.82+rr()*.3)*(k?.85:1);L.push({x,z,y:terr(x,z)-.01,ry:rr()*TAU,sx:sc,sy:sc*tall,sz:sc})}});
     inst(geo,petalMat,L,'mid',{mn:'Wildflower_variant_opening',littleLightMotion:'flower'});made.flowers=(made.flowers||0)+L.length});
@@ -439,7 +446,63 @@ function openingArt(root,cellOf,grassSrc,up){
   {const cv=document.createElement('canvas');cv.width=cv.height=64;const x=cv.getContext('2d'),gr=x.createRadialGradient(32,32,1,32,32,31);gr.addColorStop(0,'rgba(0,0,0,1)');gr.addColorStop(.6,'rgba(0,0,0,.5)');gr.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=gr;x.fillRect(0,0,64,64);
     const bm=new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(cv),color:lin(0x16301f),transparent:true,opacity:.31,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-3}),pg=new THREE.PlaneGeometry(1,1);pg.rotateX(-Math.PI/2);
     inst(pg,bm,shade.map(q=>({x:q[0]+q[2]*.14,z:q[1]-q[2]*.1,y:terr(q[0],q[1])+.035,ry:.7,sx:q[2]*2.9,sy:1,sz:q[2]*2.4})),'big',{mn:'opening_contact_shadow'});made.contact=shade.length}
+  if(NAT3)n3Install(cellOf,{SL,old,rr});
   return made}
+/* ---- Valley Nature 03 (opening area only). Models are loaded with GLTFLoader as they are: every primitive, UVs, vertex colours and indices kept.
+   The three pictures are shipped once and given to every model by material name; leaves are alpha-cutout at 0.4 (no blending), double-sided, and cast cutout shadows. ---- */
+const n3={mats:null,tpl:{},trees:[],t:{value:0},acc:0,stats:{trees:0,bushes:0,rocks:0,plants:0,hero:0}};
+function n3Mats(){if(n3.mats)return n3.mats;const TL=new THREE.TextureLoader(),T=(u,rep)=>{const t=TL.load(u);t.encoding=THREE.sRGBEncoding;t.flipY=false;t.wrapS=t.wrapT=rep?THREE.RepeatWrapping:THREE.ClampToEdgeWrapping;t.anisotropy=COARSE?2:4;return t};
+  const leafT=T(NAT3.tex.leaf,false),bark=new THREE.MeshLambertMaterial({map:T(NAT3.tex.bark,true),vertexColors:true}),stone=new THREE.MeshLambertMaterial({map:T(NAT3.tex.stone,true),vertexColors:true}),
+    leaf=new THREE.MeshLambertMaterial({map:leafT,vertexColors:true,alphaTest:.4,side:THREE.DoubleSide}),petal=new THREE.MeshLambertMaterial({vertexColors:true,side:THREE.DoubleSide});
+  bark.name='NAT3 bark';stone.name='NAT3 stone';leaf.name='NAT3 leaf cutout';petal.name='NAT3 petals';
+  const sway=(m,amp)=>{m.onBeforeCompile=sh=>{sh.uniforms.llT=n3.t;sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nuniform float llT;').replace('#include <begin_vertex>',`#include <begin_vertex>
+      {float llH=smoothstep(.2,4.2,position.y);vec3 llO=vec3(modelMatrix[3].x,0.,modelMatrix[3].z);
+      #ifdef USE_INSTANCING
+        llO+=vec3(instanceMatrix[3].x,0.,instanceMatrix[3].z);
+      #endif
+      float llW=sin(llT*1.25+llO.x*.37+llO.z*.29+position.y*.6)+.5*sin(llT*2.3+position.x*1.7+llO.z);
+      transformed.x+=llW*(${amp[0]}+${amp[1]}*llH);transformed.z+=llW*.6*(${amp[0]}+${amp[1]}*llH);}`);
+      // both faces of a leaf card are lit by the same rounded normal, so undersides do not go black
+      sh.fragmentShader=sh.fragmentShader.replace('#include <normal_fragment_begin>','float faceDirection=1.0;vec3 normal=normalize(vNormal);vec3 geometryNormal=normal;')};m.customProgramCacheKey=()=>'n3sway'+amp.join('_')};
+  sway(leaf,['.008','.03']);sway(petal,['.006','.05']);
+  const depth=new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking,map:leafT,alphaTest:.4});
+  return n3.mats={bark,stone,leaf,petal,depth}}
+function n3Round(geo,k){const p=geo.attributes.position,n0=geo.attributes.normal;if(!n0)return;geo.computeBoundingBox();const bb=geo.boundingBox,cx=(bb.min.x+bb.max.x)/2,cz=(bb.min.z+bb.max.z)/2,cy=bb.min.y-(bb.max.y-bb.min.y)*.3,N=new Float32Array(p.count*3);
+  for(let i=0;i<p.count;i++){let sx=p.getX(i)-cx,sy=p.getY(i)-cy,sz=p.getZ(i)-cz;const sl=Math.hypot(sx,sy,sz)||1;let nx=n0.getX(i)*(1-k)+sx/sl*k,ny=n0.getY(i)*(1-k)+sy/sl*k,nz=n0.getZ(i)*(1-k)+sz/sl*k;const nl=Math.hypot(nx,ny,nz)||1;N[i*3]=nx/nl;N[i*3+1]=ny/nl;N[i*3+2]=nz/nl}
+  geo.setAttribute('normal',new THREE.BufferAttribute(N,3))}
+function n3Load(id,lod){const key=lod+id;if(n3.tpl[key])return n3.tpl[key];const url=NAT3.models[id]&&NAT3.models[id][lod];if(!url)return n3.tpl[key]=Promise.resolve(null);const M=n3Mats();
+  return n3.tpl[key]=new Promise(res=>parseAsset(new THREE.GLTFLoader(),url,g=>{const parts=[];g.scene.updateMatrixWorld(true);g.scene.traverse(o=>{if(!o.isMesh)return;const nm=o.material&&o.material.name||'',geo=o.geometry;geo.applyMatrix4(o.matrixWorld);
+      const kind=/Leaf/.test(nm)?'leaf':/bark/i.test(nm)?'bark':/stone/i.test(nm)?'stone':'petal';if(kind==='leaf')n3Round(geo,.72);if(kind==='petal'){const n=geo.attributes.normal;for(let i=0;i<n.count;i++)n.setXYZ(i,n.getX(i)*.3,Math.abs(n.getY(i))*.3+.7,n.getZ(i)*.3)}
+      parts.push({geo,mat:M[kind],kind})});res(parts)},()=>res(null)))}
+function n3Tree(parts){const G2=new THREE.Group();parts.forEach(p=>{const m=new THREE.Mesh(p.geo,p.mat);m.castShadow=true;m.receiveShadow=p.kind==='bark';if(p.kind==='leaf')m.customDepthMaterial=n3.mats.depth;G2.add(m)});return G2}
+function n3Install(cellOf,ctx){const rr=ctx.rr,M4=new THREE.Matrix4(),qt=new THREE.Quaternion(),e=new THREE.Euler();
+  // trees: the hand-placed ones, plus the cypress walk inside the box as a varied mix of tall cypress, young cypress and juniper
+  const CY=['tree_09_cypress_tall','tree_10_cypress_young','tree_12_juniper','tree_09_cypress_tall','tree_10_cypress_young'],KIT=window.LL_COMPOSE?window.LL_COMPOSE.kits.trees:[];
+  const list=OPEN.trees.map(t=>({id:t[0],x:t[1],z:t[2],ry:t[3],s:t[4]})).concat(N3X.trees.map((q,i)=>({id:q[4]===1?CY[i%CY.length]:(NAT3.models[KIT[q[4]]]?KIT[q[4]]:'tree_01_olive_spreading'),x:q[0],z:q[1],ry:q[3],s:q[2]*(q[4]===1?[1,.82,.7,1.08,.9][i%5]:1)})));
+  list.forEach(it=>{const G2=new THREE.Group();G2.position.set(it.x,terr(it.x,it.z)-.04,it.z);G2.rotation.y=it.ry;G2.scale.setScalar(it.s);cellOf(it.x,it.z).big.add(G2);it.g=G2;it.lod=null;n3.trees.push(it);
+    n3Load(it.id,'m').then(parts=>{if(!parts)return;it.mob=n3Tree(parts);G2.add(it.mob);n3.stats.trees++})});
+  // everything small is instanced: one draw per primitive per 25 m cell
+  const inst=(id,items,group,shadow)=>{if(!items.length)return;n3Load(id,'m').then(parts=>{if(!parts)return;const per=new Map();items.forEach(q=>{const c=cellOf(q.x,q.z);(per.get(c)||per.set(c,[]).get(c)).push(q)});
+      per.forEach((L,c)=>parts.forEach(p=>{const m=new THREE.InstancedMesh(p.geo,p.mat,L.length);L.forEach((q,i)=>{e.set(0,q.ry||0,0);qt.setFromEuler(e);M4.compose(new THREE.Vector3(q.x,q.y,q.z),qt,new THREE.Vector3(q.sx,q.sy||q.sx,q.sx));m.setMatrixAt(i,M4)});
+        m.frustumCulled=false;m.userData.mn='N3_'+id;if(shadow){m.castShadow=true;m.receiveShadow=p.kind!=='leaf';if(p.kind==='leaf')m.customDepthMaterial=n3.mats.depth}if(group==='mid')m.userData.full=0;c[group].add(m)}))})};
+  // rocks: the hand-placed stones, steps and walls; the valley's own stones in the box; the dressing boulders
+  const RK=['rock_05_river_roundstone','rock_01_sandstone_boulder','rock_03_moss_boulder','rock_08_chalk_stone','rock_09_striated_sandstone'],byId={};const put=(id,q)=>{(byId[id]||(byId[id]=[])).push(q)};
+  ctx.SL.forEach((L,v)=>L.forEach((q,i)=>{const flat=q.sy/q.sx<.4,tiny=q.sx<.15;put(flat?'rock_06_river_flatstone':RK[(v+i)%(tiny?3:5)],{x:q.x,z:q.z,y:q.y+(flat?.02:0),ry:q.ry,sx:q.sx/.8,sy:flat?q.sx/.8*.8:q.sy/.62/.8*.9});n3.stats.rocks++}));
+  ctx.old.stone.forEach((q,i)=>{put(RK[i%5],{x:q[0],z:q[1],y:terr(q[0],q[1])-.05,ry:rr()*TAU,sx:clamp(q[2],.5,1.6)});n3.stats.rocks++});
+  DRESS.forEach(d=>{if(NAT3.models[d[0]]&&/^rock_/.test(d[0])&&inOpen(d[1],d[2])){put(d[0],{x:d[1],z:d[2],y:terr(d[1],d[2])+d[5],ry:d[3],sx:1});n3.stats.rocks++}});
+  Object.keys(byId).forEach(id=>inst(id,byId[id],'big',true));
+  // bushes: one new shrub where each rounded one stood
+  const BU=['bush_01_rosemary','bush_02_sage','bush_04_rounded_myrrh','bush_05_flowering_cistus','bush_07_thornless_hawthorn','bush_06_low_thyme'],bb={};
+  ctx.old.bush.map(q=>[q[0],q[1],clamp(q[2],.75,1.5)]).concat(N3X.bushes).forEach((q,i)=>{const id=BU[(i*7+Math.floor(q[0]*3))%BU.length>>>0]||BU[0];(bb[id]||(bb[id]=[])).push({x:q[0],z:q[1],y:terr(q[0],q[1])-.03,ry:rr()*TAU,sx:q[2]*(.9+rr()*.3)});n3.stats.bushes++});
+  Object.keys(bb).forEach(id=>inst(id,bb[id],'big',true));
+  // flowers and a few ferns, at the hand-picked spots
+  OPEN.flowers.forEach(f=>{const L=[];f[1].forEach(q=>{for(let k=0;k<2;k++){const a=rr()*TAU,d=k?.14+rr()*.2:0,x=q[0]+Math.cos(a)*d,z=q[1]+Math.sin(a)*d,sc=(.8+rr()*.3)*(k?.85:1);L.push({x,z,y:terr(x,z)-.01,ry:rr()*TAU,sx:sc,sy:sc*(/lavender/.test(f[0])?1.2:1)});n3.stats.plants++}});inst(f[0],L,'mid',false)});
+  inst('plant_08_fern',OPEN.trees.filter(t=>hyp(t[1]+24,t[2]-70)<22).flatMap(t=>[0,1,2].map(k=>{const a=rr()*TAU,d=.9+rr()*.8,x=t[1]+Math.cos(a)*d,z=t[2]+Math.sin(a)*d;return {x,z,y:terr(x,z)-.01,ry:rr()*TAU,sx:1+rr()*.4}})).filter(q=>!onRoad(q.x,q.z)),'mid',false)}
+// hero detail for the few trees right beside the child; everything else stays on the mobile model. A gap between the two distances stops flicker.
+function n3Update(dt){n3.t.value+=dt;n3.acc+=dt;if(n3.acc<.25||!n3.trees.length)return;n3.acc=0;
+  const near=n3.trees.map(it=>({it,d:hyp(it.x-P.x,it.z-P.z)})).filter(o=>o.d<(o.it.lod==='h'?16:12.5)&&gq<3).sort((a,b)=>a.d-b.d).slice(0,4).map(o=>o.it);let h=0;
+  for(const it of n3.trees){const want=near.includes(it);if(want&&!it.hero&&!it.asked){it.asked=1;n3Load(it.id,'h').then(parts=>{if(parts){it.hero=n3Tree(parts);it.hero.visible=false;it.g.add(it.hero)}})}
+    const useH=want&&!!it.hero;if(it.hero)it.hero.visible=useH;if(it.mob)it.mob.visible=!useH;it.lod=useH?'h':'m';if(useH)h++}n3.stats.hero=h}
 function roadDist(x,z){let best=99;for(const r of ROADS)for(let i=1;i<r.length;i++){const ax=r[i-1][0],az=r[i-1][1],bx=r[i][0]-ax,bz=r[i][1]-az,L=bx*bx+bz*bz||1,t=clamp(((x-ax)*bx+(z-az)*bz)/L,0,1),d=hyp(x-ax-bx*t,z-az-bz*t);if(d<best)best=d}return best}
 // Far-away ground: each 50 m terrain piece gets a second, much lighter mesh (a 5 m grid with a short skirt to hide seams) used beyond the profile's 'near' distance.
 let farMat=null,shadowTick=0,shyTold=false,hullZ=-58.6;
@@ -472,7 +535,7 @@ function farRidges(){   // two pale blue ranges beyond the valley's own hills: e
     const m=new THREE.Mesh(q,new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.DoubleSide,fog:false}));m.name='LL_far_ridge_'+li;m.frustumCulled=false;m.renderOrder=-5+li;scene.add(m)})}
 function artInstall(){if(!ART)return;farRidges();   // the painted sky replaces the flat blue and the ball clouds, in the valley only; if it does not load, the old sky stays
   new THREE.TextureLoader().load(ART.sky,t=>{t.mapping=THREE.EquirectangularReflectionMapping;t.encoding=THREE.sRGBEncoding;scene.background=t;const c=new THREE.Color(0xc2d2d2).convertSRGBToLinear();scene.fog=new THREE.FogExp2(c,gq>=3?.0039:.0031);clouds.forEach(o=>o.visible=false);artSky=t},undefined,()=>console.warn('painted sky not loaded'));
-  const L=new THREE.GLTFLoader(),all=HEROES.map(h=>[h[0],h[1],h[2],h[3],1]).concat(OPEN?OPEN.trees.map(t=>[t[0],t[1],t[2],t[3],t[4]]):[]);
+  const L=new THREE.GLTFLoader(),all=HEROES.filter(h=>!(NAT3&&inOpen(h[1],h[2]))).map(h=>[h[0],h[1],h[2],h[3],1]);
   [...new Set(all.map(h=>h[0]))].forEach(name=>{if(!ART.hero[name])return;parseAsset(L,ART.hero[name],g=>{g.scene.traverse(m=>{if(m.isMesh){lambert(m);if(/^tree_/.test(name))treePolish(m.geometry);m.castShadow=true;m.receiveShadow=false}});
       all.filter(h=>h[0]===name).forEach((h,i)=>{const o=i?g.scene.clone(true):g.scene;o.position.set(h[1],terr(h[1],h[2])-.05,h[2]);o.rotation.y=h[3];o.scale.setScalar(h[4]);scene.add(o);heroObj.push(o);smallThings.push(o)})})})}
 let artSky=null;const heroObj=[];
@@ -558,7 +621,7 @@ function loadModels(done){artInstall();lazy(ambInstall);
   },e=>console.warn('model not loaded, keeping the simple version:',name)))});
   const kit=window.LL_KIT||{},kitScene={};
   [...new Set(DRESS.map(d=>d[0]))].forEach(id=>{if(kit[id])lazy(()=>parseAsset(L,kit[id],g=>{g.scene.traverse(o=>{if(o.isMesh){lambert(o);o.castShadow=true;o.receiveShadow=true}});
-    DRESS.forEach(d=>{if(d[0]!==id)return;const c=g.scene.clone(true);c.position.set(d[1],terr(d[1],d[2])+d[5],d[2]);c.rotation.y=d[3];c.userData.area=d[6];scene.add(c);dressObj.push(c);smallThings.push(c)});if(id==='prop_18_hay_bundle'&&P.hHay){const h=g.scene.clone(true);h.scale.setScalar(.3);h.position.set(0,-.02,0);h.traverse(o=>{o.castShadow=false});P.hHay.userData.fb.forEach(o=>o.visible=false);P.hHay.add(h)}},e=>console.warn('kit prop not loaded:',id)))});
+    DRESS.forEach(d=>{if(d[0]!==id||(NAT3&&NAT3.models[id]&&/^rock_/.test(id)&&inOpen(d[1],d[2])))return;const c=g.scene.clone(true);c.position.set(d[1],terr(d[1],d[2])+d[5],d[2]);c.rotation.y=d[3];c.userData.area=d[6];scene.add(c);dressObj.push(c);smallThings.push(c)});if(id==='prop_18_hay_bundle'&&P.hHay){const h=g.scene.clone(true);h.scale.setScalar(.3);h.position.set(0,-.02,0);h.traverse(o=>{o.castShadow=false});P.hHay.userData.fb.forEach(o=>o.visible=false);P.hHay.add(h)}},e=>console.warn('kit prop not loaded:',id)))});
   Object.keys(window.LL_PROPS||{}).forEach(kind=>parseAsset(L,window.LL_PROPS[kind],g=>{const sc=g.scene;sc.traverse(o=>{if(o.isMesh)o.material=new THREE.MeshLambertMaterial({color:o.material.color,map:o.material.map,vertexColors:!!o.material.vertexColors})});
     const s=kind==='rope'?1.5:1.25;[props.rope,P.hRope,...props.bundles,...props.stack,P.hBundle].forEach(h=>{if(h.userData.kind!==kind)return;h.userData.fb.visible=false;const c=sc.clone(true);c.scale.multiplyScalar(h===P.hBundle?.8:s);h.add(c)})},e=>console.warn('prop not loaded:',kind)));
 }
@@ -1040,6 +1103,7 @@ function setGfx(m){G.gfx=m;gq=window.__GQ!=null?window.__GQ:m==='low'?3:m==='aut
 function tick(t){requestAnimationFrame(tick);const raw=(t-last)/1000||0;last=t;
   if(motion&&!modal)motion.update(Math.min(raw,.1));
   if(!modal&&!IN&&!window.__LL_TEST)updAmbient(Math.min(raw,.1));
+  if(NAT3&&!IN)n3Update(Math.min(raw,.1));
   if(playing&&!modal){let rem=Math.min(raw,.2);while(rem>1e-4){const h=Math.min(rem,1/30);update(h);rem-=h}}   // a slow frame is played as several small steps, so the game never runs in slow motion
   else{const dt=Math.min(.05,raw);tNow+=dt*.3;if(playing&&LLS.talk.active)dlgStep(dt);if(modal){const a=$('act');if(a.classList.contains('on'))a.classList.remove('on')}   // nothing can be done with the gold button while a conversation, an activity or a screen is open, so it is not shown
        // the choice conversation pauses the valley; the two-person camera must still move into place
@@ -1208,7 +1272,7 @@ function start(d){document.querySelectorAll('.ver').forEach(e=>e.textContent='v'
   const pb=$('bPlay'),label=pb.textContent;pb.disabled=true;pb.textContent='Loading the valley…';
   setTimeout(()=>loadModels(()=>{pb.disabled=false;pb.textContent=label;if(!valleyOK){const f=new THREE.Mesh(new THREE.PlaneGeometry(250,200),M(0x7fbf58));f.rotation.x=-Math.PI/2;f.position.y=1.2;scene.add(f);toast('The valley art did not load on this device.',true)}}),60);
   try{window.claude&&window.claude.hot&&window.claude.hot.snapshot(()=>G)}catch(e){}
-  window.__ll={get AMB(){return AMB},updAmbient,get heroObj(){return heroObj},get artSky(){return artSky},get tNow(){return tNow},replayStart,replayEnd,miniPic,voyHold,dryGround,n8Open,seaPic,storyCard,flood,get fam(){return fam},get sea(){return sea},voyShow,voyContext,n5Open,get N5IDS(){return N5IDS},get parOn(){return parOn},boardOpen,boardNow,get scene(){return scene},get rigsN(){return rigs.length},replay,drawAudition,audChoices,AUD,surfaceKind,sfx,toast,cap,setVoice,mvYaw,aim(x,z){if(x==null){joy.x=joy.y=0;return}const a=Math.atan2(x-P.x,z-P.z)-mvYaw();joy.x=-Math.sin(a);joy.y=-Math.cos(a)},get joy(){return joy},inCamStep,contextRaw,get capT(){return capT},get renderer(){return renderer},get dlgNow(){return dlgK},setGfx,get pics(){return pics},get IN(){return IN},get inBusy(){return inBusy},inEnter,inLeave,inFree,inHit,M2D,N3,ENTR,get helper(){return helper},get inScene(){return inScene},goalRaw,n04Open,get camera(){return camera},camBlocked,get dlgK(){return dlgK},get wallT(){return wallT},get G(){return G},CTX,HAY,get modal(){return modal},arkSpot,slotObj,get hullZ(){return hullZ},gqNow:()=>gq,worldStats,lodCheck,kitVeg,farSwap,smallThings,cells,terrLod,devTeleport,devOpen,devStats,LOCS,PROFILE,get SOFT(){return SOFT},DEVS,plantFix,tiles,get scene(){return scene},get loaded(){return modelsLoaded+(valleyOK?1:0)},P,animals,noah,doves,rigs,context,update,render,nextGoal,MISSIONS,replay,PICK,piles,setCarry,props,BUNDLES,DROP,ROPE,CPS,STAGE,STAGE_C,HERD,herdOf,applySave,motes,pics,takePics,devGo,devExit,get dev(){return !!dev},get gq(){return gq},NAV,AN,terr,LIGHTS,PEN,RPEN,CLOVER,BURROW,trail,cam:(y,p)=>{camYaw=y;if(p!=null)camPitch=p},keys,jump:()=>{jumpQ=true},info:()=>({calls:renderer.info.render.calls,tris:renderer.info.render.triangles,motion:motion&&motion.stats}),get motion(){return motion},
+  window.__ll={get n3(){return n3},n3Update,get AMB(){return AMB},updAmbient,get heroObj(){return heroObj},get artSky(){return artSky},get tNow(){return tNow},replayStart,replayEnd,miniPic,voyHold,dryGround,n8Open,seaPic,storyCard,flood,get fam(){return fam},get sea(){return sea},voyShow,voyContext,n5Open,get N5IDS(){return N5IDS},get parOn(){return parOn},boardOpen,boardNow,get scene(){return scene},get rigsN(){return rigs.length},replay,drawAudition,audChoices,AUD,surfaceKind,sfx,toast,cap,setVoice,mvYaw,aim(x,z){if(x==null){joy.x=joy.y=0;return}const a=Math.atan2(x-P.x,z-P.z)-mvYaw();joy.x=-Math.sin(a);joy.y=-Math.cos(a)},get joy(){return joy},inCamStep,contextRaw,get capT(){return capT},get renderer(){return renderer},get dlgNow(){return dlgK},setGfx,get pics(){return pics},get IN(){return IN},get inBusy(){return inBusy},inEnter,inLeave,inFree,inHit,M2D,N3,ENTR,get helper(){return helper},get inScene(){return inScene},goalRaw,n04Open,get camera(){return camera},camBlocked,get dlgK(){return dlgK},get wallT(){return wallT},get G(){return G},CTX,HAY,get modal(){return modal},arkSpot,slotObj,get hullZ(){return hullZ},gqNow:()=>gq,worldStats,lodCheck,kitVeg,farSwap,smallThings,cells,terrLod,devTeleport,devOpen,devStats,LOCS,PROFILE,get SOFT(){return SOFT},DEVS,plantFix,tiles,get scene(){return scene},get loaded(){return modelsLoaded+(valleyOK?1:0)},P,animals,noah,doves,rigs,context,update,render,nextGoal,MISSIONS,replay,PICK,piles,setCarry,props,BUNDLES,DROP,ROPE,CPS,STAGE,STAGE_C,HERD,herdOf,applySave,motes,pics,takePics,devGo,devExit,get dev(){return !!dev},get gq(){return gq},NAV,AN,terr,LIGHTS,PEN,RPEN,CLOVER,BURROW,trail,cam:(y,p)=>{camYaw=y;if(p!=null)camPitch=p},keys,jump:()=>{jumpQ=true},info:()=>({calls:renderer.info.render.calls,tris:renderer.info.render.triangles,motion:motion&&motion.stats}),get motion(){return motion},
     view:(px,py,pz,tx,ty,tz)=>{camera.position.set(px,py,pz);camera.lookAt(tx,ty,tz);cullTiles();renderer.render(scene,camera)},motionStep:dt=>motion&&motion.update(dt),groundChunks:()=>groundFx&&groundFx.chunks,dressObj,DRESS,get shadowsOn(){return shadowsOn}};
   if(!window.__LL_TEST)requestAnimationFrame(tick);
 }

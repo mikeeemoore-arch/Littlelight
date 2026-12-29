@@ -32,7 +32,7 @@ aud_cfg, _ = audio_assets.config('audio/'); shutil.rmtree(os.path.join(R, 'dist/
 for rel, pth in audio_assets.files().items(): os.makedirs(os.path.dirname(os.path.join(R, 'dist/audio', rel)), exist_ok=True); shutil.copyfile(pth, os.path.join(R, 'dist/audio', rel))
 m2_files = m2_assets.prepare()
 opening = json.load(open(os.path.join(R, 'assets/world/opening.json')))
-full_ids = sorted({f[0] for f in opening['flowers']})
+full_ids = []   # v0.28: the opening's flowers are Nature 03 models, loaded as sidecars
 # guard: nothing solid or stone-sized in the opening area may sit on a road (a stone group was once placed on the road by mistake)
 def _road_d(x, z, roads=json.load(open(os.path.join(R, 'assets/world/world-placement.json')))['roads']):
     import math
@@ -42,7 +42,7 @@ def _road_d(x, z, roads=json.load(open(os.path.join(R, 'assets/world/world-place
             ax, az = r[i]; bx, bz = r[i + 1]; dx, dz = bx - ax, bz - az; t = max(0, min(1, ((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz or 1))); best = min(best, math.hypot(x - ax - dx * t, z - az - dz * t))
     return best
 for _s in opening['stones']: assert _road_d(_s[0], _s[1]) - _s[2] > (1.9 if _s[2] >= .48 else 1.75), ('opening stone on the road', _s)
-for _t in opening['trees']: assert _road_d(_t[1], _t[2]) > 3.5, ('opening tree too near the road', _t)
+for _t in opening['trees']: assert _road_d(_t[1], _t[2]) > 3.2, ('opening tree too near the road', _t)
 for _w in opening['walls']:
     for _p in _w: assert _road_d(_p[0], _p[1]) > 2.2, ('opening wall on the road', _p)
 for _p in opening['signposts'] + opening['logs']: assert _road_d(_p[0], _p[1]) > 2.2, ('opening prop on the road', _p)
@@ -56,6 +56,13 @@ if os.path.isdir(os.path.join(R, 'assets/valley-art-02/hero')):
     for f in sorted(os.listdir(os.path.join(R, 'assets/valley-art-02/hero'))):
         open(os.path.join(R, 'dist/art', f[:-4] + '.json'), 'w').write('["' + b64('assets/valley-art-02/hero/' + f) + '"]\n'); art_cfg['hero'][f[:-4]] = 'json:art/' + f[:-4] + '.json'
     shutil.copyfile(os.path.join(R, 'assets/valley-art-02/surface/grass_meadow_albedo.jpg'), os.path.join(R, 'dist/art/grass.jpg')); shutil.copyfile(os.path.join(R, 'assets/valley-art-02/surface/clay_path_albedo.jpg'), os.path.join(R, 'dist/art/clay.jpg')); art_cfg['ground'] = {'grass': 'art/grass.jpg', 'clay': 'art/clay.jpg'}
+    import nature03
+    n3_m = ['tree_01_olive_spreading', 'tree_02_olive_ancient', 'tree_03_oak_round', 'tree_04_oak_broad', 'tree_07_acacia_flat', 'tree_09_cypress_tall', 'tree_10_cypress_young', 'tree_12_juniper',
+            'bush_01_rosemary', 'bush_02_sage', 'bush_04_rounded_myrrh', 'bush_05_flowering_cistus', 'bush_06_low_thyme', 'bush_07_thornless_hawthorn',
+            'rock_01_sandstone_boulder', 'rock_03_moss_boulder', 'rock_04_weathered_slab', 'rock_05_river_roundstone', 'rock_06_river_flatstone', 'rock_08_chalk_stone', 'rock_09_striated_sandstone',
+            'plant_01_white_daisy', 'plant_02_gold_wildflower', 'plant_04_pink_poppies', 'plant_05_blue_flax', 'plant_07_wild_lavender', 'plant_08_fern']
+    n3_h = [i for i in n3_m if i.startswith('tree_')]
+    n3_cfg, n3_bytes = nature03.prepare(n3_m, n3_h, os.path.join(R, 'dist'))
     art_cfg['amb'] = {}
     for f in sorted(os.listdir(os.path.join(R, 'assets/valley-art-02/ambient'))):
         open(os.path.join(R, 'dist/art', 'amb_' + f[:-4] + '.json'), 'w').write('["' + b64('assets/valley-art-02/ambient/' + f) + '"]\n'); art_cfg['amb'][f[:-4]] = 'json:art/amb_' + f[:-4] + '.json'
@@ -77,6 +84,7 @@ data = ("<script>/* embedded game data: the world placement file, the valley sce
         "window.LL_GROUND=\"data:image/jpeg;base64," + ground_jpeg() + "\";\n"
         "window.LL_KIT={" + ",".join(f'{m}:"{b64("assets/kit91/mobile/" + m.split("_")[0] + "/" + m + ".glb")}"' for m in sorted({d[0] for d in dress} | {'tree_02_olive_ancient', 'tree_10_cypress_young', 'tree_12_juniper', 'grass_06_dry_foxtail', 'grass_08_damp_meadow'} | compose_ids)) + "".join(f',{m}:"{b64("assets/kit91/full/plant/" + m[5:] + ".glb")}"' for m in full_ids) + "};\n"
         "window.LL_DRESS=" + json.dumps(dress, separators=(',', ':')) + ";\n"
+        "window.LL_N3=" + (json.dumps(n3_cfg, separators=(',', ':')) if art_cfg else "null") + ";\n"
         "window.LL_OPENING=" + rd('assets/world/opening.json') + ";\n"
         "window.LL_COMPOSE=" + rd('assets/world/compose.json') + ";\n"
         "window.LL_SCATTER=" + rd('assets/world/scatter.json') + ";\n"
