@@ -27,7 +27,10 @@
 - **v0.4** Rigged, animated characters.
 - **v0.3** Static character models.
 - **v0.2** First "fun test": kid explorer, sheep, rabbits, boards, hidden lights. Simple shapes.
-- **v0.1** "Build the Ark": a quiz-gated building game. Replaced.## v0.24.0 — character movement, first pass (candidate, not on the playtest)
+- **v0.1** "Build the Ark": a quiz-gated building game. Replaced.## v0.25.0 — Stage 2 valley refinement (candidate)
+See docs/V0.25-STAGE2-VALLEY.md. Composition (31 named places), light flowers, warmer light, tree blob shadows, closer and calmer camera with gentle follow, ambient animals. All headless suites pass; no device test.
+
+## v0.24.0 — character movement, first pass (candidate, not on the playtest)
 - Measured the supplied clips: Walk sweeps the foot 25 cm and lifts it 6 cm on a 1.36 m child, so at 3.4 m/s the feet skated about 3.6x. Leg swing is now widened at load (walk x1.9, run x1.6), gentle stick uses Walk, normal pace uses Run as a jog, leg speed follows ground speed. Estimated skate at normal pace about 1.25x; not zero.
 - Walk/run change keeps the same foot forward; gap between thresholds so it cannot flicker.
 - Lean into speed-up, braking and turns; faster braking when reversing; jump press just before landing counts; faster fall; landing squash and dust; jump pose no longer lingers after landing.
