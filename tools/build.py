@@ -72,6 +72,9 @@ if os.path.isdir(os.path.join(R, 'assets/valley-art-02/hero')):
     for f in ('foothills', 'middle-ridges', 'far-mountains'):
         open(os.path.join(R, 'dist/env4/mountains', f + '-mobile.json'), 'w').write('["' + b64('assets/env04/environment/mountains/' + f + '-mobile.glb') + '"]\n')
     art_cfg['env4'] = 'env4'
+    for n in ('explorer', 'noah'):
+        shutil.copyfile(os.path.join(R, 'assets/anim01', n + '.json'), os.path.join(R, 'dist/art', 'clips_' + n + '.json'))
+    art_cfg['clips'] = {'explorer': 'art/clips_explorer.json', 'noah': 'art/clips_noah.json'}
     art_cfg['amb'] = {}
     for f in sorted(os.listdir(os.path.join(R, 'assets/valley-art-02/ambient'))):
         open(os.path.join(R, 'dist/art', 'amb_' + f[:-4] + '.json'), 'w').write('["' + b64('assets/valley-art-02/ambient/' + f) + '"]\n'); art_cfg['amb'][f[:-4]] = 'json:art/amb_' + f[:-4] + '.json'

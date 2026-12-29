@@ -8,7 +8,7 @@ Rules I am holding myself to: finish and test each stage before the next; playte
 | 1 Finish the valley | done for this pass (v0.31) | Nature 03 valley-wide with far tier; Environment 04; firm wavering path edges everywhere; grounding skirts round buildings, fences, props; flower fields thinned by about a third. Not done: village houses' far models are still plain blocks; fences and workshop models unchanged |
 | 2 Movement and camera | partly (v0.31) | Forgiving steering round trees, rocks and corners with a test (tests/assist.js: without it the child stops dead at all three). Movement/camera work from v0.24–v0.25 kept. Not done: foot sliding still about 1.25x at normal pace (needs longer-stride walk/run art); interior camera not revisited |
 | 3 Opening five minutes | started (v0.32) | First-start opening view: camera opens high over the valley and settles behind the child in about 4 s. Mission flow, hints and narration unchanged |
-| 4 Ark exterior | pending | |
+| 4 Ark exterior | partly (v0.33) | Animation Pack 01 clips for the child and Noah now load as sidecars (11 and 10 clips, rig-checked). Noah hammers at the frame, carries the plank in a carry pose only on the way there, sets it down when the child comes, gestures while talking, and cheers with the child when a task is finished. Not done: ramp/entrance, boarding moment, animal clips from the pack |
 | 5 Ark interior | pending | |
 | 6 Missions review | pending | |
 | 7 Storybook and presentation | pending | |
@@ -21,3 +21,7 @@ Rules I am holding myself to: finish and test each stage before the next; playte
 - Screens: tools/top.js (stopped loop; call L.n3Update a few times before L.render), tools/film2.js (stepped walk film), tools/shot.js (running loop).
 - Never put a `//` comment in the middle of a one-line statement: it swallows the rest of the line. Use /* */.
 - Candidate artifact: slug b75fa1cb-0bfc-489b-b52f-dd6636b4e254 (private). Playtest: Netlify site 09baa79c-…, public artifact 9c230bb8-… — both v0.27.0, do not touch.
+
+## Checkpoints
+- v0.32.0 → candidate artifact version 1798529612-3553.
+- v0.33.0: full suite passes (M1 82, N03 82, voyage 152, real 18, touch 22, audio 64, camsteer 34, update 7, lod 6, assist 4, backup 9, tour gq0/gq3). The run was split by a worker restart after `update`; lod, assist, backup and both tours were run again afterwards.

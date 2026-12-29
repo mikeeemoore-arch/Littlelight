@@ -1,5 +1,5 @@
 "use strict";
-const $=id=>document.getElementById(id),VER='0.32.0',SAVE='little-light-save',TAU=Math.PI*2;
+const $=id=>document.getElementById(id),VER='0.33.0',SAVE='little-light-save',TAU=Math.PI*2;
 const rnd=(a,b)=>a+Math.random()*(b-a),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),hyp=Math.hypot;
 let seed=11;const R=()=>(seed=(seed*16807)%2147483647)/2147483647;
 
@@ -25,7 +25,7 @@ const sfx={
  baa:a=>AUD.sfx('sheep',{gain:.6,cool:1.2,dist:a?dPl(a.x,a.z):0,reach:26}),bleat:a=>AUD.sfx('goat',{gain:.6,cool:1.2,dist:a?dPl(a.x,a.z):0,reach:26}),
  squeak:a=>AUD.sfx('rabbit',{gain:.9,cool:1.5,dist:a?dPl(a.x,a.z):0,reach:12}),coo:d=>AUD.sfx('dove',{gain:.7,cool:3,dist:d?dPl(d.hx,d.hz):0,reach:16}),
  flap:d=>AUD.sfx('wings',{gain:.5,cool:1.5,dist:d?dPl(d.hx,d.hz):0,reach:20}),
- fanfare:()=>AUD.sfx('task.complete',{gain:.75,cool:1.5}),
+ fanfare:()=>{if(typeof P!=='undefined'&&P.rig&&P.rig.acts.LL_Celebrate&&P.onG&&!P.carry&&P.spd<.5)once(P.rig,'LL_Celebrate');if(typeof noah!=='undefined'&&noah&&noah.rig&&noah.rig.acts.LL_Celebrate&&!IN&&hyp(P.x-noah.x,P.z-noah.z)<9){once(noah.rig,'LL_Celebrate');noah.busy=2.1}return AUD.sfx('task.complete',{gain:.75,cool:1.5})},
  chirp:()=>AUD.sfx('songbird',{gain:.22,cool:6}),
  deer:a=>AUD.sfx('deer',{gain:.5,cool:4,dist:a?dPl(a.x,a.z):0,reach:18}),tap:()=>AUD.sfx('ui.tap',{gain:.5}),hint:()=>AUD.sfx('hint',{gain:.4,cool:.5}),star:()=>AUD.sfx('star',{gain:.6,cool:1})
 };
@@ -266,6 +266,13 @@ function attachFar(A){const geo=lodGeo[A.kind];if(!geo){(lodWait[A.kind]||(lodWa
   const far=new THREE.SkinnedMesh(geo,full.material);far.bind(full.skeleton,full.bindMatrix);far.position.copy(full.position);far.quaternion.copy(full.quaternion);far.scale.copy(full.scale);far.frustumCulled=false;far.castShadow=full.castShadow;far.visible=false;far.name=full.name+'_far';full.parent.add(far);A.lod={full,far,isFar:false}}
 function loop(A,name,ts,sync,fade){if(!A||A.once>0||!A.acts[name])return;const a=A.acts[name];a.timeScale=ts||1;if(A.cur===name)return;const f=fade||.18,o=A.cur&&A.acts[A.cur];a.reset().setLoop(THREE.LoopRepeat,Infinity).fadeIn(f).play();if(sync&&o&&o.isRunning())a.time=(o.time/o.getClip().duration%1)*a.getClip().duration;   // a walk that turns into a run keeps the same foot forward
   if(o)o.fadeOut(f);A.cur=name}
+/* Animation Pack 01: extra clips for a rig, loaded as a sidecar after the model. Every joint and track is checked before anything is added; on any mismatch the rig keeps exactly the clips it had. */
+function addClips(A,url,label){if(!A||!url)return;fetch(url,{cache:'no-cache'}).then(r=>r.ok?r.json():Promise.reject(new Error('HTTP '+r.status))).then(data=>{const by=new Map();A.root.traverse(o=>{if(o.isBone)by.set(o.name,o)});const san=n=>THREE.PropertyBinding.sanitizeNodeName(n),map=new Map();
+    for(const raw of data.joints){const f=by.get(raw)||by.get(san(raw));if(!f)throw new Error('rig does not match: no joint '+raw);map.set(raw,f)}const made=[];
+    for(const c of data.clips){if(A.acts[c.name])continue;const tracks=c.tracks.map(t=>{const node=map.get(t.node),q=t.path==='rotation';if(!node||(!q&&t.path!=='translation'))throw new Error('bad track in '+c.name);const st=q?4:3;if(t.times.length*st!==t.values.length)throw new Error('bad keys in '+c.name);
+        return new (q?THREE.QuaternionKeyframeTrack:THREE.VectorKeyframeTrack)(node.name+(q?'.quaternion':'.position'),t.times,t.values,THREE.InterpolateLinear)});made.push(new THREE.AnimationClip(c.name,c.duration,tracks))}
+    made.forEach(c=>{A.acts[c.name]=A.mixer.clipAction(c)});A.extra=(A.extra||0)+made.length;clipStats[label]=made.length}).catch(e=>{clipStats[label]='not loaded: '+e.message;console.warn('extra animations not loaded for '+label+':',e.message)})}
+const clipStats={};
 function once(A,name,ts){if(!A||!A.acts[name])return;const a=A.acts[name];if(A.cur&&A.cur!==name&&A.acts[A.cur])A.acts[A.cur].fadeOut(.12);a.timeScale=ts||1;a.reset().setLoop(THREE.LoopOnce,1);a.clampWhenFinished=true;a.fadeIn(.12).play();A.cur=name;A.once=a.getClip().duration/(ts||1)}
 function lambert(o){const m=o.material;let n=lambertCache.get(m);   // lighter material, same colours, textures and vertex colours
   if(!n){if(m.map)m.map.anisotropy=4;n=new THREE.MeshLambertMaterial({color:m.color,map:m.map||null,vertexColors:m.vertexColors,side:m.side,transparent:m.transparent,opacity:m.opacity});n.name=m.name;lambertCache.set(m,n)}o.material=n}
@@ -678,8 +685,8 @@ function loadModels(done){artInstall();lazy(ambInstall);
     sc.traverse(o=>{if(o.isMesh){if(o.material.map)o.material.map.anisotropy=4;o.material=new THREE.MeshLambertMaterial({color:o.material.color,map:o.material.map,vertexColors:!!o.material.vertexColors});o.frustumCulled=false;o.castShadow=true}});
     sc.scale.setScalar(k);sc.position.set(-(bb.min.x+bb.max.x)/2*k,-bb.min.y*k,-(bb.min.z+bb.max.z)/2*k);
     const wrap=new THREE.Group();wrap.add(sc);
-    if(name==='explorer'){put(P.b,wrap,[P.held]);g.animations.forEach(c=>{if(c.name==='Walk'||c.name==='CarryWalk'){strideUp(c,STRIDE.walk,/^(Thigh|Shin)/);if(c.name==='Walk')strideUp(c,STRIDE.arm,/^(UpperArm)/)}if(c.name==='Run')strideUp(c,STRIDE.run,/^(Thigh|Shin)/)});P.g.rotation.order='YXZ';P.rig=makeRig(wrap,g.animations,P.g,null);const B={};['Chest','HandR','HandL'].forEach(n=>B[n]=wrap.getObjectByName(n));if(Object.values(B).every(Boolean))P.bones=B;else console.warn('carry bones not found')}
-    else if(name==='noah'){put(noah.b,wrap,[noah.pl]);noah.rig=makeRig(wrap,g.animations,noah.g,'noah')}
+    if(name==='explorer'){put(P.b,wrap,[P.held]);g.animations.forEach(c=>{if(c.name==='Walk'||c.name==='CarryWalk'){strideUp(c,STRIDE.walk,/^(Thigh|Shin)/);if(c.name==='Walk')strideUp(c,STRIDE.arm,/^(UpperArm)/)}if(c.name==='Run')strideUp(c,STRIDE.run,/^(Thigh|Shin)/)});P.g.rotation.order='YXZ';P.rig=makeRig(wrap,g.animations,P.g,null);if(ART&&ART.clips)addClips(P.rig,ART.clips.explorer,'explorer');const B={};['Chest','HandR','HandL'].forEach(n=>B[n]=wrap.getObjectByName(n));if(Object.values(B).every(Boolean))P.bones=B;else console.warn('carry bones not found')}
+    else if(name==='noah'){put(noah.b,wrap,[noah.pl]);noah.rig=makeRig(wrap,g.animations,noah.g,'noah');if(ART&&ART.clips)addClips(noah.rig,ART.clips.noah,'noah')}
     else{const list=animals.filter(a=>a.kind===name),copies=list.map((a,i)=>i?THREE.SkeletonUtils.clone(wrap):wrap);   // every copy is made before any far version is attached, whichever file arrives first
       list.forEach((a,i)=>{put(a.b,copies[i]);a.rig=makeRig(copies[i],g.animations,a.g,name)})}
     modelsLoaded++;
@@ -1113,11 +1120,13 @@ function updAnimals(dt){
 const NOAH_WP=[[AN.noah.x,AN.noah.z],[FRAME.x+2.1,FRAME.z+1.5],[AN.noah.x,AN.noah.z],[AN.noah.x+1.6,AN.noah.z+1.1]];
 const CHEER=['Well done!','That fits just right!','Good, strong work!','You are a fine builder!'];
 function updNoah(dt){
-  const n=noah,d=hyp(P.x-n.x,P.z-n.z);let mv=false;
-  if(d<3.6){n.yaw=turn(n.yaw,Math.atan2(P.x-n.x,P.z-n.z),dt*6);if(!n.greet){n.greet=true;n.wave=1.6;once(n.rig,'Wave')}}
-  else{if(d>6)n.greet=false;if(n.wait>0)n.wait-=dt;else{const w=NOAH_WP[n.wp],dx=w[0]-n.x,dz=w[1]-n.z,L=hyp(dx,dz);if(L<.15){if(n.wp===1){n.yaw=Math.atan2(FRAME.x-n.x,FRAME.z-n.z);once(n.rig,'Reach',.9)}n.wp=(n.wp+1)%NOAH_WP.length;n.wait=rnd(2.5,4.5);n.pl.visible=n.wp===1}else{n.x+=dx/L*1.15*dt;n.z+=dz/L*1.15*dt;n.yaw=turn(n.yaw,Math.atan2(dx,dz),dt*6);mv=true}}}
+  const n=noah,d=hyp(P.x-n.x,P.z-n.z),A=n.rig,has=k=>A&&A.acts[k];let mv=false;n.busy=Math.max(0,(n.busy||0)-dt);
+  const near=d<3.6,talk=near&&dlgK>.2;
+  if(near){n.yaw=turn(n.yaw,Math.atan2(P.x-n.x,P.z-n.z),dt*6);if(!n.greet){n.greet=true;n.wave=1.6;once(A,'Wave');n.busy=1.5}}
+  else{if(d>6)n.greet=false;if(n.wait>0)n.wait-=dt;else{const w=NOAH_WP[n.wp],dx=w[0]-n.x,dz=w[1]-n.z,L=hyp(dx,dz);if(L<.15){if(n.wp===1){n.yaw=Math.atan2(FRAME.x-n.x,FRAME.z-n.z);once(A,has('LL_Hammer')?'LL_Hammer':'Reach',.9);n.busy=has('LL_Hammer')?2.3:1}n.wp=(n.wp+1)%NOAH_WP.length;n.wait=rnd(2.8,4.8);n.carry=n.wp===1}else{n.x+=dx/L*1.15*dt;n.z+=dz/L*1.15*dt;n.yaw=turn(n.yaw,Math.atan2(dx,dz),dt*6);mv=true}}}
+  n.pl.visible=!!n.carry&&!near;   /* he carries a plank only on the way to the frame, and sets it down when the child comes to him */
   n.ph+=dt*(mv?8:0);n.wave=Math.max(0,n.wave-dt);
-  if(n.rig){if(mv){if(n.rig.once>0)n.rig.once=0;loop(n.rig,'Walk',1.25)}else loop(n.rig,'Idle')}
+  if(A){const carrying=n.pl.visible;if(mv){if(A.once>0)A.once=0;loop(A,carrying&&has('LL_CarryWalk')?'LL_CarryWalk':'Walk',carrying&&has('LL_CarryWalk')?1.05:1.25)}else if(n.busy<=0)loop(A,talk&&has('LL_Talk')?'LL_Talk':carrying&&has('LL_CarryIdle')?'LL_CarryIdle':'Idle',1,false,.3)}
   n.g.position.set(n.x,terr(n.x,n.z),n.z);n.g.rotation.y=n.yaw;
 }
 function camBlocked(cx,cy,cz,d){ // true when the camera would sit inside the ark, a house, or a tree's leaves
@@ -1353,7 +1362,7 @@ function start(d){document.querySelectorAll('.ver').forEach(e=>e.textContent='v'
   const pb=$('bPlay'),label=pb.textContent;pb.disabled=true;pb.textContent='Loading the valley…';
   setTimeout(()=>loadModels(()=>{pb.disabled=false;pb.textContent=label;if(!valleyOK){const f=new THREE.Mesh(new THREE.PlaneGeometry(250,200),M(0x7fbf58));f.rotation.x=-Math.PI/2;f.position.y=1.2;scene.add(f);toast('The valley art did not load on this device.',true)}}),60);
   try{window.claude&&window.claude.hot&&window.claude.hot.snapshot(()=>G)}catch(e){}
-  window.__ll={get env4(){return env4},get n3(){return n3},n3Update,get AMB(){return AMB},updAmbient,get heroObj(){return heroObj},get artSky(){return artSky},get tNow(){return tNow},replayStart,replayEnd,miniPic,voyHold,dryGround,n8Open,seaPic,storyCard,flood,get fam(){return fam},get sea(){return sea},voyShow,voyContext,n5Open,get N5IDS(){return N5IDS},get parOn(){return parOn},boardOpen,boardNow,get scene(){return scene},get rigsN(){return rigs.length},replay,drawAudition,audChoices,AUD,surfaceKind,sfx,toast,cap,setVoice,mvYaw,aim(x,z){if(x==null){joy.x=joy.y=0;return}const a=Math.atan2(x-P.x,z-P.z)-mvYaw();joy.x=-Math.sin(a);joy.y=-Math.cos(a)},get joy(){return joy},inCamStep,contextRaw,get capT(){return capT},get renderer(){return renderer},get dlgNow(){return dlgK},setGfx,get pics(){return pics},get IN(){return IN},get inBusy(){return inBusy},inEnter,inLeave,inFree,inHit,M2D,N3,ENTR,get helper(){return helper},get inScene(){return inScene},goalRaw,n04Open,get camera(){return camera},camBlocked,get dlgK(){return dlgK},get wallT(){return wallT},get G(){return G},CTX,HAY,get modal(){return modal},arkSpot,slotObj,get hullZ(){return hullZ},gqNow:()=>gq,worldStats,lodCheck,kitVeg,farSwap,smallThings,cells,terrLod,devTeleport,devOpen,devStats,LOCS,PROFILE,get SOFT(){return SOFT},DEVS,plantFix,tiles,get scene(){return scene},get loaded(){return modelsLoaded+(valleyOK?1:0)},P,animals,noah,doves,rigs,context,update,render,nextGoal,MISSIONS,replay,PICK,piles,setCarry,props,BUNDLES,DROP,ROPE,CPS,STAGE,STAGE_C,HERD,herdOf,applySave,motes,pics,takePics,devGo,devExit,get dev(){return !!dev},get gq(){return gq},NAV,AN,terr,LIGHTS,PEN,RPEN,CLOVER,BURROW,trail,cam:(y,p)=>{camYaw=y;if(p!=null)camPitch=p},keys,jump:()=>{jumpQ=true},info:()=>({calls:renderer.info.render.calls,tris:renderer.info.render.triangles,motion:motion&&motion.stats}),get motion(){return motion},
+  window.__ll={get clipStats(){return clipStats},get noahO(){return noah},get env4(){return env4},get n3(){return n3},n3Update,get AMB(){return AMB},updAmbient,get heroObj(){return heroObj},get artSky(){return artSky},get tNow(){return tNow},replayStart,replayEnd,miniPic,voyHold,dryGround,n8Open,seaPic,storyCard,flood,get fam(){return fam},get sea(){return sea},voyShow,voyContext,n5Open,get N5IDS(){return N5IDS},get parOn(){return parOn},boardOpen,boardNow,get scene(){return scene},get rigsN(){return rigs.length},replay,drawAudition,audChoices,AUD,surfaceKind,sfx,toast,cap,setVoice,mvYaw,aim(x,z){if(x==null){joy.x=joy.y=0;return}const a=Math.atan2(x-P.x,z-P.z)-mvYaw();joy.x=-Math.sin(a);joy.y=-Math.cos(a)},get joy(){return joy},inCamStep,contextRaw,get capT(){return capT},get renderer(){return renderer},get dlgNow(){return dlgK},setGfx,get pics(){return pics},get IN(){return IN},get inBusy(){return inBusy},inEnter,inLeave,inFree,inHit,M2D,N3,ENTR,get helper(){return helper},get inScene(){return inScene},goalRaw,n04Open,get camera(){return camera},camBlocked,get dlgK(){return dlgK},get wallT(){return wallT},get G(){return G},CTX,HAY,get modal(){return modal},arkSpot,slotObj,get hullZ(){return hullZ},gqNow:()=>gq,worldStats,lodCheck,kitVeg,farSwap,smallThings,cells,terrLod,devTeleport,devOpen,devStats,LOCS,PROFILE,get SOFT(){return SOFT},DEVS,plantFix,tiles,get scene(){return scene},get loaded(){return modelsLoaded+(valleyOK?1:0)},P,animals,noah,doves,rigs,context,update,render,nextGoal,MISSIONS,replay,PICK,piles,setCarry,props,BUNDLES,DROP,ROPE,CPS,STAGE,STAGE_C,HERD,herdOf,applySave,motes,pics,takePics,devGo,devExit,get dev(){return !!dev},get gq(){return gq},NAV,AN,terr,LIGHTS,PEN,RPEN,CLOVER,BURROW,trail,cam:(y,p)=>{camYaw=y;if(p!=null)camPitch=p},keys,jump:()=>{jumpQ=true},info:()=>({calls:renderer.info.render.calls,tris:renderer.info.render.triangles,motion:motion&&motion.stats}),get motion(){return motion},
     view:(px,py,pz,tx,ty,tz)=>{camera.position.set(px,py,pz);camera.lookAt(tx,ty,tz);cullTiles();renderer.render(scene,camera)},motionStep:dt=>motion&&motion.update(dt),groundChunks:()=>groundFx&&groundFx.chunks,dressObj,DRESS,get shadowsOn(){return shadowsOn}};
   if(!window.__LL_TEST)requestAnimationFrame(tick);
 }

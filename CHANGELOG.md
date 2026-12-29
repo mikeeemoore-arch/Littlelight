@@ -27,7 +27,10 @@
 - **v0.4** Rigged, animated characters.
 - **v0.3** Static character models.
 - **v0.2** First "fun test": kid explorer, sheep, rabbits, boards, hidden lights. Simple shapes.
-- **v0.1** "Build the Ark": a quiz-gated building game. Replaced.## v0.32.0 — overnight pass, checkpoint 1
+- **v0.1** "Build the Ark": a quiz-gated building game. Replaced.## v0.33.0 — Animation Pack 01 for the child and Noah
+Sidecar clip data (assets/anim01), validated joint by joint. Noah: hammer, carry walk/idle, talk, celebrate; plank only while carrying and never when the child is with him. Child: celebrate on task completion.
+
+## v0.32.0 — overnight pass, checkpoint 1
 - v0.30: Nature 03 across the whole valley (far tier, per-cell batching, lowest-quality fallback).
 - v0.31: firm path edges valley-wide, grounding skirts, thinner flower fields; forgiving steering round obstacles (tests/assist.js).
 - v0.32: first-start opening view; progress backup and restore for grown-ups (tests/backup.js).
