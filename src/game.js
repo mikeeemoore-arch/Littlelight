@@ -1,5 +1,5 @@
 "use strict";
-const $=id=>document.getElementById(id),VER='0.29.0-env4',SAVE='little-light-save',TAU=Math.PI*2;
+const $=id=>document.getElementById(id),VER='0.30.0-valley',SAVE='little-light-save',TAU=Math.PI*2;
 const rnd=(a,b)=>a+Math.random()*(b-a),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),hyp=Math.hypot;
 let seed=11;const R=()=>(seed=(seed*16807)%2147483647)/2147483647;
 
@@ -78,9 +78,14 @@ const inOpen=(x,z)=>OPEN&&x>OPEN.box[0]&&x<OPEN.box[1]&&z>OPEN.box[2]&&z<OPEN.bo
 if(OPEN&&COMP){const gone=COMP.rocks.filter(q=>inOpen(q[0],q[1])&&q[4]!==4);COMP.rocks=COMP.rocks.filter(q=>!gone.includes(q));COMP.colliders=COMP.colliders.filter(c=>!(c.kind==='rock'&&gone.some(q=>hyp(q[0]-c.x,q[1]-c.z)<.2)));
   COMP.trees=COMP.trees.filter(q=>!OPEN.hide_trees.some(h=>hyp(h[0]-q[0],h[1]-q[1])<.3));SCAT.trees=SCAT.trees.filter(q=>!OPEN.hide_trees.some(h=>hyp(h[0]-q[0],h[1]-q[1])<.3))}
 const ENV4=window.LL_ART&&window.LL_ART.env4&&window.LLValley04?window.LL_ART.env4:null;let env4=null;
-const N3X={trees:[],bushes:[]};
-if(NAT3&&COMP){N3X.trees=COMP.trees.filter(q=>inOpen(q[0],q[1]));COMP.trees=COMP.trees.filter(q=>!inOpen(q[0],q[1]));N3X.bushes=COMP.bushes.filter(q=>inOpen(q[0],q[1])).map(q=>[q[0],q[1],q[2]]);COMP.bushes=COMP.bushes.filter(q=>!inOpen(q[0],q[1]));
-  SCAT.shrubs.filter(q=>inOpen(q[0],q[1])).forEach(q=>N3X.bushes.push([q[0],q[1],1]));SCAT.shrubs=SCAT.shrubs.filter(q=>!inOpen(q[0],q[1]))}
+const N3X={trees:[],bushes:[],far:[],rocks:[]};
+if(NAT3&&COMP){const KT=COMP.kits.trees,KR=COMP.kits.rocks;
+  N3X.trees=COMP.trees.filter(q=>inOpen(q[0],q[1]));COMP.trees=COMP.trees.filter(q=>!inOpen(q[0],q[1]));   // inside the opening box there is no old far version
+  N3X.far=COMP.trees.map(q=>({id:KT[q[4]],x:q[0],z:q[1],ry:q[3],s:q[2]}));                                   // elsewhere the old instanced tree stays as the far version
+  const FP=['tree_03_oak_round','tree_04_oak_broad','tree_02_olive_ancient','tree_10_cypress_young','tree_12_juniper','tree_05_fig_tree','tree_01_olive_spreading','tree_06_almond_tree'];
+  SCAT.trees.forEach((q,i)=>N3X.far.push({id:q[4]===2?'tree_10_cypress_young':q[4]===3?'tree_12_juniper':q[4]===5?'tree_02_olive_ancient':FP[(q[4]*3+i)%FP.length],x:q[0],z:q[1],ry:q[3],s:q[2]}));
+  N3X.bushes=COMP.bushes.map(q=>[q[0],q[1],q[2]]);COMP.bushes=[];SCAT.shrubs.forEach(q=>N3X.bushes.push([q[0],q[1],1]));SCAT.shrubs=[];
+  N3X.rocks=COMP.rocks.filter(q=>!/pebble|rubble|cluster/.test(KR[q[4]])).map(q=>({id:KR[q[4]],x:q[0],z:q[1],ry:q[3],s:q[2]}));COMP.rocks=COMP.rocks.filter(q=>/pebble|rubble|cluster/.test(KR[q[4]]))}
 if(COMP)COMP.colliders.forEach(c=>window.LL_WORLD.colliders.push(c));
 if(OPEN){const C=window.LL_WORLD.colliders;OPEN.trees.forEach((t,i)=>{if(t[5])C.push({id:'open_tree_'+i,type:'circle',x:t[1],z:t[2],radius:t[5],kind:'tree'})});
   OPEN.stones.forEach((s,i)=>{if(s[2]>=.48)C.push({id:'open_stone_'+i,type:'circle',x:s[0],z:s[1],radius:+(s[2]*.82).toFixed(2),kind:'rock'})});
@@ -401,9 +406,15 @@ function openingArt(root,cellOf,grassSrc,up){
   root.traverse(o=>{if(!/^Tree/.test(o.userData.mn||''))return;const hit=(x,z)=>OPEN.hide_trees.some(h=>hyp(h[0]-x,h[1]-z)<1.3);
     if(o.isInstancedMesh){let ch=false;const v=new THREE.Vector3();for(let i=0;i<o.count;i++){o.getMatrixAt(i,M4);v.setFromMatrixPosition(M4).applyMatrix4(o.matrixWorld);if(hit(v.x,v.z)){M4.makeScale(0,0,0);o.setMatrixAt(i,M4);ch=true;made.hidden=(made.hidden||0)+1}}if(ch)o.instanceMatrix.needsUpdate=true}
     else if(o.isMesh){const v=new THREE.Vector3();o.getWorldPosition(v);if(hit(v.x,v.z)){o.visible=false;made.hidden=(made.hidden||0)+1}}});
-  const old={bush:[],stone:[]};
-  if(NAT3)root.traverse(o=>{const mn=o.userData.mn||'',kind=/^Bush/.test(mn)?'bush':/^Stone/.test(mn)&&mn!=='Stone_variant_compose'?'stone':null;if(!kind||!o.isInstancedMesh)return;let ch=false;const v=new THREE.Vector3(),sc=new THREE.Vector3(),qq=new THREE.Quaternion(),W4=new THREE.Matrix4();
-    for(let i=0;i<o.count;i++){o.getMatrixAt(i,M4);W4.multiplyMatrices(o.matrixWorld,M4).decompose(v,qq,sc);if(sc.x>1e-4&&inOpen(v.x,v.z)&&hyp(v.x-BURROW.x,v.z-BURROW.z)>2.5){old[kind].push([v.x,v.z,sc.x,v.y]);M4.makeScale(0,0,0);o.setMatrixAt(i,M4);ch=true}}if(ch)o.instanceMatrix.needsUpdate=true});
+  const old={bush:[],stone:[],tree:[]};
+  if(NAT3)root.traverse(o=>{const mn=o.userData.mn||'';if(!o.isInstancedMesh||/_(compose|forest|cover|opening)$/.test(mn))return;const kind=/^Bush/.test(mn)?'bush':/^Stone/.test(mn)?'stone':/^Tree/.test(mn)?'tree':null;if(!kind)return;
+    const K=+(mn.match(/kit_(\d+)/)||[0,0])[1];let ch=false;const v=new THREE.Vector3(),sc=new THREE.Vector3(),qq=new THREE.Quaternion(),W4=new THREE.Matrix4(),ee=new THREE.Euler();
+    for(let i=0;i<o.count;i++){o.getMatrixAt(i,M4);W4.multiplyMatrices(o.matrixWorld,M4).decompose(v,qq,sc);if(sc.x<1e-4)continue;
+      if(kind==='tree'){ee.setFromQuaternion(qq,'YXZ');old.tree.push({K,x:v.x,z:v.z,y:v.y,ry:ee.y,s:sc.x,far:{mesh:o,index:i,M:M4.clone()}})}
+      else if(kind==='bush'){if(hyp(v.x-BURROW.x,v.z-BURROW.z)<2.5)continue;old.bush.push([v.x,v.z,sc.x,v.y]);n3.baked.push({mesh:o,index:i,M:M4.clone()});M4.makeScale(0,0,0);o.setMatrixAt(i,M4);ch=true}
+      else{if(sc.x<.7||[7,10,11,12].includes(K))continue;   // pebbles and clusters keep their light old shape; only stones big enough to notice are swapped
+        old.stone.push({K,x:v.x,z:v.z,y:v.y,ry:0,s:sc.x,W:W4.clone()});n3.baked.push({mesh:o,index:i,M:M4.clone()});M4.makeScale(0,0,0);o.setMatrixAt(i,M4);ch=true}}if(ch)o.instanceMatrix.needsUpdate=true});
+  made.oldTree=old.tree.length;
   made.oldBush=old.bush.length;made.oldStone=old.stone.length;
   // 2. rounded field stones: smooth, speckled, mossy on top, darker where they meet the ground
   const stoneGeo=seed=>{const g0=new THREE.IcosahedronGeometry(1,2),p=g0.attributes.position,C=new Float32Array(p.count*3),ph=seed*1.7;
@@ -452,7 +463,7 @@ function openingArt(root,cellOf,grassSrc,up){
   return made}
 /* ---- Valley Nature 03 (opening area only). Models are loaded with GLTFLoader as they are: every primitive, UVs, vertex colours and indices kept.
    The three pictures are shipped once and given to every model by material name; leaves are alpha-cutout at 0.4 (no blending), double-sided, and cast cutout shadows. ---- */
-const n3={mats:null,tpl:{},trees:[],t:{value:0},acc:0,stats:{trees:0,bushes:0,rocks:0,plants:0,hero:0}};
+const n3={mats:null,tpl:{},trees:[],cells:[],baked:[],small:[],lite:false,Z:null,t:{value:0},acc:0,stats:{trees:0,bushes:0,rocks:0,plants:0,hero:0}};
 function n3Mats(){if(n3.mats)return n3.mats;const TL=new THREE.TextureLoader(),T=(u,rep)=>{const t=TL.load(u);t.encoding=THREE.sRGBEncoding;t.flipY=false;t.wrapS=t.wrapT=rep?THREE.RepeatWrapping:THREE.ClampToEdgeWrapping;t.anisotropy=COARSE?2:4;return t};
   const leafT=T(NAT3.tex.leaf,false),bark=new THREE.MeshLambertMaterial({map:T(NAT3.tex.bark,true),vertexColors:true}),stone=new THREE.MeshLambertMaterial({map:T(NAT3.tex.stone,true),vertexColors:true}),
     leaf=new THREE.MeshLambertMaterial({map:leafT,vertexColors:true,alphaTest:.4,side:THREE.DoubleSide}),petal=new THREE.MeshLambertMaterial({vertexColors:true,side:THREE.DoubleSide});
@@ -476,35 +487,53 @@ function n3Load(id,lod){const key=lod+id;if(n3.tpl[key])return n3.tpl[key];const
   return n3.tpl[key]=new Promise(res=>parseAsset(new THREE.GLTFLoader(),url,g=>{const parts=[];g.scene.updateMatrixWorld(true);g.scene.traverse(o=>{if(!o.isMesh)return;const nm=o.material&&o.material.name||'',geo=o.geometry;geo.applyMatrix4(o.matrixWorld);
       const kind=/Leaf/.test(nm)?'leaf':/bark/i.test(nm)?'bark':/stone/i.test(nm)?'stone':'petal';if(kind==='leaf')n3Round(geo,.72);if(kind==='petal'){const n=geo.attributes.normal;for(let i=0;i<n.count;i++)n.setXYZ(i,n.getX(i)*.3,Math.abs(n.getY(i))*.3+.7,n.getZ(i)*.3)}
       parts.push({geo,mat:M[kind],kind})});res(parts)},()=>res(null)))}
-function n3Tree(parts){const G2=new THREE.Group();parts.forEach(p=>{const m=new THREE.Mesh(p.geo,p.mat);m.castShadow=true;m.receiveShadow=p.kind==='bark';if(p.kind==='leaf')m.customDepthMaterial=n3.mats.depth;G2.add(m)});return G2}
-function n3Install(cellOf,ctx){const rr=ctx.rr,M4=new THREE.Matrix4(),qt=new THREE.Quaternion(),e=new THREE.Euler();
-  // trees: the hand-placed ones, plus the cypress walk inside the box as a varied mix of tall cypress, young cypress and juniper
+function n3Tree(parts){const G2=new THREE.Group();parts.forEach(p=>{const m=new THREE.Mesh(p.geo,p.mat);m.castShadow=!COARSE;m.receiveShadow=p.kind==='bark';if(p.kind==='leaf')m.customDepthMaterial=n3.mats.depth;G2.add(m)});return G2}
+const n3Id=(pre,K)=>Object.keys(NAT3.models).find(k=>k.startsWith(pre+'_'+String(K).padStart(2,'0')+'_'));
+function n3Install(cellOf,ctx){const rr=ctx.rr,M4=new THREE.Matrix4(),qt=new THREE.Quaternion(),e=new THREE.Euler(),Z=new THREE.Matrix4().makeScale(0,0,0);
+  const mat4=q=>{if(q.W)return q.W;e.set(0,q.ry||0,0);qt.setFromEuler(e);return new THREE.Matrix4().compose(new THREE.Vector3(q.x,q.y,q.z),qt,new THREE.Vector3(q.sx,q.sy||q.sx,q.sx))};
+  // ---- trees, across the whole valley. Near the child: Nature 03 (instanced per 25 m cell). Far away: the tree that was there before. In the opening box there is no far version.
   const CY=['tree_09_cypress_tall','tree_10_cypress_young','tree_12_juniper','tree_09_cypress_tall','tree_10_cypress_young'],KIT=window.LL_COMPOSE?window.LL_COMPOSE.kits.trees:[];
-  const list=OPEN.trees.map(t=>({id:t[0],x:t[1],z:t[2],ry:t[3],s:t[4]})).concat(N3X.trees.map((q,i)=>({id:q[4]===1?CY[i%CY.length]:(NAT3.models[KIT[q[4]]]?KIT[q[4]]:'tree_01_olive_spreading'),x:q[0],z:q[1],ry:q[3],s:q[2]*(q[4]===1?[1,.82,.7,1.08,.9][i%5]:1)})));
-  list.forEach(it=>{const G2=new THREE.Group();G2.position.set(it.x,terr(it.x,it.z)-.04,it.z);G2.rotation.y=it.ry;G2.scale.setScalar(it.s);cellOf(it.x,it.z).big.add(G2);it.g=G2;it.lod=null;n3.trees.push(it);
-    n3Load(it.id,'m').then(parts=>{if(!parts)return;it.mob=n3Tree(parts);G2.add(it.mob);n3.stats.trees++})});
-  // everything small is instanced: one draw per primitive per 25 m cell
-  const inst=(id,items,group,shadow)=>{if(!items.length)return;n3Load(id,'m').then(parts=>{if(!parts)return;const per=new Map();items.forEach(q=>{const c=cellOf(q.x,q.z);(per.get(c)||per.set(c,[]).get(c)).push(q)});
-      per.forEach((L,c)=>parts.forEach(p=>{const m=new THREE.InstancedMesh(p.geo,p.mat,L.length);L.forEach((q,i)=>{e.set(0,q.ry||0,0);qt.setFromEuler(e);M4.compose(new THREE.Vector3(q.x,q.y,q.z),qt,new THREE.Vector3(q.sx,q.sy||q.sx,q.sx));m.setMatrixAt(i,M4)});
-        m.frustumCulled=false;m.userData.mn='N3_'+id;if(shadow){m.castShadow=true;m.receiveShadow=p.kind!=='leaf';if(p.kind==='leaf')m.customDepthMaterial=n3.mats.depth}if(group==='mid')m.userData.full=0;c[group].add(m)}))})};
-  // rocks: the hand-placed stones, steps and walls; the valley's own stones in the box; the dressing boulders
-  const RK=['rock_05_river_roundstone','rock_01_sandstone_boulder','rock_03_moss_boulder','rock_08_chalk_stone','rock_09_striated_sandstone'],byId={};const put=(id,q)=>{(byId[id]||(byId[id]=[])).push(q)};
-  ctx.SL.forEach((L,v)=>L.forEach((q,i)=>{const flat=q.sy/q.sx<.4,tiny=q.sx<.15;put(flat?'rock_06_river_flatstone':RK[(v+i)%(tiny?3:5)],{x:q.x,z:q.z,y:q.y+(flat?.02:0),ry:q.ry,sx:q.sx/.8,sy:flat?q.sx/.8*.8:q.sy/.62/.8*.9});n3.stats.rocks++}));
-  ctx.old.stone.forEach((q,i)=>{put(RK[i%5],{x:q[0],z:q[1],y:terr(q[0],q[1])-.05,ry:rr()*TAU,sx:clamp(q[2],.5,1.6)});n3.stats.rocks++});
-  DRESS.forEach(d=>{if(NAT3.models[d[0]]&&/^rock_/.test(d[0])&&inOpen(d[1],d[2])){put(d[0],{x:d[1],z:d[2],y:terr(d[1],d[2])+d[5],ry:d[3],sx:1});n3.stats.rocks++}});
-  Object.keys(byId).forEach(id=>inst(id,byId[id],'big',true));
-  // bushes: one new shrub where each rounded one stood
-  const BU=['bush_01_rosemary','bush_02_sage','bush_04_rounded_myrrh','bush_05_flowering_cistus','bush_07_thornless_hawthorn','bush_06_low_thyme'],bb={};
-  ctx.old.bush.map(q=>[q[0],q[1],clamp(q[2],.75,1.5)]).concat(N3X.bushes).forEach((q,i)=>{const id=BU[(i*7+Math.floor(q[0]*3))%BU.length>>>0]||BU[0];(bb[id]||(bb[id]=[])).push({x:q[0],z:q[1],y:terr(q[0],q[1])-.03,ry:rr()*TAU,sx:q[2]*(.9+rr()*.3)});n3.stats.bushes++});
-  Object.keys(bb).forEach(id=>inst(id,bb[id],'big',true));
-  // flowers and a few ferns, at the hand-picked spots
+  const T=(id,x,z,ry,s,far,y)=>({id:NAT3.models[id]?id:'tree_01_olive_spreading',x,z,ry,sx:s,y:(y!=null?y:terr(x,z))-.04,far:far||null,inst:[]});
+  const list=OPEN.trees.map(t=>T(t[0],t[1],t[2],t[3],t[4])).concat(N3X.trees.map((q,i)=>T(q[4]===1?CY[i%CY.length]:KIT[q[4]],q[0],q[1],q[3],q[2]*(q[4]===1?[1,.82,.7,1.08,.9][i%5]:1))),
+    ctx.old.tree.map(t=>T(n3Id('tree',t.K)||'tree_03_oak_round',t.x,t.z,t.ry,t.s,t.far,t.y)),N3X.far.map(t=>T(t.id,t.x,t.z,t.ry,t.s,'cell')),
+    HEROES.filter(h=>/^tree_/.test(h[0])&&!inOpen(h[1],h[2])).map(h=>T(h[0].replace(/_hero$/,''),h[1],h[2],h[3],1)));
+  const perCell=new Map();list.forEach(it=>{const c=cellOf(it.x,it.z);it.cell=c;it.M=mat4(it);(perCell.get(c)||perCell.set(c,[]).get(c)).push(it);n3.trees.push(it)});
+  perCell.forEach((L,c)=>{c.n3=new THREE.Group();c.n3.visible=false;c.big.add(c.n3);c.n3On=false;c.n3Wait=0;c.n3Items=L;c.n3Far=c.big.children.filter(m=>m.isInstancedMesh&&/^Tree_variant_(forest|compose)$/.test(m.userData.mn||''));c.n3Always=!L.some(it=>it.far);n3.cells.push(c);
+    [...new Set(L.map(it=>it.id))].forEach(id=>{c.n3Wait++;n3Load(id,'m').then(parts=>{c.n3Wait--;if(!parts)return;const S=L.filter(it=>it.id===id);parts.forEach(p=>{const m=new THREE.InstancedMesh(p.geo,p.mat,S.length);S.forEach((it,i)=>{m.setMatrixAt(i,it.M);it.inst.push({m,i})});
+        m.frustumCulled=false;m.userData.mn='N3_'+id;m.castShadow=!COARSE;m.receiveShadow=p.kind==='bark';if(p.kind==='leaf')m.customDepthMaterial=n3.mats.depth;c.n3.add(m)});n3.stats.trees+=S.length})})});
+  // ---- everything small is instanced per cell
+  const inst=(id,items,group,shadow,swap)=>{if(!items.length||!NAT3.models[id])return;n3Load(id,'m').then(parts=>{if(!parts)return;const per=new Map();items.forEach(q=>{const c=cellOf(q.x,q.z);(per.get(c)||per.set(c,[]).get(c)).push(q)});
+      per.forEach((L,c)=>parts.forEach(p=>{const m=new THREE.InstancedMesh(p.geo,p.mat,L.length);L.forEach((q,i)=>m.setMatrixAt(i,mat4(q)));
+        m.frustumCulled=false;m.userData.mn='N3_'+id;if(shadow){m.castShadow=!COARSE;m.receiveShadow=p.kind!=='leaf';if(p.kind==='leaf')m.customDepthMaterial=n3.mats.depth}if(swap){m.visible=!n3.lite;n3.small.push(m)}c[group].add(m)}))})};
+  // rocks: the opening's hand-placed stones, steps and walls; every stone baked into the valley; composition rocks; dressing boulders
+  const RK=['rock_05_river_roundstone','rock_01_sandstone_boulder','rock_03_moss_boulder','rock_08_chalk_stone','rock_09_striated_sandstone'],byId={};const put=(id,q)=>{(byId[id]||(byId[id]=[])).push(q);n3.stats.rocks++};
+  ctx.SL.forEach((L,v)=>L.forEach((q,i)=>{const flat=q.sy/q.sx<.4,tiny=q.sx<.15;put(flat?'rock_06_river_flatstone':RK[(v+i)%(tiny?3:5)],{x:q.x,z:q.z,y:q.y+(flat?.02:0),ry:q.ry,sx:q.sx/.8,sy:flat?q.sx/.8*.8:q.sy/.62/.8*.9})}));
+  ctx.old.stone.forEach((q,i)=>put(n3Id('rock',q.K)||RK[i%5],{x:q.x,z:q.z,W:q.W,b:1}));
+  N3X.rocks.forEach(q=>put(q.id,{x:q.x,z:q.z,y:terr(q.x,q.z)-.06*q.s,ry:q.ry,sx:q.s*1.15}));
+  DRESS.forEach(d=>{if(NAT3.models[d[0]]&&/^rock_/.test(d[0]))put(d[0],{x:d[1],z:d[2],y:terr(d[1],d[2])+d[5],ry:d[3],sx:1})});
+  {const all=[];Object.keys(byId).forEach(id=>byId[id].forEach(q=>{q.id=id;all.push(q)}));const ids=Object.keys(byId).filter(id=>id!=='rock_06_river_flatstone').sort(),re={};
+    all.forEach(q=>{let id=q.id;if(id!=='rock_06_river_flatstone'&&ids.length>3){const c=cellOf(q.x,q.z),h=Math.abs(Math.round(c.x0*7+c.z0*13)),pick=[ids[h%ids.length],ids[(h+3)%ids.length],ids[(h+7)%ids.length]];if(!pick.includes(id))id=pick[Math.abs(Math.round(q.x*31+q.z*17))%3]}
+      const small=q.W?new THREE.Vector3().setFromMatrixScale(q.W).x<.7:(q.sx||1)<.7,key=id+(small?'|mid':'|big')+(q.b?'|b':'|');(re[key]||(re[key]=[])).push(q)});
+    Object.keys(re).forEach(k=>{const [id,grp,b]=k.split('|');inst(id,re[k],grp,grp==='big',!!b)})}
+  // bushes: one new shrub where each rounded one stood, valley-wide
+  const BU=Object.keys(NAT3.models).filter(k=>/^bush_/.test(k)),bb={};
+  ctx.old.bush.map(q=>[q[0],q[1],clamp(q[2],.75,1.5),1]).concat(N3X.bushes).forEach((q,i)=>{const c=cellOf(q[0],q[1]),h=Math.abs(Math.round(c.x0*5+c.z0*11)),id=BU[(h+(Math.abs(Math.round(q[0]*13+q[1]*7))%2)*3)%BU.length]+(q[3]?'|b':'|');(bb[id]||(bb[id]=[])).push({x:q[0],z:q[1],y:terr(q[0],q[1])-.03,ry:rr()*TAU,sx:q[2]*(.9+rr()*.3)});n3.stats.bushes++});
+  Object.keys(bb).forEach(k=>{const [id,b]=k.split('|');inst(id,bb[k],'mid',false,!!b)});
+  // flowers and a few ferns, at the hand-picked spots in the opening
   OPEN.flowers.forEach(f=>{const L=[];f[1].forEach(q=>{for(let k=0;k<2;k++){const a=rr()*TAU,d=k?.14+rr()*.2:0,x=q[0]+Math.cos(a)*d,z=q[1]+Math.sin(a)*d,sc=(.8+rr()*.3)*(k?.85:1);L.push({x,z,y:terr(x,z)-.01,ry:rr()*TAU,sx:sc,sy:sc*(/lavender/.test(f[0])?1.2:1)});n3.stats.plants++}});inst(f[0],L,'mid',false)});
-  inst('plant_08_fern',OPEN.trees.filter(t=>hyp(t[1]+24,t[2]-70)<22).flatMap(t=>[0,1,2].map(k=>{const a=rr()*TAU,d=.9+rr()*.8,x=t[1]+Math.cos(a)*d,z=t[2]+Math.sin(a)*d;return {x,z,y:terr(x,z)-.01,ry:rr()*TAU,sx:1+rr()*.4}})).filter(q=>!onRoad(q.x,q.z)),'mid',false)}
-// hero detail for the few trees right beside the child; everything else stays on the mobile model. A gap between the two distances stops flicker.
-function n3Update(dt){n3.t.value+=dt;n3.acc+=dt;if(n3.acc<.25||!n3.trees.length)return;n3.acc=0;
-  const near=n3.trees.map(it=>({it,d:hyp(it.x-P.x,it.z-P.z)})).filter(o=>o.d<(o.it.lod==='h'?16:12.5)&&gq<3).sort((a,b)=>a.d-b.d).slice(0,4).map(o=>o.it);let h=0;
-  for(const it of n3.trees){const want=near.includes(it);if(want&&!it.hero&&!it.asked){it.asked=1;n3Load(it.id,'h').then(parts=>{if(parts){it.hero=n3Tree(parts);it.hero.visible=false;it.g.add(it.hero)}})}
-    const useH=want&&!!it.hero;if(it.hero)it.hero.visible=useH;if(it.mob)it.mob.visible=!useH;it.lod=useH?'h':'m';if(useH)h++}n3.stats.hero=h}
+  inst('plant_08_fern',OPEN.trees.filter(t=>hyp(t[1]+24,t[2]-70)<22).flatMap(t=>[0,1,2].map(k=>{const a=rr()*TAU,d=.9+rr()*.8,x=t[1]+Math.cos(a)*d,z=t[2]+Math.sin(a)*d;return {x,z,y:terr(x,z)-.01,ry:rr()*TAU,sx:1+rr()*.4}})).filter(q=>!onRoad(q.x,q.z)),'mid',false);
+  n3.Z=Z;n3Lite()}
+/* Lowest quality setting: the valley's own light bushes and stones come back and their Nature 03 stand-ins are not drawn. */
+function n3Lite(){const lite=gq>=3;if(lite===n3.lite&&n3.liteSet)return;n3.lite=lite;n3.liteSet=true;if(!n3.Z)return;const dirty=new Set();n3.baked.forEach(b=>{b.mesh.setMatrixAt(b.index,lite?b.M:n3.Z);dirty.add(b.mesh)});dirty.forEach(m=>m.instanceMatrix.needsUpdate=true);n3.small.forEach(m=>m.visible=!lite)}
+/* Which trees are Nature 03 right now: cells within range of the child (with a gap between switching on and off, so walking along a boundary never flickers).
+   Beyond that the old tree stands. Hero detail for at most four trees beside the child. */
+function n3Update(dt){n3.t.value+=dt;n3.acc+=dt;if(n3.acc<.25||!n3.cells.length)return;n3.acc=0;const R=gq>=3?0:gq===2?34:50; /* lowest quality: new trees only in the opening, the old light trees everywhere else */ let on=0;
+  for(const c of n3.cells){const d=hyp(Math.max(c.x0-P.x,P.x-c.x1,0),Math.max(c.z0-P.z,P.z-c.z1,0)),want=(c.n3Always||d<(c.n3On?R*1.18:R))&&c.n3Wait===0&&c.n3.children.length>0;if(want)on++;
+    if(want!==c.n3On){c.n3On=want;c.n3.visible=want;c.n3Far.forEach(m=>m.visible=!want);const dirty=new Set();for(const it of c.n3Items)if(it.far&&it.far!=='cell'){it.far.mesh.setMatrixAt(it.far.index,want?n3.Z:it.far.M);dirty.add(it.far.mesh)}dirty.forEach(m=>m.instanceMatrix.needsUpdate=true)}}
+  n3.stats.cellsOn=on;
+  const near=gq>=3?[]:n3.trees.filter(it=>it.cell.n3On).map(it=>({it,d:hyp(it.x-P.x,it.z-P.z)})).filter(o=>o.d<(o.it.lod==='h'?16:12.5)).sort((a,b)=>a.d-b.d).slice(0,4).map(o=>o.it);let h=0;
+  for(const it of n3.trees){const want=near.includes(it);if(!want&&it.lod!=='h')continue;if(want&&!it.hero&&!it.asked){it.asked=1;n3Load(it.id,'h').then(parts=>{if(parts){it.hero=n3Tree(parts);it.hero.visible=false;it.hero.matrixAutoUpdate=false;it.hero.matrix.copy(it.M);it.cell.big.add(it.hero)}})}
+    const useH=want&&!!it.hero,was=it.lod==='h';if(useH!==was){if(it.hero)it.hero.visible=useH;const dirty=new Set();it.inst.forEach(r=>{r.m.setMatrixAt(r.i,useH?n3.Z:it.M);dirty.add(r.m)});dirty.forEach(m=>m.instanceMatrix.needsUpdate=true);it.lod=useH?'h':'m'}if(useH)h++}n3.stats.hero=h}
 /* ---- Valley Environment 04: sculpted mountain rings, sky and daylight, ground finish, river. Each stage is installed on its own; if one fails the old version of that stage stays. ---- */
 async function env4Install(g,plainGround){const V=window.LLValley04,stage={},L=new THREE.GLTFLoader();env4={stage};
   const loader={loadAsync:url=>new Promise((res,rej)=>parseAsset(L,'json:'+url.replace(/\.glb$/,'.json'),res,e=>rej(e||new Error('not loaded: '+url))))};
@@ -551,7 +580,7 @@ function farRidges(){   // two pale blue ranges beyond the valley's own hills: e
     const m=new THREE.Mesh(q,new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.DoubleSide,fog:false}));m.name='LL_far_ridge_'+li;m.frustumCulled=false;m.renderOrder=-5+li;scene.add(m)})}
 function artInstall(){if(!ART)return;if(!ENV4)farRidges();   // the painted sky replaces the flat blue and the ball clouds, in the valley only; if it does not load, the old sky stays
   if(!ENV4)new THREE.TextureLoader().load(ART.sky,t=>{t.mapping=THREE.EquirectangularReflectionMapping;t.encoding=THREE.sRGBEncoding;scene.background=t;const c=new THREE.Color(0xc2d2d2).convertSRGBToLinear();scene.fog=new THREE.FogExp2(c,gq>=3?.0039:.0031);clouds.forEach(o=>o.visible=false);artSky=t},undefined,()=>console.warn('painted sky not loaded'));
-  const L=new THREE.GLTFLoader(),all=HEROES.filter(h=>!(NAT3&&inOpen(h[1],h[2]))).map(h=>[h[0],h[1],h[2],h[3],1]);
+  const L=new THREE.GLTFLoader(),all=HEROES.filter(h=>!(NAT3&&/^tree_/.test(h[0]))).map(h=>[h[0],h[1],h[2],h[3],1]);
   [...new Set(all.map(h=>h[0]))].forEach(name=>{if(!ART.hero[name])return;parseAsset(L,ART.hero[name],g=>{g.scene.traverse(m=>{if(m.isMesh){lambert(m);if(/^tree_/.test(name))treePolish(m.geometry);m.castShadow=true;m.receiveShadow=false}});
       all.filter(h=>h[0]===name).forEach((h,i)=>{const o=i?g.scene.clone(true):g.scene;o.position.set(h[1],terr(h[1],h[2])-.05,h[2]);o.rotation.y=h[3];o.scale.setScalar(h[4]);scene.add(o);heroObj.push(o);smallThings.push(o)})})})}
 let artSky=null;const heroObj=[];
@@ -637,7 +666,7 @@ function loadModels(done){artInstall();lazy(ambInstall);
   },e=>console.warn('model not loaded, keeping the simple version:',name)))});
   const kit=window.LL_KIT||{},kitScene={};
   [...new Set(DRESS.map(d=>d[0]))].forEach(id=>{if(kit[id])lazy(()=>parseAsset(L,kit[id],g=>{g.scene.traverse(o=>{if(o.isMesh){lambert(o);o.castShadow=true;o.receiveShadow=true}});
-    DRESS.forEach(d=>{if(d[0]!==id||(NAT3&&NAT3.models[id]&&/^rock_/.test(id)&&inOpen(d[1],d[2])))return;const c=g.scene.clone(true);c.position.set(d[1],terr(d[1],d[2])+d[5],d[2]);c.rotation.y=d[3];c.userData.area=d[6];scene.add(c);dressObj.push(c);smallThings.push(c)});if(id==='prop_18_hay_bundle'&&P.hHay){const h=g.scene.clone(true);h.scale.setScalar(.3);h.position.set(0,-.02,0);h.traverse(o=>{o.castShadow=false});P.hHay.userData.fb.forEach(o=>o.visible=false);P.hHay.add(h)}},e=>console.warn('kit prop not loaded:',id)))});
+    DRESS.forEach(d=>{if(d[0]!==id||(NAT3&&NAT3.models[id]&&/^rock_/.test(id)))return;const c=g.scene.clone(true);c.position.set(d[1],terr(d[1],d[2])+d[5],d[2]);c.rotation.y=d[3];c.userData.area=d[6];scene.add(c);dressObj.push(c);smallThings.push(c)});if(id==='prop_18_hay_bundle'&&P.hHay){const h=g.scene.clone(true);h.scale.setScalar(.3);h.position.set(0,-.02,0);h.traverse(o=>{o.castShadow=false});P.hHay.userData.fb.forEach(o=>o.visible=false);P.hHay.add(h)}},e=>console.warn('kit prop not loaded:',id)))});
   Object.keys(window.LL_PROPS||{}).forEach(kind=>parseAsset(L,window.LL_PROPS[kind],g=>{const sc=g.scene;sc.traverse(o=>{if(o.isMesh)o.material=new THREE.MeshLambertMaterial({color:o.material.color,map:o.material.map,vertexColors:!!o.material.vertexColors})});
     const s=kind==='rope'?1.5:1.25;[props.rope,P.hRope,...props.bundles,...props.stack,P.hBundle].forEach(h=>{if(h.userData.kind!==kind)return;h.userData.fb.visible=false;const c=sc.clone(true);c.scale.multiplyScalar(h===P.hBundle?.8:s);h.add(c)})},e=>console.warn('prop not loaded:',kind)));
 }
@@ -1113,7 +1142,7 @@ let SOFT=false,GPU='unknown';
 const groundSwap=[];let groundLite=null;
 function setGroundLite(){const lite=PROFILE[gq].name==='minimal';if(lite===groundLite||!groundSwap.length)return;groundLite=lite;for(const s of groundSwap){s.o.material=lite?s.plain:s.detail}const m=groundSwap[0].plain.map;if(m){m.anisotropy=lite?1:4;m.needsUpdate=true}}
 function setShadows(){const on=PROFILE[gq].shadows&&!window.__NOSHADOW;shadowsOn=on;if(daylight)daylight.sun.castShadow=on;shadowM.visible=!on||!!IN;treeBlobs.forEach(m=>m.visible=!on)}
-function applyGQ(){setShadows();setGroundLite();env4Lite();const base=Math.min(devicePixelRatio||1,matchMedia('(pointer:coarse)').matches?1.5:2);renderer.setPixelRatio(Math.max(.5,base*GQ[gq]));onResize();showTiles()}
+function applyGQ(){setShadows();setGroundLite();env4Lite();if(NAT3)n3Lite();const base=Math.min(devicePixelRatio||1,matchMedia('(pointer:coarse)').matches?1.5:2);renderer.setPixelRatio(Math.max(.5,base*GQ[gq]));onResize();showTiles()}
 function setGfx(m){G.gfx=m;gq=window.__GQ!=null?window.__GQ:m==='low'?3:m==='auto'&&SOFT?3:0;gqLow=gqHigh=gqUps=0;gqCeil=SOFT?3:0;applyGQ();   // no graphics chip (software drawing): start at the lightest step
   $('bGfx').textContent='✨ Graphics: '+m}
 function tick(t){requestAnimationFrame(tick);const raw=(t-last)/1000||0;last=t;

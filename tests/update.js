@@ -24,7 +24,7 @@ await c.close();srv.close();await new Promise(r=>setTimeout(r,500));
 // ---- update: same address, new build, browser started again
 srv=require('./serve')(NEW,PORT);({c,p}=await launch());await play(p);
 {const r=await p.evaluate(()=>{const L=window.__ll,G=L.G;return{ver:document.querySelector('#verTitle .ver').textContent,deck:L.IN&&L.IN.deck,x:+L.P.x.toFixed(1),mdone:G.mdone,lights:G.lights,pairs:G.pairs,stars:G.stars,gfx:G.gfx,sens:G.sens,grass:G.grass,sound:G.sound,board:G.board,n05:G.n05,n08:G.n08,gver:G.ver,prev:JSON.parse(localStorage.getItem('little-light-save-prev')||'null')}});
- ok('after the update the title shows the new version',r.ver!==oldVer&&/0\.2/.test(r.ver),r.ver);
+ ok('after the update the title shows the new version',r.ver!==oldVer&&/^v?0\.\d+\./.test(r.ver),r.ver);
  ok('progress is kept: same deck and place, three missions, lights, the sheep pair, the gold star',r.deck==='supplies'&&Math.abs(r.x-before.in.x)<1.5&&r.mdone.join()==='N01,N02,N03'&&r.lights.join()==='0,3'&&r.pairs.sheep.join()==='1,1'&&r.stars['N02.saw.0']===1,{deck:r.deck,x:r.x,mdone:r.mdone});
  ok('settings are kept: graphics, look speed, grass, sound',r.gfx==='low'&&r.sens===1.4&&r.grass===0&&r.sound===0,[r.gfx,r.sens,r.grass,r.sound]);
  ok('the old save was migrated: the new missions\' data exists and starts empty',r.board===0&&r.n05&&r.n05.del.length===0&&r.n08&&r.n08.out.length===0&&'v'+r.gver===r.ver,[r.board,r.gver]);

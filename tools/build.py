@@ -60,10 +60,8 @@ if os.path.isdir(os.path.join(R, 'assets/valley-art-02/hero')):
         open(os.path.join(R, 'dist/art', f[:-4] + '.json'), 'w').write('["' + b64('assets/valley-art-02/hero/' + f) + '"]\n'); art_cfg['hero'][f[:-4]] = 'json:art/' + f[:-4] + '.json'
     shutil.copyfile(os.path.join(R, 'assets/valley-art-02/surface/grass_meadow_albedo.jpg'), os.path.join(R, 'dist/art/grass.jpg')); shutil.copyfile(os.path.join(R, 'assets/valley-art-02/surface/clay_path_albedo.jpg'), os.path.join(R, 'dist/art/clay.jpg')); art_cfg['ground'] = {'grass': 'art/grass.jpg', 'clay': 'art/clay.jpg'}
     import nature03
-    n3_m = ['tree_01_olive_spreading', 'tree_02_olive_ancient', 'tree_03_oak_round', 'tree_04_oak_broad', 'tree_07_acacia_flat', 'tree_09_cypress_tall', 'tree_10_cypress_young', 'tree_12_juniper',
-            'bush_01_rosemary', 'bush_02_sage', 'bush_04_rounded_myrrh', 'bush_05_flowering_cistus', 'bush_06_low_thyme', 'bush_07_thornless_hawthorn',
-            'rock_01_sandstone_boulder', 'rock_03_moss_boulder', 'rock_04_weathered_slab', 'rock_05_river_roundstone', 'rock_06_river_flatstone', 'rock_08_chalk_stone', 'rock_09_striated_sandstone',
-            'plant_01_white_daisy', 'plant_02_gold_wildflower', 'plant_04_pink_poppies', 'plant_05_blue_flax', 'plant_07_wild_lavender', 'plant_08_fern']
+    _n3 = lambda cat: sorted(f[:-4] for f in os.listdir(os.path.join(R, 'assets/nature03/models/mobile', cat)))
+    n3_m = _n3('tree') + _n3('bush') + _n3('rock') + ['plant_01_white_daisy', 'plant_02_gold_wildflower', 'plant_04_pink_poppies', 'plant_05_blue_flax', 'plant_07_wild_lavender', 'plant_08_fern']
     n3_h = [i for i in n3_m if i.startswith('tree_')]
     n3_cfg, n3_bytes = nature03.prepare(n3_m, n3_h, os.path.join(R, 'dist'))
     env_dir = os.path.join(R, 'assets/env04/environment')
