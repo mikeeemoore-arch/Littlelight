@@ -1,5 +1,5 @@
 "use strict";
-const $=id=>document.getElementById(id),VER='0.35.0',SAVE='little-light-save',TAU=Math.PI*2;
+const $=id=>document.getElementById(id),VER='0.35.1',SAVE='little-light-save',TAU=Math.PI*2;
 const rnd=(a,b)=>a+Math.random()*(b-a),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),hyp=Math.hypot;
 let seed=11;const R=()=>(seed=(seed*16807)%2147483647)/2147483647;
 
@@ -1164,8 +1164,8 @@ function render(){if(IN)return renderInside();
   if(CAMS.intro!=null&&!IN){CAMS.intro+=cdt;const u=clamp(CAMS.intro/4.2,0,1),k=u*u*(3-2*u),fx2=Math.sin(camYaw),fz2=Math.cos(camYaw),sx=P.x-fx2*13+fz2*3,sy=P.y+8.5,sz=P.z-fz2*13-fx2*3,tx=P.x+fx2*26,ty2=P.y+2.5,tz=P.z+fz2*26;
     cx=sx+(cx-sx)*k;cy=sy+(cy-sy)*k;cz=sz+(cz-sz)*k;lx=tx+(lx-tx)*k;ly=ty2+(ly-ty2)*k;lz=tz+(lz-tz)*k;if(u>=1)CAMS.intro=null}
   camera.position.set(cx,cy,cz);camera.lookAt(lx,ly,lz);
-  /* v0.35: nothing closer than about a metre to the lens is drawn, so reeds, tall grass and twigs right at the camera no longer fill the screen. The cut is kept shorter than the camera's height over the ground (and a third of its distance to the child), so the ground and the child are never cut. */
-  {const gH=Math.max(terr(cx,cz),P.fy>terr(P.x,P.z)+.5?P.fy:-99),nr=clamp(Math.min(hyp(cx-P.x,cz-P.z)*.3,(cy-gH)*.95),.2,1.25);if(Math.abs(nr-camera.near)>.03){camera.near=nr;camera.updateProjectionMatrix()}}
+  /* v0.35: nothing closer than about 60 cm to the lens is drawn (kept short on purpose: a longer cut opened holes in bridge planks and rails beside the camera), so reeds, tall grass and twigs right at the camera no longer fill the screen. The cut is kept shorter than the camera's height over the ground (and a third of its distance to the child), so the ground and the child are never cut. */
+  {const sf=NAV.surfaceAt(cx,cz,cy+.3),gH=Math.max(terr(cx,cz),sf&&isFinite(sf.y)&&sf.y<=cy?sf.y:-99,P.fy>terr(P.x,P.z)+.5?P.fy:-99),nr=clamp(Math.min(hyp(cx-P.x,cz-P.z)*.3,(cy-gH)*.8),.2,.6);   /* the ground here includes a bridge or deck under the camera */if(Math.abs(nr-camera.near)>.03){camera.near=nr;camera.updateProjectionMatrix()}}
   cullTiles();if(daylight){daylight.update(camera.position);if(shadowsOn){const sh=daylight.sun.shadow;sh.autoUpdate=false;sh.needsUpdate=(shadowTick=1-shadowTick)===0}}renderer.render(scene,camera);   // the shadow picture is redrawn every second frame
 }
 let last=0,fpsN=0,fpsT=0,gq=0,gqLow=0,gqHigh=0,gqUps=0,gqWarm=0,gqCeil=0,gqUpT=-99;

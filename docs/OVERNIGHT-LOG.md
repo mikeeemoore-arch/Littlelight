@@ -26,3 +26,4 @@ Rules I am holding myself to: finish and test each stage before the next; playte
 - v0.32.0 → candidate artifact version 1798529612-3553.
 - v0.33.0: full suite passes (M1 82, N03 82, voyage 152, real 18, touch 22, audio 64, camsteer 34, update 7, lod 6, assist 4, backup 9, tour gq0/gq3). The run was split by a worker restart after `update`; lod, assist, backup and both tours were run again afterwards.
 - v0.34.0: full suite passes, including the new tests/inside.js (4).
+- v0.35.0: full suite passes (M1 82, N03 82, voyage 152, real 18, touch 22, audio 64, camsteer 34, update 7, lod 6, assist 4, backup 9, inside 4, tours clean). Camera lift over banks and near-lens cut. Summary for Mike: docs/V0.35-OVERNIGHT.md.
