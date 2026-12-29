@@ -1,5 +1,5 @@
 "use strict";
-const $=id=>document.getElementById(id),VER='0.30.0-valley',SAVE='little-light-save',TAU=Math.PI*2;
+const $=id=>document.getElementById(id),VER='0.31.0',SAVE='little-light-save',TAU=Math.PI*2;
 const rnd=(a,b)=>a+Math.random()*(b-a),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),hyp=Math.hypot;
 let seed=11;const R=()=>(seed=(seed*16807)%2147483647)/2147483647;
 
@@ -358,7 +358,7 @@ function growWorld(root){
         for(let k=0;k<5;k++){const a0=k/5*TAU,a1=(k+1)/5*TAU,am=(a0+a1)/2;tri(p(a0-.3,R0*.62,.004),p(am,R0*1.02),p(a1+.3,R0*.62,.004),[pc[0]*sh,pc[1]*sh,pc[2]*sh]);tri([x,h+.004,z],p(a0-.3,R0*.62,.004),p(a1+.3,R0*.62,.004),[pc[0]*sh*.9,pc[1]*sh*.9,pc[2]*sh*.9])}
         for(let k=0;k<5;k++){const a0=k/5*TAU,a1=(k+1)/5*TAU;tri([x,h+.014,z],p(a0,R0*.28,.01),p(a1,R0*.28,.01),[1,.78,.25])}}
       const q=new THREE.BufferGeometry();q.setAttribute('position',new THREE.BufferAttribute(new Float32Array(P3),3));q.setAttribute('normal',new THREE.BufferAttribute(new Float32Array(P3.length).map((v,i)=>i%3===1?1:0),3));q.setAttribute('color',new THREE.BufferAttribute(new Float32Array(C3),3));return upN(q)};
-    {const geos=COMP.kits.flowers.map(id=>blossomGeo(kitVeg[id]?petal(kitVeg[id]):[1,1,1]));COMP.flowers.forEach(q=>add(q[0],q[1],'cf'+q[4],q));
+    {const geos=COMP.kits.flowers.map(id=>blossomGeo(kitVeg[id]?petal(kitVeg[id]):[1,1,1]));COMP.flowers.forEach(q=>{const h=Math.abs(Math.sin(q[0]*12.9898+q[1]*78.233)*43758.5453)%1;if(h>.36||inOpen(q[0],q[1])&&h>.2)add(q[0],q[1],'cf'+q[4],q)});
       for(const c of cells)for(let t=0;t<geos.length;t++){const L=c.items['cf'+t];if(!L)continue;const m=new THREE.InstancedMesh(geos[t],flowerSrc.material,L.length),M4=new THREE.Matrix4(),qt=new THREE.Quaternion(),up=new THREE.Vector3(0,1,0);
         L.forEach((q,i)=>{qt.setFromAxisAngle(up,q[3]);const s2=q[2]*.82;M4.compose(new THREE.Vector3(q[0],terr(q[0],q[1])-.01,q[1]),qt,new THREE.Vector3(s2,s2*(.85+(i*37%10)/28),s2));m.setMatrixAt(i,M4)});
         m.userData={mn:'Wildflower_variant_compose',littleLightMotion:'flower',full:L.length};m.frustumCulled=false;c.mid.add(m);made.compose.cf=(made.compose.cf||0)+L.length}}
@@ -375,6 +375,9 @@ function growWorld(root){
     const tx=new THREE.CanvasTexture(cv),bm=new THREE.MeshBasicMaterial({map:tx,color:lin(0x1d3a2a),transparent:true,opacity:.24,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2}),pg=new THREE.PlaneGeometry(1,1,3,3);pg.rotateX(-Math.PI/2);
     const L=[];W.colliders.forEach(c=>{if(c.kind==='tree'&&c.type==='circle')L.push([c.x,c.z,/^compose/.test(c.id)&&c.radius<.34?1.5:2.5+((c.x*7+c.z*13)%10+10)%10*.07])});
     const per=new Map();L.forEach(q=>{const c=cellOf(q[0],q[1]);(per.get(c)||per.set(c,[]).get(c)).push(q)});
+    {const sm=bm.clone();sm.opacity=.3;sm.color=lin(0x1a2a1c);const sk=new Map(),E2=new THREE.Euler(),Q2=new THREE.Quaternion(),M5=new THREE.Matrix4();
+      W.colliders.forEach(c=>{if(c.type!=='box'||!/^(building|fence|prop)$/.test(c.kind))return;const cc=cellOf(c.x,c.z),pad=c.kind==='building'?1.5:.55;(sk.get(cc)||sk.set(cc,[]).get(cc)).push([c.x,c.z,(c.halfX+pad)*2,(c.halfZ+pad)*2,c.yaw||0])});
+      sk.forEach((list,c)=>{const m=new THREE.InstancedMesh(pg,sm,list.length);list.forEach((q,i)=>{E2.set(0,q[4],0);Q2.setFromEuler(E2);M5.compose(new THREE.Vector3(q[0],terr(q[0],q[1])+.05,q[1]),Q2,new THREE.Vector3(q[2],1,q[3]));m.setMatrixAt(i,M5)});m.frustumCulled=false;m.renderOrder=1;m.userData.mn='grounding_skirt';c.big.add(m)});made.skirts=sk.size}
     per.forEach((list,c)=>{const m=new THREE.InstancedMesh(pg,bm,list.length),M4=new THREE.Matrix4(),qt=new THREE.Quaternion(),e=new THREE.Euler();
       list.forEach((q,i)=>{const r=q[2],x=q[0]+r*.42,z=q[1]-r*.36,y=terr(x,z),sx=(terr(x+1,z)-terr(x-1,z))/2,sz=(terr(x,z+1)-terr(x,z-1))/2;e.set(Math.atan(sz),.7,-Math.atan(sx),'YXZ');qt.setFromEuler(e);M4.compose(new THREE.Vector3(x,y+.06,z),qt,new THREE.Vector3(r*2.5,1,r*1.9));m.setMatrixAt(i,M4)});
       m.frustumCulled=false;m.renderOrder=1;m.userData.blob=1;c.big.add(m);treeBlobs.push(m)});made.blobs=L.length}
@@ -543,10 +546,27 @@ async function env4Install(g,plainGround){const V=window.LLValley04,stage={},L=n
   // B. sky and daylight: the existing sun and sky light are retuned, not duplicated
   try{env4.atmosphere=await V.installAtmosphere({THREE,scene,assetRoot:ENV4,clouds,hemi:daylight.hemi,sun:daylight.sun,mobile:COARSE});artSky=scene.background;stage.atmosphere='ok'}catch(e){stage.atmosphere='FAILED '+e.message;console.warn('Environment 04 sky not installed:',e.message)}
   // C. ground finish on the exact terrain meshes; the plain material stays available for the lowest quality setting
-  try{env4.terrain=await V.installTerrain({THREE,assetRoot:ENV4,meshes:[...plainGround.keys()],mobile:COARSE,strength:.8});env4.terrain.materials.forEach(([o,plain,detail])=>groundSwap.push({o,plain,detail}));groundLite=null;setGroundLite();stage.terrain='ok '+env4.terrain.chunks+' chunks'}catch(e){stage.terrain='FAILED '+e.message;console.warn('Environment 04 ground not installed:',e.message)}
+  try{env4.terrain=await V.installTerrain({THREE,assetRoot:ENV4,meshes:[...plainGround.keys()],mobile:COARSE,strength:.8});env4.terrain.materials.forEach(([o,plain,detail])=>groundSwap.push({o,plain,detail}));try{stage.edges=env4Edges([...new Set(env4.terrain.materials.map(m=>m[2]))],[...plainGround.keys()])}catch(e){stage.edges='skipped '+e.message}groundLite=null;setGroundLite();stage.terrain='ok '+env4.terrain.chunks+' chunks'}catch(e){stage.terrain='FAILED '+e.message;console.warn('Environment 04 ground not installed:',e.message)}
   // C. river: the new surface replaces the old material on the same mesh; the old one is kept for the lowest quality setting
   try{let surf=null;const glints=[];g.scene.traverse(o=>{if(!o.isMesh)return;const n=o.userData.mn||o.name;if(/^River_surface/i.test(n)&&!surf)surf=o;else if(/^River_reflections/i.test(n))glints.push(o)});
     if(surf){const cheap=surf.material;env4.river=await V.installRiver({THREE,assetRoot:ENV4,mesh:surf,centerline:W.water.centerline,oldGlints:glints,mobile:COARSE});env4.riverSwap={o:surf,cheap,fine:surf.material};env4Lite();stage.river='ok'}else stage.river='skipped: river surface not found'}catch(e){stage.river='FAILED '+e.message;console.warn('Environment 04 river not installed:',e.message)}}
+function env4Edges(mats,meshes){   // sample the ground map once on a path and once on open grass to learn the two colours, then sharpen only the band between them
+  const img=mats[0].map&&mats[0].map.image;if(!img)return 'skipped: no ground map';const cv=document.createElement('canvas');cv.width=img.width;cv.height=img.height;const cx=cv.getContext('2d',{willReadFrequently:true});cx.drawImage(img,0,0);
+  const px=(x,z)=>{let best=null,bd=9e9;for(const o of meshes){const p=o.geometry.attributes.position,uv=o.geometry.attributes.uv;if(!uv)continue;for(let i=0;i<p.count;i+=3){const d=(p.getX(i)+o.position.x-x)**2+(p.getZ(i)+o.position.z-z)**2;if(d<bd){bd=d;best=[uv.getX(i),uv.getY(i)]}}}
+    if(!best)return null;const fy=mats[0].map.flipY?1-best[1]:best[1],d=cx.getImageData(clamp(Math.round(best[0]*img.width),0,img.width-1),clamp(Math.round(fy*img.height),0,img.height-1),1,1).data;return [0,1,2].map(k=>Math.pow(d[k]/255,2.2))};
+  const P0=[[-24.5,78],[-24,72],[-20,62],[2,37]].map(q=>px(q[0],q[1])).filter(Boolean),G0=[[-34,84],[-12,84],[-36,60],[20,50]].map(q=>px(q[0],q[1])).filter(Boolean);if(P0.length<2||G0.length<2)return 'skipped: could not sample';
+  const avg=L=>[0,1,2].map(k=>L.reduce((s,c)=>s+c[k],0)/L.length),pc=avg(P0),gc=avg(G0),eP=pc[1]-pc[0],eG=gc[1]-gc[0];if(eG-eP<.03)return 'skipped: path and grass too alike ('+eP.toFixed(3)+','+eG.toFixed(3)+')';
+  const v3=c=>'vec3('+c.map(v=>v.toFixed(4)).join(',')+')';
+  mats.forEach(m=>{const prev=m.onBeforeCompile,key=m.customProgramCacheKey?m.customProgramCacheKey():'';m.onBeforeCompile=function(s,r){prev&&prev.call(this,s,r);const mark='vec3 ll04Base = diffuseColor.rgb;';if(!s.fragmentShader.includes(mark))return;
+      s.fragmentShader=s.fragmentShader.replace(mark,mark+`
+      {float llg=clamp((ll04Base.g-ll04Base.r-(${eP.toFixed(4)}))/${(eG-eP).toFixed(4)},0.0,1.0);
+       float lln=texture2D(ll04Meadow,ll04XZ*.093).g-.5+(texture2D(ll04Path,ll04XZ*.61).r-.5)*.7;
+       float lls=smoothstep(.36,.60,llg+lln*.42);
+       vec3 llFlat=mix(${v3(pc)},${v3(gc)},llg);
+       vec3 llSharp=mix(${v3(pc)},${v3(gc)},lls)*(dot(ll04Base,vec3(.333))/max(.02,dot(llFlat,vec3(.333))));
+       float llBand=smoothstep(.04,.2,llg)*(1.0-smoothstep(.8,.97,llg));
+       ll04Base=mix(ll04Base,llSharp,llBand*.9);}`)};m.customProgramCacheKey=()=>key+'|LL-edge1';m.needsUpdate=true});
+  return 'ok path '+pc.map(v=>v.toFixed(2))+' grass '+gc.map(v=>v.toFixed(2))}
 function env4Lite(){if(env4&&env4.riverSwap){const s=env4.riverSwap;s.o.material=PROFILE[gq].name==='minimal'?s.cheap:s.fine}}
 function roadDist(x,z){let best=99;for(const r of ROADS)for(let i=1;i<r.length;i++){const ax=r[i-1][0],az=r[i-1][1],bx=r[i][0]-ax,bz=r[i][1]-az,L=bx*bx+bz*bz||1,t=clamp(((x-ax)*bx+(z-az)*bz)/L,0,1),d=hyp(x-ax-bx*t,z-az-bz*t);if(d<best)best=d}return best}
 // Far-away ground: each 50 m terrain piece gets a second, much lighter mesh (a 5 m grid with a short skirt to hide seams) used beyond the profile's 'near' distance.
@@ -922,7 +942,12 @@ function update(dt){
   let m=hyp(jx,jy),moving=false;const run=P.sprint||keys.shift||padRun,two=twoHand();
   let wx=0,wz=0;if(m>.14){if(m>1){jx/=m;jy/=m;m=1}const my=mvYaw(),fx=Math.sin(my),fz=Math.cos(my),sp=(run?(two?4.6:5.8):(nearShy?1.6:3.4))*Math.min(1,m*1.15)*(dev&&devFast?3:1);wx=(fx*jy-fz*jx)/m*sp;wz=(fz*jy+fx*jx)/m*sp}
   const rev=m>.14&&wx*P.vx+wz*P.vz<0,k=1-Math.exp(-dt*(m>.14?(rev?16:9):13)),pvx=P.vx,pvz=P.vz;P.vx+=(wx-P.vx)*k;P.vz+=(wz-P.vz)*k;                 // ease in and out instead of snapping to full speed
-  if(hyp(P.vx,P.vz)>.05){const f=IN?inMove(P,P.vx*dt,P.vz*dt):NAV.moveGrounded({x:P.x,y:P.fy,z:P.z},P.vx*dt,P.vz*dt);
+  if(hyp(P.vx,P.vz)>.05){let f=IN?inMove(P,P.vx*dt,P.vz*dt):NAV.moveGrounded({x:P.x,y:P.fy,z:P.z},P.vx*dt,P.vz*dt);
+    /* Forgiving steering (valley only): when a tree, rock or wall corner stops most of a step and the stick is still pushed, try the same step turned a little to either side and take the one that gets furthest the way the child wants to go. A young child pushes "that way" and walks round the obstacle instead of running on the spot. */
+    if(!IN&&m>.3&&P.onG&&(!window.__LL_TEST||window.__LL_ASSIST)){const sp0=hyp(P.vx,P.vz),ux=P.vx/sp0,uz=P.vz/sp0,prog=q=>((q.x-P.x)*ux+(q.z-P.z)*uz)/(sp0*dt);let best=prog(f);
+      if(best<.55){let bs=best;for(const a of [.5,-.5,1.0,-1.0,1.45,-1.45]){const cs=Math.cos(a),sn=Math.sin(a),q=NAV.moveGrounded({x:P.x,y:P.fy,z:P.z},(P.vx*cs+P.vz*sn)*dt,(-P.vx*sn+P.vz*cs)*dt),mv=hyp(q.x-P.x,q.z-P.z)/(sp0*dt),
+            sc=prog(q)+.35*mv+(P.assist&&Math.sign(a)===Math.sign(P.assist)?.3:0)-Math.abs(a)*.05;   /* sideways progress counts when the way ahead is shut; the side already chosen is preferred, so the child does not dither at a trunk */
+          if(mv>.4&&sc>bs+.1){bs=sc;f=q;P.assistNew=a}}P.assist=P.assistNew||0;P.assistNew=0;P.assistT=.5}else if((P.assistT=(P.assistT||0)-dt)<=0)P.assist=0}
     P.spd=hyp(f.x-P.x,f.z-P.z)/dt;P.x=f.x;P.z=f.z;P.fy=f.y;if(P.spd<hyp(P.vx,P.vz)*.5){P.vx*=.5;P.vz*=.5}       // bumped into something
     if(m>.14)P.face=turn(P.face,Math.atan2(wx,wz),dt*11);moving=P.spd>.45;P.walk+=dt*(run?15:11);
     if(moving&&P.onG){const ca=P.rig&&P.rig.acts[P.rig.cur];if(ca&&/Walk|Run/.test(P.rig.cur)){const ph=Math.floor(ca.time/ca.getClip().duration*2+.15)%2;if(ph!==P.stepPh){P.stepPh=ph;footstep(P.gait==='run'?.4:.3)}}else{stepAcc+=P.spd*dt;if(stepAcc>=.82){stepAcc=0;footstep(.3)}}}

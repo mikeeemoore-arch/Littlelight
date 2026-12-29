@@ -1,0 +1,20 @@
+// Forgiving steering: push straight at a tree trunk, a rock and a wall corner with the assist on and off; with it on the child must get past.
+const {chromium}=require('playwright-core');const fs=require('fs'),path=require('path');const R=path.join(__dirname,'..');const srv=require('./serve')(path.join(R,'dist/index.html'),8791);
+let pass=0,fail=0;const ok=(n,c,x)=>{console.log((c?'PASS ':'FAIL ')+n+(x!==undefined?'  '+JSON.stringify(x):''));c?pass++:fail++};
+(async()=>{const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox','--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
+ const run=async assist=>{const p=await b.newPage({viewport:{width:844,height:390}});const lib=n=>fs.readFileSync(path.join(R,'node_modules/three',n));
+  await p.route('**/*',r=>{const u=r.request().url();if(u.includes('three.min.js'))return r.fulfill({body:lib('build/three.min.js'),contentType:'application/javascript'});if(u.includes('GLTFLoader.js'))return r.fulfill({body:lib('examples/js/loaders/GLTFLoader.js'),contentType:'application/javascript'});if(u.includes('SkeletonUtils.js'))return r.fulfill({body:lib('examples/js/utils/SkeletonUtils.js'),contentType:'application/javascript'});if(u.startsWith('http://localhost'))return r.continue();return r.abort()});
+  await p.addInitScript(a=>{window.__LL_TEST=1;window.__GQ=3;window.__LL_ASSIST=a},assist);
+  await p.goto('http://localhost:8791/index.html');await p.evaluate(()=>localStorage.setItem('little-light-save',JSON.stringify({v:4,lights:[],sheep:[0,0,0],rab:[0,0],friend:0,deck:0,cheer:0,seen:1,voice:0,sound:0,grass:1,sens:1,flies:[],met:{},gfx:'auto',talk:0,mdone:[],mshown:[],px:-25,pz:83,py:2})));await p.goto('http://localhost:8791/index.html');
+  await p.waitForFunction(()=>window.__ll&&window.__ll.loaded>=7,null,{timeout:120000}).catch(()=>{});await p.waitForTimeout(800);await p.click('#bPlay');await p.waitForTimeout(1500);
+  const r=await p.evaluate(()=>{const L=window.__ll,P=L.P,C=window.LL_WORLD.colliders,out={};
+    const go=(c,off)=>{const dir=[0,-1],sx=c.x+off,sz=c.z+4;P.x=sx;P.z=sz;P.fy=L.terr(sx,sz);P.vx=P.vz=0;L.cam(Math.atan2(0,-1));L.keys.w=true;for(let i=0;i<150;i++)L.update(1/30);L.keys.w=false;for(let i=0;i<10;i++)L.update(1/30);return +(sz-P.z).toFixed(2)};
+    const tree=C.find(c=>c.id==='open_tree_0'),rock=C.find(c=>c.id==='open_stone_0'),house=C.find(c=>c.kind==='building');
+    out.tree=go(tree,.25);out.rock=go(rock,.2);out.corner=go({x:house.x+house.halfX-.3,z:house.z+house.halfZ},0);return out});
+  await p.close();return r};
+ const off=await run(0),on=await run(1);console.log('travel north in 5 s (m): off',JSON.stringify(off),'on',JSON.stringify(on));
+ ok('pushing at a tree trunk slightly off-centre: the child walks round it',on.tree>8,on.tree);
+ ok('pushing at a rock: the child walks round it',on.rock>8,on.rock);
+ ok('pushing at a house corner: the child gets past the wall face 4 m ahead',on.corner>4.6,on.corner);
+ ok('the assist is what makes the difference in at least one case (off is stuck)',off.tree<6||off.rock<6||off.corner<6,off);
+ console.log(fail?'FAILED '+fail:'ALL PASSED');await b.close();srv.close();process.exit(fail?1:0)})().catch(e=>{console.log('CRASH',e.message);process.exit(1)});

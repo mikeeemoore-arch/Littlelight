@@ -1,0 +1,15 @@
+cd /home/claude/littlelight
+r(){ n=$1; shift; timeout 900 "$@" > /tmp/t_$n.log 2>&1; echo "$n: pass=$(grep -c '^PASS' /tmp/t_$n.log) fail=$(grep -c '^FAIL' /tmp/t_$n.log) $(grep -o 'ALL PASSED\|FAILED\|CRASH' /tmp/t_$n.log | head -1)"; }
+r m1 node tests/m1.js
+r n03 node tests/n03.js
+r voyage node tests/voyage.js dist/index.html
+r real node tests/voyage-real.js dist/index.html
+r touch node tests/touch.js
+r audio node tests/audio.js
+r camsteer node tests/camsteer.js
+r update node tests/update.js /tmp/old153/Little-Light-v0.15.3/dist dist/index.html
+r lod node tests/lod.js dist/index.html
+r assist node tests/assist.js
+r tour node tests/tour.js dist/index.html x0 gq0
+r tour3 node tests/tour.js dist/index.html x0 gq3
+echo DONE
