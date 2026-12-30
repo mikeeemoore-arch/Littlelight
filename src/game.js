@@ -1,5 +1,5 @@
 "use strict";
-const $=id=>document.getElementById(id),VER='0.41.0',PLAYTEST=/[?&#]playtest/i.test(location.search+location.hash),SAVE=PLAYTEST?'little-light-save-playtest':'little-light-save'   /* v0.40: add ?playtest to the address for a separate save used only for testing; the ordinary save is never read or written in that mode */,TAU=Math.PI*2;
+const $=id=>document.getElementById(id),VER='0.42.0',PLAYTEST=/[?&#]playtest/i.test(location.search+location.hash),SAVE=PLAYTEST?'little-light-save-playtest':'little-light-save'   /* v0.40: add ?playtest to the address for a separate save used only for testing; the ordinary save is never read or written in that mode */,TAU=Math.PI*2;
 const rnd=(a,b)=>a+Math.random()*(b-a),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),hyp=Math.hypot;
 let seed=11;const R=()=>(seed=(seed*16807)%2147483647)/2147483647;
 

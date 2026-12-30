@@ -1,0 +1,498 @@
+speaker	exact_caption	audio_id	kind	source	state
+Noah	The animals will need comfortable places to rest before they come.		caption	src/game.js:talk	no recording
+Noah	Go up the long ramp and inside the ark. My son Shem is waiting for you.		caption	src/game.js:talk	no recording
+Shem	The stalls are ready. Thank you, friend!		caption	src/interior.js:n3Talk	no recording
+Shem	Look for the pictures above the stalls.		caption	src/interior.js:n3Talk	no recording
+Shem	They are all aboard! Sheep, goats and deer, two by two.		caption	src/voyage.js:boardNow	no recording
+Shem	Every pair has its own place to rest.		caption	src/voyage.js:boardNow	no recording
+Shem	Grain, fruit and water, each in its place.		caption	src/voyage.js:n5Tell	no recording
+Shem	And every gate is closed. The animals are safe inside.		caption	src/voyage.js:n5Tell	no recording
+Shem	Thank you! Everything is ready for the voyage.		caption	src/voyage.js:n5Tell	no recording
+Shem	Thank you! My brothers and I will see to the water and the food.		caption	src/voyage.js:n6Pet	no recording
+Shem	Everything is tied down safely. Go up and see my father and the family.		caption	src/voyage.js:n6Pet	no recording
+Shem	Listen! Rain on the roof.		caption	src/voyage.js:n6Rain	no recording
+Shem	God told my father this day would come. We are safe inside.		caption	src/voyage.js:n6Rain	no recording
+Shem	The sheep are a little frightened. Will you comfort them?		caption	src/voyage.js:n6Rain	no recording
+Shem	The animals may be a little frightened. Let us look after them.		caption	src/voyage.js:n6Rain	no recording
+Japheth	The ark is three hundred cubits long. A cubit is about as long as a grown-up's arm, from elbow to fingertips!		caption (greeting)	src/ark-residents.js:HOUSE	no recording
+Noah's wife	Welcome, little helper. I'm Noah's wife.		caption (greeting)	src/ark-residents.js:HOUSE	no recording
+Noah's wife	We are packing food for the journey. There will be room for everyone.		caption (greeting)	src/ark-residents.js:HOUSE	no recording
+Storyteller	The food can wait. Come back to the list when you like.		note, shown only (quiet)	src/ark-residents.js:foodQuiz	no recording
+Storyteller	Grain, fruit and water! Ham and Japheth carry it all to the shelves.		note, shown only (quiet)	src/ark-residents.js:foodQuiz	no recording
+Storyteller	⭐ Careful work! A gold star.		note, shown only (quiet)	src/game.js:activity	no recording
+Storyteller	Marked! Now saw along the line.		note, shown only (quiet)	src/game.js:benchWork	no recording
+Storyteller	A clean cut! Carry it to the wall.		note, shown only (quiet)	src/game.js:benchWork	no recording
+Storyteller	Sheep love clover. Take it to one!		note, shown only (quiet)	src/game.js:contextRaw	no recording
+Storyteller	Goats love hay. Show it to them!		note, shown only (quiet)	src/game.js:contextRaw	no recording
+Storyteller	The board went back to its bench.		note, shown only (quiet)	src/game.js:contextRaw	no recording
+Storyteller	Back to your real game.		note, shown only (quiet)	src/game.js:devExit	no recording
+Storyteller	The board is resting in place. Hammer the pegs when you are ready.		note, shown only (quiet)	src/game.js:hammerPegs	no recording
+Storyteller	The rope is still in your hands. Try again when you like.		note, shown only (quiet)	src/game.js:measureWithNoah	no recording
+Storyteller	Fed and petted. This sheep trusts you!		note, shown only (quiet)	src/game.js:petAnimal	no recording
+Storyteller	Yum! Now give it a pat.		note, shown only (quiet)	src/game.js:petAnimal	no recording
+Storyteller	This sheep trusts you now!		note, shown only (quiet)	src/game.js:petAnimal	no recording
+Storyteller	It likes that. It would love some clover too.		note, shown only (quiet)	src/game.js:petAnimal	no recording
+Storyteller	Look around! The ark is far ahead, and the meadow is full of life.		note, shown only (quiet)	src/game.js:play	no recording
+Storyteller	There you go. Everything you did is saved.		note, shown only (quiet)	src/game.js:rescue	no recording
+Storyteller	The valley art did not load on this device.		note, shown only (quiet)	src/game.js:start	no recording
+Storyteller	The goats smell the hay! They will follow you.		note, shown only (quiet)	src/game.js:updAnimals	no recording
+Storyteller	The goats stopped. They follow the hay.		note, shown only (quiet)	src/game.js:updAnimals	no recording
+Storyteller	Goats are curious. It will come right back!		note, shown only (quiet)	src/game.js:updAnimals	no recording
+Storyteller	Too fast! Walk slowly near the deer.		note, shown only (quiet)	src/game.js:updAnimals	no recording
+Storyteller	🤫 Shh… walk softly. Do not run.		note, shown only (quiet)	src/game.js:updOutside	no recording
+Storyteller	It went back to its place by the stairs.		note, shown only (quiet)	src/interior.js:inContext	no recording
+Storyteller	The lookout is for later. Noah will go up when the rain has stopped.		note, shown only (quiet)	src/interior.js:inContext	no recording
+Storyteller	The door is shut. Everyone is safe inside while the water is high.		note, shown only (quiet)	src/interior.js:inContext	no recording
+Storyteller	That stays on this deck.		note, shown only (quiet)	src/interior.js:inEnter	no recording
+Storyteller	The inside of the ark could not be loaded. Please check the connection and try again.		note, shown only (quiet)	src/interior.js:inEnter	no recording
+Storyteller	Step back into the aisle first, so the gate can swing.		note, shown only (quiet)	src/voyage.js:n5Gate	no recording
+Storyteller	This pair is not inside yet.		note, shown only (quiet)	src/voyage.js:n5Gate	no recording
+Storyteller	All three gates are closed. The animals are safe!		note, shown only (quiet)	src/voyage.js:n5Gate	no recording
+Storyteller	Everything is on its shelf! Now the gates on the animal deck.		note, shown only (quiet)	src/voyage.js:n5Place	no recording
+Storyteller	Set it on the rack by the wall.		note, shown only (quiet)	src/voyage.js:n6Context	no recording
+Storyteller	The deer have food for the journey.		note, shown only (quiet)	src/voyage.js:n6Food	no recording
+Storyteller	The sheep are calm now.		note, shown only (quiet)	src/voyage.js:n6Pet	no recording
+Storyteller	The basket is safe on its rack. Now visit the family, up the stairs.		note, shown only (quiet)	src/voyage.js:n6Rack	no recording
+Storyteller	The trough is still empty. Fill it when you are ready.		note, shown only (quiet)	src/voyage.js:n6Water	no recording
+Storyteller	It went back to where it was.		note, shown only (quiet)	src/voyage.js:voyContext	no recording
+Storyteller	A measuring rope! Noah will want this.		note, spoken	src/game.js:contextRaw	no recording
+Storyteller	The tall boards are all in. Try a short beam.		note, spoken	src/game.js:fit	no recording
+Storyteller	Both beams are in. Try a tall board.		note, spoken	src/game.js:fit	no recording
+Storyteller	Both rabbits are snug in their pen!		note, spoken	src/game.js:penDone	no recording
+Storyteller	Leave test mode first.		note, spoken	src/game.js:replay	no recording
+Storyteller	Fresh start!		note, spoken	src/game.js:restoreCode	no recording
+Storyteller	This rabbit trusts you now. You can pet it!		note, spoken	src/game.js:updAnimals	no recording
+Storyteller	⛵ You are standing on the ark! It is 300 cubits long, just as God said.		note, spoken	src/game.js:updOutside	no recording
+Storyteller	✨ All 8 little lights! You found every one!		note, spoken	src/game.js:updOutside	no recording
+Storyteller	🌟 Every firefly! One of them has decided to stay with you.		note, spoken	src/game.js:updOutside	no recording
+Storyteller	Back in your own game.		note, spoken	src/voyage.js:replayEnd	no recording
+Storyteller	""" again! Your own game is safe."		note, spoken	src/voyage.js:replayStart	no recording
+Storyteller	Have another look!		other text (hint, label or help; may not be spoken)	src/ark-residents.js:eduRounds	no recording
+Storyteller	What do the animals eat?		other text (hint, label or help; may not be spoken)	src/ark-residents.js:foodQuiz	no recording
+Storyteller	which is the same kind?		other text (hint, label or help; may not be spoken)	src/ark-residents.js:foodQuiz	no recording
+Storyteller	An elephant uses its trunk to drink, to pick up food and to say hello.		other text (hint, label or help; may not be spoken)	src/ark-residents.js:foodQuiz	no recording
+Storyteller	Giraffes are the tallest land animals. Their long necks reach the highest leaves.		other text (hint, label or help; may not be spoken)	src/ark-residents.js:foodQuiz	no recording
+Storyteller	Every zebra has its own pattern of stripes. No two are the same.		other text (hint, label or help; may not be spoken)	src/ark-residents.js:foodQuiz	no recording
+Storyteller	That is a horse. It has no stripes.		other text (hint, label or help; may not be spoken)	src/ark-residents.js:foodQuiz	no recording
+Storyteller	Male lions usually have manes. Lions live together in a family called a pride.		other text (hint, label or help; may not be spoken)	src/ark-residents.js:foodQuiz	no recording
+Storyteller	That is a leopard. It has spots.		other text (hint, label or help; may not be spoken)	src/ark-residents.js:foodQuiz	no recording
+Storyteller	Donkeys are strong and sure-footed. They can carry heavy loads up steep paths.		other text (hint, label or help; may not be spoken)	src/ark-residents.js:foodQuiz	no recording
+Storyteller	That is a snail. Look for four sturdy legs!		other text (hint, label or help; may not be spoken)	src/ark-residents.js:foodQuiz	no recording
+Storyteller	Hens lay eggs. A chick can walk and peck on the very day it hatches.		other text (hint, label or help; may not be spoken)	src/ark-residents.js:foodQuiz	no recording
+Storyteller	That is an owl. It hunts at night.		other text (hint, label or help; may not be spoken)	src/ark-residents.js:foodQuiz	no recording
+Storyteller	Ducks have webbed feet for paddling, and feathers that keep the water off.		other text (hint, label or help; may not be spoken)	src/ark-residents.js:foodQuiz	no recording
+Storyteller	That is a chicken. Look for the duck's webbed feet!		other text (hint, label or help; may not be spoken)	src/ark-residents.js:foodQuiz	no recording
+Storyteller	, side by side.		other text (hint, label or help; may not be spoken)	src/ark-residents.js:meetResident	no recording
+Storyteller	Yes! A pair: two of the same kind.		other text (hint, label or help; may not be spoken)	src/ark-residents.js:meetResident	no recording
+Storyteller	Not that one. Have another look!		other text (hint, label or help; may not be spoken)	src/ark-residents.js:quiz	no recording
+Storyteller	Sheep do not eat fish. They graze on plants.		other text (hint, label or help; may not be spoken)	src/ark-residents.js:quiz	no recording
+Storyteller	Not honey. Sheep graze on plants.		other text (hint, label or help; may not be spoken)	src/ark-residents.js:quiz	no recording
+Storyteller	Giraffes do not eat cheese. Look up high!		other text (hint, label or help; may not be spoken)	src/ark-residents.js:quiz	no recording
+Storyteller	Not worms. A giraffe eats from the treetops.		other text (hint, label or help; may not be spoken)	src/ark-residents.js:quiz	no recording
+Storyteller	Yes! A giraffe's long neck reaches leaves other animals cannot.		other text (hint, label or help; may not be spoken)	src/ark-residents.js:quiz	no recording
+Storyteller	What does every animal need to drink?		other text (hint, label or help; may not be spoken)	src/ark-residents.js:quiz	no recording
+Storyteller	Salt would make them thirstier!		other text (hint, label or help; may not be spoken)	src/ark-residents.js:quiz	no recording
+Storyteller	Pebbles are not a drink. What fills the trough?		other text (hint, label or help; may not be spoken)	src/ark-residents.js:quiz	no recording
+Storyteller	Yes! Every living thing needs water. God told Noah to store food for his family and all the animals (Genesis 6:21).		other text (hint, label or help; may not be spoken)	src/ark-residents.js:quiz	no recording
+Storyteller	Pass the original GLTFLoader result and your existing THREE namespace.		other text (hint, label or help; may not be spoken)	src/environment-motion.js:installValleyMotion	no recording
+Storyteller	Make a friend in the meadow, meet Noah, and measure a board with his rope.		other text (hint, label or help; may not be spoken)	src/game.js:closeScreen	no recording
+Storyteller	Bring wood, then measure, saw, carry, fit and hammer the door wall together.		other text (hint, label or help; may not be spoken)	src/game.js:closeScreen	no recording
+Storyteller	Go inside the ark and get three stalls ready: bedding, water and a food bin.		other text (hint, label or help; may not be spoken)	src/game.js:closeScreen	no recording
+Storyteller	Win the trust of the sheep, the goats and the deer, lead each pair to the ark, and take them aboard.		other text (hint, label or help; may not be spoken)	src/game.js:closeScreen	no recording
+Storyteller	Read the supply list, choose what the animals eat, and close the stall gates.		other text (hint, label or help; may not be spoken)	src/game.js:closeScreen	no recording
+Storyteller	The rain begins. Comfort the sheep, then visit Noah's family, who look after everything else.		other text (hint, label or help; may not be spoken)	src/game.js:closeScreen	no recording
+Storyteller	From the lookout: the water mark, a floating branch, and the raven and the dove. Then put the clues in order.		other text (hint, label or help; may not be spoken)	src/game.js:closeScreen	no recording
+Storyteller	Lead the animals out onto dry land, plant a seedling, and climb the hill to Noah.		other text (hint, label or help; may not be spoken)	src/game.js:closeScreen	no recording
+Storyteller	\n⚠ SOFTWARE DRAWING: no graphics chip is in use here. Frame rates on this screen say nothing about phones or tablets.		other text (hint, label or help; may not be spoken)	src/game.js:devStats	no recording
+Storyteller	Nothing new to listen to in this build.		other text (hint, label or help; may not be spoken)	src/game.js:drawAudition	no recording
+Storyteller	Sound is switched off, or this file did not load.		other text (hint, label or help; may not be spoken)	src/game.js:drawAudition	no recording
+Storyteller	The story is retold from Genesis 6. The helping activities are imagined for this game.		other text (hint, label or help; may not be spoken)	src/game.js:drawBook	no recording
+Storyteller	""" again. Your own game is waiting, just as you left it."		other text (hint, label or help; may not be spoken)	src/game.js:drawBook	no recording
+Storyteller	▲ is you. The gold ring is where your next goal is.		other text (hint, label or help; may not be spoken)	src/game.js:drawBook	no recording
+Storyteller	▲ is you. The gold ring is where your next goal is. ✨ are little lights you have found.		other text (hint, label or help; may not be spoken)	src/game.js:drawBook	no recording
+Storyteller	You stood on the deck of the ark!		other text (hint, label or help; may not be spoken)	src/game.js:drawBook	no recording
+Storyteller	? ? ? Somewhere high up, past the river…		other text (hint, label or help; may not be spoken)	src/game.js:drawBook	no recording
+Storyteller	The shy forest rabbits trust you.		other text (hint, label or help; may not be spoken)	src/game.js:drawBook	no recording
+Storyteller	? ? ? Someone shy lives in the forest to the east…		other text (hint, label or help; may not be spoken)	src/game.js:drawBook	no recording
+Storyteller	Soft and woolly. They love clover and follow whoever has some.		other text (hint, label or help; may not be spoken)	src/game.js:drawBook	no recording
+Storyteller	Curious and playful. Pet one and they follow, as long as you walk calmly.		other text (hint, label or help; may not be spoken)	src/game.js:drawBook	no recording
+Storyteller	Very shy. Stand still and let them decide to trust you.		other text (hint, label or help; may not be spoken)	src/game.js:drawBook	no recording
+Storyteller	Shy and quick. Stand very still and they will come to trust you.		other text (hint, label or help; may not be spoken)	src/game.js:drawBook	no recording
+Storyteller	Gentle birds that flutter away when you come close.		other text (hint, label or help; may not be spoken)	src/game.js:drawBook	no recording
+Storyteller	They dance over the flowers all across the valley.		other text (hint, label or help; may not be spoken)	src/game.js:drawBook	no recording
+Storyteller	Visit the animals in their meadows, the seedling and the little ark on the hill, or go back inside the ark. You can play any part again from the storybook.		other text (hint, label or help; may not be spoken)	src/game.js:goalRaw	no recording
+Storyteller	You did everything! More is coming.		other text (hint, label or help; may not be spoken)	src/game.js:goalRaw	no recording
+Storyteller	A cubit is from your elbow to your fingertips.		other text (hint, label or help; may not be spoken)	src/game.js:measureWithNoah	no recording
+Storyteller	That does not look like a Little Light backup code.		other text (hint, label or help; may not be spoken)	src/game.js:restoreCode	no recording
+Storyteller	That code is damaged or incomplete.		other text (hint, label or help; may not be spoken)	src/game.js:restoreCode	no recording
+Storyteller	That code is not a saved game this version can open.		other text (hint, label or help; may not be spoken)	src/game.js:restoreCode	no recording
+Storyteller	This browser would not store the saved game.		other text (hint, label or help; may not be spoken)	src/game.js:restoreCode	no recording
+Storyteller	Copied. Paste it somewhere safe, like a note or an email to yourself.		other text (hint, label or help; may not be spoken)	src/game.js:restoreCode	no recording
+Storyteller	Select all of the code and copy it somewhere safe.		other text (hint, label or help; may not be spoken)	src/game.js:restoreCode	no recording
+Storyteller	Paste a backup code here, then press Restore again.		other text (hint, label or help; may not be spoken)	src/game.js:restoreCode	no recording
+Storyteller	Paste the code, then press Restore again.		other text (hint, label or help; may not be spoken)	src/game.js:restoreCode	no recording
+Storyteller	Restored. Loading…		other text (hint, label or help; may not be spoken)	src/game.js:restoreCode	no recording
+Storyteller	Copied. Paste it into a message.		other text (hint, label or help; may not be spoken)	src/game.js:showVol	no recording
+Storyteller	Loading the valley…		other text (hint, label or help; may not be spoken)	src/game.js:start	no recording
+Storyteller	That fits just right!		other text (hint, label or help; may not be spoken)	src/game.js:updAnimals	no recording
+Storyteller	Good, strong work!		other text (hint, label or help; may not be spoken)	src/game.js:updAnimals	no recording
+Storyteller	You are a fine builder!		other text (hint, label or help; may not be spoken)	src/game.js:updAnimals	no recording
+Storyteller	Hello, little friend! I am Noah.		other text (hint, label or help; may not be spoken)	src/missions/noah.js:top level	no recording
+Storyteller	God asked me to build this great big boat. It is called an ark.		other text (hint, label or help; may not be spoken)	src/missions/noah.js:top level	no recording
+Storyteller	What would you like to know?		other text (hint, label or help; may not be spoken)	src/missions/noah.js:top level	no recording
+Storyteller	A great flood is coming. The ark will keep my family and the animals safe.		other text (hint, label or help; may not be spoken)	src/missions/noah.js:top level	no recording
+Storyteller	God said 300 cubits long! A cubit is from your elbow to your fingertips.		other text (hint, label or help; may not be spoken)	src/missions/noah.js:top level	no recording
+Storyteller	Yes, please! My measuring rope is on the other bench. Bring it here and we will measure a board.		other text (hint, label or help; may not be spoken)	src/missions/noah.js:top level	no recording
+Storyteller	First we measure, then we cut.		other text (hint, label or help; may not be spoken)	src/missions/noah.js:top level	no recording
+Storyteller	This one is marked already. It just needs sawing.		other text (hint, label or help; may not be spoken)	src/missions/noah.js:top level	no recording
+Storyteller	I cut this one for you. Take it to the wall.		other text (hint, label or help; may not be spoken)	src/missions/noah.js:top level	no recording
+Storyteller	A short beam this time: three cubits.		other text (hint, label or help; may not be spoken)	src/missions/noah.js:top level	no recording
+Storyteller	The last beam is ready.		other text (hint, label or help; may not be spoken)	src/missions/noah.js:top level	no recording
+Storyteller	Sheep trust you once they are fed and petted.		other text (hint, label or help; may not be spoken)	src/missions/noah.js:top level	no recording
+Storyteller	Goats follow anyone holding hay. They wander off to look at things, then come back.		other text (hint, label or help; may not be spoken)	src/missions/noah.js:top level	no recording
+Storyteller	Deer are shy. Walk up slowly and stay near until the hearts fill.		other text (hint, label or help; may not be spoken)	src/missions/noah.js:top level	no recording
+Storyteller	The bundle of bedding is beside the door. Press the gold button to pick it up.		other text (hint, label or help; may not be spoken)	src/missions/noah.js:top level	no recording
+Storyteller	Look for the sheep picture 🐑 above a gate. Walk in through the open gate.		other text (hint, label or help; may not be spoken)	src/missions/noah.js:top level	no recording
+Storyteller	The bedding is for the sheep 🐑.		other text (hint, label or help; may not be spoken)	src/missions/noah.js:top level	no recording
+Storyteller	Stand by the bundle in the sheep stall and press the gold button. Slide your finger over the floor to rake the straw.		other text (hint, label or help; may not be spoken)	src/missions/noah.js:top level	no recording
+Storyteller	The bundle is waiting in the stall. Spread it when you are ready.		other text (hint, label or help; may not be spoken)	src/missions/noah.js:top level	no recording
+Storyteller	A soft bed for the sheep!		other text (hint, label or help; may not be spoken)	src/missions/noah.js:top level	no recording
+Storyteller	The empty trough is beside the door. Press the gold button to pick it up.		other text (hint, label or help; may not be spoken)	src/missions/noah.js:top level	no recording
+Storyteller	Look for the goat picture 🐐 above a gate. Walk in through the open gate.		other text (hint, label or help; may not be spoken)	src/missions/noah.js:top level	no recording
+Storyteller	The trough is for the goats 🐐.		other text (hint, label or help; may not be spoken)	src/missions/noah.js:top level	no recording
+Storyteller	Stand by the trough in the goat stall and press the gold button. Press and hold to pour. Let go at the gold line.		other text (hint, label or help; may not be spoken)	src/missions/noah.js:top level	no recording
+Storyteller	Full to the top!		other text (hint, label or help; may not be spoken)	src/missions/noah.js:top level	no recording
+Storyteller	The trough is in its stall. Fill it when you are ready.		other text (hint, label or help; may not be spoken)	src/missions/noah.js:top level	no recording
+Storyteller	Fresh water for the goats!		other text (hint, label or help; may not be spoken)	src/missions/noah.js:top level	no recording
+Storyteller	The food bin is beside the door. Press the gold button to pick it up.		other text (hint, label or help; may not be spoken)	src/missions/noah.js:top level	no recording
+Storyteller	Which animal has no food yet? Look at the pictures above the gates: the deer 🦌.		other text (hint, label or help; may not be spoken)	src/missions/noah.js:top level	no recording
+Storyteller	Which stall has no food bin yet?		other text (hint, label or help; may not be spoken)	src/missions/noah.js:top level	no recording
+Storyteller	Now the deer have a place for their food!		other text (hint, label or help; may not be spoken)	src/missions/noah.js:top level	no recording
+Storyteller	Walk up the long ramp onto the ark. Two lanterns and a door sign mark the way in.		other text (hint, label or help; may not be spoken)	src/missions/noah.js:top level	no recording
+Storyteller	Shem is Noah's son. He is waiting just inside.		other text (hint, label or help; may not be spoken)	src/missions/noah.js:top level	no recording
+Storyteller	Talk to Shem. He wants to see what you did.		other text (hint, label or help; may not be spoken)	src/missions/noah.js:top level	no recording
+Storyteller	Walk to the animals beside the ark. They will follow you. Lead them up the long ramp to the door with two lanterns, then press the gold button.		other text (hint, label or help; may not be spoken)	src/missions/noah.js:top level	no recording
+Storyteller	Go down the stairs to the supplies deck. The list lies on the table in the middle. Stand next to it and press the gold button.		other text (hint, label or help; may not be spoken)	src/missions/noah.js:top level	no recording
+Storyteller	Go back up to the animal deck. Stand in the aisle in front of an open gate and press the gold button to close it.		other text (hint, label or help; may not be spoken)	src/missions/noah.js:top level	no recording
+Storyteller	Talk to Shem on the animal deck.		other text (hint, label or help; may not be spoken)	src/missions/noah.js:top level	no recording
+Storyteller	Shem is on the animal deck. Stand next to him and press the gold button.		other text (hint, label or help; may not be spoken)	src/missions/noah.js:top level	no recording
+Storyteller	A basket has slid loose near the far stairs. Pick it up and set it on the rack by the wall.		other text (hint, label or help; may not be spoken)	src/missions/noah.js:top level	no recording
+Storyteller	Go up the stairs to the family deck. Noah is there with his family. Stand next to him and press the gold button.		other text (hint, label or help; may not be spoken)	src/missions/noah.js:top level	no recording
+Storyteller	Use live placement.water.centerline: [x,z,halfWidth].		other text (hint, label or help; may not be spoken)	src/valley-environment-04.js:buildRiverLookup	no recording
+Storyteller	River centerline must have strictly increasing X and positive half-width.		other text (hint, label or help; may not be spoken)	src/valley-environment-04.js:buildRiverLookup	no recording
+Storyteller	Pass exact original river surface mesh.		other text (hint, label or help; may not be spoken)	src/valley-environment-04.js:installRiver	no recording
+Storyteller	Pass exact non-instanced terrain mesh/LOD references, one mapped material each.		other text (hint, label or help; may not be spoken)	src/valley-environment-04.js:installTerrain	no recording
+Storyteller	Dispose the old installGroundDetail before installing pack 04.		other text (hint, label or help; may not be spoken)	src/valley-environment-04.js:installTerrain	no recording
+Storyteller	Stand by the supply list and press the gold button. Ham and Japheth will carry everything to the shelves.		other text (hint, label or help; may not be spoken)	src/voyage.js:n5Step	no recording
+Storyteller	Sheep feel safest close together. A calm voice and a gentle hand help them settle.		other text (hint, label or help; may not be spoken)	src/voyage.js:n6Pet	no recording
+Storyteller	You were gentle and kind.		other text (hint, label or help; may not be spoken)	src/voyage.js:n6Pet	no recording
+Storyteller	Stand in the aisle by the sheep stall 🐑 and press the gold button once, gently.		other text (hint, label or help; may not be spoken)	src/voyage.js:n6Step	no recording
+Storyteller	Stand in the aisle by the sheep stall 🐑 and press the gold button, gently, three times.		other text (hint, label or help; may not be spoken)	src/voyage.js:n6Step	no recording
+Storyteller	Stand in the aisle by the goat stall 🐐 and press the gold button. Hold to pour, and let go at the line.		other text (hint, label or help; may not be spoken)	src/voyage.js:n6Step	no recording
+Storyteller	Stand in the aisle by the deer stall 🦌 and press the gold button.		other text (hint, label or help; may not be spoken)	src/voyage.js:n6Step	no recording
+Storyteller	What did we see first? Tap the pictures in order.		other text (hint, label or help; may not be spoken)	src/voyage.js:n7Sort	no recording
+Storyteller	Water mark, branch, dove. The water is going down!		other text (hint, label or help; may not be spoken)	src/voyage.js:n7Sort	no recording
+Storyteller	Yes! What came next?		other text (hint, label or help; may not be spoken)	src/voyage.js:n7Sort	no recording
+Storyteller	Not that one yet. Think back: what did we look at before?		other text (hint, label or help; may not be spoken)	src/voyage.js:n7Sort	no recording
+Storyteller	Stand at the left of the window, by the 💧 picture, and press the gold button.		other text (hint, label or help; may not be spoken)	src/voyage.js:n7Step	no recording
+Storyteller	Stand at the middle of the window, by the 🌿 picture, and press the gold button.		other text (hint, label or help; may not be spoken)	src/voyage.js:n7Step	no recording
+Storyteller	Stand at the right of the window, by the 🕊️ picture, next to Noah, and press the gold button.		other text (hint, label or help; may not be spoken)	src/voyage.js:n7Step	no recording
+Storyteller	Go to the table with the 🧩 picture and press the gold button. Tap the pictures in the order we saw them.		other text (hint, label or help; may not be spoken)	src/voyage.js:n7Step	no recording
+Storyteller	The wooden brace is by the stool. Stand next to it and press the gold button.		other text (hint, label or help; may not be spoken)	src/voyage.js:n7Step	no recording
+Storyteller	Walk to the patch of soft earth and press the gold button.		other text (hint, label or help; may not be spoken)	src/voyage.js:n8Step	no recording
+Storyteller	Noah is standing on the little hill. Walk up to him and press the gold button.		other text (hint, label or help; may not be spoken)	src/voyage.js:n8Step	no recording
+Storyteller	This little wooden ark is yours to keep. Look for it on the hill.		story card	src/voyage.js:voyEnding	no recording
+Storyteller	Walk where you like, visit the animals, or play any part again from the storybook.		story card	src/voyage.js:voyEnding	no recording
+Storyteller	Meet Noah and bring him his measuring rope.		storybook page	src/game.js:PAGES	no recording
+Storyteller	Long ago there lived a man named Noah. Noah was a good man, and he walked with God.		storybook page	src/game.js:PAGES	no recording
+Storyteller	The world had gone wrong. People were hurting each other, and it made God very sad.		storybook page	src/game.js:PAGES	no recording
+Storyteller	God told Noah that a great flood was coming, and to build an ark. An ark is a giant boat. It would keep Noah, his family and the animals safe.		storybook page	src/game.js:PAGES	no recording
+Storyteller	Finish the door wall and show Noah.		storybook page	src/game.js:PAGES	no recording
+Storyteller	God told Noah just how to build the ark. Make it out of gopher wood. Make rooms inside. Cover it with pitch, inside and out.		storybook page	src/game.js:PAGES	no recording
+Storyteller	Make it 300 cubits long, 50 cubits wide and 30 cubits high. A cubit is about as long as a grown-up's arm, from elbow to fingertips. That is longer than a football field, and the ark in this valley is that big!		storybook page	src/game.js:PAGES	no recording
+Storyteller	Give it a roof, three decks, and a door in the side.		storybook page	src/game.js:PAGES	no recording
+Storyteller	Get three stalls ready inside the ark.		storybook page	src/game.js:PAGES	no recording
+Storyteller	The ark needed room for Noah's family and for living creatures.		storybook page	src/game.js:PAGES	no recording
+Storyteller	Noah made preparations for them, including food for the journey.		storybook page	src/game.js:PAGES	no recording
+Storyteller	In our adventure, we help make the animals comfortable.		storybook page	src/game.js:PAGES	no recording
+Storyteller	Bring the sheep, goats and deer to the ark.		storybook page	src/game.js:PAGES	no recording
+Storyteller	God said that two of every kind of animal would come to Noah, a male and a female, to be kept alive.		storybook page	src/game.js:PAGES	no recording
+Storyteller	God told Noah to bring every kind of food too, for his family and for the animals.		storybook page	src/game.js:PAGES	no recording
+Storyteller	Noah did everything just as God told him.		storybook page	src/game.js:PAGES	no recording
+Storyteller	Choose what the animals eat, then close the gates.		storybook page	src/game.js:PAGES	no recording
+Storyteller	Noah was told to gather food for the journey.		storybook page	src/game.js:PAGES	no recording
+Storyteller	Preparing takes patience and teamwork.		storybook page	src/game.js:PAGES	no recording
+Storyteller	In our adventure, every basket and water jug has a place.		storybook page	src/game.js:PAGES	no recording
+Storyteller	Look after the animals while it rains, then visit the family.		storybook page	src/game.js:PAGES	no recording
+Storyteller	The rain came, and the flood covered the land.		storybook page	src/game.js:PAGES	no recording
+Storyteller	Noah, his family and the animals aboard were kept safe.		storybook page	src/game.js:PAGES	no recording
+Storyteller	They waited while the waters covered the land.		storybook page	src/game.js:PAGES	no recording
+Storyteller	The Bible describes a terrible loss of life outside the ark. Noah, his family, and the animals aboard were kept safe.		storybook page	src/game.js:PAGES	no recording
+Storyteller	Watch from the lookout with Noah.		storybook page	src/game.js:PAGES	no recording
+Storyteller	Noah opened a window and sent out a raven. Later he sent a dove, but it came back because it could not find a place to rest.		storybook page	src/game.js:PAGES	no recording
+Storyteller	After waiting, he sent it again. This time it returned with a fresh olive leaf.		storybook page	src/game.js:PAGES	no recording
+Storyteller	Noah waited again. The dove went out and did not return. Noah knew the waters were going down.		storybook page	src/game.js:PAGES	no recording
+Storyteller	Lead the animals out and climb the hill to Noah.		storybook page	src/game.js:PAGES	no recording
+Storyteller	When it was time, Noah, his family and the animals came out of the ark.		storybook page	src/game.js:PAGES	no recording
+Storyteller	God made a covenant with Noah and every living creature. The rainbow was a sign of that promise.		storybook page	src/game.js:PAGES	no recording
+Storyteller	In our adventure, we plant a little seedling to remember hope and new beginnings.		storybook page	src/game.js:PAGES	no recording
+Noah	The rain is falling, but we are safe.		caption	src/voyage.js:n6Family	blocked in pack 03
+Noah	God told us what to do, and we did it.		caption	src/voyage.js:n6Family	blocked in pack 03
+Noah	Now we wait, and we look after one another.		caption	src/voyage.js:n6Family	blocked in pack 03
+Noah	Good and strong! The ramp will hold.		caption	src/voyage.js:n7Brace	blocked in pack 03
+Noah	Come. It is time to lead the animals out.		caption	src/voyage.js:n7Brace	blocked in pack 03
+Noah	First the water mark, then the branch, then the dove.		caption	src/voyage.js:n7Sort	blocked in pack 03
+Noah	The ground is drying. We must wait until God tells us to go out.		caption	src/voyage.js:n7Sort	blocked in pack 03
+Noah	Three bundles! Now we make boards. Come to my bench.	N02.wood_ready	caption	src/game.js:contextRaw	blocked before
+Noah	Let me look… Straight and strong!	N02.inspect	caption	src/game.js:talk	blocked before
+Noah	God said to put a door in the side of the ark. Watch: your wall will hold it!	N02.wall	caption	src/game.js:talk	blocked before
+Noah	God said the animals would come. Sheep trust a friend who feeds and pets them.	N04.sheep	caption	src/game.js:talk	blocked before
+Noah	The goats by the river will follow a handful of hay.	N04.goats	caption	src/game.js:talk	blocked before
+Noah	The deer in the forest are shy. Walk up slowly and stay near.	N04.deer	caption	src/game.js:talk	blocked before
+Noah	Thank you, friend. We are doing just what God said.	N04.thanks	caption	src/game.js:talk	blocked before
+Shem	Every stall is ready! Come and tell me.		caption	src/interior.js:n3Finish	blocked before
+Shem	Hello! I am Shem, Noah's son.		caption	src/interior.js:n3Talk	blocked before
+Shem	The animals are coming soon. Each kind needs a place to rest.		caption	src/interior.js:n3Talk	blocked before
+Shem	Bedding for the sheep 🐑, water for the goats 🐐, and a food bin for the deer 🦌. Look for the pictures!		caption	src/interior.js:n3Talk	blocked before
+Shem	Soft bedding, fresh water and a place for food. Well done!		caption	src/interior.js:n3Talk	blocked before
+Shem	Now there is a place for everyone. Go and find the animals in the valley!		caption	src/interior.js:n3Talk	blocked before
+Storyteller	The water is high on the mark.	p03.land.mark	caption	src/voyage.js:n7Context	candidate, off
+Storyteller	Day after day, Noah looked to see if it had gone down.	p03.land.days	caption	src/voyage.js:n7Context	candidate, off
+Storyteller	Look! A branch is floating by.	p03.land.branch	caption	src/voyage.js:n7Context	candidate, off
+Storyteller	Somewhere, the tops of the trees must be near.	p03.land.trees	caption	src/voyage.js:n7Context	candidate, off
+Ham	I'm Ham, Noah's son. We're getting things ready together.	p03.house.ham.1	caption (greeting)	src/ark-residents.js:HOUSE	candidate, off
+Ham	There is a lot of wood to carry. Thank you for helping my father!	p03.house.ham.2	caption (greeting)	src/ark-residents.js:HOUSE	candidate, off
+Japheth	I'm Japheth, Noah's son. We're helping our family prepare.	p03.house.japheth.1	caption (greeting)	src/ark-residents.js:HOUSE	candidate, off
+Shem's wife	I'm Shem's wife.	p03.house.shemwife.1	caption (greeting)	src/ark-residents.js:HOUSE	candidate, off
+Shem's wife	Shem is inside, making the stalls ready for the animals.	p03.house.shemwife.2	caption (greeting)	src/ark-residents.js:HOUSE	candidate, off
+Ham's wife	I'm Ham's wife.	p03.house.hamwife.1	caption (greeting)	src/ark-residents.js:HOUSE	candidate, off
+Ham's wife	I am folding blankets to keep us warm on the ark.	p03.house.hamwife.2	caption (greeting)	src/ark-residents.js:HOUSE	candidate, off
+Japheth's wife	I'm Japheth's wife.	p03.house.japhethwife.1	caption (greeting)	src/ark-residents.js:HOUSE	candidate, off
+Japheth's wife	Soon the animals will come, two by two.	p03.house.japhethwife.2	caption (greeting)	src/ark-residents.js:HOUSE	candidate, off
+Storyteller	Look up at the treetops.	p03.edu.food.giraffe.hint.cheese	education card	assets/refinement-07/education/quiz-content.json:food.giraffe.hint.cheese	candidate, off
+Storyteller	Giraffes eat leaves and other plant food.	p03.edu.food.giraffe.hint.worms	education card	assets/refinement-07/education/quiz-content.json:food.giraffe.hint.worms	candidate, off
+Storyteller	Cheese	p03.edu.food.giraffe.option.cheese	education card	assets/refinement-07/education/quiz-content.json:food.giraffe.option.cheese	candidate, off
+Storyteller	Leaves high in the trees	p03.edu.food.giraffe.option.leaves	education card	assets/refinement-07/education/quiz-content.json:food.giraffe.option.leaves	candidate, off
+Storyteller	Worms	p03.edu.food.giraffe.option.worms	education card	assets/refinement-07/education/quiz-content.json:food.giraffe.option.worms	candidate, off
+Storyteller	What does a giraffe reach for?	p03.edu.food.giraffe.question	education card	assets/refinement-07/education/quiz-content.json:food.giraffe.question	candidate, off
+Storyteller	Yes! A giraffe’s long neck helps it reach leaves high in trees.	p03.edu.food.giraffe.success	education card	assets/refinement-07/education/quiz-content.json:food.giraffe.success	candidate, off
+Storyteller	Sheep graze on plants. Try the grass and hay.	p03.edu.food.sheep.hint.fish	education card	assets/refinement-07/education/quiz-content.json:food.sheep.hint.fish	candidate, off
+Storyteller	Sheep need plants, not honey.	p03.edu.food.sheep.hint.honey	education card	assets/refinement-07/education/quiz-content.json:food.sheep.hint.honey	candidate, off
+Storyteller	Fish	p03.edu.food.sheep.option.fish	education card	assets/refinement-07/education/quiz-content.json:food.sheep.option.fish	candidate, off
+Storyteller	Grass and hay	p03.edu.food.sheep.option.grass_hay	education card	assets/refinement-07/education/quiz-content.json:food.sheep.option.grass_hay	candidate, off
+Storyteller	Honey	p03.edu.food.sheep.option.honey	education card	assets/refinement-07/education/quiz-content.json:food.sheep.option.honey	candidate, off
+Storyteller	What do sheep love to eat?	p03.edu.food.sheep.question	education card	assets/refinement-07/education/quiz-content.json:food.sheep.question	candidate, off
+Storyteller	Yes! Sheep graze on grass, and hay is dried grass.	p03.edu.food.sheep.success	education card	assets/refinement-07/education/quiz-content.json:food.sheep.success	candidate, off
+Storyteller	Look for something the animals can drink.	p03.edu.food.water.hint.pebbles	education card	assets/refinement-07/education/quiz-content.json:food.water.hint.pebbles	candidate, off
+Storyteller	Salt is not a drink.	p03.edu.food.water.hint.salt	education card	assets/refinement-07/education/quiz-content.json:food.water.hint.salt	candidate, off
+Storyteller	Pebbles	p03.edu.food.water.option.pebbles	education card	assets/refinement-07/education/quiz-content.json:food.water.option.pebbles	candidate, off
+Storyteller	Salt	p03.edu.food.water.option.salt	education card	assets/refinement-07/education/quiz-content.json:food.water.option.salt	candidate, off
+Storyteller	Fresh water	p03.edu.food.water.option.water	education card	assets/refinement-07/education/quiz-content.json:food.water.option.water	candidate, off
+Storyteller	What should we put in the animals’ drinking trough?	p03.edu.food.water.question	education card	assets/refinement-07/education/quiz-content.json:food.water.question	candidate, off
+Storyteller	Yes! Fresh water. God told Noah to store food for his family and the animals (Genesis 6:21).	p03.edu.food.water.success	education card	assets/refinement-07/education/quiz-content.json:food.water.success	candidate, off
+Storyteller	Hens lay eggs. A chick can walk and peck on the day it hatches.	p03.edu.meet.chicken.intro	education card	assets/refinement-07/education/quiz-content.json:meet.chicken.intro	candidate, off
+Storyteller	That is a duck. It has webbed feet.	p03.edu.meet.chicken.match.hint.duck	education card	assets/refinement-07/education/quiz-content.json:meet.chicken.match.hint.duck	candidate, off
+Storyteller	That is an owl. Many owls hunt at night.	p03.edu.meet.chicken.match.hint.owl	education card	assets/refinement-07/education/quiz-content.json:meet.chicken.match.hint.owl	candidate, off
+Storyteller	Chicken	p03.edu.meet.chicken.match.option.chicken	education card	assets/refinement-07/education/quiz-content.json:meet.chicken.match.option.chicken	candidate, off
+Storyteller	Duck	p03.edu.meet.chicken.match.option.duck	education card	assets/refinement-07/education/quiz-content.json:meet.chicken.match.option.duck	candidate, off
+Storyteller	Owl	p03.edu.meet.chicken.match.option.owl	education card	assets/refinement-07/education/quiz-content.json:meet.chicken.match.option.owl	candidate, off
+Storyteller	Which animal is the same kind as the chickens?	p03.edu.meet.chicken.match.question	education card	assets/refinement-07/education/quiz-content.json:meet.chicken.match.question	candidate, off
+Storyteller	Yes! A pair is two of the same kind.	p03.edu.meet.elephant.match.success	education card	assets/refinement-07/education/quiz-content.json:meet.chicken.match.success	candidate, off
+Storyteller	Donkeys are sure-footed. They can walk along rough, steep paths.	p03.edu.meet.donkey.intro	education card	assets/refinement-07/education/quiz-content.json:meet.donkey.intro	candidate, off
+Storyteller	That is a horse. Look for a donkey’s long ears.	p03.edu.meet.donkey.match.hint.horse	education card	assets/refinement-07/education/quiz-content.json:meet.donkey.match.hint.horse	candidate, off
+Storyteller	That is a llama. Look for the long ears and horse-like body.	p03.edu.meet.donkey.match.hint.llama	education card	assets/refinement-07/education/quiz-content.json:meet.donkey.match.hint.llama	candidate, off
+Storyteller	Donkey	p03.edu.meet.donkey.match.option.donkey	education card	assets/refinement-07/education/quiz-content.json:meet.donkey.match.option.donkey	candidate, off
+Storyteller	Horse	p03.edu.meet.zebra.match.option.horse	education card	assets/refinement-07/education/quiz-content.json:meet.donkey.match.option.horse	candidate, off
+Storyteller	Llama	p03.edu.meet.giraffe.match.option.llama	education card	assets/refinement-07/education/quiz-content.json:meet.donkey.match.option.llama	candidate, off
+Storyteller	Which animal is the same kind as the donkeys?	p03.edu.meet.donkey.match.question	education card	assets/refinement-07/education/quiz-content.json:meet.donkey.match.question	candidate, off
+Storyteller	Yes! A pair is two of the same kind.	p03.edu.meet.elephant.match.success	education card	assets/refinement-07/education/quiz-content.json:meet.donkey.match.success	candidate, off
+Storyteller	Ducks have webbed feet for paddling and feathers that help keep water off their skin.	p03.edu.meet.duck.intro	education card	assets/refinement-07/education/quiz-content.json:meet.duck.intro	candidate, off
+Storyteller	That is a chicken. Look for the duck’s wide bill and webbed feet.	p03.edu.meet.duck.match.hint.chicken	education card	assets/refinement-07/education/quiz-content.json:meet.duck.match.hint.chicken	candidate, off
+Storyteller	That is a swan. It has a long curved neck.	p03.edu.meet.duck.match.hint.swan	education card	assets/refinement-07/education/quiz-content.json:meet.duck.match.hint.swan	candidate, off
+Storyteller	Chicken	p03.edu.meet.chicken.match.option.chicken	education card	assets/refinement-07/education/quiz-content.json:meet.duck.match.option.chicken	candidate, off
+Storyteller	Duck	p03.edu.meet.chicken.match.option.duck	education card	assets/refinement-07/education/quiz-content.json:meet.duck.match.option.duck	candidate, off
+Storyteller	Swan	p03.edu.meet.duck.match.option.swan	education card	assets/refinement-07/education/quiz-content.json:meet.duck.match.option.swan	candidate, off
+Storyteller	Which animal is the same kind as the ducks?	p03.edu.meet.duck.match.question	education card	assets/refinement-07/education/quiz-content.json:meet.duck.match.question	candidate, off
+Storyteller	Yes! A pair is two of the same kind.	p03.edu.meet.elephant.match.success	education card	assets/refinement-07/education/quiz-content.json:meet.duck.match.success	candidate, off
+Storyteller	African and Asian elephants use their trunks to smell, pick up food, and bring water to their mouths.	p03.edu.meet.elephant.intro	education card	assets/refinement-07/education/quiz-content.json:meet.elephant.intro	candidate, off
+Storyteller	That is a hippopotamus. Look for the long trunk!	p03.edu.meet.elephant.match.hint.hippopotamus	education card	assets/refinement-07/education/quiz-content.json:meet.elephant.match.hint.hippopotamus	candidate, off
+Storyteller	That is a rhinoceros. It has a horn on its nose.	p03.edu.meet.elephant.match.hint.rhinoceros	education card	assets/refinement-07/education/quiz-content.json:meet.elephant.match.hint.rhinoceros	candidate, off
+Storyteller	Elephant	p03.edu.meet.elephant.match.option.elephant	education card	assets/refinement-07/education/quiz-content.json:meet.elephant.match.option.elephant	candidate, off
+Storyteller	Hippopotamus	p03.edu.meet.elephant.match.option.hippopotamus	education card	assets/refinement-07/education/quiz-content.json:meet.elephant.match.option.hippopotamus	candidate, off
+Storyteller	Rhinoceros	p03.edu.meet.elephant.match.option.rhinoceros	education card	assets/refinement-07/education/quiz-content.json:meet.elephant.match.option.rhinoceros	candidate, off
+Storyteller	Which animal is the same kind as the elephants?	p03.edu.meet.elephant.match.question	education card	assets/refinement-07/education/quiz-content.json:meet.elephant.match.question	candidate, off
+Storyteller	Yes! A pair is two of the same kind.	p03.edu.meet.elephant.match.success	education card	assets/refinement-07/education/quiz-content.json:meet.elephant.match.success	candidate, off
+Storyteller	Giraffes are the tallest land animals. Their long necks help them reach high leaves.	p03.edu.meet.giraffe.intro	education card	assets/refinement-07/education/quiz-content.json:meet.giraffe.intro	candidate, off
+Storyteller	That is a camel. It has a hump.	p03.edu.meet.giraffe.match.hint.camel	education card	assets/refinement-07/education/quiz-content.json:meet.giraffe.match.hint.camel	candidate, off
+Storyteller	That is a llama. Look for the very long neck and spots!	p03.edu.meet.giraffe.match.hint.llama	education card	assets/refinement-07/education/quiz-content.json:meet.giraffe.match.hint.llama	candidate, off
+Storyteller	Camel	p03.edu.meet.giraffe.match.option.camel	education card	assets/refinement-07/education/quiz-content.json:meet.giraffe.match.option.camel	candidate, off
+Storyteller	Giraffe	p03.edu.meet.giraffe.match.option.giraffe	education card	assets/refinement-07/education/quiz-content.json:meet.giraffe.match.option.giraffe	candidate, off
+Storyteller	Llama	p03.edu.meet.giraffe.match.option.llama	education card	assets/refinement-07/education/quiz-content.json:meet.giraffe.match.option.llama	candidate, off
+Storyteller	Which animal is the same kind as the giraffes?	p03.edu.meet.giraffe.match.question	education card	assets/refinement-07/education/quiz-content.json:meet.giraffe.match.question	candidate, off
+Storyteller	Yes! A pair is two of the same kind.	p03.edu.meet.elephant.match.success	education card	assets/refinement-07/education/quiz-content.json:meet.giraffe.match.success	candidate, off
+Storyteller	Male lions usually have manes. A group of lions is called a pride.	p03.edu.meet.lion.intro	education card	assets/refinement-07/education/quiz-content.json:meet.lion.intro	candidate, off
+Storyteller	That is a leopard. It has rosettes and spots.	p03.edu.meet.lion.match.hint.leopard	education card	assets/refinement-07/education/quiz-content.json:meet.lion.match.hint.leopard	candidate, off
+Storyteller	That is a tiger. It has stripes.	p03.edu.meet.lion.match.hint.tiger	education card	assets/refinement-07/education/quiz-content.json:meet.lion.match.hint.tiger	candidate, off
+Storyteller	Leopard	p03.edu.meet.lion.match.option.leopard	education card	assets/refinement-07/education/quiz-content.json:meet.lion.match.option.leopard	candidate, off
+Storyteller	Lion	p03.edu.meet.lion.match.option.lion	education card	assets/refinement-07/education/quiz-content.json:meet.lion.match.option.lion	candidate, off
+Storyteller	Tiger	p03.edu.meet.lion.match.option.tiger	education card	assets/refinement-07/education/quiz-content.json:meet.lion.match.option.tiger	candidate, off
+Storyteller	Which animal is the same kind as the lions?	p03.edu.meet.lion.match.question	education card	assets/refinement-07/education/quiz-content.json:meet.lion.match.question	candidate, off
+Storyteller	Yes! A pair is two of the same kind.	p03.edu.meet.elephant.match.success	education card	assets/refinement-07/education/quiz-content.json:meet.lion.match.success	candidate, off
+Storyteller	A tortoise carries its shell wherever it goes. Some tortoises live more than a hundred years.	p03.edu.meet.tortoise.intro	education card	assets/refinement-07/education/quiz-content.json:meet.tortoise.intro	candidate, off
+Storyteller	That is a lizard. It has no shell.	p03.edu.meet.tortoise.match.hint.lizard	education card	assets/refinement-07/education/quiz-content.json:meet.tortoise.match.hint.lizard	candidate, off
+Storyteller	That is a snail. Look for four sturdy legs.	p03.edu.meet.tortoise.match.hint.snail	education card	assets/refinement-07/education/quiz-content.json:meet.tortoise.match.hint.snail	candidate, off
+Storyteller	Lizard	p03.edu.meet.tortoise.match.option.lizard	education card	assets/refinement-07/education/quiz-content.json:meet.tortoise.match.option.lizard	candidate, off
+Storyteller	Snail	p03.edu.meet.tortoise.match.option.snail	education card	assets/refinement-07/education/quiz-content.json:meet.tortoise.match.option.snail	candidate, off
+Storyteller	Tortoise	p03.edu.meet.tortoise.match.option.tortoise	education card	assets/refinement-07/education/quiz-content.json:meet.tortoise.match.option.tortoise	candidate, off
+Storyteller	Which animal is the same kind as the tortoises?	p03.edu.meet.tortoise.match.question	education card	assets/refinement-07/education/quiz-content.json:meet.tortoise.match.question	candidate, off
+Storyteller	Yes! A pair is two of the same kind.	p03.edu.meet.elephant.match.success	education card	assets/refinement-07/education/quiz-content.json:meet.tortoise.match.success	candidate, off
+Storyteller	Each zebra has its own pattern of stripes.	p03.edu.meet.zebra.intro	education card	assets/refinement-07/education/quiz-content.json:meet.zebra.intro	candidate, off
+Storyteller	That is a cow. Look for the stripes!	p03.edu.meet.zebra.match.hint.cow	education card	assets/refinement-07/education/quiz-content.json:meet.zebra.match.hint.cow	candidate, off
+Storyteller	That is a horse. Look for the stripes.	p03.edu.meet.zebra.match.hint.horse	education card	assets/refinement-07/education/quiz-content.json:meet.zebra.match.hint.horse	candidate, off
+Storyteller	Cow	p03.edu.meet.zebra.match.option.cow	education card	assets/refinement-07/education/quiz-content.json:meet.zebra.match.option.cow	candidate, off
+Storyteller	Horse	p03.edu.meet.zebra.match.option.horse	education card	assets/refinement-07/education/quiz-content.json:meet.zebra.match.option.horse	candidate, off
+Storyteller	Zebra	p03.edu.meet.zebra.match.option.zebra	education card	assets/refinement-07/education/quiz-content.json:meet.zebra.match.option.zebra	candidate, off
+Storyteller	Which animal is the same kind as the zebras?	p03.edu.meet.zebra.match.question	education card	assets/refinement-07/education/quiz-content.json:meet.zebra.match.question	candidate, off
+Storyteller	Yes! A pair is two of the same kind.	p03.edu.meet.elephant.match.success	education card	assets/refinement-07/education/quiz-content.json:meet.zebra.match.success	candidate, off
+Storyteller	Noah watched and waited. First he sent out a raven. Then he sent a dove.	p03.edu.birds.intro	education card (converted, not offered in play)	assets/refinement-07/education/quiz-content.json:birds.intro	candidate, off
+Storyteller	The branch is a clue in our game. Look for what the dove carried.	p03.edu.birds.leaf.hint.branch	education card (converted, not offered in play)	assets/refinement-07/education/quiz-content.json:birds.leaf.hint.branch	candidate, off
+Storyteller	Look for a green leaf.	p03.edu.birds.leaf.hint.grain	education card (converted, not offered in play)	assets/refinement-07/education/quiz-content.json:birds.leaf.hint.grain	candidate, off
+Storyteller	Floating branch	p03.edu.birds.leaf.option.branch	education card (converted, not offered in play)	assets/refinement-07/education/quiz-content.json:birds.leaf.option.branch	candidate, off
+Storyteller	Dove carrying a fresh olive leaf	p03.edu.birds.leaf.option.dove_leaf	education card (converted, not offered in play)	assets/refinement-07/education/quiz-content.json:birds.leaf.option.dove_leaf	candidate, off
+Storyteller	Grain	p03.edu.birds.leaf.option.grain	education card (converted, not offered in play)	assets/refinement-07/education/quiz-content.json:birds.leaf.option.grain	candidate, off
+Storyteller	What did the dove bring back the second time?	p03.edu.birds.leaf.question	education card (converted, not offered in play)	assets/refinement-07/education/quiz-content.json:birds.leaf.question	candidate, off
+Storyteller	A fresh olive leaf! Noah knew the water had gone down (Genesis 8:11).	p03.edu.birds.leaf.success	education card (converted, not offered in play)	assets/refinement-07/education/quiz-content.json:birds.leaf.success	candidate, off
+Storyteller	That was the earlier journey.	p03.edu.birds.wait.hint.dove_leaf	education card (converted, not offered in play)	assets/refinement-07/education/quiz-content.json:birds.wait.hint.dove_leaf	candidate, off
+Storyteller	The raven went out earlier.	p03.edu.birds.wait.hint.raven	education card (converted, not offered in play)	assets/refinement-07/education/quiz-content.json:birds.wait.hint.raven	candidate, off
+Storyteller	Dove flying away	p03.edu.birds.wait.option.dove_departing	education card (converted, not offered in play)	assets/refinement-07/education/quiz-content.json:birds.wait.option.dove_departing	candidate, off
+Storyteller	Dove carrying a fresh olive leaf	p03.edu.birds.leaf.option.dove_leaf	education card (converted, not offered in play)	assets/refinement-07/education/quiz-content.json:birds.wait.option.dove_leaf	candidate, off
+Storyteller	Raven	p03.edu.birds.wait.option.raven	education card (converted, not offered in play)	assets/refinement-07/education/quiz-content.json:birds.wait.option.raven	candidate, off
+Storyteller	What happened when Noah sent the dove once more?	p03.edu.birds.wait.question	education card (converted, not offered in play)	assets/refinement-07/education/quiz-content.json:birds.wait.question	candidate, off
+Storyteller	The dove did not return. Noah still waited for God to tell him when to leave (Genesis 8:12–16).	p03.edu.birds.wait.success	education card (converted, not offered in play)	assets/refinement-07/education/quiz-content.json:birds.wait.success	candidate, off
+Storyteller	The rain is falling. Noah’s family is taking care of the animals. Can you help them?	p03.edu.flood.care.intro	education card (converted, not offered in play)	assets/refinement-07/education/quiz-content.json:flood.care.intro	candidate, off
+Storyteller	Look for something softer.	p03.edu.flood.care.rest.hint.pebbles	education card (converted, not offered in play)	assets/refinement-07/education/quiz-content.json:flood.care.rest.hint.pebbles	candidate, off
+Storyteller	A dry place is better for resting.	p03.edu.flood.care.rest.hint.water	education card (converted, not offered in play)	assets/refinement-07/education/quiz-content.json:flood.care.rest.hint.water	candidate, off
+Storyteller	Pebbles	p03.edu.food.water.option.pebbles	education card (converted, not offered in play)	assets/refinement-07/education/quiz-content.json:flood.care.rest.option.pebbles	candidate, off
+Storyteller	Clean straw	p03.edu.flood.care.rest.option.straw	education card (converted, not offered in play)	assets/refinement-07/education/quiz-content.json:flood.care.rest.option.straw	candidate, off
+Storyteller	Fresh water	p03.edu.food.water.option.water	education card (converted, not offered in play)	assets/refinement-07/education/quiz-content.json:flood.care.rest.option.water	candidate, off
+Storyteller	What could make a dry, comfortable resting place?	p03.edu.flood.care.rest.question	education card (converted, not offered in play)	assets/refinement-07/education/quiz-content.json:flood.care.rest.question	candidate, off
+Storyteller	Clean straw can make a comfortable bed. We can help care for living things.	p03.edu.flood.care.rest.success	education card (converted, not offered in play)	assets/refinement-07/education/quiz-content.json:flood.care.rest.success	candidate, off
+Storyteller	Pebbles are not a drink.	p03.edu.flood.care.thirst.hint.pebbles	education card (converted, not offered in play)	assets/refinement-07/education/quiz-content.json:flood.care.thirst.hint.pebbles	candidate, off
+Storyteller	Look for fresh water.	p03.edu.flood.care.thirst.hint.salt	education card (converted, not offered in play)	assets/refinement-07/education/quiz-content.json:flood.care.thirst.hint.salt	candidate, off
+Storyteller	Pebbles	p03.edu.food.water.option.pebbles	education card (converted, not offered in play)	assets/refinement-07/education/quiz-content.json:flood.care.thirst.option.pebbles	candidate, off
+Storyteller	Salt	p03.edu.food.water.option.salt	education card (converted, not offered in play)	assets/refinement-07/education/quiz-content.json:flood.care.thirst.option.salt	candidate, off
+Storyteller	Trough filled with water	p03.edu.flood.care.thirst.option.trough	education card (converted, not offered in play)	assets/refinement-07/education/quiz-content.json:flood.care.thirst.option.trough	candidate, off
+Storyteller	The animals are thirsty. What will help them?	p03.edu.flood.care.thirst.question	education card (converted, not offered in play)	assets/refinement-07/education/quiz-content.json:flood.care.thirst.question	candidate, off
+Storyteller	Fresh water helps the animals. Thank you for caring for them.	p03.edu.flood.care.thirst.success	education card (converted, not offered in play)	assets/refinement-07/education/quiz-content.json:flood.care.thirst.success	candidate, off
+Storyteller	God told Noah to leave the ark when the earth was dry. The seedling is our game’s picture of hope and care.	p03.edu.hope.intro	education card (converted, not offered in play)	assets/refinement-07/education/quiz-content.json:hope.intro	candidate, off
+Storyteller	Plants make their own sugars using light.	p03.edu.hope.seedling.hint.cheese	education card (converted, not offered in play)	assets/refinement-07/education/quiz-content.json:hope.seedling.hint.cheese	candidate, off
+Storyteller	Salt can harm many plants.	p03.edu.hope.seedling.hint.salt	education card (converted, not offered in play)	assets/refinement-07/education/quiz-content.json:hope.seedling.hint.salt	candidate, off
+Storyteller	Cheese	p03.edu.food.giraffe.option.cheese	education card (converted, not offered in play)	assets/refinement-07/education/quiz-content.json:hope.seedling.option.cheese	candidate, off
+Storyteller	Salt	p03.edu.food.water.option.salt	education card (converted, not offered in play)	assets/refinement-07/education/quiz-content.json:hope.seedling.option.salt	candidate, off
+Storyteller	Fresh water	p03.edu.food.water.option.water	education card (converted, not offered in play)	assets/refinement-07/education/quiz-content.json:hope.seedling.option.water	candidate, off
+Storyteller	What can help a young plant grow?	p03.edu.hope.seedling.question	education card (converted, not offered in play)	assets/refinement-07/education/quiz-content.json:hope.seedling.question	candidate, off
+Storyteller	Plants need water, light and a suitable place to grow. God set the rainbow as the sign of his promise (Genesis 9:13).	p03.edu.hope.seedling.success	education card (converted, not offered in play)	assets/refinement-07/education/quiz-content.json:hope.seedling.success	candidate, off
+Storyteller	Many male deer grow antlers. Deer eat plants.	p03.edu.meet.deer.intro	education card (converted, not offered in play)	assets/refinement-07/education/quiz-content.json:meet.deer.intro	candidate, off
+Storyteller	That is a donkey. Look for the deer’s antlers in this picture.	p03.edu.meet.deer.match.hint.donkey	education card (converted, not offered in play)	assets/refinement-07/education/quiz-content.json:meet.deer.match.hint.donkey	candidate, off
+Storyteller	That is a goat. Look for the deer’s branching antlers.	p03.edu.meet.deer.match.hint.goat	education card (converted, not offered in play)	assets/refinement-07/education/quiz-content.json:meet.deer.match.hint.goat	candidate, off
+Storyteller	Deer	p03.edu.meet.sheep.match.option.deer	education card (converted, not offered in play)	assets/refinement-07/education/quiz-content.json:meet.deer.match.option.deer	candidate, off
+Storyteller	Donkey	p03.edu.meet.donkey.match.option.donkey	education card (converted, not offered in play)	assets/refinement-07/education/quiz-content.json:meet.deer.match.option.donkey	candidate, off
+Storyteller	Goat	p03.edu.meet.sheep.match.option.goat	education card (converted, not offered in play)	assets/refinement-07/education/quiz-content.json:meet.deer.match.option.goat	candidate, off
+Storyteller	Which animal is the same kind as the deer?	p03.edu.meet.deer.match.question	education card (converted, not offered in play)	assets/refinement-07/education/quiz-content.json:meet.deer.match.question	candidate, off
+Storyteller	Yes! A pair is two of the same kind.	p03.edu.meet.elephant.match.success	education card (converted, not offered in play)	assets/refinement-07/education/quiz-content.json:meet.deer.match.success	candidate, off
+Storyteller	Goats are nimble climbers. They eat leaves, grasses and other plants.	p03.edu.meet.goat.intro	education card (converted, not offered in play)	assets/refinement-07/education/quiz-content.json:meet.goat.intro	candidate, off
+Storyteller	That is a deer. Look at the goat’s short tail and beard.	p03.edu.meet.goat.match.hint.deer	education card (converted, not offered in play)	assets/refinement-07/education/quiz-content.json:meet.goat.match.hint.deer	candidate, off
+Storyteller	That is a sheep. Look for the goat’s beard and horns in this picture.	p03.edu.meet.goat.match.hint.sheep	education card (converted, not offered in play)	assets/refinement-07/education/quiz-content.json:meet.goat.match.hint.sheep	candidate, off
+Storyteller	Deer	p03.edu.meet.sheep.match.option.deer	education card (converted, not offered in play)	assets/refinement-07/education/quiz-content.json:meet.goat.match.option.deer	candidate, off
+Storyteller	Goat	p03.edu.meet.sheep.match.option.goat	education card (converted, not offered in play)	assets/refinement-07/education/quiz-content.json:meet.goat.match.option.goat	candidate, off
+Storyteller	Sheep	p03.edu.meet.sheep.match.option.sheep	education card (converted, not offered in play)	assets/refinement-07/education/quiz-content.json:meet.goat.match.option.sheep	candidate, off
+Storyteller	Which animal is the same kind as the goats?	p03.edu.meet.goat.match.question	education card (converted, not offered in play)	assets/refinement-07/education/quiz-content.json:meet.goat.match.question	candidate, off
+Storyteller	Yes! A pair is two of the same kind.	p03.edu.meet.elephant.match.success	education card (converted, not offered in play)	assets/refinement-07/education/quiz-content.json:meet.goat.match.success	candidate, off
+Storyteller	A sheep grows a woolly coat. Sheep graze on plants.	p03.edu.meet.sheep.intro	education card (converted, not offered in play)	assets/refinement-07/education/quiz-content.json:meet.sheep.intro	candidate, off
+Storyteller	That is a deer. Look for the wool.	p03.edu.meet.sheep.match.hint.deer	education card (converted, not offered in play)	assets/refinement-07/education/quiz-content.json:meet.sheep.match.hint.deer	candidate, off
+Storyteller	That is a goat. Look for the sheep’s woolly coat.	p03.edu.meet.sheep.match.hint.goat	education card (converted, not offered in play)	assets/refinement-07/education/quiz-content.json:meet.sheep.match.hint.goat	candidate, off
+Storyteller	Deer	p03.edu.meet.sheep.match.option.deer	education card (converted, not offered in play)	assets/refinement-07/education/quiz-content.json:meet.sheep.match.option.deer	candidate, off
+Storyteller	Goat	p03.edu.meet.sheep.match.option.goat	education card (converted, not offered in play)	assets/refinement-07/education/quiz-content.json:meet.sheep.match.option.goat	candidate, off
+Storyteller	Sheep	p03.edu.meet.sheep.match.option.sheep	education card (converted, not offered in play)	assets/refinement-07/education/quiz-content.json:meet.sheep.match.option.sheep	candidate, off
+Storyteller	Which animal is the same kind as the sheep?	p03.edu.meet.sheep.match.question	education card (converted, not offered in play)	assets/refinement-07/education/quiz-content.json:meet.sheep.match.question	candidate, off
+Storyteller	Yes! A pair is two of the same kind.	p03.edu.meet.elephant.match.success	education card (converted, not offered in play)	assets/refinement-07/education/quiz-content.json:meet.sheep.match.success	candidate, off
+Storyteller	Every animal is out on dry land!	p03.promise.animals	note, shown only (quiet)	src/voyage.js:n8Free	candidate, off
+Storyteller	A little seedling, for hope and new beginnings.	p03.promise.seedling	note, shown only (quiet)	src/voyage.js:n8Plant	candidate, off
+Storyteller	🦌 The deer trust you. They will follow you now.	guide.deer.trust	note, spoken	src/game.js:updAnimals	candidate, off
+Storyteller	🐇 The rabbits trust you now! They will hop along behind you.	guide.rabbit.trust	note, spoken	src/game.js:updAnimals	candidate, off
+Storyteller	Shh… rabbits are shy. Come close, then stand very still.	guide.rabbit.hint	note, spoken	src/game.js:updAnimals	candidate, off
+Storyteller	The rabbits are watching you. Stand very still…	guide.rabbit.wait	note, spoken	src/game.js:updAnimals	candidate, off
+Storyteller	A firefly! They light the way along the roads.	guide.firefly	note, spoken	src/game.js:updOutside	candidate, off
+Storyteller	⛵ The door wall is part of the ark now!	guide.wall.done	note, spoken	src/game.js:wallJoinsArk	candidate, off
+Storyteller	The animals are ready. Lead them up the ramp, two by two!	p03.board.ready	note, spoken	src/voyage.js:updBoarding	candidate, off
+Storyteller	That is a rhinoceros. It has a horn on its nose.	p03.edu.meet.elephant.match.hint.rhinoceros	other text (hint, label or help; may not be spoken)	src/ark-residents.js:foodQuiz	candidate, off
+Storyteller	That is a hippopotamus. Look for the long trunk!	p03.edu.meet.elephant.match.hint.hippopotamus	other text (hint, label or help; may not be spoken)	src/ark-residents.js:foodQuiz	candidate, off
+Storyteller	That is a camel. It has a hump.	p03.edu.meet.giraffe.match.hint.camel	other text (hint, label or help; may not be spoken)	src/ark-residents.js:foodQuiz	candidate, off
+Storyteller	That is a llama. Look for the very long neck and spots!	p03.edu.meet.giraffe.match.hint.llama	other text (hint, label or help; may not be spoken)	src/ark-residents.js:foodQuiz	candidate, off
+Storyteller	That is a cow. Look for the stripes!	p03.edu.meet.zebra.match.hint.cow	other text (hint, label or help; may not be spoken)	src/ark-residents.js:foodQuiz	candidate, off
+Storyteller	That is a tiger. It has stripes.	p03.edu.meet.lion.match.hint.tiger	other text (hint, label or help; may not be spoken)	src/ark-residents.js:foodQuiz	candidate, off
+Storyteller	A tortoise carries its shell wherever it goes. Some tortoises live more than a hundred years.	p03.edu.meet.tortoise.intro	other text (hint, label or help; may not be spoken)	src/ark-residents.js:foodQuiz	candidate, off
+Storyteller	That is a lizard. It has no shell.	p03.edu.meet.tortoise.match.hint.lizard	other text (hint, label or help; may not be spoken)	src/ark-residents.js:foodQuiz	candidate, off
+Storyteller	That is a duck. It has webbed feet.	p03.edu.meet.chicken.match.hint.duck	other text (hint, label or help; may not be spoken)	src/ark-residents.js:foodQuiz	candidate, off
+Storyteller	That is a swan. It has a long curved neck.	p03.edu.meet.duck.match.hint.swan	other text (hint, label or help; may not be spoken)	src/ark-residents.js:foodQuiz	candidate, off
+Storyteller	What do sheep love to eat?	p03.edu.food.sheep.question	other text (hint, label or help; may not be spoken)	src/ark-residents.js:quiz	candidate, off
+Storyteller	Yes! Sheep graze on grass, and hay is dried grass.	p03.edu.food.sheep.success	other text (hint, label or help; may not be spoken)	src/ark-residents.js:quiz	candidate, off
+Storyteller	What does a giraffe reach for?	p03.edu.food.giraffe.question	other text (hint, label or help; may not be spoken)	src/ark-residents.js:quiz	candidate, off
+Storyteller	The door wall is part of the ark now!	guide.wall.done	other text (hint, label or help; may not be spoken)	src/game.js:wallJoinsArk	candidate, off
+Storyteller	Hold to pour. Let go at the line.	guide.pour	other text (hint, label or help; may not be spoken)	src/missions/noah.js:top level	candidate, off
+Storyteller	Fresh, cool water!	guide.waterfresh	other text (hint, label or help; may not be spoken)	src/missions/noah.js:top level	candidate, off
+Storyteller	Cut clean through!	guide.cut	other text (hint, label or help; may not be spoken)	src/systems/minigames.js:slide	candidate, off
+Storyteller	Noah opened the window and sent out a raven.	p03.land.raven	other text (hint, label or help; may not be spoken)	src/voyage.js:n6Show	candidate, off
+Storyteller	It flew back and forth over the water.	p03.land.raven_return	other text (hint, label or help; may not be spoken)	src/voyage.js:n6Show	candidate, off
+Storyteller	The water was still high.	p03.land.high	other text (hint, label or help; may not be spoken)	src/voyage.js:n6Show	candidate, off
+Storyteller	Then Noah sent out a dove.	p03.land.dove1	other text (hint, label or help; may not be spoken)	src/voyage.js:n6Show	candidate, off
+Storyteller	It found no place to rest, so it came back to him.	p03.land.dove1_return	other text (hint, label or help; may not be spoken)	src/voyage.js:n6Show	candidate, off
+Storyteller	Noah waited seven more days.	p03.land.wait1	other text (hint, label or help; may not be spoken)	src/voyage.js:n6Show	candidate, off
+Storyteller	Noah sent the dove again.	p03.land.dove2	other text (hint, label or help; may not be spoken)	src/voyage.js:n6Show	candidate, off
+Storyteller	In the evening it came back with a fresh olive leaf!	p03.land.leaf	other text (hint, label or help; may not be spoken)	src/voyage.js:n6Show	candidate, off
+Storyteller	Noah waited seven days more.	p03.land.wait2	other text (hint, label or help; may not be spoken)	src/voyage.js:n6Show	candidate, off
+Storyteller	Noah sent the dove once more.	p03.land.dove3	other text (hint, label or help; may not be spoken)	src/voyage.js:n6Show	candidate, off
+Storyteller	This time it did not come back. The water was going down.	p03.land.dove3_gone	other text (hint, label or help; may not be spoken)	src/voyage.js:n6Show	candidate, off
+Storyteller	Rain fell, and the water rose.	p03.flood.calm1	story card	src/voyage.js:n6Rain	candidate, off
+Storyteller	Noah, his family and the animals were safe inside the ark.	p03.flood.calm2	story card	src/voyage.js:n6Rain	candidate, off
+Storyteller	Noah, his family and the animals went inside, and the door was shut.	p03.flood.card1	story card	src/voyage.js:n6Rain	candidate, off
+Storyteller	Rain fell for many days. The water rose and lifted the ark.	p03.flood.card2	story card	src/voyage.js:n6Rain	candidate, off
+Storyteller	Inside, everyone was kept safe.	p03.flood.card3	story card	src/voyage.js:n6Rain	candidate, off
+Storyteller	The water went down, and at last the ground was dry.	p03.land.dry	story card	src/voyage.js:n7Brace	candidate, off
+Storyteller	Then God told Noah to come out of the ark, with his family and every animal.	p03.land.leave	story card	src/voyage.js:n7Brace	candidate, off
+Storyteller	God made a promise to Noah, to his family and to every living creature.	p03.promise.card1	story card	src/voyage.js:n8Promise	candidate, off
+Storyteller	Never again would a flood destroy all the earth.	p03.promise.card2	story card	src/voyage.js:n8Promise	candidate, off
+Storyteller	God set a rainbow in the clouds as the sign of that promise.	p03.promise.card3	story card	src/voyage.js:n8Promise	candidate, off
+Storyteller	All eight pages are in your storybook.	p03.end.pages	story card	src/voyage.js:voyEnding	candidate, off
+Storyteller	You finished every mission that is built so far! Keep exploring the valley. More of Noah's story is coming.	guide.m1_finished	caption	src/game.js:checkCheer	in use
+Noah	That is the last one! Come and show me.	N02.last	caption	src/game.js:hammerPegs	in use
+Noah	Four cubits. Just right! Now we can build.	N01.measured	caption	src/game.js:measureWithNoah	in use
+Noah	Bring the rope to my bench, just there under the roof.	N01.rope_bench	caption	src/game.js:talk	in use
+Noah	My measuring rope is on the other bench, just over there.	N01.rope_other	caption	src/game.js:talk	in use
+Noah	We need wood. Three bundles lie around the yard. Set them down by the wall.	N02.need_wood	caption	src/game.js:talk	in use
+Noah	Nearly there!	N02.nearly	caption	src/game.js:talk	in use
+Storyteller	🐑 You made a friend!	guide.friend	note, spoken	src/game.js:petAnimal	in use
+Storyteller	Stand at the wall and press the gold button. Lift the mallet up, then bring it down on a peg.	hint.hammer	other text (hint, label or help; may not be spoken)	src/game.js:closeScreen	in use
+Storyteller	Carry the board to the wooden wall. A glowing shape shows where it goes.	hint.fit	other text (hint, label or help; may not be spoken)	src/game.js:closeScreen	in use
+Storyteller	Go to the workbench and press the gold button. Pull the rope to the gold flag.	hint.board_measure	other text (hint, label or help; may not be spoken)	src/game.js:closeScreen	in use
+Storyteller	At the workbench, press the gold button. Slide your finger back and forth to saw.	hint.saw	other text (hint, label or help; may not be spoken)	src/game.js:closeScreen	in use
+Storyteller	Take the board from the workbench with the gold button, then carry it to the wall.	hint.board_carry	other text (hint, label or help; may not be spoken)	src/game.js:closeScreen	in use
+Storyteller	Keep holding the hay and walk to the ark. If a goat wanders off to look at something, wait: it comes back.	hint.goat_escort	other text (hint, label or help; may not be spoken)	src/game.js:closeScreen	in use
+Storyteller	Walk to the animals' place beside the ark. They follow your footsteps.	hint.escort	other text (hint, label or help; may not be spoken)	src/game.js:closeScreen	in use
+Storyteller	Sheep love clover. Pick some from the clover patch in the meadow.	hint.sheep_clover	other text (hint, label or help; may not be spoken)	src/game.js:closeScreen	in use
+Storyteller	Stand beside a sheep and press the gold button. Each sheep wants a snack and a pat.	hint.sheep_pet	other text (hint, label or help; may not be spoken)	src/game.js:closeScreen	in use
+Storyteller	Walk up to the goats holding the hay. They will come to you.	hint.goat_lure	other text (hint, label or help; may not be spoken)	src/game.js:closeScreen	in use
+Storyteller	There is a bundle of hay near the goats by the river. Take some with the gold button.	hint.goat_hay	other text (hint, label or help; may not be spoken)	src/game.js:closeScreen	in use
+Storyteller	Deer are shy. Do not run. Walk up slowly and stay close until the hearts fill up.	hint.deer	other text (hint, label or help; may not be spoken)	src/game.js:closeScreen	in use
+Storyteller	The ramp is the long wooden slope in the middle of the ark.	hint.deck	other text (hint, label or help; may not be spoken)	src/game.js:goalRaw	in use
+Storyteller	Little lights are hidden around the valley. Walk into one to catch it.	hint.lights	other text (hint, label or help; may not be spoken)	src/game.js:goalRaw	in use
+Storyteller	You made a friend!	guide.friend	other text (hint, label or help; may not be spoken)	src/game.js:petAnimal	in use
+Storyteller	Walk to the green clover patch just ahead and press the gold button.	guide.clover	other text (hint, label or help; may not be spoken)	src/missions/noah.js:top level	in use
+Storyteller	Carry the clover to a lamb and press the gold button to feed it.	guide.feed	other text (hint, label or help; may not be spoken)	src/missions/noah.js:top level	in use
+Storyteller	Follow the brown road and the little lights. The 🏃 button runs.	guide.road	other text (hint, label or help; may not be spoken)	src/missions/noah.js:top level	in use
+Storyteller	Noah is the man in the robe by the wooden wall. Stand next to him and press the gold button.	hint.noah	other text (hint, label or help; may not be spoken)	src/missions/noah.js:top level	in use
+Storyteller	The rope is on the other workbench, under the striped roof to the left.	hint.rope	other text (hint, label or help; may not be spoken)	src/missions/noah.js:top level	in use
+Storyteller	Carry the rope to Noah's bench and press the gold button. Then pull the rope to the gold flag.	hint.measure	other text (hint, label or help; may not be spoken)	src/missions/noah.js:top level	in use
+Storyteller	Three bundles of wood lie around the yard. Pick one up and carry it to the gold ring.	hint.wood	other text (hint, label or help; may not be spoken)	src/missions/noah.js:top level	in use
+Storyteller	Talk to Noah. He wants to see what you built.	hint.inspect	other text (hint, label or help; may not be spoken)	src/missions/noah.js:top level	in use
+Storyteller	Strong and tight!	guide.win	other text (hint, label or help; may not be spoken)	src/systems/minigames.js:strike	in use
