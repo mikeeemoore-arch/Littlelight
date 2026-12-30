@@ -218,7 +218,7 @@ function n8Step(){const A=M2D.dry.anchors,n=G.n08,k=IN&&IN.call||n8Next();if(n.o
     return{icon:N8ICON[k],text:'Call the '+N8NAME[k]+' out of the ark · '+n.out.length+'/3',at:A.exit_ramp,ring:2.2,hint:'Go out through the ark\'s door and walk down the long ramp. At the bottom, press the gold button to call the '+N8NAME[k]+'.'}}
   if(!n.plant)return{icon:'🌱',text:'Plant a seedling',at:A.plant,ring:1.4,hint:'Walk to the patch of soft earth and press the gold button.'};
   return{icon:'⛰️',text:'Climb the hill to Noah',at:A.overlook,ring:2,hint:'Noah is standing on the little hill. Walk up to him and press the gold button.'}}
-function n8Dress(G0){if(!IN||IN.deck!=='dry')return[];const A=IN.D.anchors,jobs=[],lite=inLite(),ho=DRY.hullOrigin,hull=new THREE.Group();hull.position.set(ho[0],ho[1],ho[2]);G0.add(hull);IN.dry={soil:null,seed:null,bow:null,bowT:0,grow:0,field:[]};
+function n8Dress(G0){if(!IN||IN.deck!=='dry')return[];const A=IN.D.anchors,jobs=[],lite=inLite(),ho=DRY.hullOrigin,hull=new THREE.Group();hull.position.set(ho[0],ho[1],ho[2]);G0.add(hull);IN.dry={soil:null,seed:null,bow:null,bowT:0,grow:0,field:[],hull};
   const add=(name,par)=>m2Try(name).then(g=>{if(!IN||IN.group!==G0)return;const o=g.scene.clone(true);o.traverse(m=>{if(m.isMesh){lambert(m);m.frustumCulled=false}});par.add(o)}).catch(()=>console.warn('dry land: '+name+' not loaded'));
   jobs.push(add('world_hull',hull),add('world_roof'+(lite?'_mobile':''),hull));
   jobs.push(m2Prop('planting_soil').then(o=>{if(!IN||IN.group!==G0)return;o.position.set(A.plant.x,dryGround(A.plant.x,A.plant.z),A.plant.z);G0.add(o);IN.dry.soil=o}).catch(()=>{}));

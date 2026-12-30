@@ -63,13 +63,51 @@ const DECK_LABEL={supplies:'🧺 Supplies deck',animals:'🐑 Animal deck',famil
 function deckMap(){const el=$('deckMap');if(!el)return;if(!IN||IN.D.ground||DECK_LEVEL[IN.deck]==null||!playing){if(el.classList.contains('on'))el.classList.remove('on');return}
   const want=goalRaw().deck||null,here=IN.deck,list=['observation','family','animals','supplies'].filter(k=>M2D[k]&&DECK_LEVEL[k]!=null&&(k!=='observation'||here===k||want===k||G.mdone.includes('N06')));
   const key=here+'|'+want+'|'+list.length;if(IN.mapKey!==key){IN.mapKey=key;let html=list.map(k=>'<div class="dk'+(k===here?' here':'')+(k===want&&k!==here?' want':'')+'">'+DECK_LABEL[k]+(k===here?' · you':'')+(k===want&&k!==here?' ⭐':'')+'</div>').join('');
-    if(want&&want!==here&&DECK_LEVEL[want]!=null)html+='<div class="go">'+(DECK_LEVEL[want]>DECK_LEVEL[here]?'⬆️ Go up':'⬇️ Go down')+' to the '+DECK_NAME[want]+'</div>';else if(want==='dry'||(!want&&here))html+=(goalRaw().deck==='dry'?'<div class="go">🚪 Go out through the door</div>':'');el.innerHTML=html}
+    if(want&&want!==here&&DECK_LEVEL[want]!=null){const via=(IN.D.anchors['to_'+want]?want:null)||(IN.D.anchors.to_family&&want==='observation'?'family':null)||(IN.D.anchors.to_animals?'animals':null),up=DECK_LEVEL[via||want]>DECK_LEVEL[here];html+='<div class="go">'+(up?'⬆️ Go up':'⬇️ Go down')+' to the '+DECK_NAME[want]+(via&&PORTAL_ICON[via]?'<br><span class="lm">Find the '+(up?'stairs':'hatch')+' with the '+PORTAL_ICON[via]+' sign</span>':'')+'</div>'}else if(want==='dry'||(!want&&here))html+=(goalRaw().deck==='dry'?'<div class="go">🚪 Go out through the door</div>':'');el.innerHTML=html}
   el.classList.add('on')}
 function inNearestFree(x,z){const e=IN.D.anchors.entry;for(const strict of [1,0])for(let r=.15;r<8;r+=.15){const n=Math.max(8,Math.round(r*14));let best=null,bd=1e9;for(let k=0;k<n;k++){const a=k*TAU/n,qx=x+Math.sin(a)*r,qz=z+Math.cos(a)*r;if(!inFree(qx,qz)||(strict&&(inHit((x+qx)/2,(z+qz)/2,.05,true)||inRoomAt(qx,qz)<6)))continue;const d=hyp(qx-e.x,qz-e.z);if(d<bd){bd=d;best={x:qx,z:qz}}}if(best)return best}return null}   /* first choice: the nearest ring with open floor (room to step in at least six of eight directions, no wall between), taking the spot towards the deck's entrance; second choice: any clear floor */
 function inPlace(x,z){P.x=x;P.z=z;P.fy=inFloorAt(x,z);P.y=P.fy;P.jo=0;P.vx=P.vz=0;P.vy=0;P.onG=true}
 function inUnstick(){if(!IN||!IN.ready||inBusy||!inHit(P.x,P.z,.33))return false;const q=inNearestFree(P.x,P.z)||IN.D.anchors.entry;inPlace(q.x,q.z);IN.unstuck=(IN.unstuck||0)+1;return true}
 /* the grown-up-free way out: back to where this deck is entered, which is always clear floor */
 function inRescue(){if(!IN)return false;const e=IN.D.anchors.entry,q=inFree(e.x,e.z)?e:(inNearestFree(e.x,e.z)||e);inPlace(q.x,q.z);return true}
+/* v0.41 — finding the way by what you can see, not by an arrow that points through walls.
+   The goal chip's arrow used to point straight at the goal (or the stairs), which inside the ark is usually through a row of pens or a wall.
+   Now the game works out the walk itself: how far every bit of open floor is from the place to go (the same collision the child walks by, so a shut gate,
+   a pen side or a stack of cargo is never crossed), and from that
+   - a short line of soft gold lights on the floor, leading from the child's feet along the aisle towards it, with a slow ripple in the way to go;
+   - the arrow turns to the next stretch of that walk that is in plain sight, never to something behind a wall;
+   - the stairs' own round sign (the landmark) grows and bobs when those stairs are the way, and the deck map names it ("the stairs with the 🏠 sign").
+   Nothing here takes input or changes the save. If no walk exists (a goal shut inside a pen) the lights go out and the arrow points as it did before. */
+const WAY={key:'',dist:null,W:0,H:0,t:0,ft:0,pts:[],len:0,aim:null,to:null,mesh:null,S:.4,N:9};
+function wayField(gx,gz){const b=IN.D.bounds,S=WAY.S,W=Math.ceil((b[1]-b[0])/S)+1,H=Math.ceil((b[3]-b[2])/S)+1,free=new Uint8Array(W*H),dist=new Float32Array(W*H).fill(1e9);
+  for(let k=0;k<H;k++)for(let i=0;i<W;i++)free[k*W+i]=inHit(b[0]+i*S,b[2]+k*S,.36)?0:1;
+  let si=-1,bd=1e9;const ci=Math.round((gx-b[0])/S),ck=Math.round((gz-b[2])/S);for(let k=Math.max(0,ck-6);k<=Math.min(H-1,ck+6);k++)for(let i=Math.max(0,ci-6);i<=Math.min(W-1,ci+6);i++)if(free[k*W+i]){const d=hyp(b[0]+i*S-gx,b[2]+k*S-gz);if(d<bd){bd=d;si=k*W+i}}   // the open floor nearest the place itself (the place may be a shelf or a trough)
+  WAY.W=W;WAY.H=H;WAY.free=free;WAY.dist=dist;if(si<0)return;dist[si]=0;const q=[si];
+  for(let h=0;h<q.length;h++){const c=q[h],i=c%W,k=(c-i)/W,d=dist[c];for(let dk=-1;dk<=1;dk++)for(let di=-1;di<=1;di++){if(!di&&!dk)continue;const ni=i+di,nk=k+dk;if(ni<0||nk<0||ni>=W||nk>=H)continue;const n=nk*W+ni;if(!free[n])continue;if(di&&dk&&(!free[k*W+ni]||!free[nk*W+i]))continue;   // never diagonally past a corner
+      const nd=d+(di&&dk?1.4142:1);if(nd<dist[n]-1e-4){dist[n]=nd;q.push(n)}}}}
+function waySee(x0,z0,x1,z1){const L=hyp(x1-x0,z1-z0),n=Math.max(1,Math.ceil(L/.2));for(let i=1;i<=n;i++){const t=i/n;if(inHit(x0+(x1-x0)*t,z0+(z1-z0)*t,.2))return false}return true}
+function wayWalk(){const b=IN.D.bounds,S=WAY.S,W=WAY.W,H=WAY.H,D=WAY.dist,F=WAY.free;WAY.pts=[];WAY.len=0;WAY.aim=null;if(!D)return;
+  let ci=clamp(Math.round((P.x-b[0])/S),0,W-1),ck=clamp(Math.round((P.z-b[2])/S),0,H-1),c=ck*W+ci;
+  if(!F[c]||D[c]>=1e8){let best=-1,bd=1e9;for(let dk=-3;dk<=3;dk++)for(let di=-3;di<=3;di++){const i=ci+di,k=ck+dk;if(i<0||k<0||i>=W||k>=H)continue;const n=k*W+i;if(F[n]&&D[n]<1e8){const d=hyp(di,dk);if(d<bd){bd=d;best=n}}}if(best<0)return;c=best}
+  const cells=[c];for(let g=0;g<600&&D[c]>0;g++){const i=c%W,k=(c-i)/W;let nb=-1,nd=D[c];for(let dk=-1;dk<=1;dk++)for(let di=-1;di<=1;di++){if(!di&&!dk)continue;const ni=i+di,nk=k+dk;if(ni<0||nk<0||ni>=W||nk>=H)continue;const n=nk*W+ni;if(!F[n]||(di&&dk&&(!F[k*W+ni]||!F[nk*W+i])))continue;if(D[n]<nd-1e-4){nd=D[n];nb=n}}if(nb<0)break;c=nb;cells.push(c)}
+  WAY.len=D[cells[0]]*S;const raw=cells.map(n=>({x:b[0]+(n%W)*S,z:b[2]+((n-n%W)/W)*S}));raw[0]={x:P.x,z:P.z};
+  // straighten: keep only the corners (each kept point is in plain sight of the one before), so the line runs down the middle of an aisle instead of stepping from square to square
+  const line=[raw[0]];for(let i=0;i<raw.length-1;){let j=i+1,miss=0;for(let k=i+2;k<raw.length&&k<i+60&&miss<4;k++){if(waySee(raw[i].x,raw[i].z,raw[k].x,raw[k].z)){j=k;miss=0}else miss++}line.push(raw[j]);i=j}
+  // the arrow: the first corner if it is a few steps off, else a point a few steps along the first straight
+  {const a=line[1];if(a){const d=hyp(a.x-P.x,a.z-P.z);WAY.aim=d>1.2||line.length<3?a:line[2]}}
+  // the lights: one every 1.3 m along that line, starting a step ahead of the child and stopping short of the place itself
+  let next=1.3,run=0;for(let i=1;i<line.length&&WAY.pts.length<WAY.N;i++){const a=line[i-1],e=line[i],d=hyp(e.x-a.x,e.z-a.z);while(d>0&&run+d>=next&&WAY.pts.length<WAY.N){const t=(next-run)/d;if(WAY.len-next>1.1)WAY.pts.push({x:a.x+(e.x-a.x)*t,z:a.z+(e.z-a.z)*t,yaw:Math.atan2(-(e.x-a.x),-(e.z-a.z))});next+=1.3}run+=d}}
+function wayStep(dt){if(!WAY.mesh){   // one small gold arrowhead with a dark edge (it has to read on pale straw, warm planks and dark cargo alike), drawn up to nine times in one go
+    const t=tex((x,s)=>{x.lineJoin='round';x.beginPath();x.moveTo(s*.5,s*.14);x.lineTo(s*.86,s*.8);x.lineTo(s*.5,s*.6);x.lineTo(s*.14,s*.8);x.closePath();x.strokeStyle='#4a2a10';x.lineWidth=s*.12;x.stroke();x.fillStyle='#ffd23a';x.fill();x.strokeStyle='#fff3b0';x.lineWidth=s*.03;x.stroke()},96);
+    const m=new THREE.InstancedMesh(new THREE.PlaneGeometry(.8,.8),new THREE.MeshBasicMaterial({map:t,transparent:true,opacity:.95,depthWrite:false,fog:false}),WAY.N);m.frustumCulled=false;m.renderOrder=2;m.visible=false;inScene.add(m);WAY.mesh=m;WAY.M=new THREE.Matrix4();WAY.qx=new THREE.Quaternion().setFromEuler(new THREE.Euler(-Math.PI/2,0,0));WAY.qy=new THREE.Quaternion();WAY.up=new THREE.Vector3(0,1,0);WAY.v=new THREE.Vector3();WAY.sc=new THREE.Vector3()}
+  const m=WAY.mesh;if(!IN||!IN.ready||IN.D.ground||inBusy){m.visible=false;WAY.pts=[];WAY.aim=null;WAY.len=0;WAY.to=null;return}
+  const g=nextGoal(),here=g.x===P.x&&g.z===P.z,key=IN.deck+'|'+g.x.toFixed(1)+'|'+g.z.toFixed(1)+'|'+IN.cols.length;
+  if((WAY.ft-=dt)<=0||key!==WAY.key){WAY.ft=2.5;WAY.key=key;if(here){WAY.dist=null}else wayField(g.x,g.z);WAY.t=0;const pt=IN.portals.find(q=>hyp(q.a.x-g.x,q.a.z-g.z)<.2);WAY.to=pt?pt.to:null}   // every few moments, and whenever the place to go changes: a gate may have swung, a bed may have been laid
+  if((WAY.t-=dt)<=0){WAY.t=.2;wayWalk()}
+  const n=WAY.len>4.5?WAY.pts.length:0;m.count=n;m.visible=n>0;for(let i=0;i<n;i++){const p=WAY.pts[i],k=.8+.35*Math.max(0,Math.sin(tNow*3.2-i*.8));WAY.qy.setFromAxisAngle(WAY.up,p.yaw).multiply(WAY.qx);WAY.M.compose(WAY.v.set(p.x,inFloorAt(p.x,p.z)+.045,p.z),WAY.qy,WAY.sc.set(k,k,1));m.setMatrixAt(i,WAY.M)}if(n)m.instanceMatrix.needsUpdate=true;
+  (IN.signs||[]).forEach(s=>{if(s.userData.to==null)return;const on=s.userData.to===WAY.to,k=s.userData.s0*(on?1.45+Math.sin(tNow*3.2)*.12:1);s.scale.set(k,k,1);if(on)s.position.y=(s.userData.base||2.2)+.25+Math.sin(tNow*3.2)*.08})}
+/* for the arrow on the screen: where to point, and how far the walk is. null when there is no worked-out walk (the valley, dry land, or a place that cannot be reached) */
+function wayAim(){return IN&&!IN.D.ground&&WAY.aim&&WAY.len>0?{x:WAY.aim.x,z:WAY.aim.z,len:WAY.len}:null}
 const inStall=()=>{if(!IN||IN.deck!=='animals'||P.z<3.45)return null;for(const t of N3){const g=IN.D.anchors[t.stall+'_gate'];if(Math.abs(P.x-g.x)<5.3)return t.stall}return null};
 // ---- stairs and hatches: every marked way between decks, and the way out, is a built thing you can see from across the deck.
 // They are put together from the pack's own timber beam (ramp_brace), fence panel (gate) and lantern, so they match the rest of the ship.
@@ -82,7 +120,7 @@ function inBuildPortals(G0){const D=IN.D,H=D.wallHeight;IN.portals=inPortals();
     if(ART2){   // the art pack's own stair flight and hatch surround stand at each way between decks (they are walked up to, not climbed: the gold button and a fade take you through)
       m2Try(p.up?'extra_portal_steps':'extra_portal_hatch').then(q=>{if(!IN||IN.group!==G0)return;const o=q.scene.clone(true);o.traverse(m=>{if(m.isMesh)lambert(m)});o.position.set(cx,0,0);o.rotation.y=p.up?(s>0?Math.PI/2:-Math.PI/2):0;g.add(o)}).catch(()=>{});
       if(p.up&&p.to==='out'){const gl=new THREE.Sprite(new THREE.SpriteMaterial({map:inGlowTex,color:lin(0xfff3d0),blending:THREE.AdditiveBlending,depthWrite:false,transparent:true,opacity:.8}));gl.scale.set(4.6,4.6,1);gl.position.set(x0+s*2.2,H-.7,0);g.add(gl)}   // daylight falling in at the top of the way out
-      const sg=new THREE.Sprite(new THREE.SpriteMaterial({map:inSign(PORTAL_ICON[p.to],p.up?'⬆':'⬇'),depthWrite:false,transparent:true}));sg.scale.set(.8,.8,1);sg.position.set(p.a.x+x0-s*.1,2.2,p.a.z);sg.userData.base=2.2;G0.add(sg);IN.signs.push(sg);return}   // you cannot walk through the steps; the camera, which rides above head height, may look across them
+      const sg=new THREE.Sprite(new THREE.SpriteMaterial({map:inSign(PORTAL_ICON[p.to],p.up?'⬆':'⬇'),depthWrite:false,transparent:true}));sg.scale.set(.8,.8,1);sg.position.set(p.a.x+x0-s*.1,2.2,p.a.z);sg.userData.base=2.2;sg.userData.to=p.to;sg.userData.s0=.8;G0.add(sg);IN.signs.push(sg);return}   // you cannot walk through the steps; the camera, which rides above head height, may look across them
     const post=zz=>{beam(g,x0+s*.02,0,zz,.16,1.15,.16,0);m2Prop('lantern').then(o=>{o.position.set(x0+s*.02,1.15,zz);g.add(o)}).catch(()=>{})};
     if(p.up){for(let i=0;i<6;i++)beam(g,x0+s*(i+.5)*.45,0,0,.45,(i+1)*.3,1.5,0);                                       // six solid steps climbing away from the middle of the deck
       for(const zz of [-.82,.82]){beam(g,x0+s*2.85,0,zz,.2,H-.05,.2,0);post(zz)}
@@ -94,7 +132,7 @@ function inBuildPortals(G0){const D=IN.D,H=D.wallHeight;IN.portals=inPortals();
       for(let i=0;i<3;i++)beam(g,x0+s*(.4+i*.55),.04,0,.4,.07,1.4,0);
       const gl=new THREE.Sprite(new THREE.SpriteMaterial({map:inGlowTex,color:lin(0xffb060),blending:THREE.AdditiveBlending,depthWrite:false,transparent:true,opacity:.5}));gl.scale.set(2.6,2.6,1);gl.position.set(x0+s*1.9,.25,0);g.add(gl);
       for(const zz of [-.86,.86]){m2Prop('gate').then(o=>{o.position.set(s>0?x0+.35:x0-2.43,0,zz);g.add(o)}).catch(()=>{});post(zz)}}                                          // fence panels as hand rails along both sides
-    const sg=new THREE.Sprite(new THREE.SpriteMaterial({map:inSign(PORTAL_ICON[p.to],p.up?'⬆':'⬇'),depthWrite:false,transparent:true}));sg.scale.set(.95,.95,1);sg.position.set(p.a.x+x0-s*.1,2.25,p.a.z);sg.userData.base=2.25;G0.add(sg);IN.signs.push(sg)})}
+    const sg=new THREE.Sprite(new THREE.SpriteMaterial({map:inSign(PORTAL_ICON[p.to],p.up?'⬆':'⬇'),depthWrite:false,transparent:true}));sg.scale.set(.95,.95,1);sg.position.set(p.a.x+x0-s*.1,2.25,p.a.z);sg.userData.base=2.25;sg.userData.to=p.to;sg.userData.s0=.95;G0.add(sg);IN.signs.push(sg)})}
 // ---- each deck's own furnishing, so the three are told apart at a glance (all from the pack's props; nothing here can be picked up)
 const DECK_DRESS={animals:[],
   supplies:[['supply_crate',0],['supply_crate',.78],['rope_coil',1.6],['grain_bag',-.8],['water_jug',2.3]],
@@ -168,7 +206,7 @@ function updInterior(dt){
   if(helper&&helper.g.parent){const d=hyp(P.x-helper.x,P.z-helper.z);if(d<7)helper.yaw=turn(helper.yaw,Math.atan2(P.x-helper.x,P.z-helper.z),dt*4);helper.g.rotation.y=helper.yaw;loop(helper.rig,capT>0&&$('capWho').textContent===HELPER?'Talk':'Idle')}
   if((IN.ringT-=dt)<=0){IN.ringT=.2;const g=nextGoal();inRing.visible=!!g.ring;if(g.ring){inRing.position.set(g.x,inFloorAt(g.x,g.z)+.08,g.z);inRing.scale.setScalar(Math.max(1,g.ring/.8))}}
   if(inRing.visible){inRing.material.opacity=.45+Math.sin(tNow*4)*.25;inRing.scale.setScalar(1+Math.sin(tNow*4)*.06)}
-  (IN.signs||[]).forEach((s,i)=>{s.position.y=(s.userData.base||2.75)+Math.sin(tNow*1.6+i)*.05})}
+  (IN.signs||[]).forEach((s,i)=>{s.position.y=(s.userData.base||2.75)+Math.sin(tNow*1.6+i)*.05});wayStep(dt)}
 function inCamBlocked(x,y,z){return inHit(x,z,.28,y>1.25)}        // stall fences, gates, hatch rails and stair treads are low: the camera (never below 1.35 m) looks over them, and is never inside a wall or a column
 const _sv=new THREE.Vector3(),_sp2=new THREE.Vector3();
 /* The camera inside. It wants to sit 4.6 m behind the child. If something solid is in the way it first tries a little to either side, then closer,
@@ -204,7 +242,22 @@ function inCamStep2(dt,force){const D=IN.D,b=D.bounds,base=D.floorY,top=base+D.w
   const L=IN.camAt,tele=!L||hyp(P.x-L.x,P.z-L.z)>3,snap=!!force||tele||!IN.cs2;IN.camAt={x:P.x,z:P.z};const S=IN.cs2||(IN.cs2={d});S.d=snap?d:S.d+(d-S.d)*(1-Math.exp(-(d<S.d?8:4)*dt));
   /* with the child's back almost against the hull there is no room behind: the camera then rises, staying about 1.7 m from the child, and is never steeper than about 50 degrees. */
   const hd=cp*S.d,y=Math.max(base+1.45,Math.min(top,Math.max(ty+sp*S.d+.35,ty+Math.sqrt(Math.max(0,2.9-hd*hd))))),C=IN.cam||(IN.cam={x:0,y:0,z:0});C.x=P.x-sy*cp*S.d;C.y=y;C.z=P.z-cy*cp*S.d;IN.shown=camYaw;IN.camK=0;IN.cs={off:0,d:hd,y}}   /* IN.cs is kept in the old shape for the checks that read it: the new camera has no side offset */
-function inCamStep(dt,force){if(camNew())return inCamStep2(dt,force);const cp=Math.cos(camPitch),sp=Math.sin(camPitch),base=IN.D.ground?P.fy:IN.D.floorY,top=base+IN.D.wallHeight-.55,ty=P.y+1.0,fl=base+1.35;
+/* v0.41 — coming out of the ark's door and down the long ramp.
+   The child steps out of a doorway in the side of the hull, under the edge of the roof. A camera behind them has to be where the ark is. Until now it was
+   either sent 60 m straight up (nothing behind was "free"), or it sat inside the roof and its railing on the way down.
+   On the ramp, while the place behind the child is over the ark, the camera now rides above the roof (clear of its slope and railing by a metre),
+   looks down the ramp over the child's shoulder, and the bit of roof edge between lens and child is drawn with the same soft see-through fade the decks use.
+   It hands over to the ordinary outdoor camera, from the same spot, once the child is far enough down for the camera to be in open air. */
+function inCamArk(dt,force){if(!IN||IN.deck!=='dry'||!DRY){if(IN)IN.arkCam=0;return false}const r=DRY.ramp,hb=(M2.layout.hull&&M2.layout.hull.beam||22.86)/2;
+  const want=innerHeight>innerWidth?5:4.5,cp=Math.cos(camPitch),sp=Math.sin(camPitch),hd=cp*want,ty=P.y+1.0,cz0=P.z-Math.cos(camYaw)*hd;
+  if(Math.abs(P.x-r.x)>r.halfWidth+.6||P.z>r.zEnd||Math.abs(cz0)>hb+(IN.arkCam?2.5:2)){IN.arkCam=0;return false}
+  const L=IN.camAt,tele=!L||hyp(P.x-L.x,P.z-L.z)>3,snap=!!force||tele||!IN.cs||(!!window.__LL_TEST&&!window.__LL_CAMEASE);IN.camAt={x:P.x,z:P.z};
+  const S=IN.cs||(IN.cs={off:0,d:hd,y:ty}),e=snap?1:1-Math.exp(-7*dt),m=snap?99:5*dt;S.off+=clamp((0-S.off)*e,-2.4*(snap?9:dt),2.4*(snap?9:dt));S.d+=clamp((hd-S.d)*e,-m,m);
+  const sy=Math.sin(camYaw+S.off),cy=Math.cos(camYaw+S.off),cx=P.x-sy*S.d,cz=P.z-cy*S.d,over=clamp((hb+2-Math.abs(cz))/1.6,0,1),roof=DRY.hullOrigin[1]+9.72+Math.max(0,10.65-Math.abs(cz))*.368+1.0;
+  let yT=Math.max(ty+sp*want+.35,dryGround(cx,cz)+1.3);if(roof>yT)yT+=(roof-yT)*over;S.y+=clamp((yT-S.y)*e,-m,m);
+  const C=IN.cam||(IN.cam={x:0,y:0,z:0});C.x=cx;C.y=S.y;C.z=cz;IN.shown=camYaw+S.off;IN.camK=0;IN.camD=S.d;IN.arkCam=over>0?1:0;
+  if(!IN.arkSee&&IN.ready&&IN.dry&&IN.dry.hull){IN.arkSee=1;seePatch(IN.dry.hull)}return true}
+function inCamStep(dt,force){if(camNew())return inCamStep2(dt,force);if(inCamArk(dt,force))return;const cp=Math.cos(camPitch),sp=Math.sin(camPitch),base=IN.D.ground?P.fy:IN.D.floorY,top=base+(IN.D.ground?6:IN.D.wallHeight-.55),ty=P.y+1.0,fl=base+1.35;   /* v0.41: out of doors "from above" means a few metres up, not the 60 m the open sky allows */
   const at=k=>{const d=CAM_TRY[k][0],off=CAM_TRY[k][1],yw=camYaw+off,x=P.x-Math.sin(yw)*cp*d,z=P.z-Math.cos(yw)*cp*d,y=Math.max(Math.min(ty+sp*d+.35,top),fl),pos=!inCamBlocked(x,y,z);let sight=pos;
     for(let i=1;i<5&&sight;i++){const q=i/5;if(inCamBlocked(P.x+(x-P.x)*q,ty+(y-ty)*q,P.z+(z-P.z)*q))sight=false}return{off,d:cp*d,y,pos,sight,ok:pos&&sight}};
   const L=IN.camAt,tele=!L||hyp(P.x-L.x,P.z-L.z)>3,snap=!!force||tele||IN.camK==null||!IN.cs||(!!window.__LL_TEST&&!window.__LL_CAMEASE);IN.camAt={x:P.x,z:P.z};
@@ -230,7 +283,7 @@ function inCamStep(dt,force){if(camNew())return inCamStep2(dt,force);const cp=Ma
   const C=IN.cam||(IN.cam={x:0,y:0,z:0});C.x=P.x-sy*S.d;C.y=y;C.z=P.z-cy*S.d;IN.shown=camYaw+S.off}
 function renderInside(){const ty=P.y+1.0;if(!IN.cam||(window.__LL_TEST&&!window.__LL_CAMEASE&&!camNew()))inCamStep(0,true);const C=IN.cam;let cx,cy,cz;
   cx=C.x;cy=C.y;cz=C.z;camera.position.set(cx,cy,cz);camera.lookAt(P.x,ty,P.z);
-  if(camNew()){if(!IN.seeDone&&IN.ready){IN.seeDone=1;seePatch(IN.group)}camera.updateMatrixWorld();SEE.uSeeC.value.set(P.x,ty,P.z).applyMatrix4(camera.matrixWorldInverse);SEE.uSeeFloor.value=IN.D.floorY+.14;SEE.uSeeOn.value=1}else SEE.uSeeOn.value=0;
+  if(camNew()){if(!IN.seeDone&&IN.ready){IN.seeDone=1;seePatch(IN.group)}camera.updateMatrixWorld();SEE.uSeeC.value.set(P.x,ty,P.z).applyMatrix4(camera.matrixWorldInverse);SEE.uSeeFloor.value=IN.D.floorY+.14;SEE.uSeeOn.value=1}else if(IN.arkCam){camera.updateMatrixWorld();SEE.uSeeC.value.set(P.x,ty,P.z).applyMatrix4(camera.matrixWorldInverse);SEE.uSeeFloor.value=-1e3;SEE.uSeeOn.value=1}else SEE.uSeeOn.value=0;
   /* v0.34: a person standing right at the lens (Shem, Noah, the family) is left out of the picture for that moment, so a head never fills the corner of the screen */
   {const ppl=[helper,noah].concat(IN.fam||[]);for(const f of ppl){const o=f&&f.g;if(!o||o.parent==null)continue;const near=hyp(o.position.x-cx,o.position.z-cz)<1.15;if(near&&o.visible){o.visible=false;o.userData.camHid=1}else if(!near&&o.userData.camHid){o.visible=true;o.userData.camHid=0}}}
   // picture signs never get in the way: one close to the camera, or sitting between the camera and the child, fades out
