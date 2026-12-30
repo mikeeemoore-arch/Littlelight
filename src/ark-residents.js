@@ -72,8 +72,20 @@ function resStep(r,dt){const W=r.way,d=hyp(P.x-r.px,P.z-r.pz),near=d<W.see,rest=
   else{if(r.did.greet||r.did.dart){if(d>W.see+3)r.did={}}if(W.watch&&!W.greet)r.yaw=turn(r.yaw,r.yaw0,dt*W.turn*.3)}
   if((r.t-=dt)>0)return;const k=W.mix[(r.n=(r.n||0)+1)%W.mix.length];
   if(k==='walk'){if(!resRoam(r))rest();return}if(!r.acts[k]){rest();return}r.st='clip';r.t=Math.max(1.2,resPlay(r,k,true)-.4)}
-function resHide(){if(!RES.on)return;RES.on=false;if(RES.group){for(const r of RES.list){r.mixer.stopAllAction();if(r.hold.parent)r.hold.parent.remove(r.hold)}inScene.remove(RES.group)}RES.group=null;RES.list=[];RES.deck=null}
+/* v0.42 — the residents' own sounds (Audio Pack 03), following the pack's sound map. OFF until each sound is approved (or the grown-ups' trial switch is on):
+   AUD.sfx will not play a candidate, so nothing here needs its own switch.
+   One call at a time on the deck, from the animal nearest the child and only within 7 m; each kind waits its own long while between calls (shared by the pair);
+   quiet (0.2 to 0.3 of the effects volume, the lion and the tortoise quieter), full within 2 m and fading to nothing at 7.
+   Never over a voice, a caption or an open card. The tortoise has no call: only a small rustle, and only while one is walking.
+   With "Calmer flood" on while the water is high: half as loud and less often. Nothing is fetched until its first call. Never needed for anything. */
+const RES_SND={elephant:['elephant',24,45,.3],giraffe:['giraffe',45,80,.24],zebra:['zebra',22,40,.3],lion_male:['lion',35,65,.2],lioness:['lion',35,65,.2],donkey:['donkey',25,50,.3],tortoise:['tortoise',12,24,.18,1],chicken:['chicken',18,35,.28],duck:['duck',18,35,.28]};
+function resSound(dt){if((RES.sndGap=(RES.sndGap==null?4:RES.sndGap)-dt)>0||modal||capT>0||inBusy||AUD.speaking)return;RES.sndGap=.5;let best=null,bd=7;for(const r of RES.list){const d=hyp(r.px-P.x,r.pz-P.z);if(d<bd){bd=d;best=r}}if(!best)return;
+  const S=RES_SND[best.kind.replace(/_[ab]$/,'')];if(!S)return;const id='p03.animal.'+S[0],N=RES.sndNext||(RES.sndNext={}),calm=G.calm&&flood()?1:0;if(N[S[0]]==null)N[S[0]]=tNow+3+Math.random()*8;if(tNow<N[S[0]])return;
+  if(S[4]&&!(best.st==='walk'&&!best.held))return;const g=S[3]*(bd<2?1:Math.pow(1-(bd-2)/5,1.3))*(calm?.5:1);
+  if(AUD.sfx(id,{gain:g,cool:3})){N[S[0]]=tNow+(S[1]+Math.random()*(S[2]-S[1]))*(calm?1.6:1);RES.sndGap=6;RES.calls=(RES.calls||0)+1;RES.lastCall={kind:S[0],gain:+g.toFixed(3),d:+bd.toFixed(2)}}else N[S[0]]=tNow+8}
+function resHide(){if(!RES.on)return;RES.on=false;RES.sndNext=null;RES.sndGap=null;AUD.stopFx();if(RES.group){for(const r of RES.list){r.mixer.stopAllAction();if(r.hold.parent)r.hold.parent.remove(r.hold)}inScene.remove(RES.group)}RES.group=null;RES.list=[];RES.deck=null}
 function resUpdate(dt){if(RES.on&&(!IN||RES.deck!==IN||IN.deck!=='animals')){resHide();return}if(!RES.on){if(resWanted()&&IN.ready)resShow();return}
+  resSound(dt);
   const far=gq>=3?12:22,C=IN.cam;for(const r of RES.list){if(hyp(r.x-P.x,r.z-P.z)<far){resStep(r,dt);r.mixer.update(dt);r.hold.position.x=r.px;r.hold.position.z=r.pz;r.hold.rotation.y=r.yaw}if(C)r.hold.visible=hyp(r.px-C.x,r.pz-C.z)>(/elephant|giraffe/.test(r.kind)?2.6:1.9)}}   /* an animal the camera is standing in is left out of the picture for that moment; only animals near the child are stepped (12 m on the lowest graphics step) */
 
 // ---- v0.38 — meeting Noah's household before the flood (Family & UI 06 brief).
@@ -111,15 +123,21 @@ function houseContext(){if(!houseWanted()||P.carry)return null;let best=null,bd=
 const QUIZ_ON=()=>!(window.__LL_TEST&&!window.__LL_QUIZ);   /* the older automated checks describe the carrying version of the supplies mission and still run it */
 let quizBusy=false;
 function quiz(title,rounds){return new Promise(res=>{if(quizBusy)return res({done:false});quizBusy=true;let i=0;const Q=$('qzQ'),O=$('qzOpts'),M=$('qzMsg'),N=$('qzNext'),S=$('qzStep');
-  const end=done=>{quizBusy=false;closeScreen('quiz');res({done})};$('qzLater').onclick=()=>end(false);
-  const show=()=>{const r=rounds[i];S.textContent=title+(rounds.length>1?' · '+(i+1)+' of '+rounds.length:'');Q.textContent=r.q;M.textContent='';{const I=$('qzImg');if(r.img){I.src=r.img;I.alt=r.alt||'';I.style.display='block'}else{I.style.display='none';I.removeAttribute('src')}}N.style.display='none';O.innerHTML='';
+  const end=done=>{quizBusy=false;AUD.stopVoice();closeScreen('quiz');res({done})};$('qzLater').onclick=()=>end(false);
+  /* v0.42 — the cards read aloud (Audio Pack 03), where a recording of exactly these words exists AND has been approved (or the grown-ups' trial switch is on).
+     The question is read once as the card opens; 🔊 beside it reads it again. A small 🔊 on an answer says its name without choosing it.
+     A pick that is not the answer has its hint read; the right one has its well-done line read. One voice at a time; Next, Later and a new card stop it.
+     Nothing waits for sound: every button works at once, and with no recording there is simply no 🔊 and the words stay on the screen. */
+  const can=t=>!!t&&AUD.can('Storyteller',t),speak=(t,explicit)=>t?say(t,'Storyteller',2,explicit?{explicit:true}:null):null,
+    spk=(t,cls)=>{const sp=el('span','spk'+(cls?' '+cls:''),'🔊');sp.setAttribute('role','button');sp.setAttribute('tabindex','0');sp.setAttribute('aria-label','Hear it');const go=e=>{e.stopPropagation();e.preventDefault();AUD.unlock();speak(t,true)};sp.onclick=go;sp.onkeydown=e=>{if(e.key==='Enter'||e.key===' ')go(e)};return sp};
+  const show=()=>{const r=rounds[i];S.textContent=title+(rounds.length>1?' · '+(i+1)+' of '+rounds.length:'');Q.textContent=r.q;M.textContent='';AUD.stopVoice(2);if(can(r.q)){Q.appendChild(document.createTextNode(' '));Q.appendChild(spk(r.q,'q'));speak(r.q)}{const I=$('qzImg');if(r.img){I.src=r.img;I.alt=r.alt||'';I.style.display='block'}else{I.style.display='none';I.removeAttribute('src')}}N.style.display='none';O.innerHTML='';
     const order=r.opts.map((o,k)=>k).sort((a,b)=>((a*7+i*3+1)%r.opts.length)-((b*7+i*3+1)%r.opts.length));
-    order.forEach(k=>{const o=r.opts[k],b=el('button','','');if(/\.(webp|png|jpg)$/.test(o[0])){b.classList.add('pic');const im=el('img','','');im.src=o[0];im.alt='';b.appendChild(im);b.appendChild(el('span','',o[1]))}else b.innerHTML='<span class="em">'+o[0]+'</span>'+o[1];   /* an illustrated card when there is one, an emoji otherwise */
+    order.forEach(k=>{const o=r.opts[k],b=el('button','','');if(/\.(webp|png|jpg)$/.test(o[0])){b.classList.add('pic');const im=el('img','','');im.src=o[0];im.alt='';b.appendChild(im);b.appendChild(el('span','',o[1]))}else b.innerHTML='<span class="em">'+o[0]+'</span>'+o[1];if(r.opts.length>1&&can(o[1])){b.classList.add('hasspk');b.appendChild(spk(o[1]))}   /* an illustrated card when there is one, an emoji otherwise */
       b.onclick=()=>{if(N.style.display!=='none')return;
         if(k===0&&r.opts.length===1&&!r.yes){if(++i<rounds.length)show();else end(true);return}
-        if(k===0){b.classList.add('right');M.textContent=r.yes;sfx.chime(3);N.textContent=i<rounds.length-1?'Next ▶':'Done ⭐';N.style.display='';N.onclick=()=>{if(++i<rounds.length)show();else end(true)}}
-        else{b.classList.add('tried');M.textContent=o[2]||'Not that one. Have another look!'}};O.appendChild(b)})};
-  show();openScreen('quiz')})}
+        if(k===0){b.classList.add('right');M.textContent=r.yes;sfx.chime(3);speak(r.yes);N.textContent=i<rounds.length-1?'Next ▶':'Done ⭐';N.style.display='';N.onclick=()=>{if(++i<rounds.length)show();else end(true)}}
+        else{b.classList.add('tried');M.textContent=o[2]||'Not that one. Have another look!';speak(M.textContent)}};O.appendChild(b)})};
+  openScreen('quiz');show()})}   /* opening a screen hushes whatever was speaking, so the card is opened first and then reads its question */
 // what the animals eat: the first option of each round is the answer. Every statement is ordinary natural history; the last card points to Genesis 6:21.
 const FOOD_ROUNDS=[
   {q:'What do sheep love to eat?',opts:[['🌾','Grass and hay'],['🐟','Fish','Sheep do not eat fish. They graze on plants.'],['🍯','Honey','Not honey. Sheep graze on plants.']],yes:'Yes! Sheep graze on grass, and hay is dried grass.'},

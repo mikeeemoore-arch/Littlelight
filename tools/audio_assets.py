@@ -11,18 +11,19 @@ import json, os, sys
 R = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); SRC = os.path.join(R, 'assets/audio')
 NOT_YET = {'amb_flood_water', 'hatch.open', 'leaf.return'}   # Audio Pack 02 cues for N05-N08
 PACK2 = set(json.load(open(os.path.join(SRC, 'pack02.manifest.patch.json')))['entries'])     # every cue that arrived with Audio Pack 02
+PACK3 = set(json.load(open(os.path.join(SRC, 'pack03.manifest.patch.json')))['entries']) if os.path.exists(os.path.join(SRC, 'pack03.manifest.patch.json')) else set()   # Audio Pack 03: 159 voice clips and 8 resident-animal sounds, every one a candidate
 _ap = json.load(open(os.path.join(SRC, 'approved.json'))); APPROVED = set(_ap.get('approved', [])); REJECTED = set(_ap.get('rejected', []))
 
 def config(base):
     m = json.load(open(os.path.join(SRC, 'manifest.json'))); ent = {}; skipped = []
     for k, e in m['entries'].items():
         if not e.get('path') or e.get('status') != 'draft_recorded': skipped.append((k, 'no recording')); continue
-        if e.get('draft_script') or k.startswith('draft.'): skipped.append((k, 'draft script, not approved')); continue
+        if (e.get('draft_script') or k.startswith('draft.')) and k not in PACK3: skipped.append((k, 'draft script, not approved')); continue   # Pack 03's clips are all marked draft: they ship, but only as candidates (below), so they can be listened to on the grown-ups page
         if k in NOT_YET: skipped.append((k, 'scene not built yet')); continue
         if k in REJECTED: skipped.append((k, 'rejected after listening')); continue
         ent[k] = {'t': e['type'], 'p': e['path'], 'd': e.get('duration') or 0}
-        if k in PACK2 and k not in APPROVED: ent[k]['c'] = 1          # candidate: ships for the audition list only; not used in play until approved
-        if e.get('text'): ent[k]['x'] = e['text'][:90]
+        if (k in PACK2 or k in PACK3) and k not in APPROVED: ent[k]['c'] = 1          # candidate: ships for the audition list only; not used in play until approved
+        if e.get('text'): ent[k]['x'] = e['text'][:90] if k not in PACK3 else e['text']          # the whole caption for Pack 03, so each clip can be checked word for word while listening
         if e.get('speaker'): ent[k]['w'] = e['speaker']
     text = {k: v for k, v in m['exactTextIndex'].items() if v in ent}
     sl = json.load(open(os.path.join(SRC, 'slices.json'))); sl.pop('_note', None)

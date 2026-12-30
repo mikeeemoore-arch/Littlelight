@@ -1,0 +1,15 @@
+{
+  "voices": 159,
+  "sfx": 8,
+  "status_counts": {
+    "candidate_recorded": 167,
+    "blocked_generation": 7,
+    "previously_blocked": 15,
+    "await_current_script": 2,
+    "await_matching_actor": 1
+  },
+  "education_cue_coverage": {
+    "candidate_recorded": 147
+  },
+  "boundary_flags": 2
+}

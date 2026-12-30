@@ -1,0 +1,193 @@
+key	speaker	caption	status	notes
+p03.board.ready	Storyteller	The animals are ready. Lead them up the ramp, two by two!	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.flood.card1	Storyteller	Noah, his family and the animals went inside, and the door was shut.	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.flood.card2	Storyteller	Rain fell for many days. The water rose and lifted the ark.	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.flood.card3	Storyteller	Inside, everyone was kept safe.	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.flood.calm1	Storyteller	Rain fell, and the water rose.	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.flood.calm2	Storyteller	Noah, his family and the animals were safe inside the ark.	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.land.mark	Storyteller	The water is high on the mark.	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.land.days	Storyteller	Day after day, Noah looked to see if it had gone down.	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.land.branch	Storyteller	Look! A branch is floating by.	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.land.trees	Storyteller	Somewhere, the tops of the trees must be near.	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.land.raven	Storyteller	Noah opened the window and sent out a raven.	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.land.raven_return	Storyteller	It flew back and forth over the water.	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.land.high	Storyteller	The water was still high.	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.land.dove1	Storyteller	Then Noah sent out a dove.	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.land.dove1_return	Storyteller	It found no place to rest, so it came back to him.	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.land.wait1	Storyteller	Noah waited seven more days.	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.land.dove2	Storyteller	Noah sent the dove again.	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.land.leaf	Storyteller	In the evening it came back with a fresh olive leaf!	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.land.wait2	Storyteller	Noah waited seven days more.	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.land.dove3	Storyteller	Noah sent the dove once more.	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.land.dove3_gone	Storyteller	This time it did not come back. The water was going down.	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.land.dry	Storyteller	The water went down, and at last the ground was dry.	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.land.leave	Storyteller	Then God told Noah to come out of the ark, with his family and every animal.	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.flood.safe	Noah	The rain is falling, but we are safe.	blocked_generation	Keep caption; do not retry blocked take.
+p03.flood.obey	Noah	God told us what to do, and we did it.	blocked_generation	Keep caption; do not retry blocked take.
+p03.flood.together	Noah	Now we wait, and we look after one another.	blocked_generation	Keep caption; do not retry blocked take.
+p03.land.clues	Noah	First the water mark, then the branch, then the dove.	blocked_generation	Keep caption; do not retry blocked take.
+p03.land.wait	Noah	The ground is drying. We must wait until God tells us to go out.	blocked_generation	Keep caption; do not retry blocked take.
+p03.land.ramp	Noah	Good and strong! The ramp will hold.	blocked_generation	Keep caption; do not retry blocked take.
+p03.land.out	Noah	Come. It is time to lead the animals out.	blocked_generation	Keep caption; do not retry blocked take.
+p03.promise.animals	Storyteller	Every animal is out on dry land!	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.promise.seedling	Storyteller	A little seedling, for hope and new beginnings.	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.promise.card1	Storyteller	God made a promise to Noah, to his family and to every living creature.	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.promise.card2	Storyteller	Never again would a flood destroy all the earth.	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.promise.card3	Storyteller	God set a rainbow in the clouds as the sign of that promise.	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.end.pages	Storyteller	All eight pages are in your storybook.	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.end.keepsake	Storyteller	A little wooden ark is yours to keep.	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.end.explore	Storyteller	You can walk here as long as you like, or go back inside the ark.	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.edu.food.sheep.question	Storyteller	What do sheep love to eat?	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.edu.food.giraffe.question	Storyteller	What does a giraffe reach for?	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.edu.food.water.question	Storyteller	What should we put in the animals’ drinking trough?	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.edu.meet.elephant.match.question	Storyteller	Which animal is the same kind as the elephants?	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.edu.meet.giraffe.match.question	Storyteller	Which animal is the same kind as the giraffes?	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.edu.meet.zebra.match.question	Storyteller	Which animal is the same kind as the zebras?	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.edu.meet.lion.match.question	Storyteller	Which animal is the same kind as the lions?	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.edu.meet.donkey.match.question	Storyteller	Which animal is the same kind as the donkeys?	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.edu.meet.tortoise.match.question	Storyteller	Which animal is the same kind as the tortoises?	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.edu.meet.chicken.match.question	Storyteller	Which animal is the same kind as the chickens?	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.edu.meet.duck.match.question	Storyteller	Which animal is the same kind as the ducks?	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.edu.meet.sheep.match.question	Storyteller	Which animal is the same kind as the sheep?	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.edu.meet.goat.match.question	Storyteller	Which animal is the same kind as the goats?	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.edu.meet.deer.match.question	Storyteller	Which animal is the same kind as the deer?	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.edu.flood.care.thirst.question	Storyteller	The animals are thirsty. What will help them?	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.edu.flood.care.rest.question	Storyteller	What could make a dry, comfortable resting place?	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.edu.birds.leaf.question	Storyteller	What did the dove bring back the second time?	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.edu.birds.wait.question	Storyteller	What happened when Noah sent the dove once more?	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.edu.hope.seedling.question	Storyteller	What can help a young plant grow?	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.edu.meet.elephant.intro	Storyteller	African and Asian elephants use their trunks to smell, pick up food, and bring water to their mouths.	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.edu.meet.giraffe.intro	Storyteller	Giraffes are the tallest land animals. Their long necks help them reach high leaves.	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.edu.meet.zebra.intro	Storyteller	Each zebra has its own pattern of stripes.	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.edu.meet.lion.intro	Storyteller	Male lions usually have manes. A group of lions is called a pride.	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.edu.meet.donkey.intro	Storyteller	Donkeys are sure-footed. They can walk along rough, steep paths.	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.edu.meet.tortoise.intro	Storyteller	A tortoise carries its shell wherever it goes. Some tortoises live more than a hundred years.	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.edu.meet.chicken.intro	Storyteller	Hens lay eggs. A chick can walk and peck on the day it hatches.	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.edu.meet.duck.intro	Storyteller	Ducks have webbed feet for paddling and feathers that help keep water off their skin.	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.edu.meet.sheep.intro	Storyteller	A sheep grows a woolly coat. Sheep graze on plants.	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.edu.meet.goat.intro	Storyteller	Goats are nimble climbers. They eat leaves, grasses and other plants.	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.edu.meet.deer.intro	Storyteller	Many male deer grow antlers. Deer eat plants.	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.edu.flood.care.intro	Storyteller	The rain is falling. Noah’s family is taking care of the animals. Can you help them?	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.edu.birds.intro	Storyteller	Noah watched and waited. First he sent out a raven. Then he sent a dove.	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.edu.hope.intro	Storyteller	God told Noah to leave the ark when the earth was dry. The seedling is our game’s picture of hope and care.	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.house.ham.1	Ham	I'm Ham, Noah's son. We're getting things ready together.	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.house.ham.2	Ham	There is a lot of wood to carry. Thank you for helping my father!	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.house.japheth.1	Japheth	I'm Japheth, Noah's son. We're helping our family prepare.	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.house.shemwife.1	Shem's wife	I'm Shem's wife.	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.house.shemwife.2	Shem's wife	Shem is inside, making the stalls ready for the animals.	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.house.hamwife.1	Ham's wife	I'm Ham's wife.	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.house.hamwife.2	Ham's wife	I am folding blankets to keep us warm on the ark.	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.house.japhethwife.1	Japheth's wife	I'm Japheth's wife.	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.house.japhethwife.2	Japheth's wife	Soon the animals will come, two by two.	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.edu.food.sheep.success	Storyteller	Yes! Sheep graze on grass, and hay is dried grass.	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.edu.food.sheep.option.grass_hay	Storyteller	Grass and hay	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.edu.food.sheep.option.fish	Storyteller	Fish	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.edu.food.sheep.hint.fish	Storyteller	Sheep graze on plants. Try the grass and hay.	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.edu.food.sheep.option.honey	Storyteller	Honey	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.edu.food.sheep.hint.honey	Storyteller	Sheep need plants, not honey.	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.edu.food.giraffe.success	Storyteller	Yes! A giraffe’s long neck helps it reach leaves high in trees.	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.edu.food.giraffe.option.leaves	Storyteller	Leaves high in the trees	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.edu.food.giraffe.option.cheese	Storyteller	Cheese	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.edu.food.giraffe.hint.cheese	Storyteller	Look up at the treetops.	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.edu.food.giraffe.option.worms	Storyteller	Worms	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.edu.food.giraffe.hint.worms	Storyteller	Giraffes eat leaves and other plant food.	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.edu.food.water.success	Storyteller	Yes! Fresh water. God told Noah to store food for his family and the animals (Genesis 6:21).	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.edu.food.water.option.water	Storyteller	Fresh water	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.edu.food.water.option.salt	Storyteller	Salt	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.edu.food.water.hint.salt	Storyteller	Salt is not a drink.	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.edu.food.water.option.pebbles	Storyteller	Pebbles	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.edu.food.water.hint.pebbles	Storyteller	Look for something the animals can drink.	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.edu.meet.elephant.match.success	Storyteller	Yes! A pair is two of the same kind.	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.edu.meet.elephant.match.option.elephant	Storyteller	Elephant	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.edu.meet.elephant.match.option.rhinoceros	Storyteller	Rhinoceros	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.edu.meet.elephant.match.hint.rhinoceros	Storyteller	That is a rhinoceros. It has a horn on its nose.	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.edu.meet.elephant.match.option.hippopotamus	Storyteller	Hippopotamus	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.edu.meet.elephant.match.hint.hippopotamus	Storyteller	That is a hippopotamus. Look for the long trunk!	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.edu.meet.giraffe.match.option.giraffe	Storyteller	Giraffe	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.edu.meet.giraffe.match.option.camel	Storyteller	Camel	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.edu.meet.giraffe.match.hint.camel	Storyteller	That is a camel. It has a hump.	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.edu.meet.giraffe.match.option.llama	Storyteller	Llama	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.edu.meet.giraffe.match.hint.llama	Storyteller	That is a llama. Look for the very long neck and spots!	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.edu.meet.zebra.match.option.zebra	Storyteller	Zebra	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.edu.meet.zebra.match.option.horse	Storyteller	Horse	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.edu.meet.zebra.match.hint.horse	Storyteller	That is a horse. Look for the stripes.	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.edu.meet.zebra.match.option.cow	Storyteller	Cow	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.edu.meet.zebra.match.hint.cow	Storyteller	That is a cow. Look for the stripes!	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.edu.meet.lion.match.option.lion	Storyteller	Lion	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.edu.meet.lion.match.option.tiger	Storyteller	Tiger	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.edu.meet.lion.match.hint.tiger	Storyteller	That is a tiger. It has stripes.	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.edu.meet.lion.match.option.leopard	Storyteller	Leopard	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.edu.meet.lion.match.hint.leopard	Storyteller	That is a leopard. It has rosettes and spots.	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.edu.meet.donkey.match.option.donkey	Storyteller	Donkey	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.edu.meet.donkey.match.hint.horse	Storyteller	That is a horse. Look for a donkey’s long ears.	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.edu.meet.donkey.match.hint.llama	Storyteller	That is a llama. Look for the long ears and horse-like body.	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.edu.meet.tortoise.match.option.tortoise	Storyteller	Tortoise	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.edu.meet.tortoise.match.option.lizard	Storyteller	Lizard	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.edu.meet.tortoise.match.hint.lizard	Storyteller	That is a lizard. It has no shell.	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.edu.meet.tortoise.match.option.snail	Storyteller	Snail	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.edu.meet.tortoise.match.hint.snail	Storyteller	That is a snail. Look for four sturdy legs.	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.edu.meet.chicken.match.option.chicken	Storyteller	Chicken	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.edu.meet.chicken.match.option.duck	Storyteller	Duck	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.edu.meet.chicken.match.hint.duck	Storyteller	That is a duck. It has webbed feet.	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.edu.meet.chicken.match.option.owl	Storyteller	Owl	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.edu.meet.chicken.match.hint.owl	Storyteller	That is an owl. Many owls hunt at night.	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.edu.meet.duck.match.option.swan	Storyteller	Swan	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.edu.meet.duck.match.hint.swan	Storyteller	That is a swan. It has a long curved neck.	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.edu.meet.duck.match.hint.chicken	Storyteller	That is a chicken. Look for the duck’s wide bill and webbed feet.	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.edu.meet.sheep.match.option.sheep	Storyteller	Sheep	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.edu.meet.sheep.match.option.goat	Storyteller	Goat	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.edu.meet.sheep.match.hint.goat	Storyteller	That is a goat. Look for the sheep’s woolly coat.	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.edu.meet.sheep.match.option.deer	Storyteller	Deer	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.edu.meet.sheep.match.hint.deer	Storyteller	That is a deer. Look for the wool.	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.edu.meet.goat.match.hint.sheep	Storyteller	That is a sheep. Look for the goat’s beard and horns in this picture.	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.edu.meet.goat.match.hint.deer	Storyteller	That is a deer. Look at the goat’s short tail and beard.	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.edu.meet.deer.match.hint.goat	Storyteller	That is a goat. Look for the deer’s branching antlers.	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.edu.meet.deer.match.hint.donkey	Storyteller	That is a donkey. Look for the deer’s antlers in this picture.	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.edu.flood.care.thirst.success	Storyteller	Fresh water helps the animals. Thank you for caring for them.	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.edu.flood.care.thirst.option.trough	Storyteller	Trough filled with water	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.edu.flood.care.thirst.hint.pebbles	Storyteller	Pebbles are not a drink.	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.edu.flood.care.thirst.hint.salt	Storyteller	Look for fresh water.	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.edu.flood.care.rest.success	Storyteller	Clean straw can make a comfortable bed. We can help care for living things.	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.edu.flood.care.rest.option.straw	Storyteller	Clean straw	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.edu.flood.care.rest.hint.pebbles	Storyteller	Look for something softer.	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.edu.flood.care.rest.hint.water	Storyteller	A dry place is better for resting.	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.edu.birds.leaf.success	Storyteller	A fresh olive leaf! Noah knew the water had gone down (Genesis 8:11).	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.edu.birds.leaf.option.dove_leaf	Storyteller	Dove carrying a fresh olive leaf	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.edu.birds.leaf.option.branch	Storyteller	Floating branch	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.edu.birds.leaf.hint.branch	Storyteller	The branch is a clue in our game. Look for what the dove carried.	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.edu.birds.leaf.option.grain	Storyteller	Grain	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.edu.birds.leaf.hint.grain	Storyteller	Look for a green leaf.	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.edu.birds.wait.success	Storyteller	The dove did not return. Noah still waited for God to tell him when to leave (Genesis 8:12–16).	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.edu.birds.wait.option.dove_departing	Storyteller	Dove flying away	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.edu.birds.wait.hint.dove_leaf	Storyteller	That was the earlier journey.	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.edu.birds.wait.option.raven	Storyteller	Raven	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.edu.birds.wait.hint.raven	Storyteller	The raven went out earlier.	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.edu.hope.seedling.success	Storyteller	Plants need water, light and a suitable place to grow. God set the rainbow as the sign of his promise (Genesis 9:13).	candidate_recorded	Boundary needs special review. Check exact words and listen; do not auto-enable.
+p03.edu.hope.seedling.hint.salt	Storyteller	Salt can harm many plants.	candidate_recorded	Boundary needs special review. Check exact words and listen; do not auto-enable.
+p03.edu.hope.seedling.hint.cheese	Storyteller	Plants make their own sugars using light.	candidate_recorded	Check exact words and listen; do not auto-enable.
+p03.animal.elephant		Gentle elephant rumble; no aggressive trumpet.	candidate_recorded	Listen and verify species; no automatic activation.
+p03.animal.giraffe		Quiet low giraffe hum/snort; do not imply giraffes call frequently.	candidate_recorded	Listen and verify species; no automatic activation.
+p03.animal.zebra		Brief zebra contact call; not a horse sound.	candidate_recorded	Listen and verify species; no automatic activation.
+p03.animal.lion		Soft lion contact grunt; no startling roar.	candidate_recorded	Listen and verify species; no automatic activation.
+p03.animal.donkey		Quiet donkey call.	candidate_recorded	Listen and verify species; no automatic activation.
+p03.animal.tortoise		Soft tortoise movement through straw; movement only, not a vocalization.	candidate_recorded	Listen and verify species; no automatic activation.
+p03.animal.chicken		Gentle chicken clucks.	candidate_recorded	Listen and verify species; no automatic activation.
+p03.animal.duck		Soft duck quack.	candidate_recorded	Listen and verify species; no automatic activation.
+N02.wood_ready	Noah	Three bundles! Now we make boards. Come to my bench.	previously_blocked	Preserve existing caption-only entry; do not retry or replace.
+N02.inspect	Noah	Let me look… Straight and strong!	previously_blocked	Preserve existing caption-only entry; do not retry or replace.
+N02.wall	Noah	God said to put a door in the side of the ark. Watch: your wall will hold it!	previously_blocked	Preserve existing caption-only entry; do not retry or replace.
+N04.sheep	Noah	God said the animals would come. Sheep trust a friend who feeds and pets them.	previously_blocked	Preserve existing caption-only entry; do not retry or replace.
+N04.goats	Noah	The goats by the river will follow a handful of hay.	previously_blocked	Preserve existing caption-only entry; do not retry or replace.
+N04.deer	Noah	The deer in the forest are shy. Walk up slowly and stay near.	previously_blocked	Preserve existing caption-only entry; do not retry or replace.
+N04.thanks	Noah	Thank you, friend. We are doing just what God said.	previously_blocked	Preserve existing caption-only entry; do not retry or replace.
+N03.shem.hello	Shem	Hello! I am Shem, Noah's son.	previously_blocked	Preserve existing caption-only entry; do not retry or replace.
+N03.shem.prepare	Shem	The animals are coming soon. Each kind needs a place to rest.	previously_blocked	Preserve existing caption-only entry; do not retry or replace.
+N03.shem.fixtures	Shem	Bedding for the sheep 🐑, water for the goats 🐐, and a food bin for the deer 🦌. Look for the pictures!	previously_blocked	Preserve existing caption-only entry; do not retry or replace.
+N03.shem.ready	Shem	Every stall is ready! Come and tell me.	previously_blocked	Preserve existing caption-only entry; do not retry or replace.
+N03.shem.review	Shem	Soft bedding, fresh water and a place for food. Well done!	previously_blocked	Preserve existing caption-only entry; do not retry or replace.
+N03.shem.next	Shem	Now there is a place for everyone. Go and find the animals in the valley!	previously_blocked	Preserve existing caption-only entry; do not retry or replace.
+N03.shem.bedding	Shem	Shem: A soft bed for the sheep!	previously_blocked	Preserve existing caption-only entry; do not retry or replace.
+N03.shem.water	Shem	Shem: Fresh water for the goats!	previously_blocked	Preserve existing caption-only entry; do not retry or replace.
+p03.house.japheth.cubit	Japheth	[Current exact cubit explanation not supplied]	await_current_script	Claude changed the original line; export actual current caption.
+p03.house.noahs_wife	Noah's wife	[Two current greeting lines]	await_matching_actor	Draft role exists; keep those recordings, do not silently recast.
+p03.shem.current	Shem	[Current N04–N06 and redesigned greeting captions]	await_current_script	Older eight lines were blocked; new lines need confirmed final wording and casting.

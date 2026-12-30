@@ -1,0 +1,148 @@
+key	speaker	caption	audio_key	status
+food.sheep.question	Storyteller	What do sheep love to eat?	p03.edu.food.sheep.question	candidate_recorded
+food.sheep.success	Storyteller	Yes! Sheep graze on grass, and hay is dried grass.	p03.edu.food.sheep.success	candidate_recorded
+food.sheep.option.grass_hay	Storyteller	Grass and hay	p03.edu.food.sheep.option.grass_hay	candidate_recorded
+food.sheep.option.fish	Storyteller	Fish	p03.edu.food.sheep.option.fish	candidate_recorded
+food.sheep.hint.fish	Storyteller	Sheep graze on plants. Try the grass and hay.	p03.edu.food.sheep.hint.fish	candidate_recorded
+food.sheep.option.honey	Storyteller	Honey	p03.edu.food.sheep.option.honey	candidate_recorded
+food.sheep.hint.honey	Storyteller	Sheep need plants, not honey.	p03.edu.food.sheep.hint.honey	candidate_recorded
+food.giraffe.question	Storyteller	What does a giraffe reach for?	p03.edu.food.giraffe.question	candidate_recorded
+food.giraffe.success	Storyteller	Yes! A giraffe’s long neck helps it reach leaves high in trees.	p03.edu.food.giraffe.success	candidate_recorded
+food.giraffe.option.leaves	Storyteller	Leaves high in the trees	p03.edu.food.giraffe.option.leaves	candidate_recorded
+food.giraffe.option.cheese	Storyteller	Cheese	p03.edu.food.giraffe.option.cheese	candidate_recorded
+food.giraffe.hint.cheese	Storyteller	Look up at the treetops.	p03.edu.food.giraffe.hint.cheese	candidate_recorded
+food.giraffe.option.worms	Storyteller	Worms	p03.edu.food.giraffe.option.worms	candidate_recorded
+food.giraffe.hint.worms	Storyteller	Giraffes eat leaves and other plant food.	p03.edu.food.giraffe.hint.worms	candidate_recorded
+food.water.question	Storyteller	What should we put in the animals’ drinking trough?	p03.edu.food.water.question	candidate_recorded
+food.water.success	Storyteller	Yes! Fresh water. God told Noah to store food for his family and the animals (Genesis 6:21).	p03.edu.food.water.success	candidate_recorded
+food.water.option.water	Storyteller	Fresh water	p03.edu.food.water.option.water	candidate_recorded
+food.water.option.salt	Storyteller	Salt	p03.edu.food.water.option.salt	candidate_recorded
+food.water.hint.salt	Storyteller	Salt is not a drink.	p03.edu.food.water.hint.salt	candidate_recorded
+food.water.option.pebbles	Storyteller	Pebbles	p03.edu.food.water.option.pebbles	candidate_recorded
+food.water.hint.pebbles	Storyteller	Look for something the animals can drink.	p03.edu.food.water.hint.pebbles	candidate_recorded
+meet.elephant.intro	Storyteller	African and Asian elephants use their trunks to smell, pick up food, and bring water to their mouths.	p03.edu.meet.elephant.intro	candidate_recorded
+meet.elephant.match.question	Storyteller	Which animal is the same kind as the elephants?	p03.edu.meet.elephant.match.question	candidate_recorded
+meet.elephant.match.success	Storyteller	Yes! A pair is two of the same kind.	p03.edu.meet.elephant.match.success	candidate_recorded
+meet.elephant.match.option.elephant	Storyteller	Elephant	p03.edu.meet.elephant.match.option.elephant	candidate_recorded
+meet.elephant.match.option.rhinoceros	Storyteller	Rhinoceros	p03.edu.meet.elephant.match.option.rhinoceros	candidate_recorded
+meet.elephant.match.hint.rhinoceros	Storyteller	That is a rhinoceros. It has a horn on its nose.	p03.edu.meet.elephant.match.hint.rhinoceros	candidate_recorded
+meet.elephant.match.option.hippopotamus	Storyteller	Hippopotamus	p03.edu.meet.elephant.match.option.hippopotamus	candidate_recorded
+meet.elephant.match.hint.hippopotamus	Storyteller	That is a hippopotamus. Look for the long trunk!	p03.edu.meet.elephant.match.hint.hippopotamus	candidate_recorded
+meet.giraffe.intro	Storyteller	Giraffes are the tallest land animals. Their long necks help them reach high leaves.	p03.edu.meet.giraffe.intro	candidate_recorded
+meet.giraffe.match.question	Storyteller	Which animal is the same kind as the giraffes?	p03.edu.meet.giraffe.match.question	candidate_recorded
+meet.giraffe.match.success	Storyteller	Yes! A pair is two of the same kind.	p03.edu.meet.elephant.match.success	candidate_recorded
+meet.giraffe.match.option.giraffe	Storyteller	Giraffe	p03.edu.meet.giraffe.match.option.giraffe	candidate_recorded
+meet.giraffe.match.option.camel	Storyteller	Camel	p03.edu.meet.giraffe.match.option.camel	candidate_recorded
+meet.giraffe.match.hint.camel	Storyteller	That is a camel. It has a hump.	p03.edu.meet.giraffe.match.hint.camel	candidate_recorded
+meet.giraffe.match.option.llama	Storyteller	Llama	p03.edu.meet.giraffe.match.option.llama	candidate_recorded
+meet.giraffe.match.hint.llama	Storyteller	That is a llama. Look for the very long neck and spots!	p03.edu.meet.giraffe.match.hint.llama	candidate_recorded
+meet.zebra.intro	Storyteller	Each zebra has its own pattern of stripes.	p03.edu.meet.zebra.intro	candidate_recorded
+meet.zebra.match.question	Storyteller	Which animal is the same kind as the zebras?	p03.edu.meet.zebra.match.question	candidate_recorded
+meet.zebra.match.success	Storyteller	Yes! A pair is two of the same kind.	p03.edu.meet.elephant.match.success	candidate_recorded
+meet.zebra.match.option.zebra	Storyteller	Zebra	p03.edu.meet.zebra.match.option.zebra	candidate_recorded
+meet.zebra.match.option.horse	Storyteller	Horse	p03.edu.meet.zebra.match.option.horse	candidate_recorded
+meet.zebra.match.hint.horse	Storyteller	That is a horse. Look for the stripes.	p03.edu.meet.zebra.match.hint.horse	candidate_recorded
+meet.zebra.match.option.cow	Storyteller	Cow	p03.edu.meet.zebra.match.option.cow	candidate_recorded
+meet.zebra.match.hint.cow	Storyteller	That is a cow. Look for the stripes!	p03.edu.meet.zebra.match.hint.cow	candidate_recorded
+meet.lion.intro	Storyteller	Male lions usually have manes. A group of lions is called a pride.	p03.edu.meet.lion.intro	candidate_recorded
+meet.lion.match.question	Storyteller	Which animal is the same kind as the lions?	p03.edu.meet.lion.match.question	candidate_recorded
+meet.lion.match.success	Storyteller	Yes! A pair is two of the same kind.	p03.edu.meet.elephant.match.success	candidate_recorded
+meet.lion.match.option.lion	Storyteller	Lion	p03.edu.meet.lion.match.option.lion	candidate_recorded
+meet.lion.match.option.tiger	Storyteller	Tiger	p03.edu.meet.lion.match.option.tiger	candidate_recorded
+meet.lion.match.hint.tiger	Storyteller	That is a tiger. It has stripes.	p03.edu.meet.lion.match.hint.tiger	candidate_recorded
+meet.lion.match.option.leopard	Storyteller	Leopard	p03.edu.meet.lion.match.option.leopard	candidate_recorded
+meet.lion.match.hint.leopard	Storyteller	That is a leopard. It has rosettes and spots.	p03.edu.meet.lion.match.hint.leopard	candidate_recorded
+meet.donkey.intro	Storyteller	Donkeys are sure-footed. They can walk along rough, steep paths.	p03.edu.meet.donkey.intro	candidate_recorded
+meet.donkey.match.question	Storyteller	Which animal is the same kind as the donkeys?	p03.edu.meet.donkey.match.question	candidate_recorded
+meet.donkey.match.success	Storyteller	Yes! A pair is two of the same kind.	p03.edu.meet.elephant.match.success	candidate_recorded
+meet.donkey.match.option.donkey	Storyteller	Donkey	p03.edu.meet.donkey.match.option.donkey	candidate_recorded
+meet.donkey.match.option.horse	Storyteller	Horse	p03.edu.meet.zebra.match.option.horse	candidate_recorded
+meet.donkey.match.hint.horse	Storyteller	That is a horse. Look for a donkey’s long ears.	p03.edu.meet.donkey.match.hint.horse	candidate_recorded
+meet.donkey.match.option.llama	Storyteller	Llama	p03.edu.meet.giraffe.match.option.llama	candidate_recorded
+meet.donkey.match.hint.llama	Storyteller	That is a llama. Look for the long ears and horse-like body.	p03.edu.meet.donkey.match.hint.llama	candidate_recorded
+meet.tortoise.intro	Storyteller	A tortoise carries its shell wherever it goes. Some tortoises live more than a hundred years.	p03.edu.meet.tortoise.intro	candidate_recorded
+meet.tortoise.match.question	Storyteller	Which animal is the same kind as the tortoises?	p03.edu.meet.tortoise.match.question	candidate_recorded
+meet.tortoise.match.success	Storyteller	Yes! A pair is two of the same kind.	p03.edu.meet.elephant.match.success	candidate_recorded
+meet.tortoise.match.option.tortoise	Storyteller	Tortoise	p03.edu.meet.tortoise.match.option.tortoise	candidate_recorded
+meet.tortoise.match.option.lizard	Storyteller	Lizard	p03.edu.meet.tortoise.match.option.lizard	candidate_recorded
+meet.tortoise.match.hint.lizard	Storyteller	That is a lizard. It has no shell.	p03.edu.meet.tortoise.match.hint.lizard	candidate_recorded
+meet.tortoise.match.option.snail	Storyteller	Snail	p03.edu.meet.tortoise.match.option.snail	candidate_recorded
+meet.tortoise.match.hint.snail	Storyteller	That is a snail. Look for four sturdy legs.	p03.edu.meet.tortoise.match.hint.snail	candidate_recorded
+meet.chicken.intro	Storyteller	Hens lay eggs. A chick can walk and peck on the day it hatches.	p03.edu.meet.chicken.intro	candidate_recorded
+meet.chicken.match.question	Storyteller	Which animal is the same kind as the chickens?	p03.edu.meet.chicken.match.question	candidate_recorded
+meet.chicken.match.success	Storyteller	Yes! A pair is two of the same kind.	p03.edu.meet.elephant.match.success	candidate_recorded
+meet.chicken.match.option.chicken	Storyteller	Chicken	p03.edu.meet.chicken.match.option.chicken	candidate_recorded
+meet.chicken.match.option.duck	Storyteller	Duck	p03.edu.meet.chicken.match.option.duck	candidate_recorded
+meet.chicken.match.hint.duck	Storyteller	That is a duck. It has webbed feet.	p03.edu.meet.chicken.match.hint.duck	candidate_recorded
+meet.chicken.match.option.owl	Storyteller	Owl	p03.edu.meet.chicken.match.option.owl	candidate_recorded
+meet.chicken.match.hint.owl	Storyteller	That is an owl. Many owls hunt at night.	p03.edu.meet.chicken.match.hint.owl	candidate_recorded
+meet.duck.intro	Storyteller	Ducks have webbed feet for paddling and feathers that help keep water off their skin.	p03.edu.meet.duck.intro	candidate_recorded
+meet.duck.match.question	Storyteller	Which animal is the same kind as the ducks?	p03.edu.meet.duck.match.question	candidate_recorded
+meet.duck.match.success	Storyteller	Yes! A pair is two of the same kind.	p03.edu.meet.elephant.match.success	candidate_recorded
+meet.duck.match.option.duck	Storyteller	Duck	p03.edu.meet.chicken.match.option.duck	candidate_recorded
+meet.duck.match.option.swan	Storyteller	Swan	p03.edu.meet.duck.match.option.swan	candidate_recorded
+meet.duck.match.hint.swan	Storyteller	That is a swan. It has a long curved neck.	p03.edu.meet.duck.match.hint.swan	candidate_recorded
+meet.duck.match.option.chicken	Storyteller	Chicken	p03.edu.meet.chicken.match.option.chicken	candidate_recorded
+meet.duck.match.hint.chicken	Storyteller	That is a chicken. Look for the duck’s wide bill and webbed feet.	p03.edu.meet.duck.match.hint.chicken	candidate_recorded
+meet.sheep.intro	Storyteller	A sheep grows a woolly coat. Sheep graze on plants.	p03.edu.meet.sheep.intro	candidate_recorded
+meet.sheep.match.question	Storyteller	Which animal is the same kind as the sheep?	p03.edu.meet.sheep.match.question	candidate_recorded
+meet.sheep.match.success	Storyteller	Yes! A pair is two of the same kind.	p03.edu.meet.elephant.match.success	candidate_recorded
+meet.sheep.match.option.sheep	Storyteller	Sheep	p03.edu.meet.sheep.match.option.sheep	candidate_recorded
+meet.sheep.match.option.goat	Storyteller	Goat	p03.edu.meet.sheep.match.option.goat	candidate_recorded
+meet.sheep.match.hint.goat	Storyteller	That is a goat. Look for the sheep’s woolly coat.	p03.edu.meet.sheep.match.hint.goat	candidate_recorded
+meet.sheep.match.option.deer	Storyteller	Deer	p03.edu.meet.sheep.match.option.deer	candidate_recorded
+meet.sheep.match.hint.deer	Storyteller	That is a deer. Look for the wool.	p03.edu.meet.sheep.match.hint.deer	candidate_recorded
+meet.goat.intro	Storyteller	Goats are nimble climbers. They eat leaves, grasses and other plants.	p03.edu.meet.goat.intro	candidate_recorded
+meet.goat.match.question	Storyteller	Which animal is the same kind as the goats?	p03.edu.meet.goat.match.question	candidate_recorded
+meet.goat.match.success	Storyteller	Yes! A pair is two of the same kind.	p03.edu.meet.elephant.match.success	candidate_recorded
+meet.goat.match.option.goat	Storyteller	Goat	p03.edu.meet.sheep.match.option.goat	candidate_recorded
+meet.goat.match.option.sheep	Storyteller	Sheep	p03.edu.meet.sheep.match.option.sheep	candidate_recorded
+meet.goat.match.hint.sheep	Storyteller	That is a sheep. Look for the goat’s beard and horns in this picture.	p03.edu.meet.goat.match.hint.sheep	candidate_recorded
+meet.goat.match.option.deer	Storyteller	Deer	p03.edu.meet.sheep.match.option.deer	candidate_recorded
+meet.goat.match.hint.deer	Storyteller	That is a deer. Look at the goat’s short tail and beard.	p03.edu.meet.goat.match.hint.deer	candidate_recorded
+meet.deer.intro	Storyteller	Many male deer grow antlers. Deer eat plants.	p03.edu.meet.deer.intro	candidate_recorded
+meet.deer.match.question	Storyteller	Which animal is the same kind as the deer?	p03.edu.meet.deer.match.question	candidate_recorded
+meet.deer.match.success	Storyteller	Yes! A pair is two of the same kind.	p03.edu.meet.elephant.match.success	candidate_recorded
+meet.deer.match.option.deer	Storyteller	Deer	p03.edu.meet.sheep.match.option.deer	candidate_recorded
+meet.deer.match.option.goat	Storyteller	Goat	p03.edu.meet.sheep.match.option.goat	candidate_recorded
+meet.deer.match.hint.goat	Storyteller	That is a goat. Look for the deer’s branching antlers.	p03.edu.meet.deer.match.hint.goat	candidate_recorded
+meet.deer.match.option.donkey	Storyteller	Donkey	p03.edu.meet.donkey.match.option.donkey	candidate_recorded
+meet.deer.match.hint.donkey	Storyteller	That is a donkey. Look for the deer’s antlers in this picture.	p03.edu.meet.deer.match.hint.donkey	candidate_recorded
+flood.care.intro	Storyteller	The rain is falling. Noah’s family is taking care of the animals. Can you help them?	p03.edu.flood.care.intro	candidate_recorded
+flood.care.thirst.question	Storyteller	The animals are thirsty. What will help them?	p03.edu.flood.care.thirst.question	candidate_recorded
+flood.care.thirst.success	Storyteller	Fresh water helps the animals. Thank you for caring for them.	p03.edu.flood.care.thirst.success	candidate_recorded
+flood.care.thirst.option.trough	Storyteller	Trough filled with water	p03.edu.flood.care.thirst.option.trough	candidate_recorded
+flood.care.thirst.option.pebbles	Storyteller	Pebbles	p03.edu.food.water.option.pebbles	candidate_recorded
+flood.care.thirst.hint.pebbles	Storyteller	Pebbles are not a drink.	p03.edu.flood.care.thirst.hint.pebbles	candidate_recorded
+flood.care.thirst.option.salt	Storyteller	Salt	p03.edu.food.water.option.salt	candidate_recorded
+flood.care.thirst.hint.salt	Storyteller	Look for fresh water.	p03.edu.flood.care.thirst.hint.salt	candidate_recorded
+flood.care.rest.question	Storyteller	What could make a dry, comfortable resting place?	p03.edu.flood.care.rest.question	candidate_recorded
+flood.care.rest.success	Storyteller	Clean straw can make a comfortable bed. We can help care for living things.	p03.edu.flood.care.rest.success	candidate_recorded
+flood.care.rest.option.straw	Storyteller	Clean straw	p03.edu.flood.care.rest.option.straw	candidate_recorded
+flood.care.rest.option.pebbles	Storyteller	Pebbles	p03.edu.food.water.option.pebbles	candidate_recorded
+flood.care.rest.hint.pebbles	Storyteller	Look for something softer.	p03.edu.flood.care.rest.hint.pebbles	candidate_recorded
+flood.care.rest.option.water	Storyteller	Fresh water	p03.edu.food.water.option.water	candidate_recorded
+flood.care.rest.hint.water	Storyteller	A dry place is better for resting.	p03.edu.flood.care.rest.hint.water	candidate_recorded
+birds.intro	Storyteller	Noah watched and waited. First he sent out a raven. Then he sent a dove.	p03.edu.birds.intro	candidate_recorded
+birds.leaf.question	Storyteller	What did the dove bring back the second time?	p03.edu.birds.leaf.question	candidate_recorded
+birds.leaf.success	Storyteller	A fresh olive leaf! Noah knew the water had gone down (Genesis 8:11).	p03.edu.birds.leaf.success	candidate_recorded
+birds.leaf.option.dove_leaf	Storyteller	Dove carrying a fresh olive leaf	p03.edu.birds.leaf.option.dove_leaf	candidate_recorded
+birds.leaf.option.branch	Storyteller	Floating branch	p03.edu.birds.leaf.option.branch	candidate_recorded
+birds.leaf.hint.branch	Storyteller	The branch is a clue in our game. Look for what the dove carried.	p03.edu.birds.leaf.hint.branch	candidate_recorded
+birds.leaf.option.grain	Storyteller	Grain	p03.edu.birds.leaf.option.grain	candidate_recorded
+birds.leaf.hint.grain	Storyteller	Look for a green leaf.	p03.edu.birds.leaf.hint.grain	candidate_recorded
+birds.wait.question	Storyteller	What happened when Noah sent the dove once more?	p03.edu.birds.wait.question	candidate_recorded
+birds.wait.success	Storyteller	The dove did not return. Noah still waited for God to tell him when to leave (Genesis 8:12–16).	p03.edu.birds.wait.success	candidate_recorded
+birds.wait.option.dove_departing	Storyteller	Dove flying away	p03.edu.birds.wait.option.dove_departing	candidate_recorded
+birds.wait.option.dove_leaf	Storyteller	Dove carrying a fresh olive leaf	p03.edu.birds.leaf.option.dove_leaf	candidate_recorded
+birds.wait.hint.dove_leaf	Storyteller	That was the earlier journey.	p03.edu.birds.wait.hint.dove_leaf	candidate_recorded
+birds.wait.option.raven	Storyteller	Raven	p03.edu.birds.wait.option.raven	candidate_recorded
+birds.wait.hint.raven	Storyteller	The raven went out earlier.	p03.edu.birds.wait.hint.raven	candidate_recorded
+hope.intro	Storyteller	God told Noah to leave the ark when the earth was dry. The seedling is our game’s picture of hope and care.	p03.edu.hope.intro	candidate_recorded
+hope.seedling.question	Storyteller	What can help a young plant grow?	p03.edu.hope.seedling.question	candidate_recorded
+hope.seedling.success	Storyteller	Plants need water, light and a suitable place to grow. God set the rainbow as the sign of his promise (Genesis 9:13).	p03.edu.hope.seedling.success	candidate_recorded
+hope.seedling.option.water	Storyteller	Fresh water	p03.edu.food.water.option.water	candidate_recorded
+hope.seedling.option.salt	Storyteller	Salt	p03.edu.food.water.option.salt	candidate_recorded
+hope.seedling.hint.salt	Storyteller	Salt can harm many plants.	p03.edu.hope.seedling.hint.salt	candidate_recorded
+hope.seedling.option.cheese	Storyteller	Cheese	p03.edu.food.giraffe.option.cheese	candidate_recorded
+hope.seedling.hint.cheese	Storyteller	Plants make their own sugars using light.	p03.edu.hope.seedling.hint.cheese	candidate_recorded

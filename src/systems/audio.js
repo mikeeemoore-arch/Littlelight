@@ -46,12 +46,16 @@ window.LLS = window.LLS || {};
       if (cur) endVoice(cur); const v = { id, prio, t0: now(), src: null, done: false }; A.voice = v; A.duck = .4; applyVol(); A.log.push({ who, text: String(text), id, played: true });
       load(id).then(b => { if (v.done || A.voice !== v) return; const s = A.ctx.createBufferSource(); s.buffer = b; s.connect(A.bus.voice); s.onended = () => endVoice(v, true); v.src = s; s.start() }).catch(() => endVoice(v));
       return { id, dur: e.d } },
+    /* every one-off effect that is sounding stops now (leaving a deck: an animal's call must not follow the child up the stairs) */
+    stopFx() { A.fx.forEach(s => { try { s.stop() } catch (e) { } }); A.fx.clear() },
+    /* is there a recording of exactly this line that may be played right now (approved, or the trial switch is on)? */
+    can(who, text) { const id = idFor(who, text); return !!(id && entry(id)) },
     stopVoice(maxPrio) { const v = A.voice; if (v && (maxPrio == null || v.prio <= maxPrio)) endVoice(v) },
     get speaking() { return A.voice ? A.voice.id : null },
     /* One short effect. opts: gain (0–1), dist + reach (metres: quieter with distance, silent beyond reach), cool (seconds before the same effect may sound again), rate. */
     sfx(id, opts) { opts = opts || {}; const e = entry(id); if (!e || !A.ctx || !A.set.on || A.paused) return false; const t = now(), cool = opts.cool == null ? .09 : opts.cool; if (t - (A.last.get(id) || -9) < cool) return false;
       let g = opts.gain == null ? 1 : opts.gain; if (opts.dist != null) { const reach = opts.reach || 30; if (opts.dist >= reach) return false; g *= Math.pow(1 - opts.dist / reach, 1.6) } if (g <= .003 || A.fx.size >= 8) return false; A.last.set(id, t);
-      load(id).then(b => { if (A.paused) return; const S = A.cfg.slices && A.cfg.slices[id]; let off = 0, len = b.duration; if (S && S.length) { let k = Math.floor(Math.random() * S.length); if (S.length > 1 && k === A.lastSlice.get(id)) k = (k + 1) % S.length; A.lastSlice.set(id, k); off = S[k][0]; len = Math.min(S[k][1], b.duration - off) }
+      A.log.push({ sfx: id, gain: +g.toFixed(3) }); load(id).then(b => { if (A.paused) return; const S = A.cfg.slices && A.cfg.slices[id]; let off = 0, len = b.duration; if (S && S.length) { let k = Math.floor(Math.random() * S.length); if (S.length > 1 && k === A.lastSlice.get(id)) k = (k + 1) % S.length; A.lastSlice.set(id, k); off = S[k][0]; len = Math.min(S[k][1], b.duration - off) }
         const s = A.ctx.createBufferSource(), gn = A.ctx.createGain(), c = A.ctx.currentTime; s.buffer = b; if (opts.rate) s.playbackRate.value = opts.rate; gn.gain.setValueAtTime(0, c); gn.gain.linearRampToValueAtTime(g, c + .006); gn.gain.setValueAtTime(g, c + Math.max(.01, len - .05)); gn.gain.linearRampToValueAtTime(0, c + len);
         s.connect(gn); gn.connect(A.bus.sfx); A.fx.add(s); s.onended = () => A.fx.delete(s); s.start(c, off, len) }).catch(() => { }); return true },
     /* Ambience: say how loud each looping bed should be (0–1). Beds fade to their targets; a bed at 0 for a while is stopped. One copy of each bed at most. */

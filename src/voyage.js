@@ -82,7 +82,10 @@ function voyContext(){if(IN.deck==='dry')return n8Context();if(!n5Open())return 
 /* ===== a story card: one picture (or a big emoji), a title, a few short lines, and Continue. Used for the moments the child watches rather than plays. ===== */
 function storyCard(o){return new Promise(res=>{AUD.stopVoice();$('stIcon').textContent=o.icon||'';$('stTitle').textContent=o.title||'';const L=$('stLines');L.innerHTML='';(o.lines||[]).forEach(t=>L.appendChild(el('div','',t)));$('stRef').textContent=o.ref||'';
   const pic=$('stPic');pic.innerHTML='';pic.className='stpic'+(o.rain&&!G.calm?' rain':'')+(o.slow&&!G.calm?' slow':'');if(o.pic){const im=el('img');im.src=o.pic;im.alt='';pic.appendChild(im);pic.style.display=''}else pic.style.display='none';
-  $('stGo').onclick=()=>{closeScreen('story');sfx.tap();res()};openScreen('story')})}
+  /* v0.42: a story card is read line by line, each line only if its own recording exists and is approved (or on trial); a line without one is skipped in sound and stays on the card. Continue stops it. */
+  const tok=storyTok=storyTok+1,L2=(o.lines||[]).slice();const next=k=>{if(tok!==storyTok||k>=L2.length||!$('story').classList.contains('on'))return;const v=AUD.can('Storyteller',L2[k])?say(L2[k],'Storyteller',2):null;setTimeout(()=>next(k+1),v?(v.dur+.45)*1000:60)};setTimeout(()=>next(0),450);
+  $('stGo').onclick=()=>{storyTok++;AUD.stopVoice();closeScreen('story');sfx.tap();res()};openScreen('story')})}
+let storyTok=0;
 
 /* ===== the flood outside: the pack's sea, the M1 hull and its finished roof. Never walked in; only looked at (story cards, and the lookout window in N07). ===== */
 let sea=null;const flood=()=>!!(G.n06&&G.n06.rain&&!(G.n07&&G.n07.dry)),PH=M2&&M2.layout.phases||null;
