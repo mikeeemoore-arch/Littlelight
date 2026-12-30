@@ -30,9 +30,9 @@ for(const gq of [0,3]){const p=await open(upto('N08',{in:{d:'dry'}}),gq);
       for(const z of [11.1,12,13,14,15,16,17,18,19,21,25,32])out.push(put(z,0));const side=[put(11.5,Math.PI/2),put(11.5,-Math.PI/2),put(12.5,.8)];
       // walking down for real: the camera never jumps
       P.x=9;P.z=11.1;P.fy=P.y=L.dryGround(9,11.1);L.cam(0,.2);for(let i=0;i<30;i++)L.update(1/30);let jump=0,last=null,maxUp=0;L.aim(9,40);for(let i=0;i<420&&P.z<34;i++){L.update(1/30);L.render();const C=L.camera.position;if(last)jump=Math.max(jump,Math.hypot(C.x-last.x,C.y-last.y,C.z-last.z));last=C.clone();maxUp=Math.max(maxUp,C.y-P.y)}L.aim();
-      const roofY=z=>.35+9.72+Math.max(0,10.65-Math.abs(z))*.368;return{out,side,jump:+jump.toFixed(2),maxUp:+maxUp.toFixed(2),endZ:+P.z.toFixed(1),clear:out.concat(side).filter(q=>Math.abs(q.cz)<11.7).every(q=>q.cy>roofY(q.cz)+.7)}});
+      const roofY=z=>.35+9.72+Math.max(0,10.65-Math.abs(z))*.368;return{out,side,jump:+jump.toFixed(2),maxUp:+maxUp.toFixed(2),endZ:+P.z.toFixed(1)}});
     ok('ramp: at the door and all the way down, the camera is never more than 4.5 m above the child (it used to go 60 m straight up at the top)',c.out.concat(c.side).every(q=>q.up<4.5&&q.up>.8),c.out.map(q=>q.z+':'+q.up));
-    ok('ramp: while the camera is over the ark it rides clear above the roof and its railing; beyond the hull it is the ordinary outdoor camera',c.clear&&c.out[0].ark===1&&c.out[c.out.length-1].ark===0,c.out.map(q=>[q.cz,q.cy,q.ark]));
+    ok('ramp (v0.44): facing down the ramp from a few paces out, the camera stays in the open air in front of the hull (never over or inside the ark); lower down it is the ordinary outdoor camera',c.out.filter(q=>q.z>=14).every(q=>q.cz>=12.38)&&c.out[c.out.length-1].ark===0,c.out.map(q=>[q.z,q.cz,q.cy,q.ark]));
     ok('ramp: walking down it with the stick, the camera glides (no jump of more than 0.6 m in a frame) and the child reaches the bottom',c.jump<.6&&c.endZ>=33,{jump:c.jump,endZ:c.endZ,maxUp:c.maxUp});
     const hull=await p.evaluate(()=>{const L=window.__ll,P=L.P;P.x=30;P.z=13.2;P.fy=P.y=L.dryGround(30,13.2);L.cam(0,.2);for(let i=0;i<60;i++)L.update(1/30);L.render();return +(L.camera.position.y-P.y).toFixed(2)});
     ok('standing with your back to the hull on the ground: the look-down view is from a few metres, not from the sky',hull<6.5,hull)}

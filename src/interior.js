@@ -106,6 +106,12 @@ function wayStep(dt){if(!WAY.mesh){   // one small gold arrowhead with a dark ed
   if((WAY.t-=dt)<=0){WAY.t=.2;wayWalk()}
   const n=WAY.len>4.5?WAY.pts.length:0;m.count=n;m.visible=n>0;for(let i=0;i<n;i++){const p=WAY.pts[i],k=.8+.35*Math.max(0,Math.sin(tNow*3.2-i*.8));WAY.qy.setFromAxisAngle(WAY.up,p.yaw).multiply(WAY.qx);WAY.M.compose(WAY.v.set(p.x,inFloorAt(p.x,p.z)+.045,p.z),WAY.qy,WAY.sc.set(k,k,1));m.setMatrixAt(i,WAY.M)}if(n)m.instanceMatrix.needsUpdate=true;
   (IN.signs||[]).forEach(s=>{if(s.userData.to==null)return;const on=s.userData.to===WAY.to,k=s.userData.s0*(on?1.45+Math.sin(tNow*3.2)*.12:1);s.scale.set(k,k,1);if(on)s.position.y=(s.userData.base||2.2)+.25+Math.sin(tNow*3.2)*.08})}
+/* v0.44 — hanging signs and the deck plaque never block the view. A sign that comes within a couple of metres of the lens, or hangs across the line from the lens to the child,
+   fades out and comes back when it is clear. (The stair sign that is "the way" was made bigger in v0.41, which made this worse.) */
+function inSignsClear(dt){const C=IN&&IN.cam;if(!C)return;const hx=P.x,hy=P.y+1.1,hz=P.z,dx=hx-C.x,dy=hy-C.y,dz=hz-C.z,L2=dx*dx+dy*dy+dz*dz||1,k=Math.min(1,dt*9);
+  const show=(p,half)=>{const t=((p.x-C.x)*dx+(p.y-C.y)*dy+(p.z-C.z)*dz)/L2,near=Math.hypot(p.x-C.x,p.y-C.y,p.z-C.z);let s=clamp((near-1.3-half)/1.2,0,1);if(t>-.15&&t<1.05){const tt=clamp(t,0,1),perp=Math.hypot(C.x+dx*tt-p.x,C.y+dy*tt-p.y,C.z+dz*tt-p.z);s=Math.min(s,clamp((perp-half-.35)/.5,0,1))}return s};
+  (IN.signs||[]).forEach(s=>{const m=s.material;if(!m)return;if(m.userData.op0==null){m.userData.op0=m.opacity;m.transparent=true}const want=show(s.position,Math.max(s.scale.x,s.scale.y)*.5),cur=m.userData.sk==null?1:m.userData.sk,nx=cur+(want-cur)*k;m.userData.sk=nx;m.opacity=m.userData.op0*nx;s.visible=nx>.03});
+  if(IN.plaque){const want=show(IN.plaque.position,.9);IN.plaqueK=(IN.plaqueK==null?1:IN.plaqueK)+(want-(IN.plaqueK==null?1:IN.plaqueK))*k;const s=1.3*Math.max(.001,IN.plaqueK);IN.plaque.scale.setScalar(s);IN.plaque.visible=IN.plaqueK>.08}}
 /* for the arrow on the screen: where to point, and how far the walk is. null when there is no worked-out walk (the valley, dry land, or a place that cannot be reached) */
 function wayAim(){return IN&&!IN.D.ground&&WAY.aim&&WAY.len>0?{x:WAY.aim.x,z:WAY.aim.z,len:WAY.len}:null}
 const inStall=()=>{if(!IN||IN.deck!=='animals'||P.z<3.45)return null;for(const t of N3){const g=IN.D.anchors[t.stall+'_gate'];if(Math.abs(P.x-g.x)<5.3)return t.stall}return null};
@@ -183,7 +189,7 @@ function inEnter(deck,at,instant){if(!M2||inBusy||!M2D[deck])return Promise.reso
     const group=new THREE.Group(),root=g.scene;root.traverse(o=>{if(!o.isMesh)return;if(/_lamps_/.test(o.name))o.material=inLampMat;else{o.userData.src=o.material;lambert(o)}o.castShadow=false;o.receiveShadow=false});if(DECK_LOOK[deck].wood)inWood(root,DECK_LOOK[deck].wood);group.add(root);inScene.add(group);
     IN={deck,D,group,root,file,cols:[],objs:{},signs:[],portals:[],failed:[],lampT:0,ringT:0};inApplyLook(deck);inPopulate();
     let x=at&&at.x!=null?at.x:D.anchors.entry.x,z=at&&at.z!=null?at.z:D.anchors.entry.z;if(!inFree(x,z)){let ok=false;for(let r=.4;!ok&&r<4;r+=.4)for(let k=0;k<10&&!ok;k++){const qx=x+Math.sin(k*TAU/10)*r,qz=z+Math.cos(k*TAU/10)*r;if(inFree(qx,qz)){x=qx;z=qz;ok=true}}if(!ok){x=D.anchors.entry.x;z=D.anchors.entry.z}}
-    P.x=x;P.z=z;P.fy=inFloorAt(x,z);P.y=P.fy;P.jo=0;P.vx=P.vz=0;P.vy=0;P.onG=true;P.act=null;if(at&&at.face!=null){P.face=at.face;camYaw=at.face}
+    P.x=x;P.z=z;P.fy=inFloorAt(x,z);P.y=P.fy;P.jo=0;P.vx=P.vz=0;P.vy=0;P.onG=true;P.act=null;if(at&&at.face!=null){P.face=at.face;camYaw=at.face}else if(deck==='dry'&&!(at&&at.x!=null)){P.face=0;camYaw=0;camPitch=.2}   /* v0.44: stepping out of the ark the child faces down the ramp with the camera behind, looking out over the land */
     {const pt=IN.portals.find(q=>hyp(q.a.x-x,q.a.z-z)<.5);if(pt&&!(at&&at.keepFace)){let best=null,bd=-1;for(const dz of ART2?[2.4,-2.4]:[1.5,-1.5]){const qz=pt.a.z+dz;if(!inFree(x,qz))continue;const d=Math.min(...IN.portals.filter(q=>q!==pt).map(q=>hyp(q.a.x-x,q.a.z-qz)));if(d>bd){bd=d;best=qz}}
       if(best!=null){z=best;P.z=z;P.g.position.z=z}P.face=pt.dir>0?-Math.PI/2:Math.PI/2;camYaw=P.face}}   // arriving by a staircase you step off beside its foot, facing along the deck, so the camera has clear room behind you
     P.g.position.set(P.x,P.y,P.z);shadowM.visible=true;
@@ -206,7 +212,7 @@ function updInterior(dt){
   if(helper&&helper.g.parent){const d=hyp(P.x-helper.x,P.z-helper.z);if(d<7)helper.yaw=turn(helper.yaw,Math.atan2(P.x-helper.x,P.z-helper.z),dt*4);helper.g.rotation.y=helper.yaw;loop(helper.rig,capT>0&&$('capWho').textContent===HELPER?'Talk':'Idle')}
   if((IN.ringT-=dt)<=0){IN.ringT=.2;const g=nextGoal();inRing.visible=!!g.ring;if(g.ring){inRing.position.set(g.x,inFloorAt(g.x,g.z)+.08,g.z);inRing.scale.setScalar(Math.max(1,g.ring/.8))}}
   if(inRing.visible){inRing.material.opacity=.45+Math.sin(tNow*4)*.25;inRing.scale.setScalar(1+Math.sin(tNow*4)*.06)}
-  (IN.signs||[]).forEach((s,i)=>{s.position.y=(s.userData.base||2.75)+Math.sin(tNow*1.6+i)*.05});wayStep(dt)}
+  (IN.signs||[]).forEach((s,i)=>{s.position.y=(s.userData.base||2.75)+Math.sin(tNow*1.6+i)*.05});wayStep(dt);inSignsClear(dt)}
 function inCamBlocked(x,y,z){return inHit(x,z,.28,y>1.25)}        // stall fences, gates, hatch rails and stair treads are low: the camera (never below 1.35 m) looks over them, and is never inside a wall or a column
 const _sv=new THREE.Vector3(),_sp2=new THREE.Vector3();
 /* The camera inside. It wants to sit 4.6 m behind the child. If something solid is in the way it first tries a little to either side, then closer,
@@ -229,7 +235,9 @@ const camTier=k=>k<0?9:k/3|0, camMid=k=>k>=0&&CAM_TRY[k][1]===0;
    (a soft fade around the line of sight, done in the materials: SEE). The floor is never cut.
    The older camera is kept for the outdoor scenes (dry land, lookout) and for the older automated checks, which describe it. */
 const SEE={uSeeC:{value:new THREE.Vector3()},uSeeOn:{value:0},uSeeFloor:{value:0}};
-function seePatch(root){root.traverse(o=>{if(!o.isMesh||!o.material||o.material===inLampMat)return;const m=o.material;if(m.userData.see||!m.isMeshLambertMaterial)return;m.userData.see=1;const prev=m.onBeforeCompile,key=m.customProgramCacheKey?m.customProgramCacheKey():'';
+/* v0.44: only the ark itself (walls, posts, pens, cargo) is ever faded. People and animals are left solid: a half-dissolved sheep or family member between the lens and the child looked like a fault. */
+function seePatch(root){const walk=o=>{if(o.isSkinnedMesh||o.isSprite||(o.userData&&(o.userData.noSee||o.userData.rig)))return;seePatch1(o);for(const c of o.children)walk(c)};walk(root)}
+function seePatch1(o0){[o0].forEach(o=>{if(!o.isMesh||!o.material||o.material===inLampMat)return;const m=o.material;if(m.userData.see||!m.isMeshLambertMaterial)return;m.userData.see=1;const prev=m.onBeforeCompile,key=m.customProgramCacheKey?m.customProgramCacheKey():'';
   m.onBeforeCompile=(sh,r)=>{if(prev)prev(sh,r);sh.uniforms.uSeeC=SEE.uSeeC;sh.uniforms.uSeeOn=SEE.uSeeOn;sh.uniforms.uSeeFloor=SEE.uSeeFloor;
     sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying float vSeeY;').replace('#include <project_vertex>','#include <project_vertex>\nvSeeY=(modelMatrix*vec4(transformed,1.0)).y;');
     sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying float vSeeY;uniform vec3 uSeeC;uniform float uSeeOn;uniform float uSeeFloor;')
@@ -242,21 +250,18 @@ function inCamStep2(dt,force){const D=IN.D,b=D.bounds,base=D.floorY,top=base+D.w
   const L=IN.camAt,tele=!L||hyp(P.x-L.x,P.z-L.z)>3,snap=!!force||tele||!IN.cs2;IN.camAt={x:P.x,z:P.z};const S=IN.cs2||(IN.cs2={d});S.d=snap?d:S.d+(d-S.d)*(1-Math.exp(-(d<S.d?8:4)*dt));
   /* with the child's back almost against the hull there is no room behind: the camera then rises, staying about 1.7 m from the child, and is never steeper than about 50 degrees. */
   const hd=cp*S.d,y=Math.max(base+1.45,Math.min(top,Math.max(ty+sp*S.d+.35,ty+Math.sqrt(Math.max(0,2.9-hd*hd))))),C=IN.cam||(IN.cam={x:0,y:0,z:0});C.x=P.x-sy*cp*S.d;C.y=y;C.z=P.z-cy*cp*S.d;IN.shown=camYaw;IN.camK=0;IN.cs={off:0,d:hd,y}}   /* IN.cs is kept in the old shape for the checks that read it: the new camera has no side offset */
-/* v0.41 — coming out of the ark's door and down the long ramp.
-   The child steps out of a doorway in the side of the hull, under the edge of the roof. A camera behind them has to be where the ark is. Until now it was
-   either sent 60 m straight up (nothing behind was "free"), or it sat inside the roof and its railing on the way down.
-   On the ramp, while the place behind the child is over the ark, the camera now rides above the roof (clear of its slope and railing by a metre),
-   looks down the ramp over the child's shoulder, and the bit of roof edge between lens and child is drawn with the same soft see-through fade the decks use.
-   It hands over to the ordinary outdoor camera, from the same spot, once the child is far enough down for the camera to be in open air. */
-function inCamArk(dt,force){if(!IN||IN.deck!=='dry'||!DRY){if(IN)IN.arkCam=0;return false}const r=DRY.ramp,hb=(M2.layout.hull&&M2.layout.hull.beam||22.86)/2;
-  const want=innerHeight>innerWidth?5:4.5,cp=Math.cos(camPitch),sp=Math.sin(camPitch),hd=cp*want,ty=P.y+1.0,cz0=P.z-Math.cos(camYaw)*hd;
-  if(Math.abs(P.x-r.x)>r.halfWidth+.6||P.z>r.zEnd||Math.abs(cz0)>hb+(IN.arkCam?2.5:2)){IN.arkCam=0;return false}
+/* v0.44 — coming out of the ark's door and down the long ramp (second go; v0.41 put the camera over the roof and looked through a faded hole, which hid the child behind the hull's lip).
+   The child now steps out a few paces down the ramp, and on the ramp the camera never goes over or into the ark: when the place behind the child would be past the hull's face,
+   the camera comes in closer along the same line and lifts a little, so it is always in the open air above the ramp with nothing between it and the child.
+   Walking down, it eases back out to its usual distance within a few steps. Nothing is drawn see-through. Beyond the ramp, or facing the ark, it is the ordinary outdoor camera. */
+function inCamArk(dt,force){if(!IN||IN.deck!=='dry'||!DRY){if(IN)IN.arkCam=0;return false}const r=DRY.ramp,hb=(M2.layout.hull&&M2.layout.hull.beam||22.86)/2,zMin=hb+1.0;
+  const want=innerHeight>innerWidth?5:4.5,cp=Math.cos(camPitch),sp=Math.sin(camPitch),cy=Math.cos(camYaw),ty=P.y+1.0;
+  if(Math.abs(P.x-r.x)>r.halfWidth+.6||P.z>r.zEnd||P.z-cy*cp*want>zMin+(IN.arkCam?.6:0)){IN.arkCam=0;return false}
   const L=IN.camAt,tele=!L||hyp(P.x-L.x,P.z-L.z)>3,snap=!!force||tele||!IN.cs||(!!window.__LL_TEST&&!window.__LL_CAMEASE);IN.camAt={x:P.x,z:P.z};
-  const S=IN.cs||(IN.cs={off:0,d:hd,y:ty}),e=snap?1:1-Math.exp(-7*dt),m=snap?99:5*dt;S.off+=clamp((0-S.off)*e,-2.4*(snap?9:dt),2.4*(snap?9:dt));S.d+=clamp((hd-S.d)*e,-m,m);
-  const sy=Math.sin(camYaw+S.off),cy=Math.cos(camYaw+S.off),cx=P.x-sy*S.d,cz=P.z-cy*S.d,over=clamp((hb+2-Math.abs(cz))/1.6,0,1),roof=DRY.hullOrigin[1]+9.72+Math.max(0,10.65-Math.abs(cz))*.368+1.0;
-  let yT=Math.max(ty+sp*want+.35,dryGround(cx,cz)+1.3);if(roof>yT)yT+=(roof-yT)*over;S.y+=clamp((yT-S.y)*e,-m,m);
-  const C=IN.cam||(IN.cam={x:0,y:0,z:0});C.x=cx;C.y=S.y;C.z=cz;IN.shown=camYaw+S.off;IN.camK=0;IN.camD=S.d;IN.arkCam=over>0?1:0;
-  if(!IN.arkSee&&IN.ready&&IN.dry&&IN.dry.hull){IN.arkSee=1;seePatch(IN.dry.hull)}return true}
+  const room=cy*cp>.05?(P.z-zMin)/(cy*cp):want,dT=clamp(Math.min(want,room),1.5,want),lift=dT<3?(3-dT)*.9:0;      // closer, and a little higher the closer it has to come
+  const S=IN.cs||(IN.cs={off:0,d:dT*cp,y:ty}),e=snap?1:1-Math.exp(-7*dt),m=snap?99:5*dt;S.off+=clamp((0-S.off)*e,-2.4*(snap?9:dt),2.4*(snap?9:dt));S.d+=clamp((dT*cp-S.d)*e,-m,m);
+  const sy=Math.sin(camYaw+S.off),cy2=Math.cos(camYaw+S.off),cx=P.x-sy*S.d,cz=P.z-cy2*S.d,yT=Math.max(ty+sp*dT+.35+lift,dryGround(cx,cz)+1.3);S.y+=clamp((yT-S.y)*e,-m,m);
+  const C=IN.cam||(IN.cam={x:0,y:0,z:0});C.x=cx;C.y=S.y;C.z=cz;IN.shown=camYaw+S.off;IN.camK=0;IN.camD=S.d;IN.arkCam=1;return true}
 function inCamStep(dt,force){if(camNew())return inCamStep2(dt,force);if(inCamArk(dt,force))return;const cp=Math.cos(camPitch),sp=Math.sin(camPitch),base=IN.D.ground?P.fy:IN.D.floorY,top=base+(IN.D.ground?6:IN.D.wallHeight-.55),ty=P.y+1.0,fl=base+1.35;   /* v0.41: out of doors "from above" means a few metres up, not the 60 m the open sky allows */
   const at=k=>{const d=CAM_TRY[k][0],off=CAM_TRY[k][1],yw=camYaw+off,x=P.x-Math.sin(yw)*cp*d,z=P.z-Math.cos(yw)*cp*d,y=Math.max(Math.min(ty+sp*d+.35,top),fl),pos=!inCamBlocked(x,y,z);let sight=pos;
     for(let i=1;i<5&&sight;i++){const q=i/5;if(inCamBlocked(P.x+(x-P.x)*q,ty+(y-ty)*q,P.z+(z-P.z)*q))sight=false}return{off,d:cp*d,y,pos,sight,ok:pos&&sight}};
@@ -283,7 +288,7 @@ function inCamStep(dt,force){if(camNew())return inCamStep2(dt,force);if(inCamArk
   const C=IN.cam||(IN.cam={x:0,y:0,z:0});C.x=P.x-sy*S.d;C.y=y;C.z=P.z-cy*S.d;IN.shown=camYaw+S.off}
 function renderInside(){const ty=P.y+1.0;if(!IN.cam||(window.__LL_TEST&&!window.__LL_CAMEASE&&!camNew()))inCamStep(0,true);const C=IN.cam;let cx,cy,cz;
   cx=C.x;cy=C.y;cz=C.z;camera.position.set(cx,cy,cz);camera.lookAt(P.x,ty,P.z);
-  if(camNew()){if(!IN.seeDone&&IN.ready){IN.seeDone=1;seePatch(IN.group)}camera.updateMatrixWorld();SEE.uSeeC.value.set(P.x,ty,P.z).applyMatrix4(camera.matrixWorldInverse);SEE.uSeeFloor.value=IN.D.floorY+.14;SEE.uSeeOn.value=1}else if(IN.arkCam){camera.updateMatrixWorld();SEE.uSeeC.value.set(P.x,ty,P.z).applyMatrix4(camera.matrixWorldInverse);SEE.uSeeFloor.value=-1e3;SEE.uSeeOn.value=1}else SEE.uSeeOn.value=0;
+  if(camNew()){if(!IN.seeDone&&IN.ready){IN.seeDone=1;seePatch(IN.group)}camera.updateMatrixWorld();SEE.uSeeC.value.set(P.x,ty,P.z).applyMatrix4(camera.matrixWorldInverse);SEE.uSeeFloor.value=IN.D.floorY+.14;SEE.uSeeOn.value=1}else SEE.uSeeOn.value=0;
   /* v0.34: a person standing right at the lens (Shem, Noah, the family) is left out of the picture for that moment, so a head never fills the corner of the screen */
   {const ppl=[helper,noah].concat(IN.fam||[]);for(const f of ppl){const o=f&&f.g;if(!o||o.parent==null)continue;const near=hyp(o.position.x-cx,o.position.z-cz)<1.15;if(near&&o.visible){o.visible=false;o.userData.camHid=1}else if(!near&&o.userData.camHid){o.visible=true;o.userData.camHid=0}}}
   // picture signs never get in the way: one close to the camera, or sitting between the camera and the child, fades out

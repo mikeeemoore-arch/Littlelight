@@ -190,7 +190,7 @@ ok('after N07 the goal is out on dry land; from the animal deck the arrow points
 await ev(()=>{const L=window.__ll,a=L.IN.D.anchors.exit;L.P.x=a.x+.6;L.P.z=a.z+.6});await step(6);ok('the door now leads out onto dry land',/Go out onto dry land/.test(await label()),await label());await press();await p.waitForTimeout(600);await step(10);
 const D=await ev(()=>window.__ll.M2D.dry.anchors);
 {const r=await ev(()=>{const L=window.__ll,P=L.P;return{deck:L.IN.deck,y:+P.fy.toFixed(1),g:+L.dryGround(P.x,P.z).toFixed(1),fam:L.IN.fam.length,noah:L.noah.g.parent===L.IN.group,bow:L.IN.dry.bow.visible,inValley:L.animals.filter(a=>a.pair&&a.g.parent===L.scene).length}});
- ok('the child stands at the top of the ramp, high above the ground; the family is outside; no rainbow yet',r.deck==='dry'&&r.y>8&&r.fam===8&&r.noah&&!r.bow&&r.inValley===0,r)}
+ ok('the child stands on the upper ramp, a few paces out of the door and high above the ground; the family is outside; no rainbow yet',r.deck==='dry'&&r.y>6.8&&r.fam===8&&r.noah&&!r.bow&&r.inValley===0,r)}
 ok('the hull cannot be walked into and the ramp has sides',await ev(()=>{const L=window.__ll;return L.inHit(-10,5,.3)&&L.inHit(30,5,.3)&&L.inHit(9-1.75-.15,20,.3)&&!L.inHit(9,20,.3)}));
 await walkTo(9,20,false,.6,400);{const y=await ev(()=>window.__ll.P.fy);ok('walking down the ramp the child comes down with it',y>4&&y<8,+y.toFixed(2))}
 await walkTo(9,37.5,false,.8,600);{const r=await ev(()=>{const L=window.__ll,P=L.P;return[+P.fy.toFixed(2),+L.dryGround(P.x,P.z).toFixed(2),+Math.abs(P.x-9).toFixed(2)]});ok('at the foot of the ramp the child is on the ground',Math.abs(r[0]-r[1])<.05&&r[0]<1.2&&r[2]<1.9,r)}

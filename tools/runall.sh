@@ -18,6 +18,7 @@ r fun node tests/fun.js
 r audio3 node tests/audio3.js
 r v041 node tests/v041.js
 r orient node tests/orient.js
+r v044 node tests/v044.js
 r tour node tests/tour.js dist/index.html x0 gq0
 r tour3 node tests/tour.js dist/index.html x0 gq3
 echo DONE

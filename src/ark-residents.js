@@ -26,7 +26,7 @@ function resShow(){if(!resWanted()||RES.on)return;RES.on=true;const G0=IN.group,
   const used={};RES.want=RES_SPOTS.length;RES.got=0;
   RES_SPOTS.forEach((s,i)=>{resLoad(s[0]).then(g=>{if(!g||RES.group!==grp)return;const first=!used[s[0]];used[s[0]]=1;const o=first&&!g.scene.parent?g.scene:THREE.SkeletonUtils.clone(g.scene);
       o.traverse(m=>{if(m.isMesh){if(!m.userData.resMat){lambert(m);m.userData.resMat=1}m.castShadow=false;m.receiveShadow=false;m.frustumCulled=true}});
-      const hold=new THREE.Group();hold.add(o);hold.scale.setScalar(s[4]);hold.position.set(s[1],fy,s[2]);hold.rotation.y=s[3];grp.add(hold);
+      const hold=new THREE.Group();hold.add(o);hold.userData.noSee=1;hold.scale.setScalar(s[4]);hold.position.set(s[1],fy,s[2]);hold.rotation.y=s[3];grp.add(hold);
       const mixer=new THREE.AnimationMixer(o),acts={};for(const n of ['Idle','Walk','Look','Graze']){const c=g.animations.find(q=>q.name===n);if(c)acts[n]=mixer.clipAction(c)}
       const idle=acts.Idle||(g.animations[0]&&mixer.clipAction(g.animations[0]))||null;if(idle){idle.play();mixer.update(i*.73%Math.max(idle.getClip().duration,.1))}
       const kind=s[0].replace(/_[ab]$/,''),W=RES_WAY[kind]||RES_WAY.donkey;
@@ -159,7 +159,8 @@ const resKind=k=>k.replace(/_(a|b|male)$/,'').replace('lioness','lion');
 function resNear(){if(!RES.on||!IN||IN.deck!=='animals')return null;let best=null,bd=5.2;for(const r of RES.list){const d=hyp(r.x-P.x,r.z-P.z);if(d<bd&&Math.abs(P.z)<3.4){bd=d;best=r}}return best&&RES_FACTS[resKind(best.kind)]?resKind(best.kind):null}
 function meetResident(kind){const f=RES_FACTS[kind];if(!f)return;G.met['saw_'+kind]=1;save();{const er=eduRounds('meet.'+kind);if(er)return quiz(f.icon+' Meet the '+f.name,er)}const card=ART&&ART.cards&&ART.cards[kind],rounds=[{q:f.fact,img:card||null,alt:'Two '+f.name,opts:[['👀','I see them!']],yes:'Two '+f.name+', side by side.'}];
   if(f.pair)rounds.push({q:'Which one is the same kind as the '+f.name+'?',opts:f.pair,yes:'Yes! A pair: two of the same kind.'});return quiz(f.icon+' Meet the '+f.name,rounds)}
-function resContext(){if(P.carry||!QUIZ_ON())return null;const k=resNear();return k?{label:'👀 Meet the '+RES_FACTS[k].name,fn:()=>meetResident(k)}:null}
+function resNotice(k){RES.list.filter(r=>r.kind.indexOf(k)===0||(k==='lion'&&/^lion/.test(r.kind))).forEach(r=>{r.st='face';r.t=9;r.face=1;resPlay(r,'Idle');if(r.acts.Look)setTimeout(()=>{if(RES.on&&r.st==='face')resPlay(r,'Look',true)},900)})}   /* v0.44: the animals being met turn to the child and look, instead of carrying on with their backs turned */
+function resContext(){if(P.carry||!QUIZ_ON())return null;const k=resNear();return k?{label:'👀 Meet the '+RES_FACTS[k].name,fn:()=>{resNotice(k);meetResident(k)}}:null}
 // Noah's family finish the other stalls: once the child's three are ready (N03), every other pen has its straw bed too. Purely to look at.
 function stallsShow(){if(!IN||IN.deck!=='animals'||!G.n03||!G.n03.done||IN.stallsDone)return;IN.stallsDone=1;const G0=IN.group,fy=IN.D.floorY;
   for(const row of [-1,1])for(let c=-3;c<=3;c++){const cx=c*12;if(row===1&&(c===-1||c===0||c===1))continue;if(row===-1&&c===2)continue;m2Prop('bedding_mat').then(o=>{if(!IN||IN.group!==G0)return;o.position.set(cx-2.6,fy+.02,row*6.9);o.rotation.y=row>0?0:Math.PI;G0.add(o)}).catch(()=>{})}}

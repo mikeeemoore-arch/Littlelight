@@ -58,3 +58,7 @@ Done since this file was written: Refinement 07 parts 3 and 4, way-finding insid
 ## Update, v0.42.0 (2026-12-30)
 
 Branch **`audio-v0.42`** (from `refine-v0.41`). Audio Pack 03 merged append-only, all 167 clips candidates, nothing approved. See the v0.42.0 section of `docs/V0.36-GAMEPLAY.md`, `docs/VOICE-PICKUP.tsv`, `docs/V0.42-MISSION-REVIEW.md`. To approve clips after Mike has listened: add ids to `assets/audio/approved.json`, rebuild, run `tests/audio3.js` (its 'nothing from Pack 03 is approved' check will then need changing). New test: `tests/audio3.js`.
+
+
+## Update: v0.44.0 (branch `polish-v0.44`)
+Polish pass from ChatGPT's review of live v0.42.1: dry-land ramp camera, no see-through characters, signs fade out of the lens' way, sheep come to the rail to be stroked, animals turn to the child, stormy flood card with line-by-line text, tree shade and sun on dry land. Details in `docs/V0.36-GAMEPLAY.md`. Live Netlify is still v0.42.1; v0.43.0 (shorter chores) and v0.44.0 are only in the private candidate until Mike says to deploy.
