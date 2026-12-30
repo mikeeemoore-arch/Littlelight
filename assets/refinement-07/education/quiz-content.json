@@ -1,0 +1,813 @@
+{
+  "schema": "little-light-education-07-v1",
+  "description": "Original educational paraphrases, no timers or scores. Existing missions and optional activities have stable IDs; candidate activities require design approval.",
+  "images": {
+    "sheep": {
+      "src": "cards/sheep.webp",
+      "alt": "Sheep"
+    },
+    "goat": {
+      "src": "cards/goat.webp",
+      "alt": "Goat"
+    },
+    "deer": {
+      "src": "cards/deer.webp",
+      "alt": "Deer"
+    },
+    "elephant": {
+      "src": "cards/elephant.webp",
+      "alt": "Elephant"
+    },
+    "giraffe": {
+      "src": "cards/giraffe.webp",
+      "alt": "Giraffe"
+    },
+    "zebra": {
+      "src": "cards/zebra.webp",
+      "alt": "Zebra"
+    },
+    "lion": {
+      "src": "cards/lion.webp",
+      "alt": "Lion"
+    },
+    "donkey": {
+      "src": "cards/donkey.webp",
+      "alt": "Donkey"
+    },
+    "tortoise": {
+      "src": "cards/tortoise.webp",
+      "alt": "Tortoise"
+    },
+    "chicken": {
+      "src": "cards/chicken.webp",
+      "alt": "Chicken"
+    },
+    "duck": {
+      "src": "cards/duck.webp",
+      "alt": "Duck"
+    },
+    "rhinoceros": {
+      "src": "cards/rhinoceros.webp",
+      "alt": "Rhinoceros"
+    },
+    "hippopotamus": {
+      "src": "cards/hippopotamus.webp",
+      "alt": "Hippopotamus"
+    },
+    "camel": {
+      "src": "cards/camel.webp",
+      "alt": "Camel"
+    },
+    "llama": {
+      "src": "cards/llama.webp",
+      "alt": "Llama"
+    },
+    "horse": {
+      "src": "cards/horse.webp",
+      "alt": "Horse"
+    },
+    "cow": {
+      "src": "cards/cow.webp",
+      "alt": "Cow"
+    },
+    "tiger": {
+      "src": "cards/tiger.webp",
+      "alt": "Tiger"
+    },
+    "leopard": {
+      "src": "cards/leopard.webp",
+      "alt": "Leopard"
+    },
+    "lizard": {
+      "src": "cards/lizard.webp",
+      "alt": "Lizard"
+    },
+    "snail": {
+      "src": "cards/snail.webp",
+      "alt": "Snail"
+    },
+    "owl": {
+      "src": "cards/owl.webp",
+      "alt": "Owl"
+    },
+    "swan": {
+      "src": "cards/swan.webp",
+      "alt": "Swan"
+    },
+    "fish": {
+      "src": "cards/fish.webp",
+      "alt": "Fish"
+    },
+    "grass_hay": {
+      "src": "cards/grass_hay.webp",
+      "alt": "Grass and hay"
+    },
+    "leaves": {
+      "src": "cards/leaves.webp",
+      "alt": "Leaves high in the trees"
+    },
+    "water": {
+      "src": "cards/water.webp",
+      "alt": "Fresh water"
+    },
+    "honey": {
+      "src": "cards/honey.webp",
+      "alt": "Honey"
+    },
+    "cheese": {
+      "src": "cards/cheese.webp",
+      "alt": "Cheese"
+    },
+    "worms": {
+      "src": "cards/worms.webp",
+      "alt": "Worms"
+    },
+    "salt": {
+      "src": "cards/salt.webp",
+      "alt": "Salt"
+    },
+    "pebbles": {
+      "src": "cards/pebbles.webp",
+      "alt": "Pebbles"
+    },
+    "grain": {
+      "src": "cards/grain.webp",
+      "alt": "Grain"
+    },
+    "fruit": {
+      "src": "cards/fruit.webp",
+      "alt": "Fruit"
+    },
+    "water_mark": {
+      "src": "cards/water_mark.webp",
+      "alt": "The water mark"
+    },
+    "olive_leaf": {
+      "src": "cards/olive_leaf.webp",
+      "alt": "Olive leaves"
+    },
+    "raven": {
+      "src": "cards/raven.webp",
+      "alt": "Raven"
+    },
+    "dove": {
+      "src": "cards/dove.webp",
+      "alt": "Dove"
+    },
+    "branch": {
+      "src": "cards/branch.webp",
+      "alt": "Floating branch"
+    },
+    "dove_leaf": {
+      "src": "cards/dove_leaf.webp",
+      "alt": "Dove carrying a fresh olive leaf"
+    },
+    "dove_departing": {
+      "src": "cards/dove_departing.webp",
+      "alt": "Dove flying away"
+    },
+    "sheep_pair": {
+      "src": "cards/sheep_pair.webp",
+      "alt": "Two sheep"
+    },
+    "straw": {
+      "src": "cards/straw.webp",
+      "alt": "Clean straw"
+    },
+    "trough": {
+      "src": "cards/trough.webp",
+      "alt": "Trough filled with water"
+    },
+    "seedling": {
+      "src": "cards/seedling.webp",
+      "alt": "Young seedling"
+    }
+  },
+  "activities": [
+    {
+      "id": "food",
+      "title": "What do the animals eat?",
+      "kind": "main",
+      "rounds": [
+        {
+          "id": "food.sheep",
+          "question": "What do sheep love to eat?",
+          "image": "sheep",
+          "options": [
+            {
+              "image": "grass_hay",
+              "label": "Grass and hay",
+              "hint": null
+            },
+            {
+              "image": "fish",
+              "label": "Fish",
+              "hint": "Sheep graze on plants. Try the grass and hay."
+            },
+            {
+              "image": "honey",
+              "label": "Honey",
+              "hint": "Sheep need plants, not honey."
+            }
+          ],
+          "correct": "grass_hay",
+          "success": "Yes! Sheep graze on grass, and hay is dried grass."
+        },
+        {
+          "id": "food.giraffe",
+          "question": "What does a giraffe reach for?",
+          "image": "giraffe",
+          "options": [
+            {
+              "image": "leaves",
+              "label": "Leaves high in the trees",
+              "hint": null
+            },
+            {
+              "image": "cheese",
+              "label": "Cheese",
+              "hint": "Look up at the treetops."
+            },
+            {
+              "image": "worms",
+              "label": "Worms",
+              "hint": "Giraffes eat leaves and other plant food."
+            }
+          ],
+          "correct": "leaves",
+          "success": "Yes! A giraffe’s long neck helps it reach leaves high in trees."
+        },
+        {
+          "id": "food.water",
+          "question": "What should we put in the animals’ drinking trough?",
+          "image": "trough",
+          "options": [
+            {
+              "image": "water",
+              "label": "Fresh water",
+              "hint": null
+            },
+            {
+              "image": "salt",
+              "label": "Salt",
+              "hint": "Salt is not a drink."
+            },
+            {
+              "image": "pebbles",
+              "label": "Pebbles",
+              "hint": "Look for something the animals can drink."
+            }
+          ],
+          "correct": "water",
+          "success": "Yes! Fresh water. God told Noah to store food for his family and the animals (Genesis 6:21)."
+        }
+      ]
+    },
+    {
+      "id": "meet.elephant",
+      "title": "Meet the elephants",
+      "kind": "optional",
+      "intro": {
+        "image": "elephant",
+        "text": "African and Asian elephants use their trunks to smell, pick up food, and bring water to their mouths."
+      },
+      "rounds": [
+        {
+          "id": "meet.elephant.match",
+          "question": "Which animal is the same kind as the elephants?",
+          "image": "elephant",
+          "options": [
+            {
+              "image": "elephant",
+              "label": "Elephant",
+              "hint": null
+            },
+            {
+              "image": "rhinoceros",
+              "label": "Rhinoceros",
+              "hint": "That is a rhinoceros. It has a horn on its nose."
+            },
+            {
+              "image": "hippopotamus",
+              "label": "Hippopotamus",
+              "hint": "That is a hippopotamus. Look for the long trunk!"
+            }
+          ],
+          "correct": "elephant",
+          "success": "Yes! A pair is two of the same kind."
+        }
+      ]
+    },
+    {
+      "id": "meet.giraffe",
+      "title": "Meet the giraffes",
+      "kind": "optional",
+      "intro": {
+        "image": "giraffe",
+        "text": "Giraffes are the tallest land animals. Their long necks help them reach high leaves."
+      },
+      "rounds": [
+        {
+          "id": "meet.giraffe.match",
+          "question": "Which animal is the same kind as the giraffes?",
+          "image": "giraffe",
+          "options": [
+            {
+              "image": "giraffe",
+              "label": "Giraffe",
+              "hint": null
+            },
+            {
+              "image": "camel",
+              "label": "Camel",
+              "hint": "That is a camel. It has a hump."
+            },
+            {
+              "image": "llama",
+              "label": "Llama",
+              "hint": "That is a llama. Look for the very long neck and spots!"
+            }
+          ],
+          "correct": "giraffe",
+          "success": "Yes! A pair is two of the same kind."
+        }
+      ]
+    },
+    {
+      "id": "meet.zebra",
+      "title": "Meet the zebras",
+      "kind": "optional",
+      "intro": {
+        "image": "zebra",
+        "text": "Each zebra has its own pattern of stripes."
+      },
+      "rounds": [
+        {
+          "id": "meet.zebra.match",
+          "question": "Which animal is the same kind as the zebras?",
+          "image": "zebra",
+          "options": [
+            {
+              "image": "zebra",
+              "label": "Zebra",
+              "hint": null
+            },
+            {
+              "image": "horse",
+              "label": "Horse",
+              "hint": "That is a horse. Look for the stripes."
+            },
+            {
+              "image": "cow",
+              "label": "Cow",
+              "hint": "That is a cow. Look for the stripes!"
+            }
+          ],
+          "correct": "zebra",
+          "success": "Yes! A pair is two of the same kind."
+        }
+      ]
+    },
+    {
+      "id": "meet.lion",
+      "title": "Meet the lions",
+      "kind": "optional",
+      "intro": {
+        "image": "lion",
+        "text": "Male lions usually have manes. A group of lions is called a pride."
+      },
+      "rounds": [
+        {
+          "id": "meet.lion.match",
+          "question": "Which animal is the same kind as the lions?",
+          "image": "lion",
+          "options": [
+            {
+              "image": "lion",
+              "label": "Lion",
+              "hint": null
+            },
+            {
+              "image": "tiger",
+              "label": "Tiger",
+              "hint": "That is a tiger. It has stripes."
+            },
+            {
+              "image": "leopard",
+              "label": "Leopard",
+              "hint": "That is a leopard. It has rosettes and spots."
+            }
+          ],
+          "correct": "lion",
+          "success": "Yes! A pair is two of the same kind."
+        }
+      ]
+    },
+    {
+      "id": "meet.donkey",
+      "title": "Meet the donkeys",
+      "kind": "optional",
+      "intro": {
+        "image": "donkey",
+        "text": "Donkeys are sure-footed. They can walk along rough, steep paths."
+      },
+      "rounds": [
+        {
+          "id": "meet.donkey.match",
+          "question": "Which animal is the same kind as the donkeys?",
+          "image": "donkey",
+          "options": [
+            {
+              "image": "donkey",
+              "label": "Donkey",
+              "hint": null
+            },
+            {
+              "image": "horse",
+              "label": "Horse",
+              "hint": "That is a horse. Look for a donkey’s long ears."
+            },
+            {
+              "image": "llama",
+              "label": "Llama",
+              "hint": "That is a llama. Look for the long ears and horse-like body."
+            }
+          ],
+          "correct": "donkey",
+          "success": "Yes! A pair is two of the same kind."
+        }
+      ]
+    },
+    {
+      "id": "meet.tortoise",
+      "title": "Meet the tortoises",
+      "kind": "optional",
+      "intro": {
+        "image": "tortoise",
+        "text": "A tortoise carries its shell wherever it goes. Some tortoises live more than a hundred years."
+      },
+      "rounds": [
+        {
+          "id": "meet.tortoise.match",
+          "question": "Which animal is the same kind as the tortoises?",
+          "image": "tortoise",
+          "options": [
+            {
+              "image": "tortoise",
+              "label": "Tortoise",
+              "hint": null
+            },
+            {
+              "image": "lizard",
+              "label": "Lizard",
+              "hint": "That is a lizard. It has no shell."
+            },
+            {
+              "image": "snail",
+              "label": "Snail",
+              "hint": "That is a snail. Look for four sturdy legs."
+            }
+          ],
+          "correct": "tortoise",
+          "success": "Yes! A pair is two of the same kind."
+        }
+      ]
+    },
+    {
+      "id": "meet.chicken",
+      "title": "Meet the chickens",
+      "kind": "optional",
+      "intro": {
+        "image": "chicken",
+        "text": "Hens lay eggs. A chick can walk and peck on the day it hatches."
+      },
+      "rounds": [
+        {
+          "id": "meet.chicken.match",
+          "question": "Which animal is the same kind as the chickens?",
+          "image": "chicken",
+          "options": [
+            {
+              "image": "chicken",
+              "label": "Chicken",
+              "hint": null
+            },
+            {
+              "image": "duck",
+              "label": "Duck",
+              "hint": "That is a duck. It has webbed feet."
+            },
+            {
+              "image": "owl",
+              "label": "Owl",
+              "hint": "That is an owl. Many owls hunt at night."
+            }
+          ],
+          "correct": "chicken",
+          "success": "Yes! A pair is two of the same kind."
+        }
+      ]
+    },
+    {
+      "id": "meet.duck",
+      "title": "Meet the ducks",
+      "kind": "optional",
+      "intro": {
+        "image": "duck",
+        "text": "Ducks have webbed feet for paddling and feathers that help keep water off their skin."
+      },
+      "rounds": [
+        {
+          "id": "meet.duck.match",
+          "question": "Which animal is the same kind as the ducks?",
+          "image": "duck",
+          "options": [
+            {
+              "image": "duck",
+              "label": "Duck",
+              "hint": null
+            },
+            {
+              "image": "swan",
+              "label": "Swan",
+              "hint": "That is a swan. It has a long curved neck."
+            },
+            {
+              "image": "chicken",
+              "label": "Chicken",
+              "hint": "That is a chicken. Look for the duck’s wide bill and webbed feet."
+            }
+          ],
+          "correct": "duck",
+          "success": "Yes! A pair is two of the same kind."
+        }
+      ]
+    },
+    {
+      "id": "meet.sheep",
+      "title": "Meet the sheep",
+      "kind": "optional",
+      "intro": {
+        "image": "sheep",
+        "text": "A sheep grows a woolly coat. Sheep graze on plants."
+      },
+      "rounds": [
+        {
+          "id": "meet.sheep.match",
+          "question": "Which animal is the same kind as the sheep?",
+          "image": "sheep",
+          "options": [
+            {
+              "image": "sheep",
+              "label": "Sheep",
+              "hint": null
+            },
+            {
+              "image": "goat",
+              "label": "Goat",
+              "hint": "That is a goat. Look for the sheep’s woolly coat."
+            },
+            {
+              "image": "deer",
+              "label": "Deer",
+              "hint": "That is a deer. Look for the wool."
+            }
+          ],
+          "correct": "sheep",
+          "success": "Yes! A pair is two of the same kind."
+        }
+      ]
+    },
+    {
+      "id": "meet.goat",
+      "title": "Meet the goats",
+      "kind": "optional",
+      "intro": {
+        "image": "goat",
+        "text": "Goats are nimble climbers. They eat leaves, grasses and other plants."
+      },
+      "rounds": [
+        {
+          "id": "meet.goat.match",
+          "question": "Which animal is the same kind as the goats?",
+          "image": "goat",
+          "options": [
+            {
+              "image": "goat",
+              "label": "Goat",
+              "hint": null
+            },
+            {
+              "image": "sheep",
+              "label": "Sheep",
+              "hint": "That is a sheep. Look for the goat’s beard and horns in this picture."
+            },
+            {
+              "image": "deer",
+              "label": "Deer",
+              "hint": "That is a deer. Look at the goat’s short tail and beard."
+            }
+          ],
+          "correct": "goat",
+          "success": "Yes! A pair is two of the same kind."
+        }
+      ]
+    },
+    {
+      "id": "meet.deer",
+      "title": "Meet the deer",
+      "kind": "optional",
+      "intro": {
+        "image": "deer",
+        "text": "Many male deer grow antlers. Deer eat plants."
+      },
+      "rounds": [
+        {
+          "id": "meet.deer.match",
+          "question": "Which animal is the same kind as the deer?",
+          "image": "deer",
+          "options": [
+            {
+              "image": "deer",
+              "label": "Deer",
+              "hint": null
+            },
+            {
+              "image": "goat",
+              "label": "Goat",
+              "hint": "That is a goat. Look for the deer’s branching antlers."
+            },
+            {
+              "image": "donkey",
+              "label": "Donkey",
+              "hint": "That is a donkey. Look for the deer’s antlers in this picture."
+            }
+          ],
+          "correct": "deer",
+          "success": "Yes! A pair is two of the same kind."
+        }
+      ]
+    },
+    {
+      "id": "flood.care",
+      "title": "Care for the animals",
+      "kind": "candidate-main-or-optional",
+      "intro": {
+        "image": "sheep_pair",
+        "text": "The rain is falling. Noah’s family is taking care of the animals. Can you help them?"
+      },
+      "rounds": [
+        {
+          "id": "flood.care.thirst",
+          "question": "The animals are thirsty. What will help them?",
+          "image": "sheep_pair",
+          "options": [
+            {
+              "image": "trough",
+              "label": "Trough filled with water",
+              "hint": null
+            },
+            {
+              "image": "pebbles",
+              "label": "Pebbles",
+              "hint": "Pebbles are not a drink."
+            },
+            {
+              "image": "salt",
+              "label": "Salt",
+              "hint": "Look for fresh water."
+            }
+          ],
+          "correct": "trough",
+          "success": "Fresh water helps the animals. Thank you for caring for them."
+        },
+        {
+          "id": "flood.care.rest",
+          "question": "What could make a dry, comfortable resting place?",
+          "image": "sheep_pair",
+          "options": [
+            {
+              "image": "straw",
+              "label": "Clean straw",
+              "hint": null
+            },
+            {
+              "image": "pebbles",
+              "label": "Pebbles",
+              "hint": "Look for something softer."
+            },
+            {
+              "image": "water",
+              "label": "Fresh water",
+              "hint": "A dry place is better for resting."
+            }
+          ],
+          "correct": "straw",
+          "success": "Clean straw can make a comfortable bed. We can help care for living things."
+        }
+      ]
+    },
+    {
+      "id": "birds",
+      "title": "Looking for land",
+      "kind": "candidate-optional-after-flight",
+      "intro": {
+        "image": "raven",
+        "text": "Noah watched and waited. First he sent out a raven. Then he sent a dove."
+      },
+      "rounds": [
+        {
+          "id": "birds.leaf",
+          "question": "What did the dove bring back the second time?",
+          "image": "dove",
+          "options": [
+            {
+              "image": "dove_leaf",
+              "label": "Dove carrying a fresh olive leaf",
+              "hint": null
+            },
+            {
+              "image": "branch",
+              "label": "Floating branch",
+              "hint": "The branch is a clue in our game. Look for what the dove carried."
+            },
+            {
+              "image": "grain",
+              "label": "Grain",
+              "hint": "Look for a green leaf."
+            }
+          ],
+          "correct": "dove_leaf",
+          "success": "A fresh olive leaf! Noah knew the water had gone down (Genesis 8:11)."
+        },
+        {
+          "id": "birds.wait",
+          "question": "What happened when Noah sent the dove once more?",
+          "image": "dove",
+          "options": [
+            {
+              "image": "dove_departing",
+              "label": "Dove flying away",
+              "hint": null
+            },
+            {
+              "image": "dove_leaf",
+              "label": "Dove carrying a fresh olive leaf",
+              "hint": "That was the earlier journey."
+            },
+            {
+              "image": "raven",
+              "label": "Raven",
+              "hint": "The raven went out earlier."
+            }
+          ],
+          "correct": "dove_departing",
+          "success": "The dove did not return. Noah still waited for God to tell him when to leave (Genesis 8:12–16)."
+        }
+      ]
+    },
+    {
+      "id": "hope",
+      "title": "A new beginning",
+      "kind": "optional",
+      "intro": {
+        "image": "seedling",
+        "text": "God told Noah to leave the ark when the earth was dry. The seedling is our game’s picture of hope and care."
+      },
+      "rounds": [
+        {
+          "id": "hope.seedling",
+          "question": "What can help a young plant grow?",
+          "image": "seedling",
+          "options": [
+            {
+              "image": "water",
+              "label": "Fresh water",
+              "hint": null
+            },
+            {
+              "image": "salt",
+              "label": "Salt",
+              "hint": "Salt can harm many plants."
+            },
+            {
+              "image": "cheese",
+              "label": "Cheese",
+              "hint": "Plants make their own sugars using light."
+            }
+          ],
+          "correct": "water",
+          "success": "Plants need water, light and a suitable place to grow. God set the rainbow as the sign of his promise (Genesis 9:13)."
+        }
+      ]
+    }
+  ],
+  "ui": {
+    "later": "Later",
+    "continue": "Next",
+    "done": "Done",
+    "try_again": "Have another look!",
+    "intro_continue": "Let’s look",
+    "read_aloud": "Read aloud"
+  }
+}

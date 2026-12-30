@@ -1,0 +1,148 @@
+key	speaker	caption
+food.sheep.question	Storyteller	What do sheep love to eat?
+food.sheep.success	Storyteller	Yes! Sheep graze on grass, and hay is dried grass.
+food.sheep.option.grass_hay	Storyteller	Grass and hay
+food.sheep.option.fish	Storyteller	Fish
+food.sheep.hint.fish	Storyteller	Sheep graze on plants. Try the grass and hay.
+food.sheep.option.honey	Storyteller	Honey
+food.sheep.hint.honey	Storyteller	Sheep need plants, not honey.
+food.giraffe.question	Storyteller	What does a giraffe reach for?
+food.giraffe.success	Storyteller	Yes! A giraffe’s long neck helps it reach leaves high in trees.
+food.giraffe.option.leaves	Storyteller	Leaves high in the trees
+food.giraffe.option.cheese	Storyteller	Cheese
+food.giraffe.hint.cheese	Storyteller	Look up at the treetops.
+food.giraffe.option.worms	Storyteller	Worms
+food.giraffe.hint.worms	Storyteller	Giraffes eat leaves and other plant food.
+food.water.question	Storyteller	What should we put in the animals’ drinking trough?
+food.water.success	Storyteller	Yes! Fresh water. God told Noah to store food for his family and the animals (Genesis 6:21).
+food.water.option.water	Storyteller	Fresh water
+food.water.option.salt	Storyteller	Salt
+food.water.hint.salt	Storyteller	Salt is not a drink.
+food.water.option.pebbles	Storyteller	Pebbles
+food.water.hint.pebbles	Storyteller	Look for something the animals can drink.
+meet.elephant.intro	Storyteller	African and Asian elephants use their trunks to smell, pick up food, and bring water to their mouths.
+meet.elephant.match.question	Storyteller	Which animal is the same kind as the elephants?
+meet.elephant.match.success	Storyteller	Yes! A pair is two of the same kind.
+meet.elephant.match.option.elephant	Storyteller	Elephant
+meet.elephant.match.option.rhinoceros	Storyteller	Rhinoceros
+meet.elephant.match.hint.rhinoceros	Storyteller	That is a rhinoceros. It has a horn on its nose.
+meet.elephant.match.option.hippopotamus	Storyteller	Hippopotamus
+meet.elephant.match.hint.hippopotamus	Storyteller	That is a hippopotamus. Look for the long trunk!
+meet.giraffe.intro	Storyteller	Giraffes are the tallest land animals. Their long necks help them reach high leaves.
+meet.giraffe.match.question	Storyteller	Which animal is the same kind as the giraffes?
+meet.giraffe.match.success	Storyteller	Yes! A pair is two of the same kind.
+meet.giraffe.match.option.giraffe	Storyteller	Giraffe
+meet.giraffe.match.option.camel	Storyteller	Camel
+meet.giraffe.match.hint.camel	Storyteller	That is a camel. It has a hump.
+meet.giraffe.match.option.llama	Storyteller	Llama
+meet.giraffe.match.hint.llama	Storyteller	That is a llama. Look for the very long neck and spots!
+meet.zebra.intro	Storyteller	Each zebra has its own pattern of stripes.
+meet.zebra.match.question	Storyteller	Which animal is the same kind as the zebras?
+meet.zebra.match.success	Storyteller	Yes! A pair is two of the same kind.
+meet.zebra.match.option.zebra	Storyteller	Zebra
+meet.zebra.match.option.horse	Storyteller	Horse
+meet.zebra.match.hint.horse	Storyteller	That is a horse. Look for the stripes.
+meet.zebra.match.option.cow	Storyteller	Cow
+meet.zebra.match.hint.cow	Storyteller	That is a cow. Look for the stripes!
+meet.lion.intro	Storyteller	Male lions usually have manes. A group of lions is called a pride.
+meet.lion.match.question	Storyteller	Which animal is the same kind as the lions?
+meet.lion.match.success	Storyteller	Yes! A pair is two of the same kind.
+meet.lion.match.option.lion	Storyteller	Lion
+meet.lion.match.option.tiger	Storyteller	Tiger
+meet.lion.match.hint.tiger	Storyteller	That is a tiger. It has stripes.
+meet.lion.match.option.leopard	Storyteller	Leopard
+meet.lion.match.hint.leopard	Storyteller	That is a leopard. It has rosettes and spots.
+meet.donkey.intro	Storyteller	Donkeys are sure-footed. They can walk along rough, steep paths.
+meet.donkey.match.question	Storyteller	Which animal is the same kind as the donkeys?
+meet.donkey.match.success	Storyteller	Yes! A pair is two of the same kind.
+meet.donkey.match.option.donkey	Storyteller	Donkey
+meet.donkey.match.option.horse	Storyteller	Horse
+meet.donkey.match.hint.horse	Storyteller	That is a horse. Look for a donkey’s long ears.
+meet.donkey.match.option.llama	Storyteller	Llama
+meet.donkey.match.hint.llama	Storyteller	That is a llama. Look for the long ears and horse-like body.
+meet.tortoise.intro	Storyteller	A tortoise carries its shell wherever it goes. Some tortoises live more than a hundred years.
+meet.tortoise.match.question	Storyteller	Which animal is the same kind as the tortoises?
+meet.tortoise.match.success	Storyteller	Yes! A pair is two of the same kind.
+meet.tortoise.match.option.tortoise	Storyteller	Tortoise
+meet.tortoise.match.option.lizard	Storyteller	Lizard
+meet.tortoise.match.hint.lizard	Storyteller	That is a lizard. It has no shell.
+meet.tortoise.match.option.snail	Storyteller	Snail
+meet.tortoise.match.hint.snail	Storyteller	That is a snail. Look for four sturdy legs.
+meet.chicken.intro	Storyteller	Hens lay eggs. A chick can walk and peck on the day it hatches.
+meet.chicken.match.question	Storyteller	Which animal is the same kind as the chickens?
+meet.chicken.match.success	Storyteller	Yes! A pair is two of the same kind.
+meet.chicken.match.option.chicken	Storyteller	Chicken
+meet.chicken.match.option.duck	Storyteller	Duck
+meet.chicken.match.hint.duck	Storyteller	That is a duck. It has webbed feet.
+meet.chicken.match.option.owl	Storyteller	Owl
+meet.chicken.match.hint.owl	Storyteller	That is an owl. Many owls hunt at night.
+meet.duck.intro	Storyteller	Ducks have webbed feet for paddling and feathers that help keep water off their skin.
+meet.duck.match.question	Storyteller	Which animal is the same kind as the ducks?
+meet.duck.match.success	Storyteller	Yes! A pair is two of the same kind.
+meet.duck.match.option.duck	Storyteller	Duck
+meet.duck.match.option.swan	Storyteller	Swan
+meet.duck.match.hint.swan	Storyteller	That is a swan. It has a long curved neck.
+meet.duck.match.option.chicken	Storyteller	Chicken
+meet.duck.match.hint.chicken	Storyteller	That is a chicken. Look for the duck’s wide bill and webbed feet.
+meet.sheep.intro	Storyteller	A sheep grows a woolly coat. Sheep graze on plants.
+meet.sheep.match.question	Storyteller	Which animal is the same kind as the sheep?
+meet.sheep.match.success	Storyteller	Yes! A pair is two of the same kind.
+meet.sheep.match.option.sheep	Storyteller	Sheep
+meet.sheep.match.option.goat	Storyteller	Goat
+meet.sheep.match.hint.goat	Storyteller	That is a goat. Look for the sheep’s woolly coat.
+meet.sheep.match.option.deer	Storyteller	Deer
+meet.sheep.match.hint.deer	Storyteller	That is a deer. Look for the wool.
+meet.goat.intro	Storyteller	Goats are nimble climbers. They eat leaves, grasses and other plants.
+meet.goat.match.question	Storyteller	Which animal is the same kind as the goats?
+meet.goat.match.success	Storyteller	Yes! A pair is two of the same kind.
+meet.goat.match.option.goat	Storyteller	Goat
+meet.goat.match.option.sheep	Storyteller	Sheep
+meet.goat.match.hint.sheep	Storyteller	That is a sheep. Look for the goat’s beard and horns in this picture.
+meet.goat.match.option.deer	Storyteller	Deer
+meet.goat.match.hint.deer	Storyteller	That is a deer. Look at the goat’s short tail and beard.
+meet.deer.intro	Storyteller	Many male deer grow antlers. Deer eat plants.
+meet.deer.match.question	Storyteller	Which animal is the same kind as the deer?
+meet.deer.match.success	Storyteller	Yes! A pair is two of the same kind.
+meet.deer.match.option.deer	Storyteller	Deer
+meet.deer.match.option.goat	Storyteller	Goat
+meet.deer.match.hint.goat	Storyteller	That is a goat. Look for the deer’s branching antlers.
+meet.deer.match.option.donkey	Storyteller	Donkey
+meet.deer.match.hint.donkey	Storyteller	That is a donkey. Look for the deer’s antlers in this picture.
+flood.care.intro	Storyteller	The rain is falling. Noah’s family is taking care of the animals. Can you help them?
+flood.care.thirst.question	Storyteller	The animals are thirsty. What will help them?
+flood.care.thirst.success	Storyteller	Fresh water helps the animals. Thank you for caring for them.
+flood.care.thirst.option.trough	Storyteller	Trough filled with water
+flood.care.thirst.option.pebbles	Storyteller	Pebbles
+flood.care.thirst.hint.pebbles	Storyteller	Pebbles are not a drink.
+flood.care.thirst.option.salt	Storyteller	Salt
+flood.care.thirst.hint.salt	Storyteller	Look for fresh water.
+flood.care.rest.question	Storyteller	What could make a dry, comfortable resting place?
+flood.care.rest.success	Storyteller	Clean straw can make a comfortable bed. We can help care for living things.
+flood.care.rest.option.straw	Storyteller	Clean straw
+flood.care.rest.option.pebbles	Storyteller	Pebbles
+flood.care.rest.hint.pebbles	Storyteller	Look for something softer.
+flood.care.rest.option.water	Storyteller	Fresh water
+flood.care.rest.hint.water	Storyteller	A dry place is better for resting.
+birds.intro	Storyteller	Noah watched and waited. First he sent out a raven. Then he sent a dove.
+birds.leaf.question	Storyteller	What did the dove bring back the second time?
+birds.leaf.success	Storyteller	A fresh olive leaf! Noah knew the water had gone down (Genesis 8:11).
+birds.leaf.option.dove_leaf	Storyteller	Dove carrying a fresh olive leaf
+birds.leaf.option.branch	Storyteller	Floating branch
+birds.leaf.hint.branch	Storyteller	The branch is a clue in our game. Look for what the dove carried.
+birds.leaf.option.grain	Storyteller	Grain
+birds.leaf.hint.grain	Storyteller	Look for a green leaf.
+birds.wait.question	Storyteller	What happened when Noah sent the dove once more?
+birds.wait.success	Storyteller	The dove did not return. Noah still waited for God to tell him when to leave (Genesis 8:12–16).
+birds.wait.option.dove_departing	Storyteller	Dove flying away
+birds.wait.option.dove_leaf	Storyteller	Dove carrying a fresh olive leaf
+birds.wait.hint.dove_leaf	Storyteller	That was the earlier journey.
+birds.wait.option.raven	Storyteller	Raven
+birds.wait.hint.raven	Storyteller	The raven went out earlier.
+hope.intro	Storyteller	God told Noah to leave the ark when the earth was dry. The seedling is our game’s picture of hope and care.
+hope.seedling.question	Storyteller	What can help a young plant grow?
+hope.seedling.success	Storyteller	Plants need water, light and a suitable place to grow. God set the rainbow as the sign of his promise (Genesis 9:13).
+hope.seedling.option.water	Storyteller	Fresh water
+hope.seedling.option.salt	Storyteller	Salt
+hope.seedling.hint.salt	Storyteller	Salt can harm many plants.
+hope.seedling.option.cheese	Storyteller	Cheese
+hope.seedling.hint.cheese	Storyteller	Plants make their own sugars using light.

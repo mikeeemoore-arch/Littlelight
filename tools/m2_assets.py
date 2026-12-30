@@ -38,6 +38,15 @@ def wanted():
         for pr in ART_PROPS:
             if 'prop_' + pr in w: w['prop_' + pr] = (os.path.join(ART, f'props/full/{pr}.glb'), True)
         for e in ART_EXTRAS: w['extra_' + e] = (os.path.join(ART, f'extras/full/{e}.glb'), True)
+    # Refinement 07: open-riser stairs and hatch in place of the art pack's (same pivots, same collision), plus a floor runner and a plaque per deck
+    R7 = os.path.join(R, 'assets/refinement-07/ark/mobile')
+    if os.path.isdir(R7) and os.environ.get('LL_R7', '1') != '0':
+        for e in ART_EXTRAS:
+            if os.path.exists(os.path.join(R7, e + '.glb')): w['extra_' + e] = (os.path.join(R7, e + '.glb'), False)
+        for d in DECKS:
+            for k in ('runner', 'plaque'):
+                f = os.path.join(R7, f'{d}_{k}.glb')
+                if os.path.exists(f): w[f'prop_{k}_{d}'] = (f, False)
     # Family & UI 06 (candidate): refined family models take the place of the M2 ones under the same names; assets/m2 is untouched.
     # Switch off with LL_FAMILY06=0 to build with the original family.
     FAM = os.path.join(R, 'assets/family-06')

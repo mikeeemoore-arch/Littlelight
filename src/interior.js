@@ -159,6 +159,8 @@ function inLamps(){const L=IN.D.lights.map(l=>({l,d:hyp(l.x-P.x,l.z-P.z)})).sort
 function updInterior(dt){
   inUnstick();
   resUpdate(dt);
+  stallsShow();if(IN.fam)famBusy(dt,IN.fam,m=>m);   /* on every deck, whether or not the resident animals are aboard (until v0.40.1 these only ran with the residents, so the family aboard never bent to a job and the beds waited for boarding) */
+  deckDress();if(IN.plaque&&IN.cam)IN.plaque.rotation.y=Math.atan2(IN.cam.x-IN.plaque.position.x,IN.cam.z-IN.plaque.position.z);   /* the plaque turns to face the viewer, like the stair signs */
   if((IN.mapT=(IN.mapT||0)-dt)<=0){IN.mapT=.4;deckMap()}
   if(IN.deck==='dry'&&artSky&&artSky.isTexture&&inScene.background!==artSky)inScene.background=artSky;   /* v0.34: dry land is under the same painted sky as the valley (set here because the sky may finish loading after the scene is built); the haze colour still tints the distance */
   inCamStep(dt);updAboard(dt);updVoyage(dt);

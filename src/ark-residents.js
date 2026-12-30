@@ -34,7 +34,6 @@ function resShow(){if(!resWanted()||RES.on)return;RES.on=true;const G0=IN.group,
       RES.list.push({kind:s[0],x:s[1],z:s[2],hold,mixer,act,extra,t:4+((i*2.7)%9),busy:0});RES.got++})})}
 function resHide(){if(!RES.on)return;RES.on=false;if(RES.group){for(const r of RES.list){r.mixer.stopAllAction();if(r.hold.parent)r.hold.parent.remove(r.hold)}inScene.remove(RES.group)}RES.group=null;RES.list=[];RES.deck=null}
 function resUpdate(dt){if(RES.on&&(!IN||RES.deck!==IN||IN.deck!=='animals')){resHide();return}if(!RES.on){if(resWanted()&&IN.ready)resShow();return}
-  stallsShow();if(IN.fam)famBusy(dt,IN.fam,m=>m);
   const far=gq>=3?12:22,C=IN.cam;for(const r of RES.list){if(hyp(r.x-P.x,r.z-P.z)<far){r.mixer.update(dt);const ks=r.extra?Object.keys(r.extra):[];if(ks.length&&r.act){if(r.busy>0){if((r.busy-=dt)<=0){r.act.reset().fadeIn(.5).play();r.t=7+(r.x*13.7%1+1)*5}}else if((r.t-=dt)<=0){const k=ks[(r.n=(r.n||0)+1)%ks.length],a2=r.extra[k];a2.reset().fadeIn(.5).play();r.act.fadeOut(.5);r.busy=Math.max(1.2,a2.getClip().duration-.5);r.last=k}}}if(C)r.hold.visible=hyp(r.x-C.x,r.z-C.z)>(/elephant|giraffe/.test(r.kind)?2.6:1.9)}}   /* an animal the camera is standing in is left out of the picture for that moment */
 
 // ---- v0.38 — meeting Noah's household before the flood (Family & UI 06 brief).
@@ -75,7 +74,9 @@ function quiz(title,rounds){return new Promise(res=>{if(quizBusy)return res({don
   const end=done=>{quizBusy=false;closeScreen('quiz');res({done})};$('qzLater').onclick=()=>end(false);
   const show=()=>{const r=rounds[i];S.textContent=title+(rounds.length>1?' · '+(i+1)+' of '+rounds.length:'');Q.textContent=r.q;M.textContent='';{const I=$('qzImg');if(r.img){I.src=r.img;I.alt=r.alt||'';I.style.display='block'}else{I.style.display='none';I.removeAttribute('src')}}N.style.display='none';O.innerHTML='';
     const order=r.opts.map((o,k)=>k).sort((a,b)=>((a*7+i*3+1)%r.opts.length)-((b*7+i*3+1)%r.opts.length));
-    order.forEach(k=>{const o=r.opts[k],b=el('button','','');b.innerHTML='<span class="em">'+o[0]+'</span>'+o[1];b.onclick=()=>{if(N.style.display!=='none')return;
+    order.forEach(k=>{const o=r.opts[k],b=el('button','','');if(/\.(webp|png|jpg)$/.test(o[0])){b.classList.add('pic');const im=el('img','','');im.src=o[0];im.alt='';b.appendChild(im);b.appendChild(el('span','',o[1]))}else b.innerHTML='<span class="em">'+o[0]+'</span>'+o[1];   /* an illustrated card when there is one, an emoji otherwise */
+      b.onclick=()=>{if(N.style.display!=='none')return;
+        if(k===0&&r.opts.length===1&&!r.yes){if(++i<rounds.length)show();else end(true);return}
         if(k===0){b.classList.add('right');M.textContent=r.yes;sfx.chime(3);N.textContent=i<rounds.length-1?'Next ▶':'Done ⭐';N.style.display='';N.onclick=()=>{if(++i<rounds.length)show();else end(true)}}
         else{b.classList.add('tried');M.textContent=o[2]||'Not that one. Have another look!'}};O.appendChild(b)})};
   show();openScreen('quiz')})}
@@ -84,7 +85,7 @@ const FOOD_ROUNDS=[
   {q:'What do sheep love to eat?',opts:[['🌾','Grass and hay'],['🐟','Fish','Sheep do not eat fish. They graze on plants.'],['🍯','Honey','Not honey. Sheep graze on plants.']],yes:'Yes! Sheep graze on grass, and hay is dried grass.'},
   {q:'What does a giraffe reach for?',opts:[['🍃','Leaves high in the trees'],['🧀','Cheese','Giraffes do not eat cheese. Look up high!'],['🐛','Worms','Not worms. A giraffe eats from the treetops.']],yes:'Yes! A giraffe\'s long neck reaches leaves other animals cannot.'},
   {q:'What does every animal need to drink?',opts:[['💧','Fresh water'],['🧂','Salt','Salt would make them thirstier!'],['🪨','Pebbles','Pebbles are not a drink. What fills the trough?']],yes:'Yes! Every living thing needs water. God told Noah to store food for his family and all the animals (Genesis 6:21).'}];
-function foodQuiz(){quiz('What do the animals eat?',FOOD_ROUNDS).then(r=>{if(!r.done)return toast('The food can wait. Come back to the list when you like.',true);G.n05.del=N5IDS.slice();save();voyShow();sfx.fanfare();
+function foodQuiz(){quiz('What do the animals eat?',eduRounds('food')||FOOD_ROUNDS).then(r=>{if(!r.done)return toast('The food can wait. Come back to the list when you like.',true);G.n05.del=N5IDS.slice();save();voyShow();sfx.fanfare();
   toast('Grain, fruit and water! Ham and Japheth carry it all to the shelves.',true)})}
 // meeting a resident: one true thing about the animal, then (for most) one "which is the same kind?" question. Optional, repeatable, never counted.
 const RES_FACTS={
@@ -98,7 +99,7 @@ const RES_FACTS={
   duck:{name:'ducks',icon:'🦆',fact:'Ducks have webbed feet for paddling, and feathers that keep the water off.',pair:[['🦆','Duck'],['🦢','Swan','That is a swan. It has a long curved neck.'],['🐔','Chicken','That is a chicken. Look for the duck\'s webbed feet!']]}};
 const resKind=k=>k.replace(/_(a|b|male)$/,'').replace('lioness','lion');
 function resNear(){if(!RES.on||!IN||IN.deck!=='animals')return null;let best=null,bd=5.2;for(const r of RES.list){const d=hyp(r.x-P.x,r.z-P.z);if(d<bd&&Math.abs(P.z)<3.4){bd=d;best=r}}return best&&RES_FACTS[resKind(best.kind)]?resKind(best.kind):null}
-function meetResident(kind){const f=RES_FACTS[kind];if(!f)return;G.met['saw_'+kind]=1;save();const card=ART&&ART.cards&&ART.cards[kind],rounds=[{q:f.fact,img:card||null,alt:'Two '+f.name,opts:[['👀','I see them!']],yes:'Two '+f.name+', side by side.'}];
+function meetResident(kind){const f=RES_FACTS[kind];if(!f)return;G.met['saw_'+kind]=1;save();{const er=eduRounds('meet.'+kind);if(er)return quiz(f.icon+' Meet the '+f.name,er)}const card=ART&&ART.cards&&ART.cards[kind],rounds=[{q:f.fact,img:card||null,alt:'Two '+f.name,opts:[['👀','I see them!']],yes:'Two '+f.name+', side by side.'}];
   if(f.pair)rounds.push({q:'Which one is the same kind as the '+f.name+'?',opts:f.pair,yes:'Yes! A pair: two of the same kind.'});return quiz(f.icon+' Meet the '+f.name,rounds)}
 function resContext(){if(P.carry||!QUIZ_ON())return null;const k=resNear();return k?{label:'👀 Meet the '+RES_FACTS[k].name,fn:()=>meetResident(k)}:null}
 // Noah's family finish the other stalls: once the child's three are ready (N03), every other pen has its straw bed too. Purely to look at.
@@ -106,3 +107,17 @@ function stallsShow(){if(!IN||IN.deck!=='animals'||!G.n03||!G.n03.done||IN.stall
   for(const row of [-1,1])for(let c=-3;c<=3;c++){const cx=c*12;if(row===1&&(c===-1||c===0||c===1))continue;if(row===-1&&c===2)continue;m2Prop('bedding_mat').then(o=>{if(!IN||IN.group!==G0)return;o.position.set(cx-2.6,fy+.02,row*6.9);o.rotation.y=row>0?0:Math.PI;G0.add(o)}).catch(()=>{})}}
 // the family help rather than stand: now and then each one bends to a job (the Reach clip), unless the child is right beside them
 function famBusy(dt,list,get){for(const m of list){const f=get(m);if(!f||!f.rig||!f.rig.acts.Reach)continue;if(f.rig.cur==='Reach'&&!(f.rig.once>0))loop(f.rig,'Idle');   /* back to standing once the job is done (a finished one-off clip otherwise holds its last pose) */m.wt=(m.wt==null?2+(m.x*7.3%1+1)*3:m.wt)-dt;if(m.wt<=0){m.wt=5+((m.x+m.z)*3.1%1+1)*3;if(hyp(P.x-m.x,P.z-m.z)>2.6&&!(f.rig.once>0))once(f.rig,'Reach')}}}
+
+// ---- v0.40 — Refinement 07 education content: illustrated cards and reviewed wording take the place of the emoji questions wherever the pack has them.
+// The pack's activities are turned into the shape quiz() already uses (the right answer first; quiz() mixes the order on screen).
+const EDU=(ART&&ART.edu)||null;
+function eduRounds(id){const a=EDU&&EDU.activities[id];if(!a)return null;const im=k=>(EDU.images[k]||{}).src||'',out=[];
+  if(a.intro)out.push({q:a.intro.text,img:im(a.intro.image),alt:(EDU.images[a.intro.image]||{}).alt||'',opts:[['👀',(EDU.ui&&EDU.ui.intro_continue)||'I see them!']],yes:''});
+  for(const r of a.rounds||[]){const o=r.options.slice().sort((x,y)=>(y.image===r.correct)-(x.image===r.correct));out.push({q:r.question,img:null,opts:o.map(x=>[im(x.image)||'❔',x.label,x.hint||(EDU.ui&&EDU.ui.try_again)||'Have another look!']),yes:r.success})}return out}
+
+// ---- v0.40 — each deck its own look (Refinement 07): a coloured floor runner in the aisle beside the entrance and a picture plaque above it.
+// Nothing here can be bumped into or pressed. The runner is laid only where the floor is clear.
+function deckDress(){if(!IN||IN.D.ground||IN.dressed||!IN.ready||!M2.files['prop_runner_'+IN.deck])return;IN.dressed=1;const G0=IN.group,e=IN.D.anchors.entry,fy=IN.D.floorY;
+  for(const dx of [4.6,-4.6,6.2,-6.2]){const x=e.x+dx,z=e.z;if(inHit(x,z,.9)||inHit(x+1.2,z,.4)||inHit(x-1.2,z,.4))continue;
+    m2Prop('runner_'+IN.deck).then(o=>{if(!IN||IN.group!==G0)return;o.position.set(x,fy+.015,z);o.rotation.y=Math.PI/2;G0.add(o)}).catch(()=>{});break}
+  m2Prop('plaque_'+IN.deck).then(o=>{if(!IN||IN.group!==G0)return;o.position.set(e.x,fy+2.2,e.z+1.35);o.scale.setScalar(1.3);G0.add(o);IN.plaque=o}).catch(()=>{})}

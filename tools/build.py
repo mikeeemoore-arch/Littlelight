@@ -84,6 +84,13 @@ if os.path.isdir(os.path.join(R, 'assets/valley-art-02/hero')):
     art_cfg['cards'] = {}
     for f in sorted(os.listdir(os.path.join(R, 'assets/ark-animals-05/cards'))):
         shutil.copyfile(os.path.join(R, 'assets/ark-animals-05/cards', f), os.path.join(R, 'dist/ark5', 'card_' + f)); art_cfg['cards'][f[:-4]] = 'ark5/card_' + f
+    # Refinement 07 education cards: 45 small WebP pictures beside the page, and the reviewed questions inside it
+    EDU = os.path.join(R, 'assets/refinement-07/education')
+    if os.path.isdir(EDU):
+        os.makedirs(os.path.join(R, 'dist/edu'), exist_ok=True)
+        for f in sorted(os.listdir(os.path.join(EDU, 'cards'))): shutil.copyfile(os.path.join(EDU, 'cards', f), os.path.join(R, 'dist/edu', f))
+        q = json.load(open(os.path.join(EDU, 'quiz-content.json')))
+        art_cfg['edu'] = {'images': {k: {'src': 'edu/' + os.path.basename(v['src']), 'alt': v.get('alt', '')} for k, v in q['images'].items()}, 'activities': {a['id']: a for a in q['activities']}, 'ui': q.get('ui', {})}
     art_cfg['amb'] = {}
     for f in sorted(os.listdir(os.path.join(R, 'assets/valley-art-02/ambient'))):
         open(os.path.join(R, 'dist/art', 'amb_' + f[:-4] + '.json'), 'w').write('["' + b64('assets/valley-art-02/ambient/' + f) + '"]\n'); art_cfg['amb'][f[:-4]] = 'json:art/amb_' + f[:-4] + '.json'
