@@ -44,7 +44,7 @@ function resUpdate(dt){if(RES.on&&(!IN||RES.deck!==IN||IN.deck!=='animals')){res
 // What each is doing here is make-believe for the game, not a claim about Scripture. Who has been greeted is kept in the existing G.met map.
 const HOUSE=[
   ['ham','Ham',7.5,4.5,["I'm Ham, Noah's son. We're getting things ready together.",'There is a lot of wood to carry. Thank you for helping my father!']],
-  ['japheth','Japheth',9.4,6.2,["I'm Japheth, Noah's son. We're helping our family prepare.",'Have you seen how big the ark is? Three hundred cubits long!']],
+  ['japheth','Japheth',9.4,6.2,["I'm Japheth, Noah's son. We're helping our family prepare.",'The ark is three hundred cubits long. A cubit is about as long as a grown-up\'s arm, from elbow to fingertips!']],
   ['noahs_wife',"Noah's wife",-8,9,["Welcome, little helper. I'm Noah's wife.",'We are packing food for the journey. There will be room for everyone.']],
   ['shem_wife',"Shem's wife",-9.6,10.2,["I'm Shem's wife.",'Shem is inside, making the stalls ready for the animals.']],
   ['ham_wife',"Ham's wife",-6.6,10.4,["I'm Ham's wife.",'I am folding blankets to keep us warm on the ark.']],
@@ -73,7 +73,7 @@ const QUIZ_ON=()=>!(window.__LL_TEST&&!window.__LL_QUIZ);   /* the older automat
 let quizBusy=false;
 function quiz(title,rounds){return new Promise(res=>{if(quizBusy)return res({done:false});quizBusy=true;let i=0;const Q=$('qzQ'),O=$('qzOpts'),M=$('qzMsg'),N=$('qzNext'),S=$('qzStep');
   const end=done=>{quizBusy=false;closeScreen('quiz');res({done})};$('qzLater').onclick=()=>end(false);
-  const show=()=>{const r=rounds[i];S.textContent=title+(rounds.length>1?' · '+(i+1)+' of '+rounds.length:'');Q.textContent=r.q;M.textContent='';N.style.display='none';O.innerHTML='';
+  const show=()=>{const r=rounds[i];S.textContent=title+(rounds.length>1?' · '+(i+1)+' of '+rounds.length:'');Q.textContent=r.q;M.textContent='';{const I=$('qzImg');if(r.img){I.src=r.img;I.alt=r.alt||'';I.style.display='block'}else{I.style.display='none';I.removeAttribute('src')}}N.style.display='none';O.innerHTML='';
     const order=r.opts.map((o,k)=>k).sort((a,b)=>((a*7+i*3+1)%r.opts.length)-((b*7+i*3+1)%r.opts.length));
     order.forEach(k=>{const o=r.opts[k],b=el('button','','');b.innerHTML='<span class="em">'+o[0]+'</span>'+o[1];b.onclick=()=>{if(N.style.display!=='none')return;
         if(k===0){b.classList.add('right');M.textContent=r.yes;sfx.chime(3);N.textContent=i<rounds.length-1?'Next ▶':'Done ⭐';N.style.display='';N.onclick=()=>{if(++i<rounds.length)show();else end(true)}}
@@ -89,16 +89,16 @@ function foodQuiz(){quiz('What do the animals eat?',FOOD_ROUNDS).then(r=>{if(!r.
 // meeting a resident: one true thing about the animal, then (for most) one "which is the same kind?" question. Optional, repeatable, never counted.
 const RES_FACTS={
   elephant:{name:'elephants',icon:'🐘',fact:'An elephant uses its trunk to drink, to pick up food and to say hello.',pair:[['🐘','Elephant'],['🦏','Rhinoceros','That is a rhinoceros. It has a horn on its nose.'],['🦛','Hippopotamus','That is a hippopotamus. Look for the long trunk!']]},
-  giraffe:{name:'giraffes',icon:'🦒',fact:'Giraffes are the tallest animals of all. Their long necks reach the highest leaves.',pair:[['🦒','Giraffe'],['🐫','Camel','That is a camel. It has a hump.'],['🦙','Llama','That is a llama. Look for the very long neck and spots!']]},
+  giraffe:{name:'giraffes',icon:'🦒',fact:'Giraffes are the tallest land animals. Their long necks reach the highest leaves.',pair:[['🦒','Giraffe'],['🐫','Camel','That is a camel. It has a hump.'],['🦙','Llama','That is a llama. Look for the very long neck and spots!']]},
   zebra:{name:'zebras',icon:'🦓',fact:'Every zebra has its own pattern of stripes. No two are the same.',pair:[['🦓','Zebra'],['🐎','Horse','That is a horse. It has no stripes.'],['🐄','Cow','That is a cow. Look for the stripes!']]},
-  lion:{name:'lions',icon:'🦁',fact:'The father lion has a mane. Lions live together in a family called a pride.',pair:[['🦁','Lion'],['🐯','Tiger','That is a tiger. It has stripes.'],['🐆','Leopard','That is a leopard. It has spots.']]},
+  lion:{name:'lions',icon:'🦁',fact:'Male lions usually have manes. Lions live together in a family called a pride.',pair:[['🦁','Lion'],['🐯','Tiger','That is a tiger. It has stripes.'],['🐆','Leopard','That is a leopard. It has spots.']]},
   donkey:{name:'donkeys',icon:'🫏',fact:'Donkeys are strong and sure-footed. They can carry heavy loads up steep paths.'},
   tortoise:{name:'tortoises',icon:'🐢',fact:'A tortoise carries its shell wherever it goes. Some tortoises live more than a hundred years.',pair:[['🐢','Tortoise'],['🦎','Lizard','That is a lizard. It has no shell.'],['🐌','Snail','That is a snail. Look for four sturdy legs!']]},
   chicken:{name:'chickens',icon:'🐔',fact:'Hens lay eggs. A chick can walk and peck on the very day it hatches.',pair:[['🐔','Chicken'],['🦆','Duck','That is a duck. It has webbed feet.'],['🦉','Owl','That is an owl. It hunts at night.']]},
-  duck:{name:'ducks',icon:'🦆',fact:'Ducks have webbed feet for paddling, and feathers that keep the water off.',pair:[['🦆','Duck'],['🦢','Swan','That is a swan. It has a long curved neck.'],['🐔','Chicken','That is a chicken. It does not swim.']]}};
+  duck:{name:'ducks',icon:'🦆',fact:'Ducks have webbed feet for paddling, and feathers that keep the water off.',pair:[['🦆','Duck'],['🦢','Swan','That is a swan. It has a long curved neck.'],['🐔','Chicken','That is a chicken. Look for the duck\'s webbed feet!']]}};
 const resKind=k=>k.replace(/_(a|b|male)$/,'').replace('lioness','lion');
 function resNear(){if(!RES.on||!IN||IN.deck!=='animals')return null;let best=null,bd=5.2;for(const r of RES.list){const d=hyp(r.x-P.x,r.z-P.z);if(d<bd&&Math.abs(P.z)<3.4){bd=d;best=r}}return best&&RES_FACTS[resKind(best.kind)]?resKind(best.kind):null}
-function meetResident(kind){const f=RES_FACTS[kind];if(!f)return;G.met['saw_'+kind]=1;save();const rounds=[{q:f.fact,opts:[['👀','I see them!']],yes:'Two '+f.name+', side by side.'}];
+function meetResident(kind){const f=RES_FACTS[kind];if(!f)return;G.met['saw_'+kind]=1;save();const card=ART&&ART.cards&&ART.cards[kind],rounds=[{q:f.fact,img:card||null,alt:'Two '+f.name,opts:[['👀','I see them!']],yes:'Two '+f.name+', side by side.'}];
   if(f.pair)rounds.push({q:'Which one is the same kind as the '+f.name+'?',opts:f.pair,yes:'Yes! A pair: two of the same kind.'});return quiz(f.icon+' Meet the '+f.name,rounds)}
 function resContext(){if(P.carry||!QUIZ_ON())return null;const k=resNear();return k?{label:'👀 Meet the '+RES_FACTS[k].name,fn:()=>meetResident(k)}:null}
 // Noah's family finish the other stalls: once the child's three are ready (N03), every other pen has its straw bed too. Purely to look at.

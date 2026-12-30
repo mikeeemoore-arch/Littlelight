@@ -80,6 +80,10 @@ if os.path.isdir(os.path.join(R, 'assets/valley-art-02/hero')):
     for f in sorted(os.listdir(os.path.join(R, 'assets/ark-animals-05/mobile'))):
         if f.endswith('.glb'):
             open(os.path.join(R, 'dist/ark5', f[:-4] + '.json'), 'w').write('["' + b64('assets/ark-animals-05/mobile/' + f) + '"]\n'); art_cfg['ark5'][f[:-4]] = 'json:ark5/' + f[:-4] + '.json'
+    # illustrated cards for "Meet the animals": the pack's own renders of the four pack species, small JPEGs beside the page
+    art_cfg['cards'] = {}
+    for f in sorted(os.listdir(os.path.join(R, 'assets/ark-animals-05/cards'))):
+        shutil.copyfile(os.path.join(R, 'assets/ark-animals-05/cards', f), os.path.join(R, 'dist/ark5', 'card_' + f)); art_cfg['cards'][f[:-4]] = 'ark5/card_' + f
     art_cfg['amb'] = {}
     for f in sorted(os.listdir(os.path.join(R, 'assets/valley-art-02/ambient'))):
         open(os.path.join(R, 'dist/art', 'amb_' + f[:-4] + '.json'), 'w').write('["' + b64('assets/valley-art-02/ambient/' + f) + '"]\n'); art_cfg['amb'][f[:-4]] = 'json:art/amb_' + f[:-4] + '.json'
