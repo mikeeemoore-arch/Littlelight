@@ -17,7 +17,7 @@ window.LLS = window.LLS || {};
   const plain = s => String(s).replace(/[^\w\s.,!?'’:;()\-–…]/g, '').replace(/\s+/g, ' ').trim();      // captions carry emoji and pictures; transcripts do not
   function raw(id) { const e = A.cfg && A.cfg.entries[id]; return e && e.p ? e : null }
   // A candidate (c:1) is a recording nobody has approved yet. It is never used in play: only in the audition list, or with the trial switch on.
-  function entry(id) { const e = raw(id); return e && (!e.c || A.set.cand || A.aud === id) ? e : null }
+  function entry(id) { const e = raw(id); return e && (!e.c || e.on || A.set.cand || A.aud === id) ? e : null }   /* e.on: a candidate switched on for everyone while it is being tested (approved.json 'testing') */
   function idFor(who, text) { if (!A.cfg) return null; const T = A.cfg.text, k = who + '|' + String(text).trim(); return T[k] || T[who + '|' + plain(text)] || null }
   function applyVol() { if (!A.ctx) return; const t = A.ctx.currentTime, v = A.set.vol; A.master.gain.setTargetAtTime(A.set.on ? 1 : 0, t, .05);
     A.bus.voice.gain.setTargetAtTime(clamp(v.voice, 0, 1), t, .05); A.bus.sfx.gain.setTargetAtTime(clamp(v.sfx, 0, 1), t, .05); A.bus.amb.gain.setTargetAtTime(clamp(v.amb, 0, 1) * A.duck, t, .12); A.bus.music.gain.setTargetAtTime(clamp(v.music, 0, 1), t, .05) }

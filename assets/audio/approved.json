@@ -1,1 +1,9 @@
-{"_note":"Cue ids from Audio Pack 02 that Mike has approved after listening on a device. Until a cue is listed under approved it ships only for the audition list and is never used in play (unless the trial switch is on). Rejected cues do not ship at all.","approved":[],"rejected":[]}
+{
+ "_note": "Cue ids from Audio Pack 02 that Mike has approved after listening on a device. Until a cue is listed under approved it ships only for the audition list and is never used in play (unless the trial switch is on). Rejected cues do not ship at all.",
+ "approved": [],
+ "rejected": [],
+ "testing": [
+  "p03."
+ ],
+ "_testing_note": "Mike, 2026-12-30: every Audio Pack 03 clip plays in the game for everyone so it can be tested on the live link. Nobody had listened to them when this was switched on. They stay candidates (still listed on the grown-ups page to be judged); this is not approval. Remove the 'testing' line to switch them off again."
+}
