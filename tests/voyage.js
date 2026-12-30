@@ -33,7 +33,7 @@ await press();await caps();
 {const s=await six(),A=await ev(()=>window.__ll.M2D.animals.anchors);const g=await G();
  ok('after the fade the child is on the animal deck and the save says they are aboard',await ev(()=>window.__ll.IN&&window.__ll.IN.deck)==='animals'&&g.board===1);
  ok('each of the six stands at its own stall anchor (sheep_a … deer_b), none in the valley',s.length===6&&s.every(a=>a.onDeck&&!a.inValley&&Math.hypot(a.x-A[a.k].x,a.z-A[a.k].z)<.1),s.map(a=>[a.k,a.x,a.z]));
- n1=await cnt();ok('they are the same six animals: nothing was copied or lost (the only new figure is Shem)',n1.animals===n0.animals&&n1.rigs<=n0.rigs+1,[n0,n1]);
+ n1=await cnt();ok('they are the same six animals: nothing was copied or lost (the only new figures are Shem and, from v0.38, the six of Noah\'s household who wait in the valley before boarding)',n1.animals===n0.animals&&n1.rigs<=n0.rigs+7,[n0,n1]);
  ok('Two by Two is now complete',(await G()).mdone.includes('N04'),(await G()).mdone)}
 {const before=await ev(()=>window.__ll.animals.filter(a=>a.pair).map(a=>a.g.rotation.y));await walkTo(-12,1.6,false,.5);await walkTo(-12,4.6,false,.6);await step(90);const s=await ev(()=>window.__ll.animals.filter(a=>a.pair&&a.pair==='sheep').map(a=>{const P=window.__ll.P;let d=Math.atan2(P.x-a.x,P.z-a.z)-a.g.rotation.y;d=Math.atan2(Math.sin(d),Math.cos(d));return Math.abs(d)}));ok('the sheep turn to look at a child who comes near',s.every(v=>v<.5),s)}
 // deck changes keep them; nothing leaks

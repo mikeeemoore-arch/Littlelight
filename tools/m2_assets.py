@@ -38,6 +38,14 @@ def wanted():
         for pr in ART_PROPS:
             if 'prop_' + pr in w: w['prop_' + pr] = (os.path.join(ART, f'props/full/{pr}.glb'), True)
         for e in ART_EXTRAS: w['extra_' + e] = (os.path.join(ART, f'extras/full/{e}.glb'), True)
+    # Family & UI 06 (candidate): refined family models take the place of the M2 ones under the same names; assets/m2 is untouched.
+    # Switch off with LL_FAMILY06=0 to build with the original family.
+    FAM = os.path.join(R, 'assets/family-06')
+    if os.path.isdir(FAM) and os.environ.get('LL_FAMILY06', '1') != '0':
+        for c in CHARS:
+            for v, suf in (('full', ''), ('mobile', '_mobile')):
+                f = os.path.join(FAM, v, c + '.glb')
+                if os.path.exists(f) and 'char_' + c + suf in w: w['char_' + c + suf] = (f, False)
     return w
 
 def prepare():

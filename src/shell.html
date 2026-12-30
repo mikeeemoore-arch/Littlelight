@@ -8,7 +8,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
 <style>
 /* Storybook valley. One committed theme: cream paper panels, plum ink, sun-gold actions. Display Baloo 2, body Nunito. */
-:root{--ink:#2b2433;--cream:#fff7e3;--leaf:#3f9a52;--sun:#ffc93c;--sky:#a8dcf7;--berry:#e2574c;color-scheme:light}
+/* v0.38 — Family & UI 06 visual direction, applied as colour and type only: paper cream, dark evergreen, soft brass. No element moved, no tap area changed. */
+:root{--ink:#243a36;--cream:#fff8e9;--leaf:#315b50;--sun:#f0c96b;--sky:#a8dcf7;--berry:#c9584c;--line:#d9c7a7;color-scheme:light}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden;background:var(--sky);color:var(--ink);font-family:Nunito,system-ui,sans-serif;font-weight:600;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -22,10 +23,10 @@ button.plain{background:#fff;color:var(--ink)}button.warn{background:var(--berry
 .screen{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;gap:12px;padding:16px;overflow:auto;-webkit-overflow-scrolling:touch;background:rgba(43,36,51,.4);z-index:6}
 .screen.on{display:flex}
 .screen>*:first-child{margin-top:auto}.screen>*:last-child{margin-bottom:auto}
-.panel{background:var(--cream);border:3px solid var(--ink);border-radius:22px;padding:16px 18px;box-shadow:0 6px 0 rgba(0,0,0,.25);max-width:640px;width:100%}
+.panel{background:var(--cream);border:2px solid var(--ink);border-radius:20px;padding:16px 18px;box-shadow:0 8px 24px rgba(32,46,43,.28),inset 0 0 0 4px var(--cream),inset 0 0 0 5px var(--line);max-width:640px;width:100%}
 h1{margin:0;text-align:center;font-size:clamp(44px,12vw,84px);line-height:.9;color:var(--sun);-webkit-text-stroke:3px var(--ink);paint-order:stroke fill;text-shadow:0 6px 0 rgba(0,0,0,.25)}
 h1 small{display:block;font-size:.3em;color:#fff;margin-top:10px;-webkit-text-stroke:2px var(--ink)}
-h2{margin:0 0 8px;font-size:26px;line-height:1.1}h3{margin:12px 0 2px;font-size:20px}
+h2{margin:0 0 8px;font-size:26px;line-height:1.1;font-family:Georgia,'Times New Roman',serif}h3{margin:12px 0 2px;font-size:20px}
 .row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
 .tip{color:#fff;font-weight:800;text-align:center;text-shadow:0 2px 0 rgba(0,0,0,.55);font-size:15px}
 .small{font-size:15px;line-height:1.4}
@@ -76,6 +77,7 @@ button.mini{font-size:15px;padding:4px 12px;box-shadow:0 3px 0 var(--ink)}button
 #mc{top:50%;left:50%;transform:translate(-50%,-62%);background:var(--cream);border:3px solid var(--ink);border-radius:22px;padding:10px 26px 14px;text-align:center;box-shadow:0 6px 0 rgba(0,0,0,.28);cursor:pointer;animation:pop .35s}
 @keyframes pop{from{transform:translate(-50%,-62%) scale(.6);opacity:0}}
 .mcStar{font-size:40px;line-height:1}.mcTop{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:#a3662a}#mcName{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:28px;line-height:1.1}#mcSub{font-size:15px;font-weight:800;margin-top:4px}
+#deckMap{top:114px;left:max(8px,env(safe-area-inset-left));background:var(--cream);color:var(--ink);border-radius:12px;box-shadow:0 3px 0 var(--ink);padding:5px 7px;font-size:12px;font-weight:800;line-height:1.15;pointer-events:none;max-width:176px}#deckMap .dk{display:flex;align-items:center;gap:5px;padding:2px 6px;border-radius:8px;opacity:.55;white-space:nowrap}#deckMap .dk.here{background:var(--ink);color:#fff;opacity:1}#deckMap .dk.want{opacity:1;outline:2px solid var(--sun)}#deckMap .go{margin-top:4px;padding:3px 6px;border-radius:8px;background:var(--sun);color:var(--ink);white-space:normal}@media (max-height:480px){#deckMap{top:104px;font-size:11px}}
 #arrow{top:62px;left:max(12px,env(safe-area-inset-left));margin-left:0;width:44px;height:44px;font-size:28px;line-height:44px;text-align:center;background:var(--sun);border:3px solid var(--ink);border-radius:50%;pointer-events:none}
 #cap{left:50%;transform:translateX(-50%);bottom:max(128px,calc(env(safe-area-inset-bottom) + 118px));width:min(92%,560px);background:var(--cream);border:3px solid var(--ink);border-radius:18px;padding:8px 14px;box-shadow:0 5px 0 rgba(0,0,0,.25);cursor:pointer}
 #capWho{font-weight:800;color:#a3662a;font-size:16px}#capText{font-size:19px;line-height:1.3}
@@ -185,6 +187,7 @@ button.mini{font-size:15px;padding:4px 12px;box-shadow:0 3px 0 var(--ink)}button
 </div></div>
 
 <button class="hud" id="goal"></button>
+<div class="hud" id="deckMap" aria-label="Map of the ark's decks"></div>
 <div class="hud" id="lights"></div>
 <button class="hud side" id="bBook" aria-label="Storybook">📖</button>
 <button class="hud side" id="bPause" aria-label="Pause">⏸</button>

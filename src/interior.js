@@ -57,6 +57,14 @@ const inFree=(x,z)=>!inHit(x,z,.36);
    every move was then refused and a reload put the child straight back. Each frame: if the child is inside something solid, step to the nearest clear floor.
    The spot must be clear with a margin and not on the far side of a wall or pen side (nothing tall at the midpoint). */
 const inRoomAt=(x,z)=>{let n=0;for(let d=0;d<8;d++)if(!inHit(x+Math.sin(d*TAU/8)*.35,z+Math.cos(d*TAU/8)*.35,.34))n++;return n};   /* how many of eight directions have room for a step */
+/* v0.38 — where am I, and which deck is the next thing on? A small map of the ark's decks, top deck first: the deck the child is on is filled in,
+   the deck the goal is on is ringed, and when they differ one line says which way to go. It never takes input. */
+const DECK_LABEL={supplies:'🧺 Supplies deck',animals:'🐑 Animal deck',family:'🏠 Family deck',observation:'🔭 Lookout'};
+function deckMap(){const el=$('deckMap');if(!el)return;if(!IN||IN.D.ground||DECK_LEVEL[IN.deck]==null||!playing){if(el.classList.contains('on'))el.classList.remove('on');return}
+  const want=goalRaw().deck||null,here=IN.deck,list=['observation','family','animals','supplies'].filter(k=>M2D[k]&&DECK_LEVEL[k]!=null&&(k!=='observation'||here===k||want===k||G.mdone.includes('N06')));
+  const key=here+'|'+want+'|'+list.length;if(IN.mapKey!==key){IN.mapKey=key;let html=list.map(k=>'<div class="dk'+(k===here?' here':'')+(k===want&&k!==here?' want':'')+'">'+DECK_LABEL[k]+(k===here?' · you':'')+(k===want&&k!==here?' ⭐':'')+'</div>').join('');
+    if(want&&want!==here&&DECK_LEVEL[want]!=null)html+='<div class="go">'+(DECK_LEVEL[want]>DECK_LEVEL[here]?'⬆️ Go up':'⬇️ Go down')+' to the '+DECK_NAME[want]+'</div>';else if(want==='dry'||(!want&&here))html+=(goalRaw().deck==='dry'?'<div class="go">🚪 Go out through the door</div>':'');el.innerHTML=html}
+  el.classList.add('on')}
 function inNearestFree(x,z){const e=IN.D.anchors.entry;for(const strict of [1,0])for(let r=.15;r<8;r+=.15){const n=Math.max(8,Math.round(r*14));let best=null,bd=1e9;for(let k=0;k<n;k++){const a=k*TAU/n,qx=x+Math.sin(a)*r,qz=z+Math.cos(a)*r;if(!inFree(qx,qz)||(strict&&(inHit((x+qx)/2,(z+qz)/2,.05,true)||inRoomAt(qx,qz)<6)))continue;const d=hyp(qx-e.x,qz-e.z);if(d<bd){bd=d;best={x:qx,z:qz}}}if(best)return best}return null}   /* first choice: the nearest ring with open floor (room to step in at least six of eight directions, no wall between), taking the spot towards the deck's entrance; second choice: any clear floor */
 function inPlace(x,z){P.x=x;P.z=z;P.fy=inFloorAt(x,z);P.y=P.fy;P.jo=0;P.vx=P.vz=0;P.vy=0;P.onG=true}
 function inUnstick(){if(!IN||!IN.ready||inBusy||!inHit(P.x,P.z,.33))return false;const q=inNearestFree(P.x,P.z)||IN.D.anchors.entry;inPlace(q.x,q.z);IN.unstuck=(IN.unstuck||0)+1;return true}
@@ -141,9 +149,9 @@ function inEnter(deck,at,instant){if(!M2||inBusy||!M2D[deck])return Promise.reso
     {const pt=IN.portals.find(q=>hyp(q.a.x-x,q.a.z-z)<.5);if(pt&&!(at&&at.keepFace)){let best=null,bd=-1;for(const dz of ART2?[2.4,-2.4]:[1.5,-1.5]){const qz=pt.a.z+dz;if(!inFree(x,qz))continue;const d=Math.min(...IN.portals.filter(q=>q!==pt).map(q=>hyp(q.a.x-x,q.a.z-qz)));if(d>bd){bd=d;best=qz}}
       if(best!=null){z=best;P.z=z;P.g.position.z=z}P.face=pt.dir>0?-Math.PI/2:Math.PI/2;camYaw=P.face}}   // arriving by a staircase you step off beside its foot, facing along the deck, so the camera has clear room behind you
     P.g.position.set(P.x,P.y,P.z);shadowM.visible=true;
-    if(!G.n03.in){G.n03.in=1}inBusy=false;inLamps();save();ambUpdate();if(deck!=='animals'&&!instant)toast('The '+DECK_NAME[deck]+'.',true);return inFadeTo(0).then(()=>true)})
+    if(!G.n03.in){G.n03.in=1}inBusy=false;inLamps();save();ambUpdate();if(!instant&&DECK_NAME[deck])toast('The '+DECK_NAME[deck]+'.',true);return inFadeTo(0).then(()=>true)})
    .catch(e=>{console.warn('interior not loaded:',e&&e.message||e);inBusy=false;inFadeTo(0);toast('The inside of the ark could not be loaded. Please check the connection and try again.',true);return false})}
-function inExitNow(){if(!IN)return;inDropDeck();inScene.remove(P.g);scene.add(P.g);IN=null;if(P.carry==='item')setCarry(null);inRing.visible=false;
+function inExitNow(){if(!IN)return;$('deckMap').classList.remove('on');inDropDeck();inScene.remove(P.g);scene.add(P.g);IN=null;if(P.carry==='item')setCarry(null);inRing.visible=false;
   const s=NAV.canStand(ENTR.ox,ENTR.oz,ARK.deckY+1)||{y:ARK.deckY};P.x=ENTR.ox;P.z=ENTR.oz;P.fy=s.y;P.y=P.fy;P.jo=0;P.vx=P.vz=0;P.vy=0;P.onG=true;P.act=null;P.face=0;camYaw=0;P.g.position.set(P.x,P.y,P.z);trail.length=0;trail0=0;setShadows();showTiles()}
 function inLeave(){if(!IN||inBusy)return;inBusy=true;AUD.stopVoice();inFadeTo(1,'').then(()=>{inExitNow();G.in=null;inBusy=false;save();ambUpdate();inFadeTo(0)})}
 // ---- every frame while inside
@@ -151,6 +159,7 @@ function inLamps(){const L=IN.D.lights.map(l=>({l,d:hyp(l.x-P.x,l.z-P.z)})).sort
 function updInterior(dt){
   inUnstick();
   resUpdate(dt);
+  if((IN.mapT=(IN.mapT||0)-dt)<=0){IN.mapT=.4;deckMap()}
   if(IN.deck==='dry'&&artSky&&artSky.isTexture&&inScene.background!==artSky)inScene.background=artSky;   /* v0.34: dry land is under the same painted sky as the valley (set here because the sky may finish loading after the scene is built); the haze colour still tints the distance */
   inCamStep(dt);updAboard(dt);updVoyage(dt);
   if((IN.lampT-=dt)<=0){IN.lampT=.35;inLamps()}
@@ -177,15 +186,15 @@ const camTier=k=>k<0?9:k/3|0, camMid=k=>k>=0&&CAM_TRY[k][1]===0;
    One steady third-person view: always behind the way the camera is turned, same distance, never swinging to a side and never the look-down view.
    It gives way only to the hull itself (it comes closer when the child backs against a wall, down to 1.4 m, still over the shoulder).
    Posts, rails, pen fronts, stairs and inner walls do not move the camera: whatever stands between the lens and the child is drawn see-through
-   (a dithered hole around the line of sight, done in the materials: SEE). The floor is never cut.
+   (a soft fade around the line of sight, done in the materials: SEE). The floor is never cut.
    The older camera is kept for the outdoor scenes (dry land, lookout) and for the older automated checks, which describe it. */
 const SEE={uSeeC:{value:new THREE.Vector3()},uSeeOn:{value:0},uSeeFloor:{value:0}};
 function seePatch(root){root.traverse(o=>{if(!o.isMesh||!o.material||o.material===inLampMat)return;const m=o.material;if(m.userData.see||!m.isMeshLambertMaterial)return;m.userData.see=1;const prev=m.onBeforeCompile,key=m.customProgramCacheKey?m.customProgramCacheKey():'';
   m.onBeforeCompile=(sh,r)=>{if(prev)prev(sh,r);sh.uniforms.uSeeC=SEE.uSeeC;sh.uniforms.uSeeOn=SEE.uSeeOn;sh.uniforms.uSeeFloor=SEE.uSeeFloor;
     sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying float vSeeY;').replace('#include <project_vertex>','#include <project_vertex>\nvSeeY=(modelMatrix*vec4(transformed,1.0)).y;');
     sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying float vSeeY;uniform vec3 uSeeC;uniform float uSeeOn;uniform float uSeeFloor;')
-      .replace('#include <clipping_planes_fragment>','#include <clipping_planes_fragment>\nif(uSeeOn>0.5&&vSeeY>uSeeFloor){vec3 sp=-vViewPosition;float st=dot(sp,uSeeC)/dot(uSeeC,uSeeC);if(st>0.0&&st<0.88){float sd=length(sp-uSeeC*st);float sr=mix(1.3,1.15,st);if(sd<sr){float se=sd/sr;float pat=mod(floor(gl_FragCoord.x)+floor(gl_FragCoord.y),2.0);if(se<0.7||pat<0.5)discard;}}}')};
-  m.customProgramCacheKey=()=>key+'|see';m.needsUpdate=true})}
+      .replace('#include <clipping_planes_fragment>','#include <clipping_planes_fragment>\nfloat seeA=1.0;if(uSeeOn>0.5&&vSeeY>uSeeFloor){vec3 sp=-vViewPosition;float st=dot(sp,uSeeC)/dot(uSeeC,uSeeC);if(st>0.0&&st<0.88){float sd=length(sp-uSeeC*st);float sr=mix(1.3,1.15,st);if(sd<sr){float ign=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(0.06711056,0.00583715))));seeA=clamp(smoothstep(0.5,1.0,sd/sr)+(ign-0.5)*0.22,0.0,1.0);if(seeA<0.04)discard;}}}').replace('#include <output_fragment>','#include <output_fragment>\ngl_FragColor.a*=seeA;')};
+  m.customProgramCacheKey=()=>key+'|see';m.alphaToCoverage=true;m.needsUpdate=true})}   /* v0.38: a soft fade, not a dotted cut. Done with multisample coverage (alpha to coverage), so nothing has to be sorted or blended and nothing behind goes dark: what is in the way thins out to nothing in the middle of the line of sight and back to solid at its edge. Where a device gives no multisampling it becomes a clean round opening instead. */
 const camNew=()=>!!IN&&!IN.D.ground&&!(window.__LL_TEST&&!window.__LL_CAM2);
 function inCamStep2(dt,force){const D=IN.D,b=D.bounds,base=D.floorY,top=base+D.wallHeight-.55,ty=P.y+1.0;camPitch=clamp(camPitch,.1,.5);
   const cp=Math.cos(camPitch),sp=Math.sin(camPitch),sy=Math.sin(camYaw),cy=Math.cos(camYaw),want=innerHeight>innerWidth?4.7:4.2,m=.5;
