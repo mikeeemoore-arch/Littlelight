@@ -69,7 +69,7 @@ button.mini{font-size:15px;padding:4px 12px;box-shadow:0 3px 0 var(--ink)}button
 #goal{top:max(8px,env(safe-area-inset-top));left:max(8px,env(safe-area-inset-left));max-width:min(calc(100vw - 132px),440px);background:var(--cream);color:var(--ink);font-size:15px;line-height:1.2;text-align:left;padding:6px 12px;border-radius:14px;box-shadow:0 3px 0 rgba(0,0,0,.3)}
 #lights{top:calc(max(8px,env(safe-area-inset-top)) + 56px);right:max(8px,env(safe-area-inset-right));background:var(--ink);color:#fff;font-weight:800;font-size:15px;border-radius:12px;padding:6px 10px}
 .side{top:max(8px,env(safe-area-inset-top));width:48px;height:48px;padding:0;font-size:22px;border-radius:14px;background:#fff;color:var(--ink);box-shadow:0 3px 0 var(--ink)}
-#bBook{right:calc(max(8px,env(safe-area-inset-right)) + 54px)}#bPause{right:max(8px,env(safe-area-inset-right))}
+#bBook{right:calc(max(8px,env(safe-area-inset-right)) + 54px)}#bCam{top:calc(max(8px,env(safe-area-inset-top)) + 96px);right:max(8px,env(safe-area-inset-right));width:44px;height:44px;padding:0;font-size:20px;border-radius:14px;background:#fff;color:var(--ink);box-shadow:0 3px 0 var(--ink)}#bPause{right:max(8px,env(safe-area-inset-right))}
 #bBook.new{background:var(--sun);animation:pulse 1s infinite}
 @keyframes pulse{50%{transform:scale(1.12)}}
 #toast{top:64px;left:50%;transform:translateX(-50%);max-width:86%;background:var(--ink);color:#fff;border-radius:14px;padding:7px 14px;font-size:16px;font-weight:800;text-align:center;pointer-events:none}
@@ -128,7 +128,7 @@ button.mini{font-size:15px;padding:4px 12px;box-shadow:0 3px 0 var(--ink)}button
   <div class="vols"><label>🗣️ Voices<input type="range" id="vVoice" min="0" max="100" step="5"></label><label>🔔 Sounds<input type="range" id="vSfx" min="0" max="100" step="5"></label><label>🌿 Valley and ark<input type="range" id="vAmb" min="0" max="100" step="5"></label><label class="off">🎵 Music (none yet)<input type="range" id="vMusic" min="0" max="100" step="5" disabled></label></div>
   <h3>How to play</h3>
   <div class="small"><b>Touch:</b> left thumb moves, drag the right side to look, Jump button, 🏃 run on or off, gold button to do things.<br><b>Keyboard:</b> WASD or arrows, drag the mouse to look, Space jumps, E does things, Shift runs, Tab opens the book, M opens the map, Esc pauses.<br><b>Controller:</b> left stick moves, right stick looks, ✕ (bottom button) jumps, ▢ (left button) does things, hold R2 or click the left stick to run, Options pauses.</div>
-  <div class="row" style="justify-content:flex-start;margin-top:12px"><button class="plain" id="bGrown2">For grown-ups</button><button class="warn" id="bReset">Start over</button></div>
+  <div class="row" style="justify-content:flex-start;margin-top:12px"><button class="plain" id="bStuck">🆘 I'm stuck</button><button class="plain" id="bGrown2">For grown-ups</button><button class="warn" id="bReset">Start over</button></div>
   <div class="small" style="margin-top:8px;color:#8d8170">Little Light · test build <span class="ver"></span> · saves on this device</div>
 </div></div>
 
@@ -188,6 +188,7 @@ button.mini{font-size:15px;padding:4px 12px;box-shadow:0 3px 0 var(--ink)}button
 <div class="hud" id="lights"></div>
 <button class="hud side" id="bBook" aria-label="Storybook">📖</button>
 <button class="hud side" id="bPause" aria-label="Pause">⏸</button>
+<button class="hud" id="bCam" aria-label="Camera behind me">🎥</button>
 <div class="hud" id="toast"></div>
 <div class="hud" id="mc"><img id="mcPic" alt="" style="display:none"><div class="mcStar">⭐</div><div class="mcTop">Mission complete</div><div id="mcName"></div><div id="mcSub"></div></div>
 <div class="hud" id="arrow">⬆</div>

@@ -1,5 +1,5 @@
 "use strict";
-const $=id=>document.getElementById(id),VER='0.35.1',SAVE='little-light-save',TAU=Math.PI*2;
+const $=id=>document.getElementById(id),VER='0.36.0',SAVE='little-light-save',TAU=Math.PI*2;
 const rnd=(a,b)=>a+Math.random()*(b-a),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),hyp=Math.hypot;
 let seed=11;const R=()=>(seed=(seed*16807)%2147483647)/2147483647;
 
@@ -949,6 +949,7 @@ function update(dt){
   let m=hyp(jx,jy),moving=false;const run=P.sprint||keys.shift||padRun,two=twoHand();
   let wx=0,wz=0;if(m>.14){if(m>1){jx/=m;jy/=m;m=1}const my=mvYaw(),fx=Math.sin(my),fz=Math.cos(my),sp=(run?(two?4.6:5.8):(nearShy?1.6:3.4))*Math.min(1,m*1.15)*(dev&&devFast?3:1);wx=(fx*jy-fz*jx)/m*sp;wz=(fz*jy+fx*jx)/m*sp}
   const rev=m>.14&&wx*P.vx+wz*P.vz<0,k=1-Math.exp(-dt*(m>.14?(rev?16:9):13)),pvx=P.vx,pvz=P.vz;P.vx+=(wx-P.vx)*k;P.vz+=(wz-P.vz)*k;                 // ease in and out instead of snapping to full speed
+  stuckWatch(dt,m>.3);
   if(hyp(P.vx,P.vz)>.05){let f=IN?inMove(P,P.vx*dt,P.vz*dt):NAV.moveGrounded({x:P.x,y:P.fy,z:P.z},P.vx*dt,P.vz*dt);
     /* Forgiving steering (valley and, from v0.34, inside the ark): when a tree, rock or wall corner stops most of a step and the stick is still pushed, try the same step turned a little to either side and take the one that gets furthest the way the child wants to go. A young child pushes "that way" and walks round the obstacle instead of running on the spot. */
     if(m>.3&&P.onG&&(!window.__LL_TEST||window.__LL_ASSIST)){const sp0=hyp(P.vx,P.vz),ux=P.vx/sp0,uz=P.vz/sp0,prog=q=>((q.x-P.x)*ux+(q.z-P.z)*uz)/(sp0*dt);let best=prog(f);
@@ -1285,7 +1286,11 @@ const DEVS=[['N01: fresh start in the meadow',s=>{s.talk=0;s.n01={cp:[],give:0,f
  ['N05: list read, 3 of 6 on the shelves (supplies deck)',s=>{DONE3(s);s.pairs={sheep:[1,1],goat:[1,1],deer:[1,1]};s.deer=1;s.deerT=1;s.deck=1;s.board=1;s.mdone=['N01','N02','N03','N04'];s.n05={led:1,del:['n05_grain_1','n05_fruit_1','n05_water_1'],gates:[],done:0};s.in={d:'supplies',x:0,z:1.5}}],
  ['N05: all on the shelves, gates open (animal deck)',s=>{DONE3(s);s.pairs={sheep:[1,1],goat:[1,1],deer:[1,1]};s.deer=1;s.deerT=1;s.deck=1;s.board=1;s.mdone=['N01','N02','N03','N04'];s.n05={led:1,del:['n05_grain_1','n05_grain_2','n05_fruit_1','n05_fruit_2','n05_water_1','n05_water_2'],gates:[],done:0};s.in={d:'animals',x:0,z:1.5}}],
  ['N06: N05 done, rain not started (animal deck)',s=>{DONE3(s);s.pairs={sheep:[1,1],goat:[1,1],deer:[1,1]};s.deer=1;s.deerT=1;s.deck=1;s.board=1;s.mdone=['N01','N02','N03','N04','N05'];s.n05={led:1,del:['n05_grain_1','n05_grain_2','n05_fruit_1','n05_fruit_2','n05_water_1','n05_water_2'],gates:['sheep','goat','deer'],done:1};s.n06={rain:0,pet:0,care:[],basket:0,fam:0,done:0};s.in={d:'animals',x:0,z:1.5}}],
- ['N06: raining, two animals cared for (animal deck)',s=>{DONE3(s);s.pairs={sheep:[1,1],goat:[1,1],deer:[1,1]};s.deer=1;s.deerT=1;s.deck=1;s.board=1;s.mdone=['N01','N02','N03','N04','N05'];s.n05={led:1,del:['n05_grain_1','n05_grain_2','n05_fruit_1','n05_fruit_2','n05_water_1','n05_water_2'],gates:['sheep','goat','deer'],done:1};s.n06={rain:1,pet:3,care:['sheep','goat'],basket:0,fam:0,done:0};s.in={d:'animals',x:0,z:1.5}}]];
+ ['N06: raining, two animals cared for (animal deck)',s=>{DONE3(s);s.pairs={sheep:[1,1],goat:[1,1],deer:[1,1]};s.deer=1;s.deerT=1;s.deck=1;s.board=1;s.mdone=['N01','N02','N03','N04','N05'];s.n05={led:1,del:['n05_grain_1','n05_grain_2','n05_fruit_1','n05_fruit_2','n05_water_1','n05_water_2'],gates:['sheep','goat','deer'],done:1};s.n06={rain:1,pet:3,care:['sheep','goat'],basket:0,fam:0,done:0};s.in={d:'animals',x:0,z:1.5}}],
+ ['N07: flood mission done, lookout not started (animal deck)',s=>{DONE3(s);s.pairs={sheep:[1,1],goat:[1,1],deer:[1,1]};s.deer=1;s.deerT=1;s.deck=1;s.board=1;s.n05={led:1,del:['n05_grain_1','n05_grain_2','n05_fruit_1','n05_fruit_2','n05_water_1','n05_water_2'],gates:['sheep','goat','deer'],done:1};s.n06={rain:1,pet:3,care:['sheep','goat','deer'],basket:1,fam:1,done:1};s.mdone=['N01','N02','N03','N04','N05','N06'];s.n07={wl:0,br:0,bird:0,sort:0,brace:0,dry:0,done:0};s.in={d:'animals',x:0,z:1.5}}],
+ ['N07: birds sent, land is dry (animal deck)',s=>{DONE3(s);s.pairs={sheep:[1,1],goat:[1,1],deer:[1,1]};s.deer=1;s.deerT=1;s.deck=1;s.board=1;s.n05={led:1,del:['n05_grain_1','n05_grain_2','n05_fruit_1','n05_fruit_2','n05_water_1','n05_water_2'],gates:['sheep','goat','deer'],done:1};s.n06={rain:1,pet:3,care:['sheep','goat','deer'],basket:1,fam:1,done:1};s.mdone=['N01','N02','N03','N04','N05','N06'];s.n07={wl:1,br:1,bird:4,sort:1,brace:1,dry:0,done:0};s.in={d:'animals',x:0,z:1.5}}],
+ ['N08: voyage over, door not yet opened (animal deck)',s=>{DONE3(s);s.pairs={sheep:[1,1],goat:[1,1],deer:[1,1]};s.deer=1;s.deerT=1;s.deck=1;s.board=1;s.n05={led:1,del:['n05_grain_1','n05_grain_2','n05_fruit_1','n05_fruit_2','n05_water_1','n05_water_2'],gates:['sheep','goat','deer'],done:1};s.n06={rain:1,pet:3,care:['sheep','goat','deer'],basket:1,fam:1,done:1};s.n07={wl:1,br:1,bird:4,sort:1,brace:1,dry:1,done:1};s.mdone=['N01','N02','N03','N04','N05','N06','N07'];s.n08={out:[],plant:0,bow:0,done:0};s.in={d:'animals',x:0,z:1.5}}],
+ ['N08: animals out, seedling to plant (dry land)',s=>{DONE3(s);s.pairs={sheep:[1,1],goat:[1,1],deer:[1,1]};s.deer=1;s.deerT=1;s.deck=1;s.board=1;s.n05={led:1,del:['n05_grain_1','n05_grain_2','n05_fruit_1','n05_fruit_2','n05_water_1','n05_water_2'],gates:['sheep','goat','deer'],done:1};s.n06={rain:1,pet:3,care:['sheep','goat','deer'],basket:1,fam:1,done:1};s.n07={wl:1,br:1,bird:4,sort:1,brace:1,dry:1,done:1};s.mdone=['N01','N02','N03','N04','N05','N06','N07'];s.n08={out:['sheep','goat','deer'],plant:0,bow:0,done:0};s.in={d:'dry'}}]];
 function devGo(i){if(!dev)dev={real:JSON.stringify(G)};const s=JSON.parse(dev.real);s.cheer=0;s.in=null;if(!s.n03)s.n03=N3NEW();DEVS[i][1](s);s.mshown=MISSIONS.filter(m=>m.id).map(m=>m.id).filter(id=>{const keep=G;G=s;const d=MISSIONS.find(m=>m.id===id).done();G=keep;return d});s.mdone=[...new Set([...(s.mdone||[]),...s.mshown])];G=s;applySave();capQ=[];nextCap();$('dev').classList.remove('on');modal=false;toast('Test mode: '+DEVS[i][0],true)}
 function devExit(){AUD.stopVoice();devFast=false;window.__GQ=devWas?devWas.gq:null;if(devHud){devHud=false;$('devHud').style.display='none'}if(dev){G=JSON.parse(dev.real);dev=null;applySave()}if(devWas){G.gfx=devWas.gfx;G.grass=devWas.grass;devWas=null}setGfx(G.gfx||'auto');setGrass(G.grass!==0);   // forced quality step, live numbers, fast walking and any graphics change made in the panel are all undone
   $('dev').classList.remove('on');modal=['book','pause','grown','confirm'].some(s=>$(s).classList.contains('on'));toast('Back to your real game.',true)}
@@ -1314,7 +1319,7 @@ function devOpen(){if(!devWas)devWas={gfx:G.gfx,grass:G.grass,gq:window.__GQ==nu
 addEventListener('keydown',e=>{if(e.key==='`'&&playing&&!$('dev').classList.contains('on'))devOpen()});
 let devTaps=0,devTapT=0;$('fps').onclick=()=>{const n=performance.now();devTaps=n-devTapT<1500?devTaps+1:1;devTapT=n;if(devTaps>=5){devTaps=0;devOpen()}};
 
-function play(){if(/dev/i.test(location.hash+location.search))setTimeout(devOpen,400);$('title').classList.remove('on');playing=true;modal=false;['goal','lights','bBook','bPause','jump','sprint','fps'].forEach(id=>$(id).classList.add('on'));
+function play(){if(/dev/i.test(location.hash+location.search))setTimeout(devOpen,400);$('title').classList.remove('on');playing=true;modal=false;['goal','lights','bBook','bPause','bCam','jump','sprint','fps'].forEach(id=>$(id).classList.add('on'));
   if(!G.seen){G.seen=1;if(!IN&&(!window.__LL_TEST||window.__LL_INTRO))CAMS.intro=0;toast('Look around! The ark is far ahead, and the meadow is full of life.',true)}}
 $('bPlay').onclick=()=>{ambStart();sfx.tap();play()};
 $('act').onclick=()=>{if(ctx&&!modal)ctx.fn()};
@@ -1323,7 +1328,22 @@ $('sprint').onclick=toggleSprint;
 $('goal').onclick=()=>{LLS.hints.since=0;stepHint()};
 $('cap').onclick=nextCap;
 $('bBook').onclick=()=>{$('bBook').classList.remove('new');openScreen('book');drawBook()};document.querySelectorAll('#bookTabs button').forEach(b=>b.onclick=()=>drawBook(b.dataset.t));$('bGfx').onclick=()=>{setGfx({auto:'high',high:'low',low:'auto'}[G.gfx]||'auto');save()};$('bBookBack').onclick=()=>{AUD.stopVoice();closeScreen('book')};
-$('bPause').onclick=()=>{save();openScreen('pause')};$('bResume').onclick=()=>closeScreen('pause');
+$('bPause').onclick=()=>{save();openScreen('pause')};
+/* v0.36 — "I'm stuck": a child-sized way out that keeps all progress. Inside the ark it goes to the deck's entrance; in the valley to the nearest marked place on a road.
+   Also automatic in the valley: if the child is pushing and cannot move a step in any of eight directions, it is moved to the nearest standable ground. */
+function valleyFree(x,z){for(let r=.4;r<14;r+=.4){const n=Math.max(8,Math.round(r*6));for(let k=0;k<n;k++){const a=k*TAU/n,qx=x+Math.sin(a)*r,qz=z+Math.cos(a)*r,s=NAV.surfaceAt(qx,qz,Infinity);if(!s||!isFinite(s.y))continue;let ok=0;for(let d=0;d<8;d++){const m=NAV.moveGrounded({x:qx,y:s.y,z:qz},Math.sin(d*TAU/8)*.3,Math.cos(d*TAU/8)*.3);if(hyp(m.x-qx,m.z-qz)>.2)ok++}if(ok>=5&&!(NAV.riverAt&&NAV.riverAt(qx,qz)))return{x:qx,y:s.y,z:qz}}}return null}
+function valleyPlace(q){P.x=q.x;P.z=q.z;P.fy=P.y=q.y;P.vx=P.vz=0;P.vy=0;P.jo=0;P.onG=true}
+function valleyTrapped(){for(let d=0;d<8;d++){const m=NAV.moveGrounded({x:P.x,y:P.fy,z:P.z},Math.sin(d*TAU/8)*.3,Math.cos(d*TAU/8)*.3);if(hyp(m.x-P.x,m.z-P.z)>.04)return false}return true}
+let stuckT=0,stuckN=0;
+let stuckX=0,stuckZ=0;function stuckWatch(dt,pushing){const moved=hyp(P.x-stuckX,P.z-stuckZ);stuckX=P.x;stuckZ=P.z;if(IN||!P.onG||!pushing||moved>.002){stuckT=0;return}if((stuckT+=dt)<.7)return;stuckT=0;if(valleyTrapped()){const q=valleyFree(P.x,P.z);if(q){valleyPlace(q);stuckN++}}}
+function rescue(){let ok=false;if(IN)ok=inRescue();else{let best=null,bd=1e9;for(const k in AN){const a=AN[k];if(!a||a.x==null)continue;const d=hyp(a.x-P.x,a.z-P.z);if(d<bd&&d<140){const q=valleyFree(a.x,a.z);if(q&&hyp(q.x-a.x,q.z-a.z)<3){bd=d;best=q}}}if(!best)best=valleyFree(P.x,P.z);if(best){valleyPlace(best);ok=true}}
+  if(ok){if(P.carry&&!IN){/* keep what is carried */}save();toast('There you go. Everything you did is saved.',true)}return ok}
+$('bStuck').onclick=()=>{closeScreen('pause');rescue()};
+/* v0.36 — camera behind me: one tap puts the camera back behind the child at the ordinary height, wherever it had been dragged */
+function camRecenter(){camYaw=P.face;camPitch=.2;CAMS.look=-9;CAMS.snap=true;if(IN){IN.camK=null;IN.cs=null}}
+$('bCam').onclick=e=>{e.stopPropagation();camRecenter()};$('bCam').addEventListener('pointerdown',e=>e.stopPropagation());
+
+$('bResume').onclick=()=>closeScreen('pause');
 $('bSound').onclick=()=>{setSound(!G.sound);if(G.sound)ambStart();save()};
 [['vVoice','voice'],['vSfx','sfx'],['vAmb','amb'],['vMusic','music']].forEach(([id,k])=>{const e=$(id);if(!e)return;e.oninput=()=>{G.aud[k]=+e.value/100;applyAudio()};e.onchange=()=>{save();if(k==='sfx'){AUD.resume();sfx.tap();if($('pause').classList.contains('on'))setTimeout(()=>AUD.pause(),400)}}});   // moving the effects slider lets you hear the new level
 /* The audition list: every recording that is new and not yet approved. Nothing here changes the game: marks are kept on this device (AUDKEY) so they can be copied into a message. */
@@ -1349,7 +1369,7 @@ function restoreCode(code){const m=/^\s*LL1\.([A-Za-z0-9+/=]+)\s*$/.exec(code||'
 if($('bBackup')){$('bBackup').onclick=()=>{const t=$('backupBox');t.value=backupCode();t.style.display='block';t.focus();t.select();let copied=false;try{copied=document.execCommand('copy')}catch(e){}if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t.value).then(()=>{$('backupMsg').textContent='Copied. Paste it somewhere safe, like a note or an email to yourself.'}).catch(()=>{});$('backupMsg').textContent=copied?'Copied. Paste it somewhere safe, like a note or an email to yourself.':'Select all of the code and copy it somewhere safe.'};
   $('bRestore').onclick=()=>{const t=$('backupBox');if(t.style.display!=='block'||!/^\s*LL1\./.test(t.value)){t.style.display='block';t.value='';t.placeholder='Paste a backup code here, then press Restore again.';t.focus();$('backupMsg').textContent='Paste the code, then press Restore again.';return}
     const err=restoreCode(t.value);if(err){$('backupMsg').textContent=err;return}$('backupMsg').textContent='Restored. Loading…';window.__noSaveOnExit=true;setTimeout(()=>location.reload(),600)}}
-window.__backup={backupCode,restoreCode};const setFollow=on=>{G.follow=on?1:0;$('bFollow').textContent=on?'🎥 Camera follows: on':'🎥 Camera follows: off'};$('bFollow').onclick=()=>{setFollow(G.follow===0);save()};window.__setFollow=setFollow;
+window.__backup={backupCode,restoreCode};window.__rescue={rescue,valleyTrapped,valleyFree,get stuckN(){return stuckN}};const setFollow=on=>{G.follow=on?1:0;$('bFollow').textContent=on?'🎥 Camera follows: on':'🎥 Camera follows: off'};$('bFollow').onclick=()=>{setFollow(G.follow===0);save()};window.__setFollow=setFollow;
 $('bVoice0').onclick=()=>setVoice(!G.voice);$('bVoice1').onclick=()=>{setVoice(!G.voice);save()};
 $('bGrown').onclick=()=>{$('grown').classList.add('on');drawAudition()};$('bGrown2').onclick=()=>{$('grown').classList.add('on');drawAudition()};$('calmBox').onchange=()=>{G.calm=$('calmBox').checked?1:0;save();ambUpdate()};$('bLedOk').onclick=()=>{closeScreen('ledger');sfx.tap()};$('bGrownBack').onclick=()=>{AUD.stopAudition();$('grown').classList.remove('on')};
 $('bReset').onclick=()=>$('confirm').classList.add('on');$('bNo').onclick=()=>$('confirm').classList.remove('on');

@@ -45,7 +45,7 @@ LLM.n03 = [
     miniOpts: { icon: '💧', title: 'Hold to pour. Let go at the line.', done: 'Fresh, cool water!', full: 'Full to the top!' }, later: 'The trough is in its stall. Fill it when you are ready.', cheer: 'Fresh water for the goats!' },
   { id: 'food', pickup: 'n03_food', stall: 'deer', who: '🦌', whoName: 'deer', item: 'food_bin_empty', placed: null, result: 'food_bin_empty', carryScale: 0.52, showStall: false,
     icon: '🌾', take: 'Pick up the food bin', takeHint: 'The food bin is beside the door. Press the gold button to pick it up.',
-    carry: 'Find the stall that still needs a food bin', carryHint: 'Two stalls are ready. Which animal has nothing yet? Look at the pictures above the gates: the deer 🦌.', wrong: 'Which stall has no food bin yet?',
+    carry: 'Find the stall that still needs a food bin', carryHint: 'Which animal has no food yet? Look at the pictures above the gates: the deer 🦌.', wrong: 'Which stall has no food bin yet?',
     mini: null, cheer: 'Now the deer have a place for their food!' }
 ];
 LLM.missions = {

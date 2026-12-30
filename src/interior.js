@@ -53,6 +53,15 @@ function inHit(x,z,r,high){const b=IN.D.bounds;if(x<b[0]+r||x>b[1]-r||z<b[2]+r||
 function inMove(p,dx,dz){const r=.34,n=Math.max(1,Math.ceil(hyp(dx,dz)/.12));let x=p.x,z=p.z;dx/=n;dz/=n;
   for(let i=0;i<n;i++){if(!inHit(x+dx,z+dz,r)){x+=dx;z+=dz}else if(!inHit(x+dx,z,r))x+=dx;else if(!inHit(x,z+dz,r))z+=dz}return{x,y:inFloorAt(x,z),z}}
 const inFree=(x,z)=>!inHit(x,z,.36);
+/* v0.36 — never trapped. Things appear while you play (a finished bed, a full trough, a person arriving), and one of them could appear where the child stands;
+   every move was then refused and a reload put the child straight back. Each frame: if the child is inside something solid, step to the nearest clear floor.
+   The spot must be clear with a margin and not on the far side of a wall or pen side (nothing tall at the midpoint). */
+const inRoomAt=(x,z)=>{let n=0;for(let d=0;d<8;d++)if(!inHit(x+Math.sin(d*TAU/8)*.35,z+Math.cos(d*TAU/8)*.35,.34))n++;return n};   /* how many of eight directions have room for a step */
+function inNearestFree(x,z){const e=IN.D.anchors.entry;for(const strict of [1,0])for(let r=.15;r<8;r+=.15){const n=Math.max(8,Math.round(r*14));let best=null,bd=1e9;for(let k=0;k<n;k++){const a=k*TAU/n,qx=x+Math.sin(a)*r,qz=z+Math.cos(a)*r;if(!inFree(qx,qz)||(strict&&(inHit((x+qx)/2,(z+qz)/2,.05,true)||inRoomAt(qx,qz)<6)))continue;const d=hyp(qx-e.x,qz-e.z);if(d<bd){bd=d;best={x:qx,z:qz}}}if(best)return best}return null}   /* first choice: the nearest ring with open floor (room to step in at least six of eight directions, no wall between), taking the spot towards the deck's entrance; second choice: any clear floor */
+function inPlace(x,z){P.x=x;P.z=z;P.fy=inFloorAt(x,z);P.y=P.fy;P.jo=0;P.vx=P.vz=0;P.vy=0;P.onG=true}
+function inUnstick(){if(!IN||!IN.ready||inBusy||!inHit(P.x,P.z,.33))return false;const q=inNearestFree(P.x,P.z)||IN.D.anchors.entry;inPlace(q.x,q.z);IN.unstuck=(IN.unstuck||0)+1;return true}
+/* the grown-up-free way out: back to where this deck is entered, which is always clear floor */
+function inRescue(){if(!IN)return false;const e=IN.D.anchors.entry,q=inFree(e.x,e.z)?e:(inNearestFree(e.x,e.z)||e);inPlace(q.x,q.z);return true}
 const inStall=()=>{if(!IN||IN.deck!=='animals'||P.z<3.45)return null;for(const t of N3){const g=IN.D.anchors[t.stall+'_gate'];if(Math.abs(P.x-g.x)<5.3)return t.stall}return null};
 // ---- stairs and hatches: every marked way between decks, and the way out, is a built thing you can see from across the deck.
 // They are put together from the pack's own timber beam (ramp_brace), fence panel (gate) and lantern, so they match the rest of the ship.
@@ -116,7 +125,7 @@ function inSign(emoji,arrow){return tex((x,s)=>{x.fillStyle='#fff6df';x.strokeSt
 function inShowN03(){if(!IN||IN.deck!=='animals')return;const o=IN.objs,n=G.n03;IN.cols=IN.cols.filter(c=>!c.item);
   N3.forEach(t=>{const st=n[t.id]||0,carried=P.carry==='item'&&P.carryId===t.id,pk=o['pick_'+t.id],pl=o['placed_'+t.id],dn=o['done_'+t.id];
     if(pk){pk.visible=st===0&&!carried;if(pk.visible)IN.cols.push({item:1,low:true,x:pk.position.x,z:pk.position.z,halfX:.3,halfZ:.3})}
-    if(pl)pl.visible=st===1;if(dn)dn.visible=st>=2;if(st>=1){const f=IN.D.anchors[t.stall+'_fixture'];IN.cols.push({item:1,low:true,x:f.x,z:f.z,halfX:.55,halfZ:.4})}})}
+    if(pl)pl.visible=st===1;if(dn)dn.visible=st>=2;if(st>=1&&t.id!=='bed'){const f=IN.D.anchors[t.stall+'_fixture'];IN.cols.push({item:1,low:true,x:f.x,z:f.z,halfX:.55,halfZ:.4})}})}   /* v0.36: the straw bed is flat and is walked over, not round (it used to turn solid under the child who had just raked it: the trap ChatGPT found). Trough and bin stay solid; inUnstick covers the child standing where one appears. */
 function inDropDeck(){if(!IN)return;inFailHide();boardLift();famLift();if(helper&&helper.g.parent)helper.g.parent.remove(helper.g);if(helper)helper.g.visible=false;inScene.remove(IN.group);
   if(IN.root)IN.root.traverse(o=>{if(o.isMesh){o.geometry.dispose();const m=o.material;if(m&&m!==inLampMat){if(m.map){m.map.dispose();m.map=null}m.dispose()}if(o.userData.src){lambertCache.delete(o.userData.src);if(o.userData.src.map)o.userData.src.map.dispose();o.userData.src.dispose();o.userData.src=null}}});   // the deck owns its geometry, its materials and its wood texture: all are released, and forgotten by the material cache
   IN.group.traverse(o=>{if(o.isSprite&&o.material){if(o.material.map&&o.material.map!==inGlowTex)o.material.map.dispose();o.material.dispose()}else if(o.isMesh&&o.geometry&&o.geometry.type==='PlaneGeometry'){o.geometry.dispose();o.material.dispose()}});delete inGltf[IN.file]}   // the deck's meshes are released; props and the helper are tiny and stay ready
@@ -140,6 +149,7 @@ function inLeave(){if(!IN||inBusy)return;inBusy=true;AUD.stopVoice();inFadeTo(1,
 // ---- every frame while inside
 function inLamps(){const L=IN.D.lights.map(l=>({l,d:hyp(l.x-P.x,l.z-P.z)})).sort((a,b)=>a.d-b.d),n=IN.nLights||4;for(let i=0;i<inLights.length;i++){const q=L[i];if(q&&i<n){inLights[i].position.set(q.l.x,q.l.y-.3,q.l.z*.9);inLights[i].visible=true}else inLights[i].visible=false}}
 function updInterior(dt){
+  inUnstick();
   if(IN.deck==='dry'&&artSky&&artSky.isTexture&&inScene.background!==artSky)inScene.background=artSky;   /* v0.34: dry land is under the same painted sky as the valley (set here because the sky may finish loading after the scene is built); the haze colour still tints the distance */
   inCamStep(dt);updAboard(dt);updVoyage(dt);
   if((IN.lampT-=dt)<=0){IN.lampT=.35;inLamps()}
