@@ -1,0 +1,485 @@
+{
+  "pack": "Little Light Ark Animals 05",
+  "assets": [
+    {
+      "path": "models/mobile/elephant_a.glb",
+      "triangles": 6170,
+      "draw_calls": 10,
+      "bounds_m": [
+        [
+          -1.0457,
+          -0.0,
+          -1.3646
+        ],
+        [
+          1.0457,
+          2.25,
+          1.9169
+        ]
+      ],
+      "size_bytes": 377812,
+      "sha256": "68449f0e104153b38c03bd5f16e475c8ae51742f42e50c7a24caccc8ad212bc9",
+      "clips": {
+        "Idle": 4.0,
+        "Walk": 1.24,
+        "Look": 2.4,
+        "Graze": 4.6
+      },
+      "species": "elephant",
+      "variant": "elephant_a",
+      "quality": "mobile",
+      "forward": "+Z",
+      "up": "+Y"
+    },
+    {
+      "path": "models/mobile/elephant_b.glb",
+      "triangles": 6170,
+      "draw_calls": 10,
+      "bounds_m": [
+        [
+          -1.0457,
+          -0.0,
+          -1.3646
+        ],
+        [
+          1.0457,
+          2.25,
+          1.9061
+        ]
+      ],
+      "size_bytes": 376184,
+      "sha256": "300521c1a9bbbba28b14d8c1e84c5a3b76143608b498023c5dfa91050ad96e99",
+      "clips": {
+        "Idle": 4.0,
+        "Walk": 1.24,
+        "Look": 2.4,
+        "Graze": 4.6
+      },
+      "species": "elephant",
+      "variant": "elephant_b",
+      "quality": "mobile",
+      "forward": "+Z",
+      "up": "+Y"
+    },
+    {
+      "path": "models/mobile/giraffe_a.glb",
+      "triangles": 4866,
+      "draw_calls": 8,
+      "bounds_m": [
+        [
+          -0.4485,
+          -0.0,
+          -1.188
+        ],
+        [
+          0.46,
+          3.554,
+          1.6277
+        ]
+      ],
+      "size_bytes": 326692,
+      "sha256": "7234bc36ca25428969abbf84733d4f167d3844348c0446ab8bfd10aee17d1bf5",
+      "clips": {
+        "Idle": 4.0,
+        "Walk": 1.24,
+        "Look": 2.4,
+        "Graze": 4.6
+      },
+      "species": "giraffe",
+      "variant": "giraffe_a",
+      "quality": "mobile",
+      "forward": "+Z",
+      "up": "+Y"
+    },
+    {
+      "path": "models/mobile/giraffe_b.glb",
+      "triangles": 4866,
+      "draw_calls": 8,
+      "bounds_m": [
+        [
+          -0.4485,
+          -0.0,
+          -1.188
+        ],
+        [
+          0.46,
+          3.554,
+          1.6277
+        ]
+      ],
+      "size_bytes": 325548,
+      "sha256": "36a293fe14a2120844157cc81f7543b606a69fc9e60a7b1a3e709608d78d78f2",
+      "clips": {
+        "Idle": 4.0,
+        "Walk": 1.24,
+        "Look": 2.4,
+        "Graze": 4.6
+      },
+      "species": "giraffe",
+      "variant": "giraffe_b",
+      "quality": "mobile",
+      "forward": "+Z",
+      "up": "+Y"
+    },
+    {
+      "path": "models/mobile/zebra_a.glb",
+      "triangles": 4256,
+      "draw_calls": 7,
+      "bounds_m": [
+        [
+          -0.4128,
+          -0.0,
+          -1.1337
+        ],
+        [
+          0.42,
+          2.1846,
+          1.4976
+        ]
+      ],
+      "size_bytes": 299968,
+      "sha256": "45c59377424e822f659ec4ddfa41625be68947597ccff908d9056590adef1aae",
+      "clips": {
+        "Idle": 4.0,
+        "Walk": 1.24,
+        "Look": 2.4,
+        "Graze": 4.6
+      },
+      "species": "zebra",
+      "variant": "zebra_a",
+      "quality": "mobile",
+      "forward": "+Z",
+      "up": "+Y"
+    },
+    {
+      "path": "models/mobile/zebra_b.glb",
+      "triangles": 4256,
+      "draw_calls": 7,
+      "bounds_m": [
+        [
+          -0.4128,
+          -0.0,
+          -1.1337
+        ],
+        [
+          0.42,
+          2.1846,
+          1.4976
+        ]
+      ],
+      "size_bytes": 299948,
+      "sha256": "420380ce073f1eabf779829b39488ed530fdd1d39c5325bc844b4eae9ac1cf64",
+      "clips": {
+        "Idle": 4.0,
+        "Walk": 1.24,
+        "Look": 2.4,
+        "Graze": 4.6
+      },
+      "species": "zebra",
+      "variant": "zebra_b",
+      "quality": "mobile",
+      "forward": "+Z",
+      "up": "+Y"
+    },
+    {
+      "path": "models/mobile/lion_male.glb",
+      "triangles": 5420,
+      "draw_calls": 7,
+      "bounds_m": [
+        [
+          -0.5803,
+          -0.0,
+          -1.8427
+        ],
+        [
+          0.5803,
+          1.94,
+          1.3336
+        ]
+      ],
+      "size_bytes": 362964,
+      "sha256": "06861a2acc8c9578a953f43b0404659023af1d467e09908ff4d8dd96952686fb",
+      "clips": {
+        "Idle": 4.0,
+        "Walk": 1.24,
+        "Look": 2.4,
+        "Graze": 4.6
+      },
+      "species": "lion",
+      "variant": "lion_male",
+      "quality": "mobile",
+      "forward": "+Z",
+      "up": "+Y"
+    },
+    {
+      "path": "models/mobile/lioness.glb",
+      "triangles": 4492,
+      "draw_calls": 7,
+      "bounds_m": [
+        [
+          -0.4423,
+          -0.0,
+          -1.8427
+        ],
+        [
+          0.45,
+          1.835,
+          1.3336
+        ]
+      ],
+      "size_bytes": 269652,
+      "sha256": "37224259c644fb7376c92a9a4c38c7902511ae98f65dd35dbd20c6729dafc38e",
+      "clips": {
+        "Idle": 4.0,
+        "Walk": 1.24,
+        "Look": 2.4,
+        "Graze": 4.6
+      },
+      "species": "lion",
+      "variant": "lioness",
+      "quality": "mobile",
+      "forward": "+Z",
+      "up": "+Y"
+    },
+    {
+      "path": "models/full/elephant_a.glb",
+      "triangles": 13284,
+      "draw_calls": 10,
+      "bounds_m": [
+        [
+          -1.05,
+          -0.0,
+          -1.37
+        ],
+        [
+          1.05,
+          2.25,
+          1.9147
+        ]
+      ],
+      "size_bytes": 552008,
+      "sha256": "808e84ccf563ca97b1435112beb5d4385912f0c81ca7da6f39762b8ec8c23ac2",
+      "clips": {
+        "Idle": 4.0,
+        "Walk": 1.24,
+        "Look": 2.4,
+        "Graze": 4.6
+      },
+      "species": "elephant",
+      "variant": "elephant_a",
+      "quality": "full",
+      "forward": "+Z",
+      "up": "+Y"
+    },
+    {
+      "path": "models/full/elephant_b.glb",
+      "triangles": 13284,
+      "draw_calls": 10,
+      "bounds_m": [
+        [
+          -1.05,
+          -0.0,
+          -1.37
+        ],
+        [
+          1.05,
+          2.25,
+          1.9068
+        ]
+      ],
+      "size_bytes": 550380,
+      "sha256": "63d150bfd11a3bd8035c089fb15b6c6db309e9142a68e91b8284045c682ae0ad",
+      "clips": {
+        "Idle": 4.0,
+        "Walk": 1.24,
+        "Look": 2.4,
+        "Graze": 4.6
+      },
+      "species": "elephant",
+      "variant": "elephant_b",
+      "quality": "full",
+      "forward": "+Z",
+      "up": "+Y"
+    },
+    {
+      "path": "models/full/giraffe_a.glb",
+      "triangles": 11694,
+      "draw_calls": 8,
+      "bounds_m": [
+        [
+          -0.4581,
+          -0.0,
+          -1.1886
+        ],
+        [
+          0.4581,
+          3.554,
+          1.6285
+        ]
+      ],
+      "size_bytes": 494748,
+      "sha256": "c36cff52d10cf72352c85c657fcbddbfa4fd27bec2c1d941ef81d66ace7ea323",
+      "clips": {
+        "Idle": 4.0,
+        "Walk": 1.24,
+        "Look": 2.4,
+        "Graze": 4.6
+      },
+      "species": "giraffe",
+      "variant": "giraffe_a",
+      "quality": "full",
+      "forward": "+Z",
+      "up": "+Y"
+    },
+    {
+      "path": "models/full/giraffe_b.glb",
+      "triangles": 11694,
+      "draw_calls": 8,
+      "bounds_m": [
+        [
+          -0.4581,
+          -0.0,
+          -1.1886
+        ],
+        [
+          0.4581,
+          3.554,
+          1.6285
+        ]
+      ],
+      "size_bytes": 493604,
+      "sha256": "89ffc2df2cb4635c18df6cfa9cc0cabda306206aa6b597e13dfe896598419057",
+      "clips": {
+        "Idle": 4.0,
+        "Walk": 1.24,
+        "Look": 2.4,
+        "Graze": 4.6
+      },
+      "species": "giraffe",
+      "variant": "giraffe_b",
+      "quality": "full",
+      "forward": "+Z",
+      "up": "+Y"
+    },
+    {
+      "path": "models/full/zebra_a.glb",
+      "triangles": 10132,
+      "draw_calls": 7,
+      "bounds_m": [
+        [
+          -0.4177,
+          -0.0,
+          -1.1355
+        ],
+        [
+          0.4177,
+          2.1846,
+          1.5093
+        ]
+      ],
+      "size_bytes": 444676,
+      "sha256": "a96c0f682f8d300d8ee4ac2630ce21ecf7de438bc52323f3d859d90982b156e2",
+      "clips": {
+        "Idle": 4.0,
+        "Walk": 1.24,
+        "Look": 2.4,
+        "Graze": 4.6
+      },
+      "species": "zebra",
+      "variant": "zebra_a",
+      "quality": "full",
+      "forward": "+Z",
+      "up": "+Y"
+    },
+    {
+      "path": "models/full/zebra_b.glb",
+      "triangles": 10132,
+      "draw_calls": 7,
+      "bounds_m": [
+        [
+          -0.4177,
+          -0.0,
+          -1.1355
+        ],
+        [
+          0.4177,
+          2.1846,
+          1.5093
+        ]
+      ],
+      "size_bytes": 444656,
+      "sha256": "050200e5ee48af2f7fd955ef59f8c37722a7f95d463544fd097bda0d78cd435d",
+      "clips": {
+        "Idle": 4.0,
+        "Walk": 1.24,
+        "Look": 2.4,
+        "Graze": 4.6
+      },
+      "species": "zebra",
+      "variant": "zebra_b",
+      "quality": "full",
+      "forward": "+Z",
+      "up": "+Y"
+    },
+    {
+      "path": "models/full/lion_male.glb",
+      "triangles": 13944,
+      "draw_calls": 7,
+      "bounds_m": [
+        [
+          -0.571,
+          -0.0,
+          -1.8466
+        ],
+        [
+          0.5756,
+          1.94,
+          1.3341
+        ]
+      ],
+      "size_bytes": 580328,
+      "sha256": "044d7e59a199d920c8467de68ef4972bbec2156eafb2ff4d8c290b09902311eb",
+      "clips": {
+        "Idle": 4.0,
+        "Walk": 1.24,
+        "Look": 2.4,
+        "Graze": 4.6
+      },
+      "species": "lion",
+      "variant": "lion_male",
+      "quality": "full",
+      "forward": "+Z",
+      "up": "+Y"
+    },
+    {
+      "path": "models/full/lioness.glb",
+      "triangles": 11872,
+      "draw_calls": 7,
+      "bounds_m": [
+        [
+          -0.4475,
+          -0.0,
+          -1.8466
+        ],
+        [
+          0.4475,
+          1.835,
+          1.3341
+        ]
+      ],
+      "size_bytes": 456824,
+      "sha256": "62914faac8ff81b6e61fcc27bacd8df65fabab8bd34bb7257a60c9f881928fd8",
+      "clips": {
+        "Idle": 4.0,
+        "Walk": 1.24,
+        "Look": 2.4,
+        "Graze": 4.6
+      },
+      "species": "lion",
+      "variant": "lioness",
+      "quality": "full",
+      "forward": "+Z",
+      "up": "+Y"
+    }
+  ]
+}

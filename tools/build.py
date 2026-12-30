@@ -22,7 +22,7 @@ def ground_jpeg():
     from PIL import Image
     o = io.BytesIO(); Image.open(os.path.join(R, 'assets/world/ground-detail-rgb.png')).convert('RGB').save(o, 'JPEG', quality=92); return base64.b64encode(o.getvalue()).decode()
 import sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import m2_assets
-game_js = rd('src/game.js'); assert game_js.count('/*%%INTERIOR%%*/') == 1; game_js = game_js.replace('/*%%INTERIOR%%*/', rd('src/interior.js') + '\n' + rd('src/voyage.js'))
+game_js = rd('src/game.js'); assert game_js.count('/*%%INTERIOR%%*/') == 1; game_js = game_js.replace('/*%%INTERIOR%%*/', rd('src/interior.js') + '\n' + rd('src/voyage.js') + '\n' + rd('src/ark-residents.js'))
 shell = rd('src/shell.html').replace('%%GAME%%', game_js).replace('%%NAV%%', rd('src/navigation.js')).replace('%%MOTION%%', rd('src/environment-motion.js')).replace('%%POLISH%%', rd('src/noah-polish.js') + '\n' + rd('src/valley-environment-04.js')).replace('%%SYSTEMS%%', '\n'.join(rd(os.path.relpath(p, R)) for p in sorted(__import__('glob').glob(os.path.join(R, 'src/systems/*.js'))) + sorted(__import__('glob').glob(os.path.join(R, 'src/missions/*.js')))))
 # The M2 interior does not fit in the 16 MiB page, and does not need to: each model sits beside the page as a small data file
 # (a JSON array holding the model as base64, the form the artifact host serves and reviews) and is fetched when a deck is first entered.
@@ -75,6 +75,11 @@ if os.path.isdir(os.path.join(R, 'assets/valley-art-02/hero')):
     for n in ('explorer', 'noah'):
         shutil.copyfile(os.path.join(R, 'assets/anim01', n + '.json'), os.path.join(R, 'dist/art', 'clips_' + n + '.json'))
     art_cfg['clips'] = {'explorer': 'art/clips_explorer.json', 'noah': 'art/clips_noah.json'}
+    # Ark Animals 05: mobile variants only, each its own base64 sidecar (GLB files are not served to visitors of the public link)
+    os.makedirs(os.path.join(R, 'dist/ark5'), exist_ok=True); art_cfg['ark5'] = {}
+    for f in sorted(os.listdir(os.path.join(R, 'assets/ark-animals-05/mobile'))):
+        if f.endswith('.glb'):
+            open(os.path.join(R, 'dist/ark5', f[:-4] + '.json'), 'w').write('["' + b64('assets/ark-animals-05/mobile/' + f) + '"]\n'); art_cfg['ark5'][f[:-4]] = 'json:ark5/' + f[:-4] + '.json'
     art_cfg['amb'] = {}
     for f in sorted(os.listdir(os.path.join(R, 'assets/valley-art-02/ambient'))):
         open(os.path.join(R, 'dist/art', 'amb_' + f[:-4] + '.json'), 'w').write('["' + b64('assets/valley-art-02/ambient/' + f) + '"]\n'); art_cfg['amb'][f[:-4]] = 'json:art/amb_' + f[:-4] + '.json'

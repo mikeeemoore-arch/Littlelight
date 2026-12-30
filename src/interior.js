@@ -126,7 +126,7 @@ function inShowN03(){if(!IN||IN.deck!=='animals')return;const o=IN.objs,n=G.n03;
   N3.forEach(t=>{const st=n[t.id]||0,carried=P.carry==='item'&&P.carryId===t.id,pk=o['pick_'+t.id],pl=o['placed_'+t.id],dn=o['done_'+t.id];
     if(pk){pk.visible=st===0&&!carried;if(pk.visible)IN.cols.push({item:1,low:true,x:pk.position.x,z:pk.position.z,halfX:.3,halfZ:.3})}
     if(pl)pl.visible=st===1;if(dn)dn.visible=st>=2;if(st>=1&&t.id!=='bed'){const f=IN.D.anchors[t.stall+'_fixture'];IN.cols.push({item:1,low:true,x:f.x,z:f.z,halfX:.55,halfZ:.4})}})}   /* v0.36: the straw bed is flat and is walked over, not round (it used to turn solid under the child who had just raked it: the trap ChatGPT found). Trough and bin stay solid; inUnstick covers the child standing where one appears. */
-function inDropDeck(){if(!IN)return;inFailHide();boardLift();famLift();if(helper&&helper.g.parent)helper.g.parent.remove(helper.g);if(helper)helper.g.visible=false;inScene.remove(IN.group);
+function inDropDeck(){if(!IN)return;resHide();inFailHide();boardLift();famLift();if(helper&&helper.g.parent)helper.g.parent.remove(helper.g);if(helper)helper.g.visible=false;inScene.remove(IN.group);
   if(IN.root)IN.root.traverse(o=>{if(o.isMesh){o.geometry.dispose();const m=o.material;if(m&&m!==inLampMat){if(m.map){m.map.dispose();m.map=null}m.dispose()}if(o.userData.src){lambertCache.delete(o.userData.src);if(o.userData.src.map)o.userData.src.map.dispose();o.userData.src.dispose();o.userData.src=null}}});   // the deck owns its geometry, its materials and its wood texture: all are released, and forgotten by the material cache
   IN.group.traverse(o=>{if(o.isSprite&&o.material){if(o.material.map&&o.material.map!==inGlowTex)o.material.map.dispose();o.material.dispose()}else if(o.isMesh&&o.geometry&&o.geometry.type==='PlaneGeometry'){o.geometry.dispose();o.material.dispose()}});delete inGltf[IN.file]}   // the deck's meshes are released; props and the helper are tiny and stay ready
 // ---- going in, between decks, and out
@@ -150,6 +150,7 @@ function inLeave(){if(!IN||inBusy)return;inBusy=true;AUD.stopVoice();inFadeTo(1,
 function inLamps(){const L=IN.D.lights.map(l=>({l,d:hyp(l.x-P.x,l.z-P.z)})).sort((a,b)=>a.d-b.d),n=IN.nLights||4;for(let i=0;i<inLights.length;i++){const q=L[i];if(q&&i<n){inLights[i].position.set(q.l.x,q.l.y-.3,q.l.z*.9);inLights[i].visible=true}else inLights[i].visible=false}}
 function updInterior(dt){
   inUnstick();
+  resUpdate(dt);
   if(IN.deck==='dry'&&artSky&&artSky.isTexture&&inScene.background!==artSky)inScene.background=artSky;   /* v0.34: dry land is under the same painted sky as the valley (set here because the sky may finish loading after the scene is built); the haze colour still tints the distance */
   inCamStep(dt);updAboard(dt);updVoyage(dt);
   if((IN.lampT-=dt)<=0){IN.lampT=.35;inLamps()}
@@ -172,7 +173,27 @@ function inCamClear(x,y,z,ty){if(inCamBlocked(x,y,z))return false;for(let i=1;i<
    - If the swing itself would pass through a post, the camera pulls in closer (and higher) along the way. There are no cuts except on arriving somewhere.
    - IN.shown is the direction the picture is really looking along the deck. The stick steers by that (see mvYaw), so "up" on the stick is always "away from the camera". */
 const camTier=k=>k<0?9:k/3|0, camMid=k=>k>=0&&CAM_TRY[k][1]===0;
-function inCamStep(dt,force){const cp=Math.cos(camPitch),sp=Math.sin(camPitch),base=IN.D.ground?P.fy:IN.D.floorY,top=base+IN.D.wallHeight-.55,ty=P.y+1.0,fl=base+1.35;
+/* v0.37 — the interior camera, redesigned (ChatGPT's v0.35.1 playtest: "the biggest gameplay problem").
+   One steady third-person view: always behind the way the camera is turned, same distance, never swinging to a side and never the look-down view.
+   It gives way only to the hull itself (it comes closer when the child backs against a wall, down to 1.4 m, still over the shoulder).
+   Posts, rails, pen fronts, stairs and inner walls do not move the camera: whatever stands between the lens and the child is drawn see-through
+   (a dithered hole around the line of sight, done in the materials: SEE). The floor is never cut.
+   The older camera is kept for the outdoor scenes (dry land, lookout) and for the older automated checks, which describe it. */
+const SEE={uSeeC:{value:new THREE.Vector3()},uSeeOn:{value:0},uSeeFloor:{value:0}};
+function seePatch(root){root.traverse(o=>{if(!o.isMesh||!o.material||o.material===inLampMat)return;const m=o.material;if(m.userData.see||!m.isMeshLambertMaterial)return;m.userData.see=1;const prev=m.onBeforeCompile,key=m.customProgramCacheKey?m.customProgramCacheKey():'';
+  m.onBeforeCompile=(sh,r)=>{if(prev)prev(sh,r);sh.uniforms.uSeeC=SEE.uSeeC;sh.uniforms.uSeeOn=SEE.uSeeOn;sh.uniforms.uSeeFloor=SEE.uSeeFloor;
+    sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying float vSeeY;').replace('#include <project_vertex>','#include <project_vertex>\nvSeeY=(modelMatrix*vec4(transformed,1.0)).y;');
+    sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying float vSeeY;uniform vec3 uSeeC;uniform float uSeeOn;uniform float uSeeFloor;')
+      .replace('#include <clipping_planes_fragment>','#include <clipping_planes_fragment>\nif(uSeeOn>0.5&&vSeeY>uSeeFloor){vec3 sp=-vViewPosition;float st=dot(sp,uSeeC)/dot(uSeeC,uSeeC);if(st>0.0&&st<0.88){float sd=length(sp-uSeeC*st);float sr=mix(1.3,1.15,st);if(sd<sr){float se=sd/sr;float pat=mod(floor(gl_FragCoord.x)+floor(gl_FragCoord.y),2.0);if(se<0.7||pat<0.5)discard;}}}')};
+  m.customProgramCacheKey=()=>key+'|see';m.needsUpdate=true})}
+const camNew=()=>!!IN&&!IN.D.ground&&!(window.__LL_TEST&&!window.__LL_CAM2);
+function inCamStep2(dt,force){const D=IN.D,b=D.bounds,base=D.floorY,top=base+D.wallHeight-.55,ty=P.y+1.0;camPitch=clamp(camPitch,.1,.5);
+  const cp=Math.cos(camPitch),sp=Math.sin(camPitch),sy=Math.sin(camYaw),cy=Math.cos(camYaw),want=innerHeight>innerWidth?4.7:4.2,m=.5;
+  const lim=(p,dir,lo,hi)=>dir>1e-4?(p-lo-m)/dir:dir<-1e-4?(p-hi+m)/dir:1e9;let d=Math.max(1.1/cp,Math.min(want,lim(P.x,sy*cp,b[0],b[1]),lim(P.z,cy*cp,b[2],b[3])));   /* how far back there is room before the hull; never nearer than 1.1 m, so with the child's back pressed to the hull the lens may stand up to about 0.9 m outside it, looking in through the see-through cut */
+  const L=IN.camAt,tele=!L||hyp(P.x-L.x,P.z-L.z)>3,snap=!!force||tele||!IN.cs2;IN.camAt={x:P.x,z:P.z};const S=IN.cs2||(IN.cs2={d});S.d=snap?d:S.d+(d-S.d)*(1-Math.exp(-(d<S.d?8:4)*dt));
+  /* with the child's back almost against the hull there is no room behind: the camera then rises, staying about 1.7 m from the child, and is never steeper than about 50 degrees. */
+  const hd=cp*S.d,y=Math.max(base+1.45,Math.min(top,Math.max(ty+sp*S.d+.35,ty+Math.sqrt(Math.max(0,2.9-hd*hd))))),C=IN.cam||(IN.cam={x:0,y:0,z:0});C.x=P.x-sy*cp*S.d;C.y=y;C.z=P.z-cy*cp*S.d;IN.shown=camYaw;IN.camK=0;IN.cs={off:0,d:hd,y}}   /* IN.cs is kept in the old shape for the checks that read it: the new camera has no side offset */
+function inCamStep(dt,force){if(camNew())return inCamStep2(dt,force);const cp=Math.cos(camPitch),sp=Math.sin(camPitch),base=IN.D.ground?P.fy:IN.D.floorY,top=base+IN.D.wallHeight-.55,ty=P.y+1.0,fl=base+1.35;
   const at=k=>{const d=CAM_TRY[k][0],off=CAM_TRY[k][1],yw=camYaw+off,x=P.x-Math.sin(yw)*cp*d,z=P.z-Math.cos(yw)*cp*d,y=Math.max(Math.min(ty+sp*d+.35,top),fl),pos=!inCamBlocked(x,y,z);let sight=pos;
     for(let i=1;i<5&&sight;i++){const q=i/5;if(inCamBlocked(P.x+(x-P.x)*q,ty+(y-ty)*q,P.z+(z-P.z)*q))sight=false}return{off,d:cp*d,y,pos,sight,ok:pos&&sight}};
   const L=IN.camAt,tele=!L||hyp(P.x-L.x,P.z-L.z)>3,snap=!!force||tele||IN.camK==null||!IN.cs||(!!window.__LL_TEST&&!window.__LL_CAMEASE);IN.camAt={x:P.x,z:P.z};
@@ -196,8 +217,9 @@ function inCamStep(dt,force){const cp=Math.cos(camPitch),sp=Math.sin(camPitch),b
   if(dm<S.d)S.d=dm;IN.camPT=(IN.camPT||0)+dt;if(!snap&&IN.camD!=null&&IN.camD-S.d>.2){if(IN.camPT>.25)IN.camPull=(IN.camPull||0)+1;IN.camPT=0}IN.camD=S.d;   // one step in, however many frames it takes, is counted once
   const y=Math.min(top,Math.max(S.y,head+Math.sqrt(Math.max(0,2.9-S.d*S.d))));
   const C=IN.cam||(IN.cam={x:0,y:0,z:0});C.x=P.x-sy*S.d;C.y=y;C.z=P.z-cy*S.d;IN.shown=camYaw+S.off}
-function renderInside(){const ty=P.y+1.0;if(!IN.cam||(window.__LL_TEST&&!window.__LL_CAMEASE))inCamStep(0,true);const C=IN.cam;let cx,cy,cz;
+function renderInside(){const ty=P.y+1.0;if(!IN.cam||(window.__LL_TEST&&!window.__LL_CAMEASE&&!camNew()))inCamStep(0,true);const C=IN.cam;let cx,cy,cz;
   cx=C.x;cy=C.y;cz=C.z;camera.position.set(cx,cy,cz);camera.lookAt(P.x,ty,P.z);
+  if(camNew()){if(!IN.seeDone&&IN.ready){IN.seeDone=1;seePatch(IN.group)}camera.updateMatrixWorld();SEE.uSeeC.value.set(P.x,ty,P.z).applyMatrix4(camera.matrixWorldInverse);SEE.uSeeFloor.value=IN.D.floorY+.14;SEE.uSeeOn.value=1}else SEE.uSeeOn.value=0;
   /* v0.34: a person standing right at the lens (Shem, Noah, the family) is left out of the picture for that moment, so a head never fills the corner of the screen */
   {const ppl=[helper,noah].concat(IN.fam||[]);for(const f of ppl){const o=f&&f.g;if(!o||o.parent==null)continue;const near=hyp(o.position.x-cx,o.position.z-cz)<1.15;if(near&&o.visible){o.visible=false;o.userData.camHid=1}else if(!near&&o.userData.camHid){o.visible=true;o.userData.camHid=0}}}
   // picture signs never get in the way: one close to the camera, or sitting between the camera and the child, fades out
