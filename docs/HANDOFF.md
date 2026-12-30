@@ -10,7 +10,7 @@ Paste this whole file as the first message of a new chat, with: "Continue Little
 
 ## Where everything is
 
-- **Repo:** GitHub `mikeeemoore-arch/Littlelight` (private). Current branch **`flow-v0.40`**, last commit `2b8dec0` (v0.40.2). Attach the repo in the new chat.
+- **Repo:** GitHub `mikeeemoore-arch/Littlelight` (private). Current branch **`refine-v0.41`** (v0.41.0, from `flow-v0.40`). The repo is public on GitHub, not private as this file used to say. Attach the repo in the new chat.
 - **Running log of this whole pass:** `docs/V0.36-GAMEPLAY.md` (v0.36 to v0.40.2, including what is not done). Read it first.
 - **Briefs on file:** `docs/V0.36-BRIEF.md`; pack instructions in `assets/ark-animals-05/`, `assets/family-06/`, `assets/refinement-07/` (START-HERE.md, INTEGRATION.md, PLAYTEST.md, CLAUDE-PROMPT.md).
 - **Build:** `python3 tools/build.py` → `dist/`. Never rerun `world_gen.py`. After building, syntax-check every `<script>` in `dist/index.html`.
@@ -49,3 +49,8 @@ Done in this pass: trap fixed at the cause plus automatic un-stick and an "I'm s
 - All new lines are captions only; no recordings. Education wording is approved for development only, pending parent and faith-educator review before release.
 - Feet still slide slightly; far village houses are plain; the lookout camera is cramped; captions can cover the child in landscape; the M1 shy-deer check has failed intermittently in the past.
 - `?playtest` and the `#dev` checkpoints were each tested but not together.
+
+
+## Update, v0.41.0 (2026-12-30)
+
+Done since this file was written: Refinement 07 parts 3 and 4, way-finding inside the ark, storybook ark map, ramp camera, pouring-game text, resident behaviours (no sounds: no recordings exist), portrait and landscape checks. See the v0.41.0 section of `docs/V0.36-GAMEPLAY.md`. Build switches: `LL_DRY7=0`, `LL_FAMILY07=0`, `LL_FAMILY06=0`, `LL_R7=0`. New tests: `tests/v041.js`, `tests/orient.js`. The update test needs branch `v0.15.3` built at `/tmp/old153/Little-Light-v0.15.3`.
