@@ -62,6 +62,14 @@ def wanted():
             for v, suf in (('full', ''), ('mobile', '_mobile')):
                 f = os.path.join(FAM, v, c + '.glb')
                 if os.path.exists(f) and 'char_' + c + suf in w: w['char_' + c + suf] = (f, False)
+    # Refinement 07 part 4 (candidate): the same seven people on the same skeletons and clips, with garment folds and trim built into the mesh.
+    # They take the place of the Family 06 files under the same names. LL_FAMILY07=0 builds with Family 06.
+    FAM7 = os.path.join(R, 'assets/refinement-07/family')
+    if os.path.isdir(FAM7) and os.environ.get('LL_FAMILY07', '1') != '0' and os.environ.get('LL_FAMILY06', '1') != '0':
+        for c in CHARS:
+            for v, suf in (('full', ''), ('mobile', '_mobile')):
+                f = os.path.join(FAM7, v, c + '.glb')
+                if os.path.exists(f) and 'char_' + c + suf in w: w['char_' + c + suf] = (f, False)
     return w
 
 def prepare():
