@@ -1,5 +1,5 @@
 "use strict";
-const $=id=>document.getElementById(id),VER='0.40.2',PLAYTEST=/[?&#]playtest/i.test(location.search+location.hash),SAVE=PLAYTEST?'little-light-save-playtest':'little-light-save'   /* v0.40: add ?playtest to the address for a separate save used only for testing; the ordinary save is never read or written in that mode */,TAU=Math.PI*2;
+const $=id=>document.getElementById(id),VER='0.41.0',PLAYTEST=/[?&#]playtest/i.test(location.search+location.hash),SAVE=PLAYTEST?'little-light-save-playtest':'little-light-save'   /* v0.40: add ?playtest to the address for a separate save used only for testing; the ordinary save is never read or written in that mode */,TAU=Math.PI*2;
 const rnd=(a,b)=>a+Math.random()*(b-a),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),hyp=Math.hypot;
 let seed=11;const R=()=>(seed=(seed*16807)%2147483647)/2147483647;
 
@@ -753,6 +753,22 @@ function drawBook(tab){if(tab)bookTab=tab;AUD.stopVoice();takePics();const body=
       if(done&&(m.done()||G.replay)&&m.id&&!(G.replay&&G.replay===m.id)){const b=el('button','plain mini','Play again');b.onclick=()=>replay(m.id);c.appendChild(b)}body.appendChild(c)});
     if(G.replay){const c=el('div','mcard',''),b=el('button','','↩ Back to my game');c.appendChild(el('div','small','You are playing "'+MISSIONS.find(m=>m.id===G.replay).n+'" again. Your own game is waiting, just as you left it.'));b.onclick=()=>replayEnd();c.appendChild(b);body.insertBefore(c,body.firstChild)}
     if(Array.isArray(G.rew)&&G.rew.includes('ark_miniature')&&!G.replay){const c=el('div','mcard','');c.appendChild(el('b','','🛶 Keepsake: the little wooden ark'));const im=el('img');im.alt='A little wooden ark';im.style.cssText='display:block;max-width:220px;width:100%;border-radius:10px;margin-top:6px';c.appendChild(im);body.appendChild(c);miniPic().then(u=>{if(u)im.src=u;else im.remove()})}}
+  else if(bookTab==='map'&&IN&&!IN.D.ground&&DECK_LEVEL[IN.deck]!=null){   /* v0.41: inside the ark the map page is a map of the ark: each deck seen from above (its middle 64 m, where everything is), top deck first, with its stairs, pens and shelves, where the child is and where the next thing is */
+    const want=goalRaw(),here=IN.deck,list=['observation','family','animals','supplies'].filter(k=>M2D[k]&&DECK_LEVEL[k]!=null&&(k!=='observation'||here===k||want.deck===k||G.mdone.includes('N06'))),X0=-32,X1=32,box=el('div','arkmap');
+    const RESI={elephant:'🐘',giraffe:'🦒',zebra:'🦓',lion:'🦁',donkey:'🐴',tortoise:'🐢',chicken:'🐔',duck:'🦆'};
+    list.forEach(k=>{const D=M2D[k],A=D.anchors,b=D.bounds,small=k==='observation',x0=small?b[0]:X0,x1=small?b[1]:X1,row=el('div','dkrow'+(k===here?' here':'')+(small?' small':'')),name=el('div','dkname',DECK_LABEL[k]+(k===here?' · you are here':''));
+      const pin=(x,z,cls,txt,lab)=>{const d=el('div','pin '+cls,txt);d.style.left=clamp((x-x0)/(x1-x0)*100,3,97)+'%';d.style.top=clamp((z-b[2])/(b[3]-b[2])*100,12,88)+'%';if(lab)d.setAttribute('aria-label',lab);row.appendChild(d);return d};
+      if(A.exit&&k!=='observation')pin(A.exit.x-2.2,A.exit.z,'ico','☀️','The way out');
+      for(const t of ['observation','family','animals','supplies']){if(t===k||!A['to_'+t])continue;pin(A['to_'+t].x+(t==='observation'?5:A['to_'+t].x<-.5?-1.6:1.6),A['to_'+t].z,'stair',(DECK_LEVEL[t]>DECK_LEVEL[k]?'⬆':'⬇')+(PORTAL_ICON[t]||''),(DECK_LEVEL[t]>DECK_LEVEL[k]?'Stairs up to the ':'Hatch down to the ')+(DECK_NAME[t]||t))}
+      if(k==='animals'){[['sheep','🐑'],['goat','🐐'],['deer','🦌']].forEach(q=>{if(A[q[0]+'_gate'])pin(A[q[0]+'_gate'].x,6.2,'ico',q[1],q[0])});if(G.board)for(let i=0;i<RES_SPOTS.length;i+=2){const s=RES_SPOTS[i],t=RES_SPOTS[i+1],e=RESI[s[0].replace(/_.*$/,'')];if(e)pin((s[1]+t[1])/2,(s[2]+t[2])/2,'ico',e,s[0])}}
+      if(k==='supplies'){if(A.ledger_interact)pin(A.ledger_interact.x,A.ledger_interact.z+1.5,'ico','📜','The supply list');['grain','fruit','water'].forEach(c=>{if(A[c+'_storage'])pin(A[c+'_storage'].x,A[c+'_storage'].z+1.2,'ico',N5[c].icon,c+' shelf')})}
+      if(k==='family'&&G.n06&&G.n06.rain&&A.npc_noah)pin(A.npc_noah.x-1.5,A.npc_noah.z-2.5,'spot','Noah and the family');
+      if(k==='observation'){if(A.observe_branch)pin(A.observe_branch.x,A.observe_branch.z,'spot','The window');if(A.sort_clues)pin(A.sort_clues.x,A.sort_clues.z,'ico','🧩','The clue table')}
+      if(k===(want.deck||null)&&want.deck)pin(want.x,want.z,'goalpin','');
+      if(k===here){const me=pin(P.x,P.z,'me','▲','You');me.style.transform='translate(-50%,-50%) rotate('+(Math.PI/2-P.face)+'rad)'}
+      box.appendChild(name);box.appendChild(row)});
+    body.appendChild(box);const stair=want.deck&&want.deck!==here&&DECK_LEVEL[want.deck]!=null?(DECK_LEVEL[want.deck]>DECK_LEVEL[here]?' Go up the stairs':' Go down the hatch')+' to reach it.':'';
+    body.appendChild(el('div','note','▲ is you. The gold ring is where your next goal is.'+stair+' ⬆ and ⬇ are the stairs and hatches; ☀️ is the way out.'))}
   else if(bookTab==='map'){const wrap=el('div','mapw');if(pics.map){const im=el('img');im.src=pics.map;im.alt='A map of the valley seen from above';wrap.appendChild(im)}
     const B=W.bounds,pin=(x,z,cls,txt)=>{const d=el('div','pin '+cls,txt);d.style.left=((x-B.xMin)/(B.xMax-B.xMin)*100)+'%';d.style.top=((z-B.zMin)/(B.zMax-B.zMin)*100)+'%';wrap.appendChild(d);return d};
     pin(0,-71,'lab','The Ark');pin(-67,37,'lab','Village');pin(-20,74,'lab','Meadow');pin(66,42,'lab','Forest');

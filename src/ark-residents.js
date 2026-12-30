@@ -62,7 +62,7 @@ function resRoam(r){const W=r.way;if(W.pace){r.side=-(r.side||1);for(const k of 
 function resStep(r,dt){const W=r.way,d=hyp(P.x-r.px,P.z-r.pz),near=d<W.see,rest=()=>{r.st='rest';r.t=W.rest[0]+Math.random()*(W.rest[1]-W.rest[0]);resPlay(r,'Idle')};
   if(r.pend&&(r.pend.t-=dt)<=0){const q=r.pend;r.pend=null;if(r.st==='rest')resGo(r,r.x+q.dx,r.z+q.dz)}     // the herd: the second one follows the first
   if(r.st==='walk'){const dx=r.tx-r.px,dz=r.tz-r.pz,L=hyp(dx,dz);if(W.shy&&d<W.see){resPlay(r,'Idle');r.held=1;return}if(r.held){r.held=0;resPlay(r,'Walk')}
-    if(L<.06){if(r.face!=null){r.st='face';r.t=4;resPlay(r,'Idle')}else rest();return}const want=Math.atan2(dx,dz);r.yaw=turn(r.yaw,want,dt*Math.max(W.turn,2));const al=Math.cos(want-r.yaw),s=Math.min(L,W.sp*dt*clamp(al*1.5-.2,0,1));r.px+=dx/L*s;r.pz+=dz/L*s;return}
+    if(L<.06){if(r.face!=null){r.st='face';r.t=4;resPlay(r,'Idle')}else rest();return}const want=Math.atan2(dx,dz);r.yaw=turn(r.yaw,want,dt*Math.max(W.turn,2));const al=Math.cos(want-r.yaw),s=Math.min(L,W.sp*dt*clamp(al*1.5-.2,0,1)),nx=r.px+dx/L*s,nz=r.pz+dz/L*s,m=resMate(r);if(m&&hyp(nx-m.px,nz-m.pz)<W.rad+m.way.rad+.05&&hyp(nx-m.px,nz-m.pz)<hyp(r.px-m.px,r.pz-m.pz)){r.face=null;rest();return}r.px=nx;r.pz=nz;return}   /* two animals never walk into each other: the one about to bump simply stops where it is */
   if(r.st==='clip'){if(W.watch&&near)r.yaw=turn(r.yaw,Math.atan2(P.x-r.px,P.z-r.pz),dt*W.turn*.5);if((r.t-=dt)<=0)rest();return}
   if(r.st==='face'){r.yaw=turn(r.yaw,Math.atan2(P.x-r.px,P.z-r.pz),dt*W.turn);if(!near&&(r.t-=dt)<=0){r.face=null;rest()}return}       // standing at the gate, looking at the child, for as long as the child stays
   // resting

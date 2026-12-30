@@ -15,6 +15,8 @@ r inside node tests/inside.js
 r stuck node tests/stuck.js
 r cam2 node tests/cam2.js
 r fun node tests/fun.js
+r v041 node tests/v041.js
+r orient node tests/orient.js
 r tour node tests/tour.js dist/index.html x0 gq0
 r tour3 node tests/tour.js dist/index.html x0 gq3
 echo DONE

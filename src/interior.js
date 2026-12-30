@@ -85,7 +85,7 @@ function wayField(gx,gz){const b=IN.D.bounds,S=WAY.S,W=Math.ceil((b[1]-b[0])/S)+
   WAY.W=W;WAY.H=H;WAY.free=free;WAY.dist=dist;if(si<0)return;dist[si]=0;const q=[si];
   for(let h=0;h<q.length;h++){const c=q[h],i=c%W,k=(c-i)/W,d=dist[c];for(let dk=-1;dk<=1;dk++)for(let di=-1;di<=1;di++){if(!di&&!dk)continue;const ni=i+di,nk=k+dk;if(ni<0||nk<0||ni>=W||nk>=H)continue;const n=nk*W+ni;if(!free[n])continue;if(di&&dk&&(!free[k*W+ni]||!free[nk*W+i]))continue;   // never diagonally past a corner
       const nd=d+(di&&dk?1.4142:1);if(nd<dist[n]-1e-4){dist[n]=nd;q.push(n)}}}}
-function waySee(x0,z0,x1,z1){const L=hyp(x1-x0,z1-z0),n=Math.max(1,Math.ceil(L/.2));for(let i=1;i<=n;i++){const t=i/n;if(inHit(x0+(x1-x0)*t,z0+(z1-z0)*t,.2))return false}return true}
+function waySee(x0,z0,x1,z1){const L=hyp(x1-x0,z1-z0),n=Math.max(1,Math.ceil(L/.2));for(let i=1;i<=n;i++){const t=i/n;if(inHit(x0+(x1-x0)*t,z0+(z1-z0)*t,.33))return false}return true}   /* in plain sight, with room to walk it */
 function wayWalk(){const b=IN.D.bounds,S=WAY.S,W=WAY.W,H=WAY.H,D=WAY.dist,F=WAY.free;WAY.pts=[];WAY.len=0;WAY.aim=null;if(!D)return;
   let ci=clamp(Math.round((P.x-b[0])/S),0,W-1),ck=clamp(Math.round((P.z-b[2])/S),0,H-1),c=ck*W+ci;
   if(!F[c]||D[c]>=1e8){let best=-1,bd=1e9;for(let dk=-3;dk<=3;dk++)for(let di=-3;di<=3;di++){const i=ci+di,k=ck+dk;if(i<0||k<0||i>=W||k>=H)continue;const n=k*W+i;if(F[n]&&D[n]<1e8){const d=hyp(di,dk);if(d<bd){bd=d;best=n}}}if(best<0)return;c=best}
