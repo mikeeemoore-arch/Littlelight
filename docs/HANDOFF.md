@@ -54,3 +54,7 @@ Done in this pass: trap fixed at the cause plus automatic un-stick and an "I'm s
 ## Update, v0.41.0 (2026-12-30)
 
 Done since this file was written: Refinement 07 parts 3 and 4, way-finding inside the ark, storybook ark map, ramp camera, pouring-game text, resident behaviours (no sounds: no recordings exist), portrait and landscape checks. See the v0.41.0 section of `docs/V0.36-GAMEPLAY.md`. Build switches: `LL_DRY7=0`, `LL_FAMILY07=0`, `LL_FAMILY06=0`, `LL_R7=0`. New tests: `tests/v041.js`, `tests/orient.js`. The update test needs branch `v0.15.3` built at `/tmp/old153/Little-Light-v0.15.3`.
+
+## Update, v0.42.0 (2026-12-30)
+
+Branch **`audio-v0.42`** (from `refine-v0.41`). Audio Pack 03 merged append-only, all 167 clips candidates, nothing approved. See the v0.42.0 section of `docs/V0.36-GAMEPLAY.md`, `docs/VOICE-PICKUP.tsv`, `docs/V0.42-MISSION-REVIEW.md`. To approve clips after Mike has listened: add ids to `assets/audio/approved.json`, rebuild, run `tests/audio3.js` (its 'nothing from Pack 03 is approved' check will then need changing). New test: `tests/audio3.js`.
