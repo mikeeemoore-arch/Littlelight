@@ -76,11 +76,9 @@ await step(30);ok('measuring with Noah recorded',(await G()).n01.give===1);await
 // ---------- N02: measure, saw, carry, fit, hammer ----------
 ok('N02 starts with bringing wood',/^N02\.wood/.test(await goal()),await goal());
 const fetchBundle=async i=>{const q=await ev(i=>{const g=window.__ll.props.bundles[i].position;return[g.x,g.z]},i);await walkTo(q[0]+.6,q[1]+.6,true,2.5);await walkTo(q[0]+.6,q[1]+.6,false,.7);await act('Pick up the wood')};
-await fetchBundle(0);await walkTo(-21.7,-40,false,1);await act('Set the wood down');
-await fetchBundle(1);await step(400);await open();ok('reload while carrying wood: 1 delivered, no duplicate',(await G()).bundles.length===1&&await ev(()=>window.__ll.props.bundles[1].visible&&!window.__ll.P.carry));
-await fetchBundle(1);await route([[-10,-36]],true);await walkTo(-21.7,-40,false,1);await act('Set the wood down');
-await route([[-10,-36],[14,-29],[30,-34]],true);await fetchBundle(2);await route([[14,-29],[-10,-36]],true);await walkTo(-21.7,-40,false,1);await act('Set the wood down');await caps();
-ok('three bundles in; first board needs measuring',(await G()).bundles.length===3&&/^N02\.build \| 📏 Measure the board · 0\/5/.test(await goal()),await goal());
+await fetchBundle(0);await step(400);await open();ok('reload while carrying wood: none delivered, no duplicate',(await G()).bundles.length===0&&await ev(()=>window.__ll.props.bundles[0].visible&&!window.__ll.P.carry));
+await fetchBundle(0);await walkTo(-21.7,-40,false,1);await act('Set the wood down');await caps();
+ok('v0.43: one bundle carried; Noah\'s sons bring the other two; first board needs measuring',(await G()).bundles.length===3&&await ev(()=>window.__ll.props.bundles.every(b=>!b.visible))&&/^N02\.build \| 📏 Measure the board · 0\/3/.test(await goal()),await goal());
 // walkTo checks its distance only every ten steps (a metre at walking pace), so it can sail past a spot and coast to rest just outside the bench's 1.5 m reach. A child stops where they mean to; this finishes the walk in small steps the same way.
 const fine=async(x,z)=>{for(let i=0;i<40;i++){const d=await ev(([x,z])=>{const L=window.__ll,P=L.P;L.cam(Math.atan2(x-P.x,z-P.z));L.keys.w=true;L.update(1/30);L.keys.w=false;for(let k=0;k<3;k++)L.update(1/30);return Math.hypot(x-P.x,z-P.z)},[x,z]);if(d<.3)break}await step(8)};
 const bench=async k=>{const q=k==='tall'?[-24,-46.7]:[-39,-40.7];await walkTo(q[0],q[1],false,.5);await fine(q[0],q[1])},wall=()=>walkTo(-18,-41.6,false,1);
@@ -95,7 +93,7 @@ await bench('tall');await act('Take the board');if(process.env.STOPAT){console.l
 ok('fitting opens the hammering; the board is resting but not yet counted',await mini('hammer','careful')||true);
 {const g=await G();ok('board 0 is part of the wall only after its pegs are hammered',g.slots.join()==='0'&&g.n02.loose===-1,g.slots)}
 // board 1: already marked, saw only; leave the hammering and come back after a reload
-ok('board 1 skips measuring (variety, no grind)',/🪚 Saw along the line · 1\/5/.test(await goal()),await goal());
+ok('board 1 skips measuring (variety, no grind)',/🪚 Saw along the line · 1\/3/.test(await goal()),await goal());
 await bench('tall');await act('Saw the board',4);ok('short sloppy strokes still cut the board (no fail)',await mini('saw','sloppy'));
 await act('Take the board');await wall();await act('Fit it in');await later('hammer');
 {const g=await G();ok('leaving the hammering: board rests in place, goal says hammer',g.n02.loose===1&&g.slots.length===1&&/🔨 Hammer the pegs/.test(await goal()),await goal())}
@@ -103,13 +101,11 @@ await step(400);await open();ok('reload with a resting board keeps it there',(aw
 await wall();await act('Hammer the pegs',4);ok('weak swings still drive the pegs home (more swings, no fail)',await mini('hammer','sloppy'));
 ok('two boards in',(await G()).slots.join()==='0,1');
 // board 2: ready-cut
-ok('board 2 is ready-cut',/🤲 Carry the board to the wall · 2\/5/.test(await goal()),await goal());
+ok('board 2 is ready-cut',/🤲 Carry the board to the wall · 2\/3/.test(await goal()),await goal());
 await bench('tall');await act('Take the board');await wall();await act('Fit it in');await mini('hammer');
-// boards 3 and 4: the beams
-ok('first beam is measured to a different length',/📏 Measure the board · 3\/5/.test(await goal()),await goal());
-await bench('beam');await act('Measure the board',4);await mini('measure');await act('Saw the board',4);await mini('saw');await act('Take the beam');await wall();await act('Fit it in');await mini('hammer');
-await bench('beam');await act('Take the beam');await wall();await act('Fit it in');await mini('hammer');await caps();
-{const g=await G();ok('wall 5/5; N02 waits for Noah to see it',g.slots.length===5&&!g.mdone.includes('N02')&&/^N02\.show/.test(await goal()),await goal())}
+// v0.43: boards 3 and 4 (the beams) are Noah's: they go up as the child's third board is pegged
+await caps();
+{const g=await G();ok('v0.43: with the child\'s three boards in, Noah lifts the two beams: wall 5/5, all five pieces showing; N02 waits for Noah to see it',g.slots.length===5&&await ev(()=>window.__ll.slotObj?window.__ll.slotObj.every(o=>o.piece.visible&&!o.ghost.visible):true)&&!g.mdone.includes('N02')&&/^N02\.show/.test(await goal()),await goal())}
 await toNoah();await act('Talk',30);{const sv=await ev(()=>JSON.parse(localStorage.getItem('little-light-save')));ok('the moment Noah approves the wall, the save already says it is on the ark (leaving now cannot lose it)',sv.insp===1&&sv.n02.onArk===1&&await ev(()=>window.__ll.wallT>0))}
 ok('captions from Noah also use the two-person camera',await framed(),await framedInfo());await ev(()=>window.__ll.render());await p.screenshot({path:path.join(out,'m1_n02_inspect.jpg'),type:'jpeg',quality:82});for(let k=0;k<3;k++){await p.click('#cap',{timeout:300}).catch(()=>{});await step(3)}
 await step(190);
@@ -195,7 +191,7 @@ const old=async(s)=>{await ev(s=>localStorage.setItem('little-light-save',JSON.s
 {const g=await old({talk:1,slots:[0,1,2,3,4],sheep:[1,1,1],rab:[1,1],friend:1,deck:1,cheer:1,mdone:['m1','m2','m4'],mshown:['m1','m2','m4']});
  ok('finished v0.10 save: N01 and N02 stay done, wall shown on the ark, sheep credited, animals still open, N03 offered next',g.mdone.join()==='N01,N02'&&g.lights.length===2&&g.pairs.sheep.join()==='1,1'&&g.n02.onArk===1&&g.n01.friend===1&&g.n04old===1&&/^N03\.enter/.test(await goal())&&await ev(()=>window.__ll.goalRaw&&window.__ll.n04Open()),[g.mdone,await goal()])}
 {const g=await old({v:4,talk:1,n01:{cp:['N01_junction','N01_bridge','N01_yard'],give:1},bundles:['wood_01','wood_02','wood_03'],slots:[0,1],insp:0,pairs:{sheep:[0,0],goat:[0,0],deer:[0,0]},deer:0,mdone:['N01'],mshown:['N01']});
- ok('half-built v0.13 save: two boards stay, third board is next, no lamb errand added',g.slots.join()==='0,1'&&g.n02.prep[0]===3&&g.n01.friend===1&&/^N02\.build \| 🤲 Carry the board to the wall · 2\/5/.test(await goal()),await goal())}
+ ok('half-built v0.13 save: two boards stay, third board is next, no lamb errand added',g.slots.join()==='0,1'&&g.n02.prep[0]===3&&g.n01.friend===1&&/^N02\.build \| 🤲 Carry the board to the wall · 2\/3/.test(await goal()),await goal())}
 {const g=await old({v:4,talk:1,n01:{cp:['N01_junction','N01_bridge','N01_yard'],give:1},bundles:['wood_01','wood_02','wood_03'],slots:[0,1,2,3,4],insp:1,pairs:{sheep:[1,1],goat:[1,1],deer:[1,1]},deer:1,mdone:['N01','N02','N04'],mshown:['N01','N02','N04']});
  ok('finished v0.13 save: everything stays finished, and N03 is offered',g.mdone.length===3&&g.mdone.includes('N04')&&g.n02.onArk===1&&g.deerT===1&&await ev(()=>window.__ll.animals.filter(a=>a.id).every(a=>a.home))&&/^N03\.enter/.test(await goal()),await goal())}
 {const g=await old({v:4,talk:1,n01:{cp:['N01_junction','N01_bridge','N01_yard'],give:1,friend:1},bundles:['wood_01','wood_02','wood_03'],slots:[0,1,2,3,4],insp:1,n02:{prep:[3,3,3,3,3],loose:-1,onArk:0},trust:{},deerT:0,stars:{},pairs:{sheep:[0,0],goat:[0,0],deer:[0,0]},deer:0,mdone:['N01'],mshown:['N01']});

@@ -61,7 +61,10 @@ function n5Place(id){const c=n5Cat(id),a=IN.D.anchors[c+'_storage'];startAct('Pl
     const n=G.n05.del.length;if(n>=6){toast('Everything is on its shelf! Now the gates on the animal deck.',true);setTimeout(()=>{if(IN&&IN.deck==='supplies')inPhoto('Supplies for the Voyage',[-7,2.7,-1.5],[1,1.2,7.3])},500)}else toast(N5[c].many[0].toUpperCase()+N5[c].many.slice(1)+' on the shelf · '+n+' of 6',true)},a.x,a.z+1.2)}
 function n5Gate(k){const g=IN.D.gates.find(q=>q.id===k+'_gate'),A=IN.D.anchors[k+'_gate'];if(P.z>3.05||inStall()){toast('Step back into the aisle first, so the gate can swing.',true);sfx.nope();return}
   if(!IN.aboard||IN.aboard.filter(a=>a.pair===k).length<2){toast('This pair is not inside yet.',true);sfx.nope();return}
-  startAct('Place',1.4,.5,()=>{if(!G.n05.gates.includes(k))G.n05.gates.push(k);if(IN.gateOpen)IN.gateOpen[k]=0;save();voyShow();AUD.sfx(AUD.has('latch.wood')?'latch.wood':'gate',{gain:.7,cool:.5});const n=G.n05.gates.length;toast(n>=3?'All three gates are closed. The animals are safe!':'Gate closed. The '+(k==='sheep'?'sheep':k==='goat'?'goats':'deer')+' are safe · '+n+' of 3',true);sfx.chime(n)},A.x,A.z-.9)}
+  startAct('Place',1.4,.5,()=>{if(!G.n05.gates.includes(k))G.n05.gates.push(k);if(IN.gateOpen)IN.gateOpen[k]=0;
+    const rest=PAIRS.filter(q=>!G.n05.gates.includes(q)&&IN.aboard.filter(a=>a.pair===q).length>=2);rest.forEach(q=>{G.n05.gates.push(q);if(IN.gateOpen)IN.gateOpen[q]=0});   /* v0.43: the child closes one gate; Shem closes the other two (they were the same press three times) */
+    save();voyShow();AUD.sfx(AUD.has('latch.wood')?'latch.wood':'gate',{gain:.7,cool:.5});const n=G.n05.gates.length;if(rest.length&&helper.rig)once(helper.rig,'Wave');
+    toast(n>=3?(rest.length?'Gate closed! Shem closes the other two. The animals are safe!':'All three gates are closed. The animals are safe!'):'Gate closed. The '+(k==='sheep'?'sheep':k==='goat'?'goats':'deer')+' are safe.',true);sfx.chime(n)},A.x,A.z-.9)}
 function n5Tell(){P.face=Math.atan2(helper.x-P.x,helper.z-P.z);once(helper.rig,'Wave');cap(HELPER,['Grain, fruit and water, each in its place.','And every gate is closed. The animals are safe inside.','Thank you! Everything is ready for the voyage.']);G.n05.done=1;save();sfx.fanfare()}
 /* the gold button for the voyage missions. Returns undefined when it has nothing to say, so the ordinary deck buttons (stairs, way out, Shem) still work. */
 function voyContext(){if(IN.deck==='dry')return n8Context();if(!n5Open())return undefined;{const v=n6Context();if(v!==undefined)return v}{const v=n7Context();if(v!==undefined)return v}const A=IN.D.anchors,near=(a,r)=>a&&hyp(P.x-a.x,P.z-a.z)<r,n=G.n05;
@@ -217,7 +220,9 @@ if(M2&&DRY){const r=DRY.ramp,hb=(M2.layout.hull&&M2.layout.hull.beam||22.86)/2,c
 const inFloorAt=(x,z)=>IN&&IN.D.ground?IN.D.ground(x,z):IN.D.floorY;
 function n8Mid(k){const A=M2D.dry.anchors,a=A[k+'_a'],b=A[k+'_b'];return{x:(a.x+b.x)/2,z:(a.z+b.z)/2}}
 const n8Next=()=>PAIRS.find(k=>!G.n08.out.includes(k)),N8ICON={sheep:'🐑',goat:'🐐',deer:'🦌'},N8NAME={sheep:'sheep',goat:'goats',deer:'deer'};
-function n8Step(){const A=M2D.dry.anchors,n=G.n08,k=IN&&IN.call||n8Next();if(n.out.length<3){if(IN&&IN.deck==='dry'&&IN.call)return{icon:N8ICON[k],text:'Lead the '+N8NAME[k]+' to their meadow '+N8ICON[k]+' · '+n.out.length+'/3',at:n8Mid(k),ring:3,hint:'Walk to the gold ring in the grass. The '+N8NAME[k]+' will follow you.'};
+function n8Step(){const A=M2D.dry.anchors,n=G.n08,k=IN&&IN.call||n8Next();
+  if(n.out.length>=1&&n.out.length<3&&!(IN&&IN.call))return{icon:N8ICON[k],text:'Watch the '+(n.out.length===1?'goats and deer':N8NAME[k])+' find their meadows',at:n8Mid(k),hint:'The other animals come down the ramp by themselves. They know the way. Watch them go, or walk with them.'};   /* v0.43: the child leads the first pair; the rest follow in their own time, so the ending is not three walks back to the ramp */
+  if(n.out.length<3){if(IN&&IN.deck==='dry'&&IN.call)return{icon:N8ICON[k],text:'Lead the '+N8NAME[k]+' to their meadow '+N8ICON[k]+' · '+n.out.length+'/3',at:n8Mid(k),ring:3,hint:'Walk to the gold ring in the grass. The '+N8NAME[k]+' will follow you.'};
     return{icon:N8ICON[k],text:'Call the '+N8NAME[k]+' out of the ark · '+n.out.length+'/3',at:A.exit_ramp,ring:2.2,hint:'Go out through the ark\'s door and walk down the long ramp. At the bottom, press the gold button to call the '+N8NAME[k]+'.'}}
   if(!n.plant)return{icon:'🌱',text:'Plant a seedling',at:A.plant,ring:1.4,hint:'Walk to the patch of soft earth and press the gold button.'};
   return{icon:'⛰️',text:'Climb the hill to Noah',at:A.overlook,ring:2,hint:'Noah is standing on the little hill. Walk up to him and press the gold button.'}}
@@ -236,7 +241,7 @@ function n8Dress(G0){if(!IN||IN.deck!=='dry')return[];const A=IN.D.anchors,jobs=
   {const s=G.n08.plant?A.overlook:{x:A.exit_ramp.x+3.2,z:A.exit_ramp.z+2.5},x=s.x+(G.n08.plant?1.4:0),z=s.z;if(noah.g.parent)noah.g.parent.remove(noah.g);noah.g.position.set(x,dryGround(x,z),z);noah.g.rotation.y=Math.PI;noah.g.visible=true;noah.g.userData.off=false;if(noah.pl)noah.pl.visible=false;if(noah.rig){noah.rig.inside=true;const L=noah.rig.lod;if(L){L.isFar=false;L.full.visible=true;L.far.visible=false}}G0.add(noah.g);fam.noah={g:noah.g,rig:noah.rig,x,z,yaw:Math.PI,isNoah:1};(IN.fam=IN.fam||[]).push(fam.noah);IN.cols.push({id:'fam_noah',x,z,halfX:.3,halfZ:.3,low:false})}
   if(DRY7)jobs.push(dry7Build().then(d=>{if(!IN||IN.group!==G0)return;G0.add(d.group);dry7Lite(true)}).catch(e=>console.warn('dry land dressing not built',e&&e.message||e)));
   // the animals already let go stand in their meadows
-  IN.aboard=[];for(const a of boarders()){if(!G.n08.out.includes(a.pair))continue;const s=A[a.pair+'_'+(a.m?'b':'a')];n8Put(a,s.x,s.z,G0);a.free=1}
+  IN.aboard=[];for(const a of boarders()){if(!G.n08.out.includes(a.pair))continue;const s=A[a.pair+'_'+(a.m?'b':'a')];n8Put(a,s.x,s.z,G0);a.free=1;a.down=0;a.auto=0;a.tx=s.x;a.tz=s.z}   /* v0.43: also pins where they graze: a stale target from the valley used to send a reloaded pair walking off across dry land */
   return jobs}
 /* ===== v0.41 Refinement 07 part 3: dry land dressed like the valley =====
    The terrain model is the same ground (every vertex, the ramp, the pool, the landing) with new colours and without the old baked trees and tufts.
@@ -268,15 +273,21 @@ function updDry7(dt){if(!dry7||!IN||dry7.group.parent!==IN.group)return;dry7Lite
   if(!dry7.mt&&env4&&env4.mountains&&env4.mountains.root){dry7.mt=env4.mountains.root.clone(true);dry7.mt.name='Dry7_hills';dry7.mt.position.set(0,0,0);dry7.mt.traverse(o=>{o.visible=true;if(o.isMesh)o.frustumCulled=false});dry7.group.add(dry7.mt)}}
 function n8Put(a,x,z,G0){if(a.g.parent)a.g.parent.remove(a.g);a.x=x;a.z=z;a.y=dryGround(x,z);a.g.position.set(x,a.y,z);a.g.rotation.set(0,a.yaw||0,0);a.g.visible=true;a.g.userData.off=false;if(a.rig){a.rig.inside=true;a.rig.lag=0;const L=a.rig.lod;if(L){L.isFar=false;L.full.visible=true;L.far.visible=false}}(G0||IN.group).add(a.g);if(!IN.aboard.includes(a))IN.aboard.push(a)}
 function n8Call(){const k=n8Next();if(!k||IN.call)return;const r=DRY.ramp;IN.call=k;boarders().filter(a=>a.pair===k).forEach(a=>{a.yaw=0;n8Put(a,r.x+(a.m?.7:-.7),r.zStart+.8+a.m*1.6);a.free=0;a.down=1});voice(boarders().find(a=>a.pair===k));sfx.chime(2);toast('Here come the '+N8NAME[k]+'! Lead them to the '+N8ICON[k]+' picture.',true)}
-function n8Free(k){if(!G.n08.out.includes(k))G.n08.out.push(k);IN.call=null;save();const A=IN.D.anchors;boarders().filter(a=>a.pair===k).forEach(a=>{a.free=1;a.down=0;const s=A[k+'_'+(a.m?'b':'a')];a.tx=s.x;a.tz=s.z;puff('heart',a.x,a.y+1.2,a.z,5,.5,1.1,.28)});voice(boarders().find(a=>a.pair===k));sfx.chime(3+G.n08.out.length);
+/* v0.43: a pair that comes out by itself: down the ramp, then straight to its own meadow, where it is let go exactly as a led pair is */
+function n8Auto(k){const r=DRY.ramp;(IN.auto=IN.auto||{})[k]={t:0};boarders().filter(a=>a.pair===k).forEach(a=>{a.yaw=0;n8Put(a,r.x+(a.m?.7:-.7),r.zStart+.8+a.m*1.6);a.free=0;a.down=1;a.auto=1});voice(boarders().find(a=>a.pair===k));sfx.chime(2);toast('Here come the '+N8NAME[k]+'! They know the way to their meadow.',true)}
+function n8Free(k){if(!G.n08.out.includes(k))G.n08.out.push(k);if(IN.call===k)IN.call=null;if(IN.auto)delete IN.auto[k];save();const A=IN.D.anchors;boarders().filter(a=>a.pair===k).forEach(a=>{a.free=1;a.down=0;a.auto=0;const s=A[k+'_'+(a.m?'b':'a')];a.tx=s.x;a.tz=s.z;puff('heart',a.x,a.y+1.2,a.z,5,.5,1.1,.28)});voice(boarders().find(a=>a.pair===k));sfx.chime(3+G.n08.out.length);
   toast(G.n08.out.length>=3?'Every animal is out on dry land!':'The '+N8NAME[k]+' are free in their meadow · '+G.n08.out.length+' of 3',true)}
 function updDry(dt){if(!IN||IN.deck!=='dry'||!IN.dry)return;const D=IN.dry,r=DRY.ramp,A=IN.D.anchors;updDry7(dt);
   for(const a of IN.aboard){let mv=0,tx=null,tz=null,sp=3.2;const d=hyp(P.x-a.x,P.z-a.z);
     if(a.free){if(a.tx!=null&&hyp(a.tx-a.x,a.tz-a.z)>.5){tx=a.tx;tz=a.tz;sp=2.6}}
     else if(a.down){if(a.z<r.zEnd-1){tx=r.x+(a.m?.7:-.7);tz=r.zEnd+1;sp=3.4}else a.down=0}       // straight down the ramp first
+    else if(a.auto){const s=A[a.pair+'_'+(a.m?'b':'a')];tx=s.x;tz=s.z;sp=3.1}
     else{const gap=2.2+a.m*1.3;if(d>gap){tx=P.x;tz=P.z;sp=Math.min(6.5,Math.max(3,P.spd)+clamp((d-gap-1)*.7,0,3))}if(d>30&&IN.call===a.pair){a.x=P.x-Math.sin(P.face)*(2.4+a.m);a.z=P.z-Math.cos(P.face)*(2.4+a.m)}}
     if(tx!=null){const dx=tx-a.x,dz=tz-a.z,L=hyp(dx,dz);if(L>.05){const s=Math.min(L,sp*dt);let nx=a.x+dx/L*s,nz=a.z+dz/L*s;if(!a.down&&inHit(nx,nz,.3)){if(!inHit(nx,a.z,.3))nz=a.z;else if(!inHit(a.x,nz,.3))nx=a.x;else{nx=a.x;nz=a.z}}a.x=nx;a.z=nz;a.yaw=turn(a.yaw,Math.atan2(dx,dz),dt*7);mv=s/dt}}
     a.y=dryGround(a.x,a.z);a.g.position.set(a.x,a.y,a.z);a.g.rotation.y=a.yaw;if(mv>.2)loop(a.rig,mv>3.6?'Trot':'Walk');else if(a.free){if((a.restT=(a.restT||3)-dt)<=0){a.restT=rnd(5,10);a.grz=a.grz>0?0:rnd(3,5)}loop(a.rig,a.grz>0&&a.rig&&a.rig.acts.Graze?'Graze':'Idle')}else loop(a.rig,'Idle')}
+  if(G.n08.out.length>=1&&G.n08.out.length<3&&!IN.call&&!D.busy){IN.auto=IN.auto||{};const pend=PAIRS.filter(k=>!G.n08.out.includes(k)&&!IN.auto[k]);if(pend.length&&(IN.autoT=(IN.autoT==null?2.4:IN.autoT)-dt)<=0){n8Auto(pend[0]);IN.autoT=5}
+    for(const k of Object.keys(IN.auto)){const q=IN.auto[k],B=IN.aboard.filter(a=>a.pair===k);q.t+=dt;if(q.t>55)B.forEach(a=>{const s=A[k+'_'+(a.m?'b':'a')];a.down=0;n8Put(a,s.x,s.z)});   // never left stranded behind a tree
+      if(B.length&&B.every(a=>!a.down&&hyp(a.x-A[k+'_'+(a.m?'b':'a')].x,a.z-A[k+'_'+(a.m?'b':'a')].z)<1.8))n8Free(k)}}
   if(IN.call){const m=n8Mid(IN.call),B=IN.aboard.filter(a=>a.pair===IN.call);if(hyp(P.x-m.x,P.z-m.z)<4.2&&B.every(a=>!a.down&&hyp(a.x-P.x,a.z-P.z)<9))n8Free(IN.call)}
   if(D.seed&&D.grow>0){D.grow=Math.min(1,D.grow+dt*.8);const s=D.grow<1?D.grow*D.grow*(3-2*D.grow):1;D.seed.visible=true;D.seed.scale.setScalar(.2+.8*s)}else if(D.seed)D.seed.visible=!!G.n08.plant;
   if(D.cardT>0){D.cardT-=dt;if(D.cardT<=0){D.cardT=0;if(G.n08.done)D.busy=0;else n8Promise()}}
@@ -302,7 +313,7 @@ function miniPic(){if(miniUrl)return Promise.resolve(miniUrl);return m2Prop('ark
     const cv=document.createElement('canvas');cv.width=W2;cv.height=H2;const x=cv.getContext('2d'),im=x.createImageData(W2,H2),row=W2*4;for(let y=0;y<H2;y++)im.data.set(buf.subarray((H2-1-y)*row,(H2-y)*row),y*row);for(let k=3;k<im.data.length;k+=4)im.data[k]=255;x.putImageData(im,0,0);return miniUrl=cv.toDataURL('image/jpeg',.85)}).catch(()=>null)}
 function n8Context(){if(!IN||IN.deck!=='dry')return undefined;const A=IN.D.anchors,near=(a,r)=>a&&hyp(P.x-a.x,P.z-a.z)<r,n=G.n08;
   if(near(A.to_animals,1.7)&&!IN.call)return{label:'🚪 Go inside the ark',fn:()=>{const e=M2D.animals.anchors.exit;inEnter('animals',{x:e.x,z:e.z+1.4,face:0})}};
-  if(n.out.length<3){const k=n8Next();if(!IN.call&&near(A.exit_ramp,5))return{label:N8ICON[k]+' Call the '+N8NAME[k],fn:n8Call};return null}
+  if(n.out.length<3){const k=n8Next();if(!n.out.length&&!IN.call&&near(A.exit_ramp,5))return{label:N8ICON[k]+' Call the '+N8NAME[k],fn:n8Call};return null}
   if(!n.plant)return near(A.plant,2.1)?{label:'🌱 Plant the seedling',fn:n8Plant}:null;
   if(!n.done&&near(A.overlook,3.2))return IN.dry.busy?null:{label:'🌈 Look up with Noah',fn:n8Bow};
   return null}

@@ -1,5 +1,5 @@
 "use strict";
-const $=id=>document.getElementById(id),VER='0.42.1',PLAYTEST=/[?&#]playtest/i.test(location.search+location.hash),SAVE=PLAYTEST?'little-light-save-playtest':'little-light-save'   /* v0.40: add ?playtest to the address for a separate save used only for testing; the ordinary save is never read or written in that mode */,TAU=Math.PI*2;
+const $=id=>document.getElementById(id),VER='0.43.0',PLAYTEST=/[?&#]playtest/i.test(location.search+location.hash),SAVE=PLAYTEST?'little-light-save-playtest':'little-light-save'   /* v0.40: add ?playtest to the address for a separate save used only for testing; the ordinary save is never read or written in that mode */,TAU=Math.PI*2;
 const rnd=(a,b)=>a+Math.random()*(b-a),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),hyp=Math.hypot;
 let seed=11;const R=()=>(seed=(seed*16807)%2147483647)/2147483647;
 
@@ -857,9 +857,11 @@ function measureWithNoah(){startAct('Place',1.6,.52,()=>{setCarry(null);props.ro
 function benchWork(B){const pr=G.n02.prep[B.slot]||0;
   if(B.measure&&!(pr&1))return activity('measure',{target:B.measure.target,total:B.measure.total,unit:'cubit',icon:'📏',title:'Pull the rope to '+B.measure.target+' cubits',note:B.say},'N02.measure.'+B.slot).then(r=>{if(r.done){G.n02.prep[B.slot]=pr|1;save();toast('Marked! Now saw along the line.',true)}});
   if(B.saw&&!(pr&2))return activity('saw',{at:B.saw.at,icon:'🪚',title:'Slide back and forth to saw',note:B.measure?'':B.say},'N02.saw.'+B.slot).then(r=>{if(r.done){G.n02.prep[B.slot]=pr|2;save();puff('dust',PICK[B.kind].x,PICK[B.kind].top+.2,PICK[B.kind].z,8,.8,1,.3);toast('A clean cut! Carry it to the wall.',true)}})}
+const n02Mine=()=>[0,1,2].every(k=>G.slots.includes(k))&&G.slots.length<5;
 function hammerPegs(i){const B=LLM.boards.find(b=>b.slot===i)||{pegs:2};P.face=Math.atan2(FRAME.x-P.x,FRAME.z-P.z);
   activity('hammer',{pegs:B.pegs,icon:'🔨',title:'Lift the mallet, then bring it down'},'N02.hammer.'+i).then(r=>{if(!r.done)return toast('The board is resting in place. Hammer the pegs when you are ready.',true);
-    G.n02.loose=-1;if(!G.slots.includes(i))G.slots.push(i);G.n02.prep[i]=3;const so=slotObj[i];so.pulse=1;puff('spark',FRAME.x+SLOTS[i].x,frameG.position.y+SLOTS[i].y,FRAME.z+.4,10,1,1.2,.35);save();
+    G.n02.loose=-1;if(!G.slots.includes(i))G.slots.push(i);G.n02.prep[i]=3;const so=slotObj[i];so.pulse=1;
+    if(n02Mine()){[3,4].forEach(k=>{if(!G.slots.includes(k)){G.slots.push(k);G.n02.prep[k]=3;const q=slotObj[k];q.ghost.visible=false;q.piece.visible=true;q.pulse=1.4}});toast('Noah lifts the two beams on top.',true)}   /* v0.43: measure, saw and hammer once each on three boards; the two beams were the same jobs over again */puff('spark',FRAME.x+SLOTS[i].x,frameG.position.y+SLOTS[i].y,FRAME.z+.4,10,1,1.2,.35);save();
     if(G.slots.length>=5){puff('spark',FRAME.x,frameG.position.y+2.8,FRAME.z+.5,18,1.8,1.8,.45);sfx.fanfare();slotObj.forEach(s=>s.pulse=1.4);cap('Noah',['That is the last one! Come and show me.'])}
     else{noah.wave=1.6;noah.greet=true;once(noah.rig,'Wave');toast('Noah: '+CHEER[G.slots.length%4])}})}
 function fitNow(i){
@@ -906,8 +908,8 @@ function contextRaw(){
   if(B&&G.n02.loose===B.slot&&hyp(P.x-FRAME.x,P.z-FRAME.z-1.2)<3.8&&!twoHand())return{label:'🔨 Hammer the pegs',fn:()=>hammerPegs(B.slot)};
   if((P.carry==='tall'||P.carry==='beam')&&hyp(P.x-FRAME.x,P.z-FRAME.z-1.2)<3.6)return{label:'🧱 Fit it in',fn:fit};
   if(P.carry==='rope'&&G.talk&&dBench(PICK.tall)<1.5)return{label:'📏 Measure the board',fn:measureWithNoah};
-  if(P.carry==='bundle'&&dP(DROP)<2.4)return{label:'🪵 Set the wood down',fn:()=>startAct('Place',1.6,.52,()=>{const id=BUNDLES[P.carryId].id;if(!G.bundles.includes(id))G.bundles.push(id);setCarry(null);sfx.thunk();puff('dust',DROP.x,terr(DROP.x,DROP.z)+.3,DROP.z-.5,6,.8,1,.3);save();
-      if(G.bundles.length>=3){cap('Noah',['Three bundles! Now we make boards. Come to my bench.']);noah.wave=1.6;once(noah.rig,'Wave')}else toast('Wood delivered: '+G.bundles.length+' of 3')},DROP.x,DROP.z-.5)};
+  if(P.carry==='bundle'&&dP(DROP)<2.4)return{label:'🪵 Set the wood down',fn:()=>startAct('Place',1.6,.52,()=>{const id=BUNDLES[P.carryId].id;if(!G.bundles.includes(id))G.bundles.push(id);const sons=G.bundles.length<3;BUNDLES.forEach(q=>{if(!G.bundles.includes(q.id))G.bundles.push(q.id)});setCarry(null);sfx.thunk();puff('dust',DROP.x,terr(DROP.x,DROP.z)+.3,DROP.z-.5,6,.8,1,.3);save();   /* v0.43: the child carries one bundle; Noah's sons bring the other two (they were three trips of the same walk) */
+      if(sons)toast('Noah\'s sons bring the other two bundles.',true);cap('Noah',['Three bundles! Now we make boards. Come to my bench.']);noah.wave=1.6;once(noah.rig,'Wave')},DROP.x,DROP.z-.5)};
   const talkN=hyp(P.x-noah.x,P.z-noah.z)<2.8?{label:'👋 Talk to Noah',fn:talk}:null;   // offered only when there is no job to do right here: Noah often stands at his bench, and the board on it must still be reachable
   if(!twoHand()){
     if(!G.n01.give){const r=props.rope.position;if(hyp(P.x-r.x,P.z-r.z)<(props.rope.userData.loose?1.7:2.1))return{label:'🪢 Pick up the rope',fn:()=>pickUp('rope',null,r.x,r.z,()=>{props.rope.userData.loose=false;if(!G.talk)toast('A measuring rope! Noah will want this.')})}}
@@ -1253,6 +1255,7 @@ function migrate(){ // a save from before v0.11 keeps everything it earned and g
   if(!G.legacy)return;delete G.legacy;
   const s=Array.isArray(G.sheep)?G.sheep:[0,0];G.pairs.sheep=[s[0]?1:0,s[1]?1:0];                           // sheep already led home stay home
   if(G.talk){G.n01.give=1;G.n01.cp=CPS.map(c=>c.id)}                                                      // Noah was met before the rope existed
+  if([0,1,2].every(k=>G.slots.includes(k)))[3,4].forEach(k=>{if(!G.slots.includes(k))G.slots.push(k)});if(G.bundles.length>0)G.bundles=BUNDLES.map(b=>b.id);   // v0.43: a save with the child's three boards in has its wall finished; one bundle delivered counts as all three
   if(G.slots.length>=5)G.insp=1;if(G.slots.length>0)G.bundles=BUNDLES.map(b=>b.id);                       // boards already fitted: no need to fetch bundles first
   const old={m1:'N01',m2:'N02',m4:'N04'};for(const k of ['mdone','mshown'])G[k]=[...new Set((G[k]||[]).map(id=>old[id]||id))].filter(id=>id!=='N04'||animalsDone());   // Two by Two now needs goats and deer, so it reopens
 }

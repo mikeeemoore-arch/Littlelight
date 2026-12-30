@@ -57,8 +57,8 @@ LLM.missions = {
     { id: 'N01.rope', icon: '🪢', text: 'Fetch the measuring rope', at: c => c.ropeSpot(), done: c => c.G.n01.give || c.P.carry === 'rope', hint: 'The rope is on the other workbench, under the striped roof to the left.' },
     { id: 'N01.measure', icon: '📏', text: 'Measure the board with Noah', at: c => c.bench('tall'), done: c => c.G.n01.give, hint: 'Carry the rope to Noah\'s bench and press the gold button. Then pull the rope to the gold flag.' }] },
   N02: { name: 'Builder\'s Helper', page: 'The Ark', steps: [
-    { id: 'N02.wood', icon: '🪵', text: c => c.P.carry === 'bundle' ? 'Set the wood down by the wall · ' + c.G.bundles.length + '/3' : 'Bring wood to the yard · ' + c.G.bundles.length + '/3', at: c => c.P.carry === 'bundle' ? c.DROP : c.nearestBundle(), done: c => c.G.bundles.length >= 3, hint: 'Three bundles of wood lie around the yard. Pick one up and carry it to the gold ring.' },
-    { id: 'N02.build', icon: c => c.boardStep().icon, text: c => c.boardStep().text + ' · ' + c.G.slots.length + '/5', at: c => c.boardStep().at, done: c => c.G.slots.length >= 5, hint: c => c.boardStep().hint },
+    { id: 'N02.wood', icon: '🪵', text: c => c.P.carry === 'bundle' ? 'Set the wood down by the wall' : 'Bring a bundle of wood to the yard', at: c => c.P.carry === 'bundle' ? c.DROP : c.nearestBundle(), done: c => c.G.bundles.length >= 3, hint: 'Bundles of wood lie around the yard. Pick one up and carry it to the gold ring. Noah\'s sons will bring the rest.' },
+    { id: 'N02.build', icon: c => c.boardStep().icon, text: c => c.boardStep().text + ' · ' + Math.min(3, c.G.slots.length) + '/3', at: c => c.boardStep().at, done: c => c.G.slots.length >= 5, hint: c => c.boardStep().hint },
     { id: 'N02.show', icon: '⭐', text: 'Show Noah the finished wall', at: c => c.noah, done: c => c.G.insp, hint: 'Talk to Noah. He wants to see what you built.' }] },
   // N03 happens inside the ark. `deck` says which deck a step is on (no deck = out in the valley); the game points the way there.
   N03: { name: 'A Place for Everyone', page: 'A Place for Everyone', steps: [
@@ -76,7 +76,7 @@ LLM.missions = {
   N05: { name: 'Supplies for the Voyage', page: 'Supplies for the Voyage', steps: [
     { id: 'N05.ledger', icon: '📜', text: 'Look at the supply list', deck: 'supplies', at: c => c.n05Ledger(), ring: 1.4, done: c => c.G.n05.led || c.G.n05.done, hint: 'Go down the stairs to the supplies deck. The list lies on the table in the middle. Stand next to it and press the gold button.' },
     { id: 'N05.carry', icon: c => c.n05Step().icon, text: c => c.n05Step().text, deck: 'supplies', at: c => c.n05Step().at, ring: c => c.n05Step().ring, done: c => c.n05AllIn() || c.G.n05.done, hint: c => c.n05Step().hint },
-    { id: 'N05.gates', icon: '🚪', text: c => 'Close the stall gates · ' + c.G.n05.gates.length + '/3', deck: 'animals', at: c => c.n05GateAt(), ring: 1.4, done: c => c.G.n05.gates.length >= 3 || c.G.n05.done, hint: 'Go back up to the animal deck. Stand in the aisle in front of an open gate and press the gold button to close it.' },
+    { id: 'N05.gates', icon: '🚪', text: 'Close a stall gate', deck: 'animals', at: c => c.n05GateAt(), ring: 1.4, done: c => c.G.n05.gates.length >= 3 || c.G.n05.done, hint: 'Go back up to the animal deck. Stand in the aisle in front of an open gate and press the gold button to close it. Shem will close the others.' },
     { id: 'N05.tell', icon: '⭐', text: 'Tell Shem everything is ready', deck: 'animals', at: c => c.helper(), done: c => c.G.n05.done, hint: 'Talk to Shem on the animal deck.' }] },
   // N06 (v0.19): the rain, caring for the animals from the aisle, one loose basket, and the family
   N06: { name: 'Safe Inside', page: 'Safe Inside', steps: [
