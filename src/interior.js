@@ -269,7 +269,7 @@ function inContext(){if(inBusy||!IN.ready||IN.failed.length)return null;{const v
   for(const k of ['supplies','animals','family','observation']){if(k===IN.deck||!M2D[k])continue;if(near(A['to_'+k],1.5))return{label:(DECK_LEVEL[k]>DECK_LEVEL[IN.deck]?'⬆️':'⬇️')+' Stairs to the '+DECK_NAME[k],fn:()=>{if(k==='observation'&&!n7Open()){sfx.nope();return toast('The lookout is for later. Noah will go up when the rain has stopped.',true)}const from=IN.deck,a=M2D[k].anchors['to_'+from]||M2D[k].anchors.entry;inEnter(k,{x:a.x,z:a.z,face:P.face})}}}
   if(near(A.exit,1.4))return flood()?{label:'🚪 The door is shut',fn:()=>{sfx.nope();toast('The door is shut. Everyone is safe inside while the water is high.',true)}}:n8Open()?{label:'☀️ Go out onto dry land',fn:()=>inEnter('dry',{x:M2D.dry.anchors.entry.x,z:M2D.dry.anchors.entry.z,face:0})}:{label:'☀️ Go outside',fn:inLeave};
   if(IN.deck==='animals'&&helper&&helper.g.parent&&near(helper,2.4))return{label:'👋 Talk to '+HELPER,fn:n3Talk};   // stairs come first where both are in reach: Shem can always be talked to from his other side
-  return null}
+  return resContext()}   /* v0.39: last of all, meeting the animals in a resident pen the child is standing by */
 // ---- the way in, on the ark's top deck: a framed hatch with a rail, steps going down, two lanterns and a door sign.
 // It is built from the pack's timber beam, fence panel and lantern (the M1 hull itself has no modelled doorway), so the way down into the ship is a real thing to walk to.
 function buildEntrance(){if(!M2||entrObj)return;entrObj=new THREE.Group();const y=ARK.deckY;entrObj.position.set(ENTR.x,y,ENTR.z);scene.add(entrObj);

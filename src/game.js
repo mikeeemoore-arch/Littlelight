@@ -1,5 +1,5 @@
 "use strict";
-const $=id=>document.getElementById(id),VER='0.38.0',SAVE='little-light-save',TAU=Math.PI*2;
+const $=id=>document.getElementById(id),VER='0.39.0',SAVE='little-light-save',TAU=Math.PI*2;
 const rnd=(a,b)=>a+Math.random()*(b-a),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),hyp=Math.hypot;
 let seed=11;const R=()=>(seed=(seed*16807)%2147483647)/2147483647;
 
@@ -768,7 +768,7 @@ function drawBook(tab){if(tab)bookTab=tab;AUD.stopVoice();takePics();const body=
     [['sheep','🐑','Sheep','Soft and woolly. They love clover and follow whoever has some.'],['goat','🐐','Goat','Curious and playful. Pet one and they follow, as long as you walk calmly.'],['deer','🦌','Deer','Very shy. Stand still and let them decide to trust you.'],['rabbit','🐇','Rabbit','Shy and quick. Stand very still and they will come to trust you.'],['dove','🕊️','Dove','Gentle birds that flutter away when you come close.'],['butterfly','🦋','Butterfly','They dance over the flowers all across the valley.']].forEach(a=>{const ok=G.met[a[0]],c=el('div','mcard'+(ok?' done':' soon'));c.appendChild(el('div','mnum',ok?a[1]:'?'));const d=el('div','mtxt');d.appendChild(el('b','',ok?a[2]:'? ? ?'));d.appendChild(el('div','',ok?a[3]:'Not met yet.'));c.appendChild(d);body.appendChild(c)})}
 }
 function openScreen(id){if(id==='pause')AUD.pause();else AUD.stopVoice();modal=true;joy.id=null;joy.x=joy.y=0;$('stick').classList.remove('on');$(id).classList.add('on')}
-function closeScreen(id){if(id==='pause')AUD.resume();$(id).classList.remove('on');modal=['book','pause','grown','confirm','dev','ledger','story','sort'].some(s=>$(s).classList.contains('on'))}
+function closeScreen(id){if(id==='pause')AUD.resume();$(id).classList.remove('on');modal=['book','pause','grown','confirm','dev','ledger','story','sort','quiz'].some(s=>$(s).classList.contains('on'))}
 
 /* ================= missions =================
    Only missions that are really built can be played. The rest are listed honestly as not built yet. */
@@ -1369,7 +1369,7 @@ function restoreCode(code){const m=/^\s*LL1\.([A-Za-z0-9+/=]+)\s*$/.exec(code||'
 if($('bBackup')){$('bBackup').onclick=()=>{const t=$('backupBox');t.value=backupCode();t.style.display='block';t.focus();t.select();let copied=false;try{copied=document.execCommand('copy')}catch(e){}if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t.value).then(()=>{$('backupMsg').textContent='Copied. Paste it somewhere safe, like a note or an email to yourself.'}).catch(()=>{});$('backupMsg').textContent=copied?'Copied. Paste it somewhere safe, like a note or an email to yourself.':'Select all of the code and copy it somewhere safe.'};
   $('bRestore').onclick=()=>{const t=$('backupBox');if(t.style.display!=='block'||!/^\s*LL1\./.test(t.value)){t.style.display='block';t.value='';t.placeholder='Paste a backup code here, then press Restore again.';t.focus();$('backupMsg').textContent='Paste the code, then press Restore again.';return}
     const err=restoreCode(t.value);if(err){$('backupMsg').textContent=err;return}$('backupMsg').textContent='Restored. Loading…';window.__noSaveOnExit=true;setTimeout(()=>location.reload(),600)}}
-window.__backup={backupCode,restoreCode};window.__house=HOUSEHOLD;window.__res=RES;window.__rescue={rescue,valleyTrapped,valleyFree,get stuckN(){return stuckN}};const setFollow=on=>{G.follow=on?1:0;$('bFollow').textContent=on?'🎥 Camera follows: on':'🎥 Camera follows: off'};$('bFollow').onclick=()=>{setFollow(G.follow===0);save()};window.__setFollow=setFollow;
+window.__backup={backupCode,restoreCode};window.__quiz={quiz,foodQuiz,meetResident,RES_FACTS,FOOD_ROUNDS,QUIZ_ON};window.__house=HOUSEHOLD;window.__res=RES;window.__rescue={rescue,valleyTrapped,valleyFree,get stuckN(){return stuckN}};const setFollow=on=>{G.follow=on?1:0;$('bFollow').textContent=on?'🎥 Camera follows: on':'🎥 Camera follows: off'};$('bFollow').onclick=()=>{setFollow(G.follow===0);save()};window.__setFollow=setFollow;
 $('bVoice0').onclick=()=>setVoice(!G.voice);$('bVoice1').onclick=()=>{setVoice(!G.voice);save()};
 $('bGrown').onclick=()=>{$('grown').classList.add('on');drawAudition()};$('bGrown2').onclick=()=>{$('grown').classList.add('on');drawAudition()};$('calmBox').onchange=()=>{G.calm=$('calmBox').checked?1:0;save();ambUpdate()};$('bLedOk').onclick=()=>{closeScreen('ledger');sfx.tap()};$('bGrownBack').onclick=()=>{AUD.stopAudition();$('grown').classList.remove('on')};
 $('bReset').onclick=()=>$('confirm').classList.add('on');$('bNo').onclick=()=>$('confirm').classList.remove('on');

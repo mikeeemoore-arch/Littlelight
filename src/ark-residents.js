@@ -34,6 +34,7 @@ function resShow(){if(!resWanted()||RES.on)return;RES.on=true;const G0=IN.group,
       RES.list.push({kind:s[0],x:s[1],z:s[2],hold,mixer,act,extra,t:4+((i*2.7)%9),busy:0});RES.got++})})}
 function resHide(){if(!RES.on)return;RES.on=false;if(RES.group){for(const r of RES.list){r.mixer.stopAllAction();if(r.hold.parent)r.hold.parent.remove(r.hold)}inScene.remove(RES.group)}RES.group=null;RES.list=[];RES.deck=null}
 function resUpdate(dt){if(RES.on&&(!IN||RES.deck!==IN||IN.deck!=='animals')){resHide();return}if(!RES.on){if(resWanted()&&IN.ready)resShow();return}
+  stallsShow();if(IN.fam)famBusy(dt,IN.fam,m=>m);
   const far=gq>=3?12:22,C=IN.cam;for(const r of RES.list){if(hyp(r.x-P.x,r.z-P.z)<far){r.mixer.update(dt);const ks=r.extra?Object.keys(r.extra):[];if(ks.length&&r.act){if(r.busy>0){if((r.busy-=dt)<=0){r.act.reset().fadeIn(.5).play();r.t=7+(r.x*13.7%1+1)*5}}else if((r.t-=dt)<=0){const k=ks[(r.n=(r.n||0)+1)%ks.length],a2=r.extra[k];a2.reset().fadeIn(.5).play();r.act.fadeOut(.5);r.busy=Math.max(1.2,a2.getClip().duration-.5);r.last=k}}}if(C)r.hold.visible=hyp(r.x-C.x,r.z-C.z)>(/elephant|giraffe/.test(r.kind)?2.6:1.9)}}   /* an animal the camera is standing in is left out of the picture for that moment */
 
 // ---- v0.38 — meeting Noah's household before the flood (Family & UI 06 brief).
@@ -55,10 +56,53 @@ function houseSetup(){if(HOUSEHOLD.asked)return;HOUSEHOLD.asked=true;const lite=
     const get=n=>(fam[name]?Promise.resolve(fam[name]):m2Try('char_'+name+(lite?'_mobile':'')).then(g=>{const h=new THREE.Group();g.scene.traverse(o=>{if(o.isMesh){lambert(o);o.frustumCulled=false}});h.add(g.scene);const rig=makeRig(g.scene,g.animations,h);rig.inside=true;return fam[name]={g:h,rig,name}}))
       .then(f=>{HOUSEHOLD.list.push({f,name,label,lines,x:q.x,y:q.y,z:q.z});HOUSEHOLD.ready=true}).catch(()=>{if(n<3)setTimeout(()=>get(n+1),15000);else console.warn('household: '+name+' not loaded')});   /* a file that does not arrive (no signal) is asked for again, three times, before giving up; that person is simply not in the valley meanwhile */
     get(0)})}
-function houseUpdate(dt){const want=houseWanted();if(want&&!HOUSEHOLD.asked&&noah&&noah.g)houseSetup();
+function houseUpdate(dt){const want=houseWanted();if(want)famBusy(dt,HOUSEHOLD.list,h=>h.f);if(want&&!HOUSEHOLD.asked&&noah&&noah.g)houseSetup();
   for(const h of HOUSEHOLD.list){const g=h.f.g;if(want){if(g.parent!==scene){scene.add(g);g.position.set(h.x,h.y,h.z);g.visible=true;g.userData.off=false;g.traverse(o=>{if(o.isMesh)o.castShadow=!COARSE});loop(h.f.rig,'Idle')}
-      const d=hyp(P.x-h.x,P.z-h.z);if(d<7){const yaw=Math.atan2(P.x-h.x,P.z-h.z);g.rotation.y=turn(g.rotation.y,yaw,dt*4)}}
+      const d=hyp(P.x-h.x,P.z-h.z);if(d<3.2){const yaw=Math.atan2(P.x-h.x,P.z-h.z);g.rotation.y=turn(g.rotation.y,yaw,dt*4)}
+      /* gentle collision: the child cannot stand inside a person. Each frame they are set back to arm's length along the line between them (so walking at someone slides round them), by a legal step only, so nobody can be shut in */
+      if(d<.62&&P.onG){const ux=d>.01?(P.x-h.x)/d:1,uz=d>.01?(P.z-h.z)/d:0,push=.62-d,m=NAV.moveGrounded({x:P.x,y:P.fy,z:P.z},ux*push,uz*push);P.x=m.x;P.z=m.z;P.fy=m.y}}
     else if(g.parent===scene){scene.remove(g)}}}
 function houseContext(){if(!houseWanted()||P.carry)return null;let best=null,bd=2.3;for(const h of HOUSEHOLD.list){if(h.f.g.parent!==scene)continue;const d=hyp(P.x-h.x,P.z-h.z);if(d<bd){bd=d;best=h}}
   if(!best)return null;return{label:'👋 Say hello to '+best.label,fn:()=>{P.face=Math.atan2(best.x-P.x,best.z-P.z);camYaw=P.face+Math.PI/2.6;if(best.f.rig.acts.Wave)once(best.f.rig,'Wave');if(!twoHand())once(P.rig,'Wave');
     const first=!G.met[best.name];G.met[best.name]=1;save();cap(best.label,first?best.lines:[best.lines[1]])}}}
+
+
+// ---- v0.39 — short, forgiving, educational activities. No timers, no scores, no way to fail: a pick that is not the answer just says so kindly
+// and the child picks again. "Later" closes it with nothing lost.
+const QUIZ_ON=()=>!(window.__LL_TEST&&!window.__LL_QUIZ);   /* the older automated checks describe the carrying version of the supplies mission and still run it */
+let quizBusy=false;
+function quiz(title,rounds){return new Promise(res=>{if(quizBusy)return res({done:false});quizBusy=true;let i=0;const Q=$('qzQ'),O=$('qzOpts'),M=$('qzMsg'),N=$('qzNext'),S=$('qzStep');
+  const end=done=>{quizBusy=false;closeScreen('quiz');res({done})};$('qzLater').onclick=()=>end(false);
+  const show=()=>{const r=rounds[i];S.textContent=title+(rounds.length>1?' · '+(i+1)+' of '+rounds.length:'');Q.textContent=r.q;M.textContent='';N.style.display='none';O.innerHTML='';
+    const order=r.opts.map((o,k)=>k).sort((a,b)=>((a*7+i*3+1)%r.opts.length)-((b*7+i*3+1)%r.opts.length));
+    order.forEach(k=>{const o=r.opts[k],b=el('button','','');b.innerHTML='<span class="em">'+o[0]+'</span>'+o[1];b.onclick=()=>{if(N.style.display!=='none')return;
+        if(k===0){b.classList.add('right');M.textContent=r.yes;sfx.chime(3);N.textContent=i<rounds.length-1?'Next ▶':'Done ⭐';N.style.display='';N.onclick=()=>{if(++i<rounds.length)show();else end(true)}}
+        else{b.classList.add('tried');M.textContent=o[2]||'Not that one. Have another look!'}};O.appendChild(b)})};
+  show();openScreen('quiz')})}
+// what the animals eat: the first option of each round is the answer. Every statement is ordinary natural history; the last card points to Genesis 6:21.
+const FOOD_ROUNDS=[
+  {q:'What do sheep love to eat?',opts:[['🌾','Grass and hay'],['🐟','Fish','Sheep do not eat fish. They graze on plants.'],['🍯','Honey','Not honey. Sheep graze on plants.']],yes:'Yes! Sheep graze on grass, and hay is dried grass.'},
+  {q:'What does a giraffe reach for?',opts:[['🍃','Leaves high in the trees'],['🧀','Cheese','Giraffes do not eat cheese. Look up high!'],['🐛','Worms','Not worms. A giraffe eats from the treetops.']],yes:'Yes! A giraffe\'s long neck reaches leaves other animals cannot.'},
+  {q:'What does every animal need to drink?',opts:[['💧','Fresh water'],['🧂','Salt','Salt would make them thirstier!'],['🪨','Pebbles','Pebbles are not a drink. What fills the trough?']],yes:'Yes! Every living thing needs water. God told Noah to store food for his family and all the animals (Genesis 6:21).'}];
+function foodQuiz(){quiz('What do the animals eat?',FOOD_ROUNDS).then(r=>{if(!r.done)return toast('The food can wait. Come back to the list when you like.',true);G.n05.del=N5IDS.slice();save();voyShow();sfx.fanfare();
+  toast('Grain, fruit and water! Ham and Japheth carry it all to the shelves.',true)})}
+// meeting a resident: one true thing about the animal, then (for most) one "which is the same kind?" question. Optional, repeatable, never counted.
+const RES_FACTS={
+  elephant:{name:'elephants',icon:'🐘',fact:'An elephant uses its trunk to drink, to pick up food and to say hello.',pair:[['🐘','Elephant'],['🦏','Rhinoceros','That is a rhinoceros. It has a horn on its nose.'],['🦛','Hippopotamus','That is a hippopotamus. Look for the long trunk!']]},
+  giraffe:{name:'giraffes',icon:'🦒',fact:'Giraffes are the tallest animals of all. Their long necks reach the highest leaves.',pair:[['🦒','Giraffe'],['🐫','Camel','That is a camel. It has a hump.'],['🦙','Llama','That is a llama. Look for the very long neck and spots!']]},
+  zebra:{name:'zebras',icon:'🦓',fact:'Every zebra has its own pattern of stripes. No two are the same.',pair:[['🦓','Zebra'],['🐎','Horse','That is a horse. It has no stripes.'],['🐄','Cow','That is a cow. Look for the stripes!']]},
+  lion:{name:'lions',icon:'🦁',fact:'The father lion has a mane. Lions live together in a family called a pride.',pair:[['🦁','Lion'],['🐯','Tiger','That is a tiger. It has stripes.'],['🐆','Leopard','That is a leopard. It has spots.']]},
+  donkey:{name:'donkeys',icon:'🫏',fact:'Donkeys are strong and sure-footed. They can carry heavy loads up steep paths.'},
+  tortoise:{name:'tortoises',icon:'🐢',fact:'A tortoise carries its shell wherever it goes. Some tortoises live more than a hundred years.',pair:[['🐢','Tortoise'],['🦎','Lizard','That is a lizard. It has no shell.'],['🐌','Snail','That is a snail. Look for four sturdy legs!']]},
+  chicken:{name:'chickens',icon:'🐔',fact:'Hens lay eggs. A chick can walk and peck on the very day it hatches.',pair:[['🐔','Chicken'],['🦆','Duck','That is a duck. It has webbed feet.'],['🦉','Owl','That is an owl. It hunts at night.']]},
+  duck:{name:'ducks',icon:'🦆',fact:'Ducks have webbed feet for paddling, and feathers that keep the water off.',pair:[['🦆','Duck'],['🦢','Swan','That is a swan. It has a long curved neck.'],['🐔','Chicken','That is a chicken. It does not swim.']]}};
+const resKind=k=>k.replace(/_(a|b|male)$/,'').replace('lioness','lion');
+function resNear(){if(!RES.on||!IN||IN.deck!=='animals')return null;let best=null,bd=5.2;for(const r of RES.list){const d=hyp(r.x-P.x,r.z-P.z);if(d<bd&&Math.abs(P.z)<3.4){bd=d;best=r}}return best&&RES_FACTS[resKind(best.kind)]?resKind(best.kind):null}
+function meetResident(kind){const f=RES_FACTS[kind];if(!f)return;G.met['saw_'+kind]=1;save();const rounds=[{q:f.fact,opts:[['👀','I see them!']],yes:'Two '+f.name+', side by side.'}];
+  if(f.pair)rounds.push({q:'Which one is the same kind as the '+f.name+'?',opts:f.pair,yes:'Yes! A pair: two of the same kind.'});return quiz(f.icon+' Meet the '+f.name,rounds)}
+function resContext(){if(P.carry||!QUIZ_ON())return null;const k=resNear();return k?{label:'👀 Meet the '+RES_FACTS[k].name,fn:()=>meetResident(k)}:null}
+// Noah's family finish the other stalls: once the child's three are ready (N03), every other pen has its straw bed too. Purely to look at.
+function stallsShow(){if(!IN||IN.deck!=='animals'||!G.n03||!G.n03.done||IN.stallsDone)return;IN.stallsDone=1;const G0=IN.group,fy=IN.D.floorY;
+  for(const row of [-1,1])for(let c=-3;c<=3;c++){const cx=c*12;if(row===1&&(c===-1||c===0||c===1))continue;if(row===-1&&c===2)continue;m2Prop('bedding_mat').then(o=>{if(!IN||IN.group!==G0)return;o.position.set(cx-2.6,fy+.02,row*6.9);o.rotation.y=row>0?0:Math.PI;G0.add(o)}).catch(()=>{})}}
+// the family help rather than stand: now and then each one bends to a job (the Reach clip), unless the child is right beside them
+function famBusy(dt,list,get){for(const m of list){const f=get(m);if(!f||!f.rig||!f.rig.acts.Reach)continue;if(f.rig.cur==='Reach'&&!(f.rig.once>0))loop(f.rig,'Idle');   /* back to standing once the job is done (a finished one-off clip otherwise holds its last pose) */m.wt=(m.wt==null?2+(m.x*7.3%1+1)*3:m.wt)-dt;if(m.wt<=0){m.wt=5+((m.x+m.z)*3.1%1+1)*3;if(hyp(P.x-m.x,P.z-m.z)>2.6&&!(f.rig.once>0))once(f.rig,'Reach')}}}

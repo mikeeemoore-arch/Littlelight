@@ -97,6 +97,7 @@ button.mini{font-size:15px;padding:4px 12px;box-shadow:0 3px 0 var(--ink)}button
 .vols{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px 16px;margin:4px 0 6px}.vols label{display:flex;flex-direction:column;font-weight:800;font-size:14px;gap:2px}.vols input{width:100%;height:30px;accent-color:#d98a1c}.vols .off{opacity:.5}
 @media (max-height:480px){#cap{bottom:96px}#toast{top:56px}#arrow{top:54px}}
 @media (orientation:portrait) and (max-width:560px){#act{bottom:calc(max(24px,env(safe-area-inset-bottom)) + 172px);width:max-content;max-width:92vw;white-space:normal;text-align:center}#cap{bottom:calc(max(24px,env(safe-area-inset-bottom)) + 244px)}}   /* narrow upright phone: the gold button sits above the jump and run buttons instead of beside them */
+#qzOpts button{flex:1 1 130px;max-width:170px;min-height:96px;background:var(--cream);color:var(--ink);font-size:16px;line-height:1.2;padding:8px 6px}#qzOpts button .em{display:block;font-size:40px;line-height:1.1;margin-bottom:4px}#qzOpts button.right{background:var(--sun)}#qzOpts button.tried{opacity:.45}
 </style>
 </head>
 <body>
@@ -116,6 +117,7 @@ button.mini{font-size:15px;padding:4px 12px;box-shadow:0 3px 0 var(--ink)}button
   <button id="bBookBack" style="margin-top:12px">◀ Back to the valley</button>
 </div></div>
 
+<div class="screen" id="quiz"><div class="panel" style="max-width:560px;text-align:center"><div class="small" id="qzStep" style="color:#8d8170"></div><h2 id="qzQ" style="margin:4px 0 10px"></h2><div id="qzOpts" style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"></div><div id="qzMsg" style="min-height:44px;margin-top:10px;font-weight:700"></div><div class="row" style="justify-content:center;margin-top:4px"><button id="qzNext" style="display:none">Next ▶</button><button class="plain" id="qzLater">Later</button></div></div></div>
 <div class="screen" id="dev"><div class="panel">
   <h2>Test mode</h2>
   <div class="small">For the people making the game. Nothing here is saved, and your real game comes back when you leave. Open it with five taps on the version label, the ` key, or by adding #dev to the address.</div>

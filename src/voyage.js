@@ -41,6 +41,7 @@ function voyMigrate(){if(!G.n05||typeof G.n05!=='object'||!Array.isArray(G.n05.d
 const n5Open=()=>!!(M2&&G.board&&G.n03.done),n5Left=c=>N5IDS.filter(k=>n5Cat(k)===c&&!G.n05.del.includes(k)),n5AllIn=()=>G.n05.del.length>=6;
 /* what the goal line says while carrying things, and where it points */
 function n5Step(){const A=M2D.supplies.anchors,n=G.n05.del.length;if(P.carry==='item'&&voyItem(P.carryId)&&/^n05_/.test(P.carryId)){const c=n5Cat(P.carryId),a=A[c+'_storage'];return{icon:N5[c].icon,text:'Carry the '+N5[c].many+' to its shelf '+N5[c].icon+' · '+n+'/6',at:a,ring:1.6,hint:'Look for the shelf with the '+N5[c].icon+' picture on the far side of the deck. Stand in front of it and press the gold button.'}}
+  if(QUIZ_ON())return{icon:'🥕',text:'Choose the animals\' food',at:A.ledger_interact,ring:1.5,hint:'Stand by the supply list and press the gold button. Ham and Japheth will carry everything to the shelves.'};
   const c=['grain','fruit','water'].find(c=>n5Left(c).length)||'grain',a=A[c+'_pickup'];return{icon:N5[c].icon,text:'Pick up '+N5[c].one+' '+N5[c].icon+' · '+n+'/6',at:a,ring:1.5,hint:'The '+N5[c].many+' is waiting by the wall with the '+N5[c].icon+' picture. Stand next to it and press the gold button.'}}
 function n5GateAt(){const A=M2D.animals.anchors,k=PAIRS.find(k=>!G.n05.gates.includes(k))||'sheep',g=A[k+'_gate'];return{x:g.x,z:g.z-.7}}
 /* picture signs: above each shelf and above each pile by the wall, so no reading is needed */
@@ -69,8 +70,9 @@ function voyContext(){if(IN.deck==='dry')return n8Context();if(!n5Open())return 
       if(at)return at===c?{label:'⬇️ Put it on the shelf',fn:()=>n5Place(P.carryId)}:{label:'❓ Put it here?',fn:()=>{sfx.nope();toast('This shelf is for the '+N5[at].many+' '+N5[at].icon+'. Look for the '+N5[c].icon+' picture.',true)}};
       if(P.spd<.2&&P.onG)return{label:'Put it back',fn:()=>startAct('Place',1.6,.52,()=>{setCarry(null);voyShow();sfx.land();toast('It went back to where it was.',true)})};return null}
     if(P.carry)return undefined;
+    if(QUIZ_ON()&&n.led&&!n5AllIn()&&near(A.ledger_interact,2.2))return{label:'🥕 Choose the animals\' food',fn:foodQuiz};   /* v0.39: one short matching game takes the place of six carrying trips */
     if(near(A.ledger_interact,1.9))return{label:'📜 Look at the supply list',fn:n5Ledger};
-    if(n.led&&!n5AllIn())for(const c of ['grain','fruit','water']){const L=n5Left(c);if(L.length&&near(A[c+'_pickup'],2))return{label:'🤲 Pick up '+N5[c].one,fn:()=>{const id=L[0],m=IN.objs[id];pickUp('item',id,m?m.position.x:A[c+'_pickup'].x,m?m.position.z:A[c+'_pickup'].z,()=>{voyShow();toast('Find the shelf with the '+N5[c].icon+' picture.',true)})}}}
+    if(n.led&&!n5AllIn()&&!QUIZ_ON())for(const c of ['grain','fruit','water']){const L=n5Left(c);if(L.length&&near(A[c+'_pickup'],2))return{label:'🤲 Pick up '+N5[c].one,fn:()=>{const id=L[0],m=IN.objs[id];pickUp('item',id,m?m.position.x:A[c+'_pickup'].x,m?m.position.z:A[c+'_pickup'].z,()=>{voyShow();toast('Find the shelf with the '+N5[c].icon+' picture.',true)})}}}
     return undefined}
   if(IN.deck==='animals'&&!P.carry){
     if(n5AllIn()&&n.gates.length<3)for(const k of PAIRS){if(!n.gates.includes(k)&&near({x:A[k+'_gate'].x,z:A[k+'_gate'].z-.4},1.9)&&P.z<3.05)return{label:'🚪 Close the gate',fn:()=>n5Gate(k)}}
