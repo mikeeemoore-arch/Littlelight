@@ -1,0 +1,51 @@
+# Little Light — handoff (written 2026-12-29, end of the v0.40.2 session)
+
+Paste this whole file as the first message of a new chat, with: "Continue Little Light from this handoff."
+
+## Who and what
+
+- **Mike Moore** is creative director and product owner. **ChatGPT** is design partner, asset producer and independent reviewer; Mike relays its briefs and ZIP packs. **Claude** is the developer.
+- **Little Light** is a third-person Bible walkthrough game for children aged 5 to 12. Only the Noah chapter exists (missions N01 to N08). HTML/JS, three.js 0.147.
+- Mike's working rules: be honest and direct, never say something is done or tested when it isn't, actually test, plain language, keep working features working, say clearly what is a headless test versus a real device.
+
+## Where everything is
+
+- **Repo:** GitHub `mikeeemoore-arch/Littlelight` (private). Current branch **`flow-v0.40`**, last commit `2b8dec0` (v0.40.2). Attach the repo in the new chat.
+- **Running log of this whole pass:** `docs/V0.36-GAMEPLAY.md` (v0.36 to v0.40.2, including what is not done). Read it first.
+- **Briefs on file:** `docs/V0.36-BRIEF.md`; pack instructions in `assets/ark-animals-05/`, `assets/family-06/`, `assets/refinement-07/` (START-HERE.md, INTEGRATION.md, PLAYTEST.md, CLAUDE-PROMPT.md).
+- **Build:** `python3 tools/build.py` → `dist/`. Never rerun `world_gen.py`. After building, syntax-check every `<script>` in `dist/index.html`.
+- **Tests:** `bash tools/runall.sh` (about 20 minutes, headless Chrome with software rendering; do not run other Chrome jobs at the same time). The update test needs an old v0.15.3 build; see the script.
+- **Live playtest (permanent link):** https://little-light-playtest.netlify.app, Netlify site id `09baa79c-9c92-4d04-ba98-76d2cc280e93`. Currently **v0.39.1**. Deploy only when Mike says so.
+- **Private development candidate:** Claude artifact "Little Light development candidate", slug `b75fa1cb-0bfc-489b-b52f-dd6636b4e254`. Currently **v0.40.2**.
+- **Public Claude link for Cash:** artifact "Little Light Playtest", slug `9c230bb8-9a6e-4115-abcc-38c3d12f19a5`. Still **v0.35.1**. Updating it needs `shared_live:"public"` and the title.
+
+## Never touch
+
+- Mike's artifact "Ev & Thor" and his Netlify project "explore-with-ev" (his son's).
+- The old public artifact "Little Light" (v0.13.2 fallback).
+- Do not start Eden. Do not add missions or activities just to make the game longer. No paid services, no merging to main, no secrets in Git without Mike's approval.
+
+## State of the game at v0.40.2
+
+Done in this pass: trap fixed at the cause plus automatic un-stick and an "I'm stuck" button; steady third-person ark camera with a soft see-through fade; 16 ambient resident animals; optional "Meet the animals" facts with picture questions; food-matching game instead of six supply deliveries; flood mission cut to one care moment; household greetings in the valley before boarding with gentle collision; deck map; new open stairs, deck runners and plaques; cream/evergreen/brass interface colours; `?playtest` separate save; developer checkpoints for N01 to N08 in the `#dev` panel.
+
+## Still to do (Mike's approved order)
+
+1. Refinement 07 part 3: dry-land terrain with valley trees (`dry-land/` in the pack, 549 proposed placements; validate against the current layout).
+2. Refinement 07 part 4: refined family models (`family/` in the pack; rig-compatible; Family 06 models are in now behind `LL_FAMILY06`).
+3. Landmark-based navigation instead of arrows through walls.
+4. Camera clipping the roof railing during the ramp descent.
+5. Animal sounds and distinct behaviours for the residents.
+6. A real interior map when the storybook map is opened inside the ark.
+7. Overlapping text in the water-pouring game (help and success messages).
+8. Portrait and landscape checks of the quiz, deck map and plaques.
+9. Then ask Mike before putting the combined candidate on the Netlify link.
+
+## Known weak spots, stated honestly
+
+- No phone or tablet testing by Claude at any point. The only real-device data is Mike's iPhone recording of v0.35.1 in the valley (60 fps). The ark with 16 animals and the camera fade are unmeasured on a device.
+- The older tests (N03, voyage, camera/steering) run the old interior camera and the old carrying version of the supplies mission, behind test switches (`__LL_CAM2`, `__LL_QUIZ`). The new behaviour is covered by `tests/cam2.js` and `tests/fun.js` and the two real-loop tests.
+- The pack's sheep, goat, deer, birds and "new beginning" activities are loaded but not offered in play.
+- All new lines are captions only; no recordings. Education wording is approved for development only, pending parent and faith-educator review before release.
+- Feet still slide slightly; far village houses are plain; the lookout camera is cramped; captions can cover the child in landscape; the M1 shy-deer check has failed intermittently in the past.
+- `?playtest` and the `#dev` checkpoints were each tested but not together.
