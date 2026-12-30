@@ -27,14 +27,54 @@ function resShow(){if(!resWanted()||RES.on)return;RES.on=true;const G0=IN.group,
   RES_SPOTS.forEach((s,i)=>{resLoad(s[0]).then(g=>{if(!g||RES.group!==grp)return;const first=!used[s[0]];used[s[0]]=1;const o=first&&!g.scene.parent?g.scene:THREE.SkeletonUtils.clone(g.scene);
       o.traverse(m=>{if(m.isMesh){if(!m.userData.resMat){lambert(m);m.userData.resMat=1}m.castShadow=false;m.receiveShadow=false;m.frustumCulled=true}});
       const hold=new THREE.Group();hold.add(o);hold.scale.setScalar(s[4]);hold.position.set(s[1],fy,s[2]);hold.rotation.y=s[3];grp.add(hold);
-      const mixer=new THREE.AnimationMixer(o),clip=g.animations.find(c=>c.name===s[5])||g.animations.find(c=>/idle/i.test(c.name))||g.animations[0];let act=null;
-      if(clip){act=mixer.clipAction(clip);act.play();mixer.update(i*.73%Math.max(clip.duration,.1))}
-      /* gentle idle life: now and then a resident looks round, or (not the lions) dips its head, then settles back to Idle */
-      const extra={};if(/^(elephant|giraffe|zebra|lion)/.test(s[0]))for(const n of ['Look','Graze']){if(n==='Graze'&&/^lion/.test(s[0]))continue;const c=g.animations.find(q=>q.name===n);if(c){const a2=mixer.clipAction(c);a2.setLoop(THREE.LoopOnce,1);a2.clampWhenFinished=false;extra[n]=a2}}
-      RES.list.push({kind:s[0],x:s[1],z:s[2],hold,mixer,act,extra,t:4+((i*2.7)%9),busy:0});RES.got++})})}
+      const mixer=new THREE.AnimationMixer(o),acts={};for(const n of ['Idle','Walk','Look','Graze']){const c=g.animations.find(q=>q.name===n);if(c)acts[n]=mixer.clipAction(c)}
+      const idle=acts.Idle||(g.animations[0]&&mixer.clipAction(g.animations[0]))||null;if(idle){idle.play();mixer.update(i*.73%Math.max(idle.getClip().duration,.1))}
+      const kind=s[0].replace(/_[ab]$/,''),W=RES_WAY[kind]||RES_WAY.donkey;
+      RES.list.push({kind:s[0],way:W,i,x:s[1],z:s[2],px:s[1],pz:s[2],yaw:s[3],yaw0:s[3],hold,mixer,act:idle,acts,cur:'Idle',st:'rest',t:2+((i*2.7)%7),n:i,tx:0,tz:0,did:{}});RES.got++})})}
+/* v0.41 — every kind has its own way of being in its pen, so the deck feels lived in and the animals are told apart by what they do, not only by shape.
+   All of it is made from the clips the models already have (Idle, Walk, Look, Graze); nothing is saved, counted or needed by a mission, and nobody leaves a pen.
+     elephants  slow and heavy: sway, look round, shuffle a step or two; they turn to watch a child at their gate
+     giraffes   the tall look-outs: they see the child from furthest off and look round the most
+     zebras     a little herd: when one moves, the other follows a moment later
+     lion       sits still and looks; the lioness walks to and fro along the front of the pen
+     donkeys    friendly: they come up to the gate when the child stands there, and graze otherwise
+     tortoises  always plodding, very slowly; they stop still while the child is right beside them
+     chickens   busy: peck, peck, then a quick little dash; they scurry a step when the child arrives
+     ducks      waddle one behind the other
+   A step is only taken to a spot that is clear of the pen's sides, its gate, its trough and the other animal, checked with the same collision the child walks by. */
+const RES_WAY={   // roam: how far from its own spot · sp: walking speed m/s · ts: Walk clip speed · rad: room it needs · see: how far off it notices the child · turn: how fast it turns · rest: seconds between doings
+  elephant:{roam:.9,sp:.4,ts:.55,rad:1.2,see:6,turn:.9,rest:[6,11],mix:['Look','Graze','walk','Look'],watch:1},
+  giraffe:{roam:1.1,sp:.45,ts:.6,rad:.8,see:9.5,turn:1.2,rest:[4,8],mix:['Look','Look','walk','Graze'],watch:1},
+  zebra:{roam:1.7,sp:.75,ts:.8,rad:.75,see:5,turn:2,rest:[4,8],mix:['walk','Graze','Look','walk'],herd:1,watch:1},
+  lion_male:{roam:.7,sp:.5,ts:.6,rad:.8,see:7,turn:1.2,rest:[8,14],mix:['Look','Look','walk'],watch:1},
+  lioness:{roam:2.2,sp:.65,ts:.75,rad:.75,see:6,turn:1.8,rest:[2.5,5],mix:['walk','walk','Look'],pace:1},
+  donkey:{roam:1.5,sp:.6,ts:.8,rad:.7,see:5.5,turn:2,rest:[5,9],mix:['Graze','walk','Graze'],greet:1},
+  tortoise:{roam:1.8,sp:.11,ts:.8,rad:.35,see:1.7,turn:.8,rest:[1.5,3.5],mix:['walk'],shy:1},
+  chicken:{roam:1.6,sp:.95,ts:1.3,rad:.25,see:2.4,turn:6,rest:[1.2,3],mix:['Graze','walk','Graze','Graze','walk'],dart:1},
+  duck:{roam:1.3,sp:.42,ts:1,rad:.28,see:3,turn:3,rest:[3,6],mix:['walk','Graze','walk'],herd:1}};
+function resPlay(r,name,once){const a=r.acts[name]||r.acts.Idle;if(!a||r.cur===name&&!once)return 0;const o=r.acts[r.cur];a.reset();a.setLoop(once?THREE.LoopOnce:THREE.LoopRepeat,once?1:Infinity);a.clampWhenFinished=false;a.timeScale=name==='Walk'?r.way.ts:1;a.fadeIn(.4).play();if(o&&o!==a)o.fadeOut(.4);r.cur=r.acts[name]?name:'Idle';return a.getClip().duration}
+const resMate=r=>RES.list.find(q=>q!==r&&q.i===(r.i^1))||null;
+function resClear(r,x,z){const W=r.way,row=Math.sign(r.z)||1;if(z*row<3.45+W.rad+.15)return false;for(let k=0;k<=4;k++){const t=k/4;if(inHit(r.px+(x-r.px)*t,r.pz+(z-r.pz)*t,W.rad))return false}
+  const m=resMate(r);if(m){const need=W.rad+m.way.rad+.15;if(hyp(x-m.px,z-m.pz)<need||(m.st==='walk'&&hyp(x-m.tx,z-m.tz)<need))return false}return true}
+function resGo(r,x,z){if(!resClear(r,x,z))return false;r.tx=x;r.tz=z;r.st='walk';resPlay(r,'Walk');return true}
+function resRoam(r){const W=r.way;if(W.pace){r.side=-(r.side||1);for(const k of [1,.7,.45])if(resGo(r,r.x+r.side*W.roam*k,r.z))return true;return false}
+  for(let k=0;k<6;k++){const a=Math.random()*TAU,d=W.roam*(.5+Math.random()*.5);if(resGo(r,r.x+Math.sin(a)*d,r.z+Math.cos(a)*d)){const m=W.herd?resMate(r):null;if(m&&m.st==='rest')m.pend={dx:r.tx-r.x,dz:r.tz-r.z,t:.7+Math.random()*.6};return true}}return false}
+function resStep(r,dt){const W=r.way,d=hyp(P.x-r.px,P.z-r.pz),near=d<W.see,rest=()=>{r.st='rest';r.t=W.rest[0]+Math.random()*(W.rest[1]-W.rest[0]);resPlay(r,'Idle')};
+  if(r.pend&&(r.pend.t-=dt)<=0){const q=r.pend;r.pend=null;if(r.st==='rest')resGo(r,r.x+q.dx,r.z+q.dz)}     // the herd: the second one follows the first
+  if(r.st==='walk'){const dx=r.tx-r.px,dz=r.tz-r.pz,L=hyp(dx,dz);if(W.shy&&d<W.see){resPlay(r,'Idle');r.held=1;return}if(r.held){r.held=0;resPlay(r,'Walk')}
+    if(L<.06){if(r.face!=null){r.st='face';r.t=4;resPlay(r,'Idle')}else rest();return}const want=Math.atan2(dx,dz);r.yaw=turn(r.yaw,want,dt*Math.max(W.turn,2));const al=Math.cos(want-r.yaw),s=Math.min(L,W.sp*dt*clamp(al*1.5-.2,0,1));r.px+=dx/L*s;r.pz+=dz/L*s;return}
+  if(r.st==='clip'){if(W.watch&&near)r.yaw=turn(r.yaw,Math.atan2(P.x-r.px,P.z-r.pz),dt*W.turn*.5);if((r.t-=dt)<=0)rest();return}
+  if(r.st==='face'){r.yaw=turn(r.yaw,Math.atan2(P.x-r.px,P.z-r.pz),dt*W.turn);if(!near&&(r.t-=dt)<=0){r.face=null;rest()}return}       // standing at the gate, looking at the child, for as long as the child stays
+  // resting
+  if(near){if(W.greet&&!r.did.greet){const row=Math.sign(r.z)||1,gx=clamp(P.x+(r.i&1?.9:-.9),Math.round(r.x/12)*12-5.3+W.rad+.3,Math.round(r.x/12)*12+5.3-W.rad-.3),gz=row*(3.45+W.rad+.3);r.face=1;if(resGo(r,gx,gz)){r.did.greet=1;return}r.face=null}     // the donkeys come to the gate, side by side
+    if(W.dart&&!r.did.dart){r.did.dart=1;const a=Math.atan2(r.px-P.x,r.pz-P.z);for(const k of [1,.6])if(resGo(r,r.px+Math.sin(a)*W.roam*k,r.pz+Math.cos(a)*W.roam*k))return}                                                                         // a chicken scurries a step away, once
+    if(W.watch)r.yaw=turn(r.yaw,Math.atan2(P.x-r.px,P.z-r.pz),dt*W.turn)}
+  else{if(r.did.greet||r.did.dart){if(d>W.see+3)r.did={}}if(W.watch&&!W.greet)r.yaw=turn(r.yaw,r.yaw0,dt*W.turn*.3)}
+  if((r.t-=dt)>0)return;const k=W.mix[(r.n=(r.n||0)+1)%W.mix.length];
+  if(k==='walk'){if(!resRoam(r))rest();return}if(!r.acts[k]){rest();return}r.st='clip';r.t=Math.max(1.2,resPlay(r,k,true)-.4)}
 function resHide(){if(!RES.on)return;RES.on=false;if(RES.group){for(const r of RES.list){r.mixer.stopAllAction();if(r.hold.parent)r.hold.parent.remove(r.hold)}inScene.remove(RES.group)}RES.group=null;RES.list=[];RES.deck=null}
 function resUpdate(dt){if(RES.on&&(!IN||RES.deck!==IN||IN.deck!=='animals')){resHide();return}if(!RES.on){if(resWanted()&&IN.ready)resShow();return}
-  const far=gq>=3?12:22,C=IN.cam;for(const r of RES.list){if(hyp(r.x-P.x,r.z-P.z)<far){r.mixer.update(dt);const ks=r.extra?Object.keys(r.extra):[];if(ks.length&&r.act){if(r.busy>0){if((r.busy-=dt)<=0){r.act.reset().fadeIn(.5).play();r.t=7+(r.x*13.7%1+1)*5}}else if((r.t-=dt)<=0){const k=ks[(r.n=(r.n||0)+1)%ks.length],a2=r.extra[k];a2.reset().fadeIn(.5).play();r.act.fadeOut(.5);r.busy=Math.max(1.2,a2.getClip().duration-.5);r.last=k}}}if(C)r.hold.visible=hyp(r.x-C.x,r.z-C.z)>(/elephant|giraffe/.test(r.kind)?2.6:1.9)}}   /* an animal the camera is standing in is left out of the picture for that moment */
+  const far=gq>=3?12:22,C=IN.cam;for(const r of RES.list){if(hyp(r.x-P.x,r.z-P.z)<far){resStep(r,dt);r.mixer.update(dt);r.hold.position.x=r.px;r.hold.position.z=r.pz;r.hold.rotation.y=r.yaw}if(C)r.hold.visible=hyp(r.px-C.x,r.pz-C.z)>(/elephant|giraffe/.test(r.kind)?2.6:1.9)}}   /* an animal the camera is standing in is left out of the picture for that moment; only animals near the child are stepped (12 m on the lowest graphics step) */
 
 // ---- v0.38 — meeting Noah's household before the flood (Family & UI 06 brief).
 // Ham and Japheth stand by the work yard and Noah's wife with the three wives by the foot of the ark, from the time the child has met Noah until
