@@ -34,7 +34,7 @@ window.LLS = window.LLS || {};
     addEventListener('keyup', e => { if (!S.cur) return; if (S.cur.key && S.cur.key(e.key.toLowerCase(), false)) { e.preventDefault(); e.stopPropagation() } }, true);
     addEventListener('resize', size);
   }
-  function size() { if (!S.el || !S.cur) return; const r = S.cv.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2); S.cv.width = Math.max(320, Math.round(r.width * d)); S.cv.height = Math.max(200, Math.round(r.height * d)); S.cur.W = S.cv.width; S.cur.H = S.cv.height; S.cur.u = Math.min(S.cv.width / 900, S.cv.height / 420) }
+  function size() { if (!S.el || !S.cur) return; const r = S.cv.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2); S.cv.width = Math.max(320, Math.round(r.width * d)); S.cv.height = Math.max(200, Math.round(r.height * d)); S.cur.W = S.cv.width; S.cur.H = S.cv.height; S.cur.u = Math.min(S.cv.width / 900, S.cv.height / 420); S.cur.dpr = S.cv.width / Math.max(1, r.width) }
   function finish(done) { if (S.sfx && S.sfx.pour) S.sfx.pour(false);
     const c = S.cur; if (!c) return; S.cur = null; cancelAnimationFrame(S.raf); S.el.classList.remove('on');
     c.resolve({ done: !!done, star: !!(done && c.star), type: c.type });
@@ -53,6 +53,8 @@ window.LLS = window.LLS || {};
   function drawParts(c, g, dt) { c.parts = c.parts.filter(p => (p.t -= dt) > 0); for (const p of c.parts) { p.vy += 900 * c.u * dt; p.x += p.vx * dt; p.y += p.vy * dt; g.globalAlpha = clamp(p.t * 2, 0, 1); g.fillStyle = p.col; g.fillRect(p.x - p.r, p.y - p.r, p.r * 2, p.r * 1.4) } g.globalAlpha = 1 }
   function text(g, t, x, y, px, col, align) { g.font = '800 ' + px + 'px system-ui,sans-serif'; g.fillStyle = col || '#4a3521'; g.textAlign = align || 'center'; g.textBaseline = 'middle'; g.fillText(t, x, y) }
 
+  /* v0.41: one message at a time, on its own cream plate in a band kept clear for it, never smaller than 17 px on the screen (an upright phone used to shrink it to about 11) */
+  function banner(g, c, t, y, px, col) { px = Math.min(Math.max(px, 17 * (c.dpr || 1)), c.H * .11); g.font = '800 ' + px + 'px system-ui,sans-serif'; let w = g.measureText(t).width; if (w > c.W * .9) { px *= c.W * .9 / w; g.font = '800 ' + px + 'px system-ui,sans-serif'; w = g.measureText(t).width } const pw = w + px * 1.3, ph = px * 1.7; g.fillStyle = 'rgba(255,247,227,.94)'; g.strokeStyle = 'rgba(74,53,33,.55)'; g.lineWidth = Math.max(2, px * .09); rr(g, c.W / 2 - pw / 2, y - ph / 2, pw, ph, ph * .45); g.fill(); g.stroke(); text(g, t, c.W / 2, y + px * .04, px, col) }
   const TYPES = {};
   /* ---- MEASURE: pull the rope along the board to the marked length -------------------------------------------- */
   TYPES.measure = c => {
@@ -166,11 +168,12 @@ window.LLS = window.LLS || {};
       g.fillStyle = '#8a5a2b'; g.strokeStyle = '#5a3418'; g.lineWidth = 5 * c.u; g.beginPath(); g.moveTo(x0 - 14 * c.u, ty); g.lineTo(x0 + 10 * c.u, ty + th); g.lineTo(x0 + tw - 10 * c.u, ty + th); g.lineTo(x0 + tw + 14 * c.u, ty); g.closePath(); g.fill(); g.stroke();
       const wy = ty + th - 8 * c.u - (th - 16 * c.u) * c.v; g.save(); g.beginPath(); g.moveTo(x0 - 6 * c.u, ty + 4 * c.u); g.lineTo(x0 + 14 * c.u, ty + th - 6 * c.u); g.lineTo(x0 + tw - 14 * c.u, ty + th - 6 * c.u); g.lineTo(x0 + tw + 6 * c.u, ty + 4 * c.u); g.closePath(); g.clip(); g.fillStyle = '#6cc5e8'; g.fillRect(x0 - 20 * c.u, wy, tw + 40 * c.u, th); g.fillStyle = 'rgba(255,255,255,.55)'; for (let i = 0; i < 6; i++)g.fillRect(x0 + ((i * 97 + c.t * 60) % tw), wy + 3 * c.u, 26 * c.u, 3 * c.u); g.restore();
       const ly = ty + th - 8 * c.u - (th - 16 * c.u) * lo, hy2 = ty + th - 8 * c.u - (th - 16 * c.u) * hi; g.strokeStyle = '#d19a00'; g.setLineDash([10 * c.u, 8 * c.u]); g.lineWidth = 4 * c.u; g.beginPath(); g.moveTo(x0 - 30 * c.u, ly); g.lineTo(x0 + tw + 30 * c.u, ly); g.stroke(); g.setLineDash([]); star(g, x0 + tw + 52 * c.u, (ly + hy2) / 2, 16 * c.u, true);
-      const jx = tx - tw * .18, jy = c.H * .3; g.save(); g.translate(jx, jy); g.rotate(-.15 + c.tilt * 1.05); g.fillStyle = '#c98b4f'; g.strokeStyle = '#5a3418'; g.lineWidth = 4 * c.u; rr(g, -44 * c.u, -52 * c.u, 88 * c.u, 104 * c.u, 26 * c.u); g.fill(); g.stroke(); rr(g, -24 * c.u, -74 * c.u, 48 * c.u, 26 * c.u, 8 * c.u); g.fill(); g.stroke(); g.restore();
+      const jx = tx - tw * .18, jy = c.H * .37; c.msgY = c.H * .09; c.starX = tx + tw * .3; c.starY = c.H * .37;   /* v0.41: the jug sits lower and the words have the top band to themselves; the star for a finished pour stands beside the jug, not on it */ g.save(); g.translate(jx, jy); g.rotate(-.15 + c.tilt * 1.05); g.fillStyle = '#c98b4f'; g.strokeStyle = '#5a3418'; g.lineWidth = 4 * c.u; rr(g, -44 * c.u, -52 * c.u, 88 * c.u, 104 * c.u, 26 * c.u); g.fill(); g.stroke(); rr(g, -24 * c.u, -74 * c.u, 48 * c.u, 26 * c.u, 8 * c.u); g.fill(); g.stroke(); g.restore();
       if (c.held && !c.won) { g.strokeStyle = '#6cc5e8'; g.lineWidth = 12 * c.u; g.lineCap = 'round'; g.beginPath(); g.moveTo(jx + 58 * c.u, jy + 6 * c.u); g.quadraticCurveTo(jx + 90 * c.u, jy + 40 * c.u, jx + 84 * c.u, wy); g.stroke(); g.lineCap = 'butt'; if (Math.random() < dt * 40) chips(c, jx + 84 * c.u, wy, 1, '#bfe9fa') }
-      if (c.msgT > 0) { c.msgT -= dt; text(g, o.more || 'A little more!', c.W / 2, c.H * .2, 28 * c.u, '#8a4b00') }
-      if (c.idle > 5 && !c.won && !c.held) { hand(g, c.W * .5, c.H * .5 + Math.sin(c.demoT * 3) * 6 * c.u, c.u); text(g, 'Press and hold', c.W / 2, c.H * .2, 26 * c.u, '#8a4b00') }
-      if (o.note) text(g, o.note, c.W / 2, c.H * .1, 22 * c.u, '#6b4a2a');
+      if (c.msgT > 0) c.msgT -= dt; if (c.won || c.held) c.msgT = 0;     // "A little more!" goes as soon as the child pours again, and never shares the screen with the well-done line
+      const help = c.idle > 5 && !c.won && !c.held; if (help) hand(g, c.W * .5, c.H * .53 + Math.sin(c.demoT * 3) * 6 * c.u, Math.max(c.u, .55 * (c.dpr || 1)));
+      const line = c.won ? null : c.msgT > 0 ? (o.more || 'A little more!') : help ? 'Press and hold' : (o.note || null); c.line = line;
+      if (line) banner(g, c, line, c.msgY, 26 * c.u, '#8a4b00');
     };
   };
 
@@ -180,7 +183,7 @@ window.LLS = window.LLS || {};
     const c = S.cur; if (!c) return; S.raf = requestAnimationFrame(loop); const dt = Math.min(.05, (ts - (c.ts || ts)) / 1000); c.ts = ts; c.t += dt; c.idle += dt; c.demoT += dt;
     try { const gp = [...(navigator.getGamepads ? navigator.getGamepads() : [])].find(g => g); if (gp && c.pad) { const b = !!(gp.buttons[0] && gp.buttons[0].pressed); c.pad(gp.axes[0] || 0, b && !padBtn ? 'press' : !b && padBtn ? 'release' : null, dt); padBtn = b } } catch (e) { }
     const g = S.cx; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, c.W, c.H); c.draw(g, dt); drawParts(c, g, dt);
-    if (c.won) { c.wonT += dt; const k = clamp(c.wonT * 2, 0, 1); text(g, c.msg, c.W / 2, c.H * .2, 34 * c.u * (0.8 + .2 * k), '#2f6b2a'); star(g, c.W / 2, c.H * .36, 34 * c.u * k, c.star); if (c.star) text(g, 'Careful work!', c.W / 2, c.H * .36 + 54 * c.u, 20 * c.u, '#8a5a00'); if (c.wonT > (c.opts.linger || 1.5)) finish(true) }
+    if (c.won) { c.wonT += dt; const k = clamp(c.wonT * 2, 0, 1); if (c.msgY) { const sr = Math.max(34 * c.u, 20 * (c.dpr || 1)) * k; banner(g, c, c.msg, c.msgY, 34 * c.u * (0.8 + .2 * k), '#2f6b2a'); star(g, c.starX, c.starY, sr, c.star); if (c.star) text(g, 'Careful work!', c.starX, c.starY + sr * 1.55, Math.max(20 * c.u, 14 * (c.dpr || 1)), '#8a5a00') } else { text(g, c.msg, c.W / 2, c.H * .2, 34 * c.u * (0.8 + .2 * k), '#2f6b2a'); star(g, c.W / 2, c.H * .36, 34 * c.u * k, c.star); if (c.star) text(g, 'Careful work!', c.W / 2, c.H * .36 + 54 * c.u, 20 * c.u, '#8a5a00') } if (c.wonT > (c.opts.linger || 1.5)) finish(true) }
   }
   LLS.mini = {
     types: Object.keys(TYPES),
@@ -192,6 +195,7 @@ window.LLS = window.LLS || {};
       });
     },
     get active() { return S.cur ? S.cur.type : null },
+    get state() { const c = S.cur; return c ? { type: c.type, won: !!c.won, line: c.line || null, msg: c.won ? c.msg : null, msgT: c.msgT || 0, v: c.v } : null },
     close() { finish(false) },
     /* Test helper: performs the real gesture with real pointer events on the activity's canvas, so tests exercise the same code a finger does.
        quality 'careful' aims for the star; 'sloppy' makes a wrong try first and uses short strokes or weak swings. */
