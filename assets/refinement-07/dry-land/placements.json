@@ -1,0 +1,5460 @@
+{
+  "schema": "little-light-dry-refinement-07",
+  "base": "v0.22.0 phase-layout.json (older than live build; reconcile on integration)",
+  "placement": "world meters, up Y, model pivot at ground; use live dryGround(x,z) for Y; all are visual except existing tree collisions",
+  "anchors_reference": {
+    "exit_ramp": {
+      "x": 9,
+      "y": 0.5586291028856835,
+      "z": 38
+    },
+    "plant": {
+      "x": 19,
+      "y": 2.010452966051878,
+      "z": 47
+    },
+    "overlook": {
+      "x": 36,
+      "y": 5.1499999999999995,
+      "z": 54
+    },
+    "family": {
+      "x": 18,
+      "y": 2.0616777834459903,
+      "z": 51
+    },
+    "sheep_a": {
+      "x": 3,
+      "y": 0.573289121401546,
+      "z": 48
+    },
+    "sheep_b": {
+      "x": 5,
+      "y": 0.6676163490700515,
+      "z": 50
+    },
+    "goat_a": {
+      "x": 16,
+      "y": 0.9911456042608691,
+      "z": 39
+    },
+    "goat_b": {
+      "x": 18,
+      "y": 1.1606403444840963,
+      "z": 39
+    },
+    "deer_a": {
+      "x": 28,
+      "y": 3.963149621905918,
+      "z": 49
+    },
+    "deer_b": {
+      "x": 29,
+      "y": 4.4195829282118,
+      "z": 52
+    }
+  },
+  "tree_colliders_reference": [
+    {
+      "type": "circle",
+      "x": -50.9068030876414,
+      "z": 63.708073981289814,
+      "radius": 0.4509129554714192
+    },
+    {
+      "type": "circle",
+      "x": -80.11183246805743,
+      "z": 69.12288010929097,
+      "radius": 0.75281477761279
+    },
+    {
+      "type": "circle",
+      "x": -89.07641438113477,
+      "z": 24.440355342441762,
+      "radius": 0.5086681198600543
+    },
+    {
+      "type": "circle",
+      "x": -51.01433598746066,
+      "z": 66.14819472482957,
+      "radius": 0.37955127434379177
+    },
+    {
+      "type": "circle",
+      "x": -84.69110784997564,
+      "z": 44.08744227633877,
+      "radius": 0.4092796779609619
+    },
+    {
+      "type": "circle",
+      "x": -63.11332169217094,
+      "z": 83.92087284793601,
+      "radius": 0.34882722911218483
+    },
+    {
+      "type": "circle",
+      "x": -65.00650239858564,
+      "z": 81.10408807599705,
+      "radius": 0.5862269641531833
+    },
+    {
+      "type": "circle",
+      "x": -68.18930662236397,
+      "z": 74.54532204180961,
+      "radius": 0.40247708862232445
+    },
+    {
+      "type": "circle",
+      "x": -88.94364769410606,
+      "z": 79.66228804397059,
+      "radius": 0.4232791758091309
+    },
+    {
+      "type": "circle",
+      "x": -83.37317926922168,
+      "z": 26.843375035411903,
+      "radius": 0.4739676017632276
+    },
+    {
+      "type": "circle",
+      "x": -49.80170405558871,
+      "z": 84.31930889425175,
+      "radius": 0.4853414749231064
+    },
+    {
+      "type": "circle",
+      "x": -64.98811810910459,
+      "z": 46.11268197614898,
+      "radius": 0.4760946443743068
+    },
+    {
+      "type": "circle",
+      "x": -17.527813718093327,
+      "z": 84.32508284055338,
+      "radius": 0.43893718000174214
+    },
+    {
+      "type": "circle",
+      "x": -37.823950155482635,
+      "z": 68.72530069989831,
+      "radius": 0.3904651403759977
+    },
+    {
+      "type": "circle",
+      "x": -27.239922812318543,
+      "z": 78.75257422849953,
+      "radius": 0.33836906826862195
+    },
+    {
+      "type": "circle",
+      "x": -24.51847525649482,
+      "z": 57.650007964204825,
+      "radius": 0.5604633420511166
+    },
+    {
+      "type": "circle",
+      "x": -21.933714576551317,
+      "z": 79.96587314944968,
+      "radius": 0.4374628641462298
+    },
+    {
+      "type": "circle",
+      "x": -31.674610388149247,
+      "z": 52.06784774693947,
+      "radius": 0.460593463028277
+    },
+    {
+      "type": "circle",
+      "x": -43.693729312795085,
+      "z": 78.69437655693889,
+      "radius": 0.41195759894978945
+    },
+    {
+      "type": "circle",
+      "x": -34.6210296888199,
+      "z": 40.71662940569429,
+      "radius": 0.5019402761047674
+    },
+    {
+      "type": "circle",
+      "x": -7.872790160778607,
+      "z": 58.73617532820616,
+      "radius": 0.4290068553738345
+    },
+    {
+      "type": "circle",
+      "x": -1.1349472387395707,
+      "z": 45.49013632711592,
+      "radius": 0.33985731615170545
+    },
+    {
+      "type": "circle",
+      "x": -19.08495814756038,
+      "z": 30.011200752717173,
+      "radius": 0.34118847769675115
+    },
+    {
+      "type": "circle",
+      "x": -15.903737343894612,
+      "z": 65.99396451825288,
+      "radius": 0.48213170674478073
+    },
+    {
+      "type": "circle",
+      "x": 2.261340911777973,
+      "z": 55.789189076893514,
+      "radius": 0.39445059733323673
+    },
+    {
+      "type": "circle",
+      "x": 9.04629783100724,
+      "z": 84.58738704520184,
+      "radius": 0.4858128654964179
+    },
+    {
+      "type": "circle",
+      "x": 23.532987960887255,
+      "z": 73.72970144022467,
+      "radius": 0.3496650033523135
+    },
+    {
+      "type": "circle",
+      "x": 2.179279257193911,
+      "z": 76.16200261562291,
+      "radius": 0.5034963837776532
+    },
+    {
+      "type": "circle",
+      "x": 44.52337674182838,
+      "z": 59.39581373883174,
+      "radius": 0.37662762999180255
+    },
+    {
+      "type": "circle",
+      "x": 7.971170822022893,
+      "z": 69.95103468464166,
+      "radius": 0.4383928287096802
+    },
+    {
+      "type": "circle",
+      "x": 6.248791107676999,
+      "z": 62.71076907705446,
+      "radius": 0.5019157610844027
+    },
+    {
+      "type": "circle",
+      "x": 23.752345786498914,
+      "z": 82.3202044890759,
+      "radius": 0.5286000843620671
+    },
+    {
+      "type": "circle",
+      "x": 42.873222983359895,
+      "z": 62.00911778964412,
+      "radius": 0.37001027233544087
+    },
+    {
+      "type": "circle",
+      "x": 43.526129843741025,
+      "z": 71.46875532669463,
+      "radius": 0.4200077169902833
+    },
+    {
+      "type": "circle",
+      "x": 88.23052002026566,
+      "z": 61.63260528009873,
+      "radius": 0.38099552469081654
+    },
+    {
+      "type": "circle",
+      "x": 79.42829685939157,
+      "z": 31.825318340193952,
+      "radius": 0.4091312059480814
+    },
+    {
+      "type": "circle",
+      "x": 50.131334952817014,
+      "z": 37.08814533583276,
+      "radius": 0.34884929449325314
+    },
+    {
+      "type": "circle",
+      "x": 70.15865224218692,
+      "z": 84.96933662460185,
+      "radius": 0.3478665743639005
+    },
+    {
+      "type": "circle",
+      "x": 47.569335409424845,
+      "z": 28.12698826048117,
+      "radius": 0.4867734075085654
+    },
+    {
+      "type": "circle",
+      "x": 58.68369909550303,
+      "z": 60.778372111856484,
+      "radius": 0.6908193116546498
+    },
+    {
+      "type": "circle",
+      "x": 83.47983265465399,
+      "z": 41.817816142414905,
+      "radius": 0.46823708223126115
+    },
+    {
+      "type": "circle",
+      "x": 64.8021234770361,
+      "z": 84.79755142148885,
+      "radius": 0.41269691449733853
+    },
+    {
+      "type": "circle",
+      "x": 55.49822220080421,
+      "z": 71.6172353235333,
+      "radius": 0.4185708901354601
+    },
+    {
+      "type": "circle",
+      "x": 77.6098334026277,
+      "z": 73.49853645116634,
+      "radius": 0.35423575186022427
+    },
+    {
+      "type": "circle",
+      "x": 89.70922966526321,
+      "z": 71.57267210064478,
+      "radius": 0.4383221481077573
+    },
+    {
+      "type": "circle",
+      "x": 56.990231832758525,
+      "z": 72.83366081577945,
+      "radius": 0.4693995055352442
+    },
+    {
+      "type": "circle",
+      "x": 52.422799909242734,
+      "z": 38.94366706413872,
+      "radius": 0.3538056423597461
+    }
+  ],
+  "assets": [
+    {
+      "id": "tree_01_olive_spreading",
+      "full": "foliage/full/tree_01_olive_spreading.glb",
+      "mobile": "foliage/mobile/tree_01_olive_spreading.glb"
+    },
+    {
+      "id": "tree_04_oak_broad",
+      "full": "foliage/full/tree_04_oak_broad.glb",
+      "mobile": "foliage/mobile/tree_04_oak_broad.glb"
+    },
+    {
+      "id": "tree_05_fig_tree",
+      "full": "foliage/full/tree_05_fig_tree.glb",
+      "mobile": "foliage/mobile/tree_05_fig_tree.glb"
+    },
+    {
+      "id": "tree_07_acacia_flat",
+      "full": "foliage/full/tree_07_acacia_flat.glb",
+      "mobile": "foliage/mobile/tree_07_acacia_flat.glb"
+    },
+    {
+      "id": "tree_09_cypress_tall",
+      "full": "foliage/full/tree_09_cypress_tall.glb",
+      "mobile": "foliage/mobile/tree_09_cypress_tall.glb"
+    },
+    {
+      "id": "rock_05_river_roundstone",
+      "full": "foliage/full/rock_05_river_roundstone.glb",
+      "mobile": "foliage/mobile/rock_05_river_roundstone.glb"
+    },
+    {
+      "id": "rock_06_river_flatstone",
+      "full": "foliage/full/rock_06_river_flatstone.glb",
+      "mobile": "foliage/mobile/rock_06_river_flatstone.glb"
+    },
+    {
+      "id": "plant_01_white_daisy",
+      "full": "foliage/full/plant_01_white_daisy.glb",
+      "mobile": "foliage/mobile/plant_01_white_daisy.glb"
+    },
+    {
+      "id": "plant_02_gold_wildflower",
+      "full": "foliage/full/plant_02_gold_wildflower.glb",
+      "mobile": "foliage/mobile/plant_02_gold_wildflower.glb"
+    },
+    {
+      "id": "plant_05_blue_flax",
+      "full": "foliage/full/plant_05_blue_flax.glb",
+      "mobile": "foliage/mobile/plant_05_blue_flax.glb"
+    },
+    {
+      "id": "grass_03_short_verge",
+      "full": "foliage/full/grass_03_short_verge.glb",
+      "mobile": "foliage/mobile/grass_03_short_verge.glb"
+    },
+    {
+      "id": "grass_08_damp_meadow",
+      "full": "foliage/full/grass_08_damp_meadow.glb",
+      "mobile": "foliage/mobile/grass_08_damp_meadow.glb"
+    },
+    {
+      "id": "grass_02_golden_meadow",
+      "full": "foliage/full/grass_02_golden_meadow.glb",
+      "mobile": "foliage/mobile/grass_02_golden_meadow.glb"
+    },
+    {
+      "id": "bush_02_sage",
+      "full": "foliage/full/bush_02_sage.glb",
+      "mobile": "foliage/mobile/bush_02_sage.glb"
+    },
+    {
+      "id": "bush_05_flowering_cistus",
+      "full": "foliage/full/bush_05_flowering_cistus.glb",
+      "mobile": "foliage/mobile/bush_05_flowering_cistus.glb"
+    },
+    {
+      "id": "rock_03_moss_boulder",
+      "full": "foliage/full/rock_03_moss_boulder.glb",
+      "mobile": "foliage/mobile/rock_03_moss_boulder.glb"
+    }
+  ],
+  "instances": [
+    {
+      "asset": "tree_01_olive_spreading",
+      "x": -50.9068,
+      "z": 63.7081,
+      "yaw": 3.807,
+      "scale": 0.92,
+      "group": "legacy-tree",
+      "collider": {
+        "existing_radius": 0.4509129554714192
+      }
+    },
+    {
+      "asset": "tree_05_fig_tree",
+      "x": -80.1118,
+      "z": 69.1229,
+      "yaw": 3.234,
+      "scale": 1.1,
+      "group": "legacy-tree",
+      "collider": {
+        "existing_radius": 0.75281477761279
+      }
+    },
+    {
+      "asset": "tree_09_cypress_tall",
+      "x": -89.0764,
+      "z": 24.4404,
+      "yaw": 2.9134,
+      "scale": 1.038,
+      "group": "legacy-tree",
+      "collider": {
+        "existing_radius": 0.5086681198600543
+      }
+    },
+    {
+      "asset": "tree_01_olive_spreading",
+      "x": -51.0143,
+      "z": 66.1482,
+      "yaw": 3.1812,
+      "scale": 0.775,
+      "group": "legacy-tree",
+      "collider": {
+        "existing_radius": 0.37955127434379177
+      }
+    },
+    {
+      "asset": "tree_09_cypress_tall",
+      "x": -84.6911,
+      "z": 44.0874,
+      "yaw": 3.501,
+      "scale": 0.835,
+      "group": "legacy-tree",
+      "collider": {
+        "existing_radius": 0.4092796779609619
+      }
+    },
+    {
+      "asset": "tree_05_fig_tree",
+      "x": -63.1133,
+      "z": 83.9209,
+      "yaw": 0.704,
+      "scale": 0.712,
+      "group": "legacy-tree",
+      "collider": {
+        "existing_radius": 0.34882722911218483
+      }
+    },
+    {
+      "asset": "tree_07_acacia_flat",
+      "x": -65.0065,
+      "z": 81.1041,
+      "yaw": 0.2569,
+      "scale": 1.1,
+      "group": "legacy-tree",
+      "collider": {
+        "existing_radius": 0.5862269641531833
+      }
+    },
+    {
+      "asset": "tree_01_olive_spreading",
+      "x": -68.1893,
+      "z": 74.5453,
+      "yaw": 1.7565,
+      "scale": 0.821,
+      "group": "legacy-tree",
+      "collider": {
+        "existing_radius": 0.40247708862232445
+      }
+    },
+    {
+      "asset": "tree_07_acacia_flat",
+      "x": -88.9436,
+      "z": 79.6623,
+      "yaw": 0.6088,
+      "scale": 0.864,
+      "group": "legacy-tree",
+      "collider": {
+        "existing_radius": 0.4232791758091309
+      }
+    },
+    {
+      "asset": "tree_09_cypress_tall",
+      "x": -83.3732,
+      "z": 26.8434,
+      "yaw": 4.3006,
+      "scale": 0.967,
+      "group": "legacy-tree",
+      "collider": {
+        "existing_radius": 0.4739676017632276
+      }
+    },
+    {
+      "asset": "tree_07_acacia_flat",
+      "x": -49.8017,
+      "z": 84.3193,
+      "yaw": 1.7224,
+      "scale": 0.99,
+      "group": "legacy-tree",
+      "collider": {
+        "existing_radius": 0.4853414749231064
+      }
+    },
+    {
+      "asset": "tree_07_acacia_flat",
+      "x": -64.9881,
+      "z": 46.1127,
+      "yaw": 2.791,
+      "scale": 0.972,
+      "group": "legacy-tree",
+      "collider": {
+        "existing_radius": 0.4760946443743068
+      }
+    },
+    {
+      "asset": "tree_09_cypress_tall",
+      "x": -17.5278,
+      "z": 84.3251,
+      "yaw": 6.0795,
+      "scale": 0.896,
+      "group": "legacy-tree",
+      "collider": {
+        "existing_radius": 0.43893718000174214
+      }
+    },
+    {
+      "asset": "tree_05_fig_tree",
+      "x": -37.824,
+      "z": 68.7253,
+      "yaw": 3.8515,
+      "scale": 0.797,
+      "group": "legacy-tree",
+      "collider": {
+        "existing_radius": 0.3904651403759977
+      }
+    },
+    {
+      "asset": "tree_07_acacia_flat",
+      "x": -27.2399,
+      "z": 78.7526,
+      "yaw": 2.7917,
+      "scale": 0.691,
+      "group": "legacy-tree",
+      "collider": {
+        "existing_radius": 0.33836906826862195
+      }
+    },
+    {
+      "asset": "tree_07_acacia_flat",
+      "x": -24.5185,
+      "z": 57.65,
+      "yaw": 3.8932,
+      "scale": 1.1,
+      "group": "legacy-tree",
+      "collider": {
+        "existing_radius": 0.5604633420511166
+      }
+    },
+    {
+      "asset": "tree_07_acacia_flat",
+      "x": -21.9337,
+      "z": 79.9659,
+      "yaw": 0.5124,
+      "scale": 0.893,
+      "group": "legacy-tree",
+      "collider": {
+        "existing_radius": 0.4374628641462298
+      }
+    },
+    {
+      "asset": "tree_07_acacia_flat",
+      "x": -31.6746,
+      "z": 52.0678,
+      "yaw": 5.2899,
+      "scale": 0.94,
+      "group": "legacy-tree",
+      "collider": {
+        "existing_radius": 0.460593463028277
+      }
+    },
+    {
+      "asset": "tree_09_cypress_tall",
+      "x": -43.6937,
+      "z": 78.6944,
+      "yaw": 5.4923,
+      "scale": 0.841,
+      "group": "legacy-tree",
+      "collider": {
+        "existing_radius": 0.41195759894978945
+      }
+    },
+    {
+      "asset": "tree_04_oak_broad",
+      "x": -34.621,
+      "z": 40.7166,
+      "yaw": 0.0571,
+      "scale": 1.024,
+      "group": "legacy-tree",
+      "collider": {
+        "existing_radius": 0.5019402761047674
+      }
+    },
+    {
+      "asset": "tree_05_fig_tree",
+      "x": -7.8728,
+      "z": 58.7362,
+      "yaw": 1.908,
+      "scale": 0.876,
+      "group": "legacy-tree",
+      "collider": {
+        "existing_radius": 0.4290068553738345
+      }
+    },
+    {
+      "asset": "tree_05_fig_tree",
+      "x": -1.1349,
+      "z": 45.4901,
+      "yaw": 0.0376,
+      "scale": 0.694,
+      "group": "legacy-tree",
+      "collider": {
+        "existing_radius": 0.33985731615170545
+      }
+    },
+    {
+      "asset": "tree_09_cypress_tall",
+      "x": -19.085,
+      "z": 30.0112,
+      "yaw": 1.7915,
+      "scale": 0.696,
+      "group": "legacy-tree",
+      "collider": {
+        "existing_radius": 0.34118847769675115
+      }
+    },
+    {
+      "asset": "tree_07_acacia_flat",
+      "x": -15.9037,
+      "z": 65.994,
+      "yaw": 0.3671,
+      "scale": 0.984,
+      "group": "legacy-tree",
+      "collider": {
+        "existing_radius": 0.48213170674478073
+      }
+    },
+    {
+      "asset": "tree_05_fig_tree",
+      "x": 2.2613,
+      "z": 55.7892,
+      "yaw": 0.7948,
+      "scale": 0.805,
+      "group": "legacy-tree",
+      "collider": {
+        "existing_radius": 0.39445059733323673
+      }
+    },
+    {
+      "asset": "tree_05_fig_tree",
+      "x": 9.0463,
+      "z": 84.5874,
+      "yaw": 5.7975,
+      "scale": 0.991,
+      "group": "legacy-tree",
+      "collider": {
+        "existing_radius": 0.4858128654964179
+      }
+    },
+    {
+      "asset": "tree_09_cypress_tall",
+      "x": 23.533,
+      "z": 73.7297,
+      "yaw": 5.056,
+      "scale": 0.714,
+      "group": "legacy-tree",
+      "collider": {
+        "existing_radius": 0.3496650033523135
+      }
+    },
+    {
+      "asset": "tree_04_oak_broad",
+      "x": 2.1793,
+      "z": 76.162,
+      "yaw": 3.3659,
+      "scale": 1.028,
+      "group": "legacy-tree",
+      "collider": {
+        "existing_radius": 0.5034963837776532
+      }
+    },
+    {
+      "asset": "tree_04_oak_broad",
+      "x": 44.5234,
+      "z": 59.3958,
+      "yaw": 5.4159,
+      "scale": 0.769,
+      "group": "legacy-tree",
+      "collider": {
+        "existing_radius": 0.37662762999180255
+      }
+    },
+    {
+      "asset": "tree_09_cypress_tall",
+      "x": 7.9712,
+      "z": 69.951,
+      "yaw": 2.7353,
+      "scale": 0.895,
+      "group": "legacy-tree",
+      "collider": {
+        "existing_radius": 0.4383928287096802
+      }
+    },
+    {
+      "asset": "tree_01_olive_spreading",
+      "x": 6.2488,
+      "z": 62.7108,
+      "yaw": 4.9168,
+      "scale": 1.024,
+      "group": "legacy-tree",
+      "collider": {
+        "existing_radius": 0.5019157610844027
+      }
+    },
+    {
+      "asset": "tree_09_cypress_tall",
+      "x": 23.7523,
+      "z": 82.3202,
+      "yaw": 4.7676,
+      "scale": 1.079,
+      "group": "legacy-tree",
+      "collider": {
+        "existing_radius": 0.5286000843620671
+      }
+    },
+    {
+      "asset": "tree_01_olive_spreading",
+      "x": 42.8732,
+      "z": 62.0091,
+      "yaw": 0.2684,
+      "scale": 0.755,
+      "group": "legacy-tree",
+      "collider": {
+        "existing_radius": 0.37001027233544087
+      }
+    },
+    {
+      "asset": "tree_07_acacia_flat",
+      "x": 43.5261,
+      "z": 71.4688,
+      "yaw": 3.9565,
+      "scale": 0.857,
+      "group": "legacy-tree",
+      "collider": {
+        "existing_radius": 0.4200077169902833
+      }
+    },
+    {
+      "asset": "tree_01_olive_spreading",
+      "x": 88.2305,
+      "z": 61.6326,
+      "yaw": 3.3862,
+      "scale": 0.778,
+      "group": "legacy-tree",
+      "collider": {
+        "existing_radius": 0.38099552469081654
+      }
+    },
+    {
+      "asset": "tree_01_olive_spreading",
+      "x": 79.4283,
+      "z": 31.8253,
+      "yaw": 5.1723,
+      "scale": 0.835,
+      "group": "legacy-tree",
+      "collider": {
+        "existing_radius": 0.4091312059480814
+      }
+    },
+    {
+      "asset": "tree_05_fig_tree",
+      "x": 50.1313,
+      "z": 37.0881,
+      "yaw": 3.7418,
+      "scale": 0.712,
+      "group": "legacy-tree",
+      "collider": {
+        "existing_radius": 0.34884929449325314
+      }
+    },
+    {
+      "asset": "tree_05_fig_tree",
+      "x": 70.1587,
+      "z": 84.9693,
+      "yaw": 1.9955,
+      "scale": 0.71,
+      "group": "legacy-tree",
+      "collider": {
+        "existing_radius": 0.3478665743639005
+      }
+    },
+    {
+      "asset": "tree_04_oak_broad",
+      "x": 47.5693,
+      "z": 28.127,
+      "yaw": 2.3036,
+      "scale": 0.993,
+      "group": "legacy-tree",
+      "collider": {
+        "existing_radius": 0.4867734075085654
+      }
+    },
+    {
+      "asset": "tree_09_cypress_tall",
+      "x": 58.6837,
+      "z": 60.7784,
+      "yaw": 2.1964,
+      "scale": 1.1,
+      "group": "legacy-tree",
+      "collider": {
+        "existing_radius": 0.6908193116546498
+      }
+    },
+    {
+      "asset": "tree_05_fig_tree",
+      "x": 83.4798,
+      "z": 41.8178,
+      "yaw": 3.7763,
+      "scale": 0.956,
+      "group": "legacy-tree",
+      "collider": {
+        "existing_radius": 0.46823708223126115
+      }
+    },
+    {
+      "asset": "tree_07_acacia_flat",
+      "x": 64.8021,
+      "z": 84.7976,
+      "yaw": 1.2959,
+      "scale": 0.842,
+      "group": "legacy-tree",
+      "collider": {
+        "existing_radius": 0.41269691449733853
+      }
+    },
+    {
+      "asset": "tree_01_olive_spreading",
+      "x": 55.4982,
+      "z": 71.6172,
+      "yaw": 1.8436,
+      "scale": 0.854,
+      "group": "legacy-tree",
+      "collider": {
+        "existing_radius": 0.4185708901354601
+      }
+    },
+    {
+      "asset": "tree_09_cypress_tall",
+      "x": 77.6098,
+      "z": 73.4985,
+      "yaw": 5.3905,
+      "scale": 0.723,
+      "group": "legacy-tree",
+      "collider": {
+        "existing_radius": 0.35423575186022427
+      }
+    },
+    {
+      "asset": "tree_05_fig_tree",
+      "x": 89.7092,
+      "z": 71.5727,
+      "yaw": 3.8465,
+      "scale": 0.895,
+      "group": "legacy-tree",
+      "collider": {
+        "existing_radius": 0.4383221481077573
+      }
+    },
+    {
+      "asset": "tree_05_fig_tree",
+      "x": 56.9902,
+      "z": 72.8337,
+      "yaw": 0.4495,
+      "scale": 0.958,
+      "group": "legacy-tree",
+      "collider": {
+        "existing_radius": 0.4693995055352442
+      }
+    },
+    {
+      "asset": "tree_01_olive_spreading",
+      "x": 52.4228,
+      "z": 38.9437,
+      "yaw": 0.2546,
+      "scale": 0.722,
+      "group": "legacy-tree",
+      "collider": {
+        "existing_radius": 0.3538056423597461
+      }
+    },
+    {
+      "asset": "grass_08_damp_meadow",
+      "x": -8.4358,
+      "z": 39.2399,
+      "yaw": 0.942,
+      "scale": 0.734,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_02_golden_meadow",
+      "x": -9.852,
+      "z": 37.1723,
+      "yaw": 4.1149,
+      "scale": 0.883,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "plant_01_white_daisy",
+      "x": -9.0599,
+      "z": 38.4144,
+      "yaw": 2.0656,
+      "scale": 1.109,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_03_short_verge",
+      "x": -6.3716,
+      "z": 41.0439,
+      "yaw": 4.2389,
+      "scale": 1.134,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_03_short_verge",
+      "x": -7.4221,
+      "z": 39.3774,
+      "yaw": 3.3904,
+      "scale": 0.817,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_02_golden_meadow",
+      "x": -7.4528,
+      "z": 35.741,
+      "yaw": 2.6086,
+      "scale": 0.912,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "plant_05_blue_flax",
+      "x": -7.9896,
+      "z": 39.0885,
+      "yaw": 2.6522,
+      "scale": 1.436,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_08_damp_meadow",
+      "x": -9.8691,
+      "z": 38.2584,
+      "yaw": 4.3956,
+      "scale": 1.171,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_03_short_verge",
+      "x": -11.5719,
+      "z": 38.3932,
+      "yaw": 1.8605,
+      "scale": 1.038,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_03_short_verge",
+      "x": -11.307,
+      "z": 38.4169,
+      "yaw": 2.2734,
+      "scale": 1.241,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_03_short_verge",
+      "x": -8.6348,
+      "z": 38.6062,
+      "yaw": 2.8862,
+      "scale": 1.083,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "plant_01_white_daisy",
+      "x": -9.6792,
+      "z": 35.6023,
+      "yaw": 4.9673,
+      "scale": 0.94,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "plant_01_white_daisy",
+      "x": -8.2559,
+      "z": 36.1601,
+      "yaw": 1.6414,
+      "scale": 1.44,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_03_short_verge",
+      "x": -9.2915,
+      "z": 35.0208,
+      "yaw": 3.4431,
+      "scale": 1.317,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_08_damp_meadow",
+      "x": -12.1606,
+      "z": 38.0207,
+      "yaw": 2.8201,
+      "scale": 1.083,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_03_short_verge",
+      "x": -9.0406,
+      "z": 34.9188,
+      "yaw": 3.9912,
+      "scale": 1.006,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "plant_05_blue_flax",
+      "x": -8.0997,
+      "z": 41.218,
+      "yaw": 2.4978,
+      "scale": 0.732,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_03_short_verge",
+      "x": -7.2775,
+      "z": 35.1089,
+      "yaw": 4.7164,
+      "scale": 1.243,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "plant_05_blue_flax",
+      "x": -9.9456,
+      "z": 40.6746,
+      "yaw": 6.0875,
+      "scale": 1.029,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_03_short_verge",
+      "x": -11.7442,
+      "z": 41.5132,
+      "yaw": 0.693,
+      "scale": 1.293,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_02_golden_meadow",
+      "x": -11.3686,
+      "z": 38.9747,
+      "yaw": 3.5776,
+      "scale": 0.905,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "plant_05_blue_flax",
+      "x": -11.3105,
+      "z": 42.7611,
+      "yaw": 2.4617,
+      "scale": 1.295,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "rock_06_river_flatstone",
+      "x": -7.1497,
+      "z": 37.7188,
+      "yaw": 3.7276,
+      "scale": 0.725,
+      "group": "low-rock",
+      "collider": null
+    },
+    {
+      "asset": "rock_06_river_flatstone",
+      "x": -6.7072,
+      "z": 36.1995,
+      "yaw": 2.7529,
+      "scale": 0.755,
+      "group": "low-rock",
+      "collider": null
+    },
+    {
+      "asset": "grass_02_golden_meadow",
+      "x": -6.3434,
+      "z": 52.9151,
+      "yaw": 2.0562,
+      "scale": 0.73,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_03_short_verge",
+      "x": -2.053,
+      "z": 52.4919,
+      "yaw": 2.3858,
+      "scale": 1.286,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "plant_05_blue_flax",
+      "x": -5.3764,
+      "z": 51.0229,
+      "yaw": 3.0306,
+      "scale": 1.279,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_02_golden_meadow",
+      "x": 0.4376,
+      "z": 50.8358,
+      "yaw": 2.8161,
+      "scale": 1.127,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_02_golden_meadow",
+      "x": -3.5129,
+      "z": 50.658,
+      "yaw": 4.757,
+      "scale": 0.935,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_08_damp_meadow",
+      "x": -2.269,
+      "z": 52.5694,
+      "yaw": 4.2213,
+      "scale": 0.878,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "plant_02_gold_wildflower",
+      "x": -1.6665,
+      "z": 51.2755,
+      "yaw": 0.6205,
+      "scale": 0.782,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_08_damp_meadow",
+      "x": 1.6842,
+      "z": 52.2395,
+      "yaw": 6.2095,
+      "scale": 1.44,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_08_damp_meadow",
+      "x": -3.2043,
+      "z": 51.861,
+      "yaw": 4.3902,
+      "scale": 0.898,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_08_damp_meadow",
+      "x": -1.2598,
+      "z": 51.0072,
+      "yaw": 0.8204,
+      "scale": 1.006,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_03_short_verge",
+      "x": -4.3272,
+      "z": 52.8324,
+      "yaw": 1.4286,
+      "scale": 1.041,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "plant_02_gold_wildflower",
+      "x": -1.0097,
+      "z": 57.057,
+      "yaw": 3.9346,
+      "scale": 0.984,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "plant_01_white_daisy",
+      "x": -1.1616,
+      "z": 55.5,
+      "yaw": 4.0828,
+      "scale": 0.784,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "plant_02_gold_wildflower",
+      "x": -1.5745,
+      "z": 52.9197,
+      "yaw": 5.6616,
+      "scale": 1.13,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_08_damp_meadow",
+      "x": -4.338,
+      "z": 54.5151,
+      "yaw": 2.6512,
+      "scale": 1.071,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_08_damp_meadow",
+      "x": -1.9846,
+      "z": 50.0058,
+      "yaw": 2.3089,
+      "scale": 0.809,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "plant_02_gold_wildflower",
+      "x": 0.9852,
+      "z": 51.1463,
+      "yaw": 1.3336,
+      "scale": 0.706,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_08_damp_meadow",
+      "x": 2.0067,
+      "z": 52.1115,
+      "yaw": 2.9104,
+      "scale": 0.712,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_02_golden_meadow",
+      "x": -3.7762,
+      "z": 54.1145,
+      "yaw": 5.3807,
+      "scale": 1.117,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_03_short_verge",
+      "x": -4.3581,
+      "z": 49.1978,
+      "yaw": 1.1133,
+      "scale": 0.896,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_03_short_verge",
+      "x": -2.7358,
+      "z": 51.4494,
+      "yaw": 2.369,
+      "scale": 0.843,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "rock_06_river_flatstone",
+      "x": -3.9575,
+      "z": 54.4335,
+      "yaw": 5.1601,
+      "scale": 0.612,
+      "group": "low-rock",
+      "collider": null
+    },
+    {
+      "asset": "rock_06_river_flatstone",
+      "x": 0.7882,
+      "z": 51.6593,
+      "yaw": 4.9439,
+      "scale": 0.767,
+      "group": "low-rock",
+      "collider": null
+    },
+    {
+      "asset": "grass_02_golden_meadow",
+      "x": 7.2527,
+      "z": 54.9437,
+      "yaw": 1.8278,
+      "scale": 0.672,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_08_damp_meadow",
+      "x": 9.8942,
+      "z": 56.5102,
+      "yaw": 4.5312,
+      "scale": 0.662,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "plant_01_white_daisy",
+      "x": 8.6346,
+      "z": 58.9118,
+      "yaw": 2.5823,
+      "scale": 0.951,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_02_golden_meadow",
+      "x": 6.4974,
+      "z": 58.6944,
+      "yaw": 1.1888,
+      "scale": 0.71,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_08_damp_meadow",
+      "x": 7.9611,
+      "z": 59.4064,
+      "yaw": 1.3801,
+      "scale": 1.171,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_03_short_verge",
+      "x": 5.7661,
+      "z": 57.5297,
+      "yaw": 4.2207,
+      "scale": 0.861,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_08_damp_meadow",
+      "x": 9.2208,
+      "z": 55.9665,
+      "yaw": 2.7855,
+      "scale": 0.996,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_08_damp_meadow",
+      "x": 10.4703,
+      "z": 55.8721,
+      "yaw": 3.4054,
+      "scale": 1.265,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_08_damp_meadow",
+      "x": 9.0495,
+      "z": 56.7742,
+      "yaw": 2.2455,
+      "scale": 1.362,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_02_golden_meadow",
+      "x": 9.9966,
+      "z": 56.2838,
+      "yaw": 4.1908,
+      "scale": 0.992,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "plant_02_gold_wildflower",
+      "x": 6.0541,
+      "z": 59.764,
+      "yaw": 0.6047,
+      "scale": 1.384,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_02_golden_meadow",
+      "x": 5.3152,
+      "z": 60.3697,
+      "yaw": 6.0299,
+      "scale": 1.343,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_03_short_verge",
+      "x": 5.8493,
+      "z": 61.3467,
+      "yaw": 6.1905,
+      "scale": 1.007,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_02_golden_meadow",
+      "x": 11.1502,
+      "z": 55.51,
+      "yaw": 5.4636,
+      "scale": 0.894,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_03_short_verge",
+      "x": 7.4284,
+      "z": 59.2753,
+      "yaw": 4.3246,
+      "scale": 1.251,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "plant_02_gold_wildflower",
+      "x": 5.4509,
+      "z": 60.5129,
+      "yaw": 0.7733,
+      "scale": 1.077,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_08_damp_meadow",
+      "x": 5.295,
+      "z": 58.261,
+      "yaw": 3.2334,
+      "scale": 1.371,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_03_short_verge",
+      "x": 4.8544,
+      "z": 58.6966,
+      "yaw": 2.4817,
+      "scale": 0.672,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "plant_01_white_daisy",
+      "x": 6.5623,
+      "z": 54.2416,
+      "yaw": 3.2717,
+      "scale": 0.852,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_03_short_verge",
+      "x": 5.2274,
+      "z": 60.3896,
+      "yaw": 1.1513,
+      "scale": 1.206,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "plant_02_gold_wildflower",
+      "x": 9.2425,
+      "z": 55.8196,
+      "yaw": 0.5577,
+      "scale": 0.71,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "plant_01_white_daisy",
+      "x": 10.5798,
+      "z": 59.5396,
+      "yaw": 6.2626,
+      "scale": 0.956,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "rock_06_river_flatstone",
+      "x": 8.7413,
+      "z": 56.1119,
+      "yaw": 2.7893,
+      "scale": 0.71,
+      "group": "low-rock",
+      "collider": null
+    },
+    {
+      "asset": "rock_05_river_roundstone",
+      "x": 7.5107,
+      "z": 55.3649,
+      "yaw": 5.4345,
+      "scale": 0.748,
+      "group": "low-rock",
+      "collider": null
+    },
+    {
+      "asset": "grass_02_golden_meadow",
+      "x": 14.611,
+      "z": 58.0717,
+      "yaw": 0.1049,
+      "scale": 0.912,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_08_damp_meadow",
+      "x": 16.0775,
+      "z": 58.4521,
+      "yaw": 6.0411,
+      "scale": 1.267,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_03_short_verge",
+      "x": 13.9285,
+      "z": 57.8751,
+      "yaw": 1.6871,
+      "scale": 0.805,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_08_damp_meadow",
+      "x": 15.6696,
+      "z": 57.8436,
+      "yaw": 3.3542,
+      "scale": 1.345,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_08_damp_meadow",
+      "x": 12.1528,
+      "z": 56.841,
+      "yaw": 0.9568,
+      "scale": 1.382,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_08_damp_meadow",
+      "x": 14.7558,
+      "z": 58.056,
+      "yaw": 5.4487,
+      "scale": 0.721,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_03_short_verge",
+      "x": 17.6694,
+      "z": 59.8061,
+      "yaw": 4.7807,
+      "scale": 1.149,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_08_damp_meadow",
+      "x": 14.7481,
+      "z": 56.6463,
+      "yaw": 1.6619,
+      "scale": 0.801,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_02_golden_meadow",
+      "x": 17.9072,
+      "z": 57.378,
+      "yaw": 5.816,
+      "scale": 0.826,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_03_short_verge",
+      "x": 14.6823,
+      "z": 59.1572,
+      "yaw": 2.9586,
+      "scale": 1.236,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_02_golden_meadow",
+      "x": 11.0967,
+      "z": 57.2818,
+      "yaw": 2.4911,
+      "scale": 0.683,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "plant_02_gold_wildflower",
+      "x": 15.8442,
+      "z": 57.2551,
+      "yaw": 6.1309,
+      "scale": 0.897,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_02_golden_meadow",
+      "x": 16.8506,
+      "z": 61.0899,
+      "yaw": 0.3291,
+      "scale": 0.89,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_02_golden_meadow",
+      "x": 16.2002,
+      "z": 59.7402,
+      "yaw": 4.7492,
+      "scale": 1.354,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "plant_02_gold_wildflower",
+      "x": 11.721,
+      "z": 55.7166,
+      "yaw": 5.0672,
+      "scale": 1.388,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_08_damp_meadow",
+      "x": 17.1904,
+      "z": 57.1083,
+      "yaw": 4.3756,
+      "scale": 0.746,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_03_short_verge",
+      "x": 15.2198,
+      "z": 58.0758,
+      "yaw": 2.4959,
+      "scale": 1.353,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_03_short_verge",
+      "x": 16.2683,
+      "z": 59.1908,
+      "yaw": 4.4886,
+      "scale": 0.79,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_08_damp_meadow",
+      "x": 14.9217,
+      "z": 58.4421,
+      "yaw": 3.5523,
+      "scale": 0.694,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "plant_02_gold_wildflower",
+      "x": 14.3345,
+      "z": 57.5996,
+      "yaw": 4.0176,
+      "scale": 1.098,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_08_damp_meadow",
+      "x": 15.2665,
+      "z": 56.197,
+      "yaw": 4.362,
+      "scale": 1.187,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "rock_06_river_flatstone",
+      "x": 15.083,
+      "z": 56.1222,
+      "yaw": 3.8076,
+      "scale": 0.847,
+      "group": "low-rock",
+      "collider": null
+    },
+    {
+      "asset": "rock_06_river_flatstone",
+      "x": 14.6758,
+      "z": 60.1732,
+      "yaw": 5.7211,
+      "scale": 0.936,
+      "group": "low-rock",
+      "collider": null
+    },
+    {
+      "asset": "grass_02_golden_meadow",
+      "x": 23.111,
+      "z": 56.6521,
+      "yaw": 5.0969,
+      "scale": 0.966,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "plant_01_white_daisy",
+      "x": 24.7573,
+      "z": 62.2185,
+      "yaw": 5.6612,
+      "scale": 1.056,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "plant_02_gold_wildflower",
+      "x": 26.0259,
+      "z": 60.1527,
+      "yaw": 0.4488,
+      "scale": 1.119,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_08_damp_meadow",
+      "x": 27.4119,
+      "z": 63.2568,
+      "yaw": 3.6683,
+      "scale": 1.106,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "plant_02_gold_wildflower",
+      "x": 27.0111,
+      "z": 60.7678,
+      "yaw": 2.3023,
+      "scale": 1.311,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_08_damp_meadow",
+      "x": 25.8734,
+      "z": 58.5973,
+      "yaw": 5.7712,
+      "scale": 1.418,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_08_damp_meadow",
+      "x": 22.4012,
+      "z": 59.848,
+      "yaw": 5.8555,
+      "scale": 1.028,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "plant_02_gold_wildflower",
+      "x": 23.6833,
+      "z": 62.375,
+      "yaw": 3.5165,
+      "scale": 1.013,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_03_short_verge",
+      "x": 25.1991,
+      "z": 61.4211,
+      "yaw": 5.1958,
+      "scale": 0.94,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "plant_01_white_daisy",
+      "x": 26.5333,
+      "z": 56.3982,
+      "yaw": 0.8151,
+      "scale": 0.933,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_08_damp_meadow",
+      "x": 25.0333,
+      "z": 58.5951,
+      "yaw": 1.889,
+      "scale": 0.89,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_02_golden_meadow",
+      "x": 25.2209,
+      "z": 60.8785,
+      "yaw": 2.3438,
+      "scale": 1.34,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_03_short_verge",
+      "x": 22.0165,
+      "z": 62.4006,
+      "yaw": 4.6348,
+      "scale": 0.748,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "plant_01_white_daisy",
+      "x": 24.1034,
+      "z": 62.8734,
+      "yaw": 2.0426,
+      "scale": 1.242,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_03_short_verge",
+      "x": 27.1764,
+      "z": 64.9777,
+      "yaw": 1.5079,
+      "scale": 0.869,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_02_golden_meadow",
+      "x": 23.7083,
+      "z": 61.7776,
+      "yaw": 3.5771,
+      "scale": 0.796,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "plant_01_white_daisy",
+      "x": 20.8737,
+      "z": 63.4051,
+      "yaw": 1.3308,
+      "scale": 0.887,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_02_golden_meadow",
+      "x": 24.0654,
+      "z": 62.6225,
+      "yaw": 1.7028,
+      "scale": 1.046,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_08_damp_meadow",
+      "x": 21.9782,
+      "z": 57.3191,
+      "yaw": 1.119,
+      "scale": 1.103,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_03_short_verge",
+      "x": 26.4786,
+      "z": 64.5625,
+      "yaw": 4.067,
+      "scale": 1.126,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_02_golden_meadow",
+      "x": 27.1729,
+      "z": 63.5021,
+      "yaw": 3.3062,
+      "scale": 0.764,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "plant_01_white_daisy",
+      "x": 25.0243,
+      "z": 61.8434,
+      "yaw": 6.1415,
+      "scale": 0.771,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "rock_06_river_flatstone",
+      "x": 27.6638,
+      "z": 58.0963,
+      "yaw": 2.4952,
+      "scale": 0.885,
+      "group": "low-rock",
+      "collider": null
+    },
+    {
+      "asset": "rock_06_river_flatstone",
+      "x": 25.6258,
+      "z": 62.3029,
+      "yaw": 3.3532,
+      "scale": 0.832,
+      "group": "low-rock",
+      "collider": null
+    },
+    {
+      "asset": "grass_02_golden_meadow",
+      "x": 37.1874,
+      "z": 60.1405,
+      "yaw": 3.1889,
+      "scale": 0.851,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "plant_05_blue_flax",
+      "x": 35.9869,
+      "z": 64.8637,
+      "yaw": 2.6539,
+      "scale": 0.696,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_03_short_verge",
+      "x": 37.3407,
+      "z": 64.6989,
+      "yaw": 5.6534,
+      "scale": 0.8,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_08_damp_meadow",
+      "x": 36.5461,
+      "z": 62.0877,
+      "yaw": 5.0552,
+      "scale": 1.308,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_08_damp_meadow",
+      "x": 39.2268,
+      "z": 63.9918,
+      "yaw": 2.5828,
+      "scale": 1.337,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_02_golden_meadow",
+      "x": 34.77,
+      "z": 62.5099,
+      "yaw": 0.7227,
+      "scale": 1.287,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "plant_05_blue_flax",
+      "x": 36.8481,
+      "z": 67.0276,
+      "yaw": 0.7629,
+      "scale": 0.677,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "plant_01_white_daisy",
+      "x": 36.5906,
+      "z": 62.0732,
+      "yaw": 2.5262,
+      "scale": 1.225,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "plant_05_blue_flax",
+      "x": 35.5119,
+      "z": 59.7153,
+      "yaw": 1.1584,
+      "scale": 0.784,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_02_golden_meadow",
+      "x": 32.8586,
+      "z": 62.1365,
+      "yaw": 6.088,
+      "scale": 1.164,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_08_damp_meadow",
+      "x": 35.4014,
+      "z": 60.3717,
+      "yaw": 4.8715,
+      "scale": 0.858,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_03_short_verge",
+      "x": 35.0751,
+      "z": 66.9719,
+      "yaw": 6.0228,
+      "scale": 1.048,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_08_damp_meadow",
+      "x": 35.8104,
+      "z": 62.5437,
+      "yaw": 0.8664,
+      "scale": 1.286,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_02_golden_meadow",
+      "x": 36.79,
+      "z": 62.3048,
+      "yaw": 2.2972,
+      "scale": 0.864,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_08_damp_meadow",
+      "x": 32.2136,
+      "z": 65.206,
+      "yaw": 3.8214,
+      "scale": 1.352,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_03_short_verge",
+      "x": 36.8312,
+      "z": 61.7149,
+      "yaw": 0.5366,
+      "scale": 1.251,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_02_golden_meadow",
+      "x": 37.5262,
+      "z": 65.806,
+      "yaw": 0.4138,
+      "scale": 1.142,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "plant_02_gold_wildflower",
+      "x": 38.7572,
+      "z": 61.8952,
+      "yaw": 5.1047,
+      "scale": 0.819,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_03_short_verge",
+      "x": 39.8761,
+      "z": 62.8102,
+      "yaw": 0.1153,
+      "scale": 1.038,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "plant_05_blue_flax",
+      "x": 34.3024,
+      "z": 58.5222,
+      "yaw": 3.1802,
+      "scale": 1.118,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "plant_05_blue_flax",
+      "x": 30.3925,
+      "z": 64.2056,
+      "yaw": 5.3007,
+      "scale": 1.387,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_02_golden_meadow",
+      "x": 31.0063,
+      "z": 63.0052,
+      "yaw": 4.3242,
+      "scale": 0.748,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "rock_06_river_flatstone",
+      "x": 33.1001,
+      "z": 60.0039,
+      "yaw": 4.9327,
+      "scale": 0.702,
+      "group": "low-rock",
+      "collider": null
+    },
+    {
+      "asset": "rock_05_river_roundstone",
+      "x": 32.406,
+      "z": 62.9459,
+      "yaw": 1.4101,
+      "scale": 0.826,
+      "group": "low-rock",
+      "collider": null
+    },
+    {
+      "asset": "plant_02_gold_wildflower",
+      "x": 43.8278,
+      "z": 45.9243,
+      "yaw": 1.6238,
+      "scale": 0.798,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_02_golden_meadow",
+      "x": 41.5387,
+      "z": 50.198,
+      "yaw": 2.8048,
+      "scale": 1.434,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_03_short_verge",
+      "x": 43.2082,
+      "z": 48.2788,
+      "yaw": 5.6614,
+      "scale": 1.074,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_03_short_verge",
+      "x": 43.5065,
+      "z": 47.5083,
+      "yaw": 5.6313,
+      "scale": 0.981,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "plant_05_blue_flax",
+      "x": 43.2564,
+      "z": 47.4437,
+      "yaw": 5.4063,
+      "scale": 0.819,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "plant_01_white_daisy",
+      "x": 42.7689,
+      "z": 48.9078,
+      "yaw": 2.9884,
+      "scale": 1.276,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_02_golden_meadow",
+      "x": 44.5311,
+      "z": 49.7102,
+      "yaw": 5.8703,
+      "scale": 1.049,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "plant_02_gold_wildflower",
+      "x": 44.5991,
+      "z": 48.0619,
+      "yaw": 1.5901,
+      "scale": 0.975,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_03_short_verge",
+      "x": 45.661,
+      "z": 50.5202,
+      "yaw": 1.3924,
+      "scale": 1.446,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_08_damp_meadow",
+      "x": 39.5683,
+      "z": 50.4065,
+      "yaw": 2.0774,
+      "scale": 1.26,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_08_damp_meadow",
+      "x": 42.3574,
+      "z": 47.7687,
+      "yaw": 2.2175,
+      "scale": 1.376,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_08_damp_meadow",
+      "x": 40.6952,
+      "z": 50.1805,
+      "yaw": 6.0617,
+      "scale": 1.061,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "plant_01_white_daisy",
+      "x": 44.0911,
+      "z": 50.0828,
+      "yaw": 1.8735,
+      "scale": 0.745,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "plant_01_white_daisy",
+      "x": 39.1543,
+      "z": 50.1296,
+      "yaw": 6.0416,
+      "scale": 0.708,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_03_short_verge",
+      "x": 40.7133,
+      "z": 48.6594,
+      "yaw": 4.6064,
+      "scale": 1.331,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_02_golden_meadow",
+      "x": 43.8689,
+      "z": 46.8784,
+      "yaw": 3.8394,
+      "scale": 1.066,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "plant_05_blue_flax",
+      "x": 41.276,
+      "z": 47.8848,
+      "yaw": 3.8069,
+      "scale": 1.253,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_03_short_verge",
+      "x": 42.6186,
+      "z": 45.6696,
+      "yaw": 4.3225,
+      "scale": 1.249,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_03_short_verge",
+      "x": 46.5685,
+      "z": 51.147,
+      "yaw": 4.3502,
+      "scale": 1.414,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_02_golden_meadow",
+      "x": 42.9832,
+      "z": 44.7369,
+      "yaw": 0.0781,
+      "scale": 1.399,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_08_damp_meadow",
+      "x": 40.7076,
+      "z": 48.4769,
+      "yaw": 3.6609,
+      "scale": 0.842,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "plant_02_gold_wildflower",
+      "x": 47.0931,
+      "z": 48.0675,
+      "yaw": 4.2391,
+      "scale": 0.778,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "rock_06_river_flatstone",
+      "x": 44.5058,
+      "z": 47.0695,
+      "yaw": 5.6745,
+      "scale": 0.703,
+      "group": "low-rock",
+      "collider": null
+    },
+    {
+      "asset": "rock_05_river_roundstone",
+      "x": 45.3304,
+      "z": 46.4228,
+      "yaw": 0.1912,
+      "scale": 0.78,
+      "group": "low-rock",
+      "collider": null
+    },
+    {
+      "asset": "grass_03_short_verge",
+      "x": 45.7739,
+      "z": 61.6515,
+      "yaw": 4.139,
+      "scale": 1.147,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_08_damp_meadow",
+      "x": 47.2308,
+      "z": 58.9179,
+      "yaw": 4.7735,
+      "scale": 0.827,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_03_short_verge",
+      "x": 49.6493,
+      "z": 59.463,
+      "yaw": 5.1374,
+      "scale": 1.226,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_03_short_verge",
+      "x": 42.7242,
+      "z": 57.4186,
+      "yaw": 2.6907,
+      "scale": 1.238,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "plant_01_white_daisy",
+      "x": 45.942,
+      "z": 54.4627,
+      "yaw": 2.3099,
+      "scale": 1.31,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_08_damp_meadow",
+      "x": 42.7566,
+      "z": 55.2813,
+      "yaw": 1.4598,
+      "scale": 0.778,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_08_damp_meadow",
+      "x": 46.3672,
+      "z": 55.8068,
+      "yaw": 0.324,
+      "scale": 1.352,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "plant_05_blue_flax",
+      "x": 42.4354,
+      "z": 59.6045,
+      "yaw": 0.3673,
+      "scale": 0.885,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_02_golden_meadow",
+      "x": 47.7775,
+      "z": 57.0926,
+      "yaw": 3.8906,
+      "scale": 0.653,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_02_golden_meadow",
+      "x": 45.9628,
+      "z": 56.7424,
+      "yaw": 4.153,
+      "scale": 0.651,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "plant_02_gold_wildflower",
+      "x": 46.0232,
+      "z": 54.173,
+      "yaw": 2.4706,
+      "scale": 1.314,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_08_damp_meadow",
+      "x": 46.3361,
+      "z": 56.2548,
+      "yaw": 4.6595,
+      "scale": 1.147,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "plant_01_white_daisy",
+      "x": 43.3612,
+      "z": 56.7606,
+      "yaw": 0.2176,
+      "scale": 0.692,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_03_short_verge",
+      "x": 43.4457,
+      "z": 57.2743,
+      "yaw": 2.7999,
+      "scale": 1.036,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_08_damp_meadow",
+      "x": 42.3662,
+      "z": 58.8328,
+      "yaw": 2.6365,
+      "scale": 1.081,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_03_short_verge",
+      "x": 47.0894,
+      "z": 58.8776,
+      "yaw": 2.8904,
+      "scale": 1.373,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_08_damp_meadow",
+      "x": 45.2618,
+      "z": 52.4394,
+      "yaw": 4.1294,
+      "scale": 1.076,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_03_short_verge",
+      "x": 46.9426,
+      "z": 54.4974,
+      "yaw": 1.882,
+      "scale": 1.164,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_02_golden_meadow",
+      "x": 45.9575,
+      "z": 57.7925,
+      "yaw": 0.9509,
+      "scale": 1.447,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "rock_06_river_flatstone",
+      "x": 45.8408,
+      "z": 55.5824,
+      "yaw": 5.5075,
+      "scale": 0.758,
+      "group": "low-rock",
+      "collider": null
+    },
+    {
+      "asset": "rock_06_river_flatstone",
+      "x": 45.6735,
+      "z": 56.4526,
+      "yaw": 5.485,
+      "scale": 0.75,
+      "group": "low-rock",
+      "collider": null
+    },
+    {
+      "asset": "grass_02_golden_meadow",
+      "x": 23.3253,
+      "z": 35.8901,
+      "yaw": 4.5524,
+      "scale": 1.368,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_08_damp_meadow",
+      "x": 22.5403,
+      "z": 34.3031,
+      "yaw": 1.596,
+      "scale": 0.689,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_08_damp_meadow",
+      "x": 20.0458,
+      "z": 34.6875,
+      "yaw": 5.3463,
+      "scale": 1.214,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_03_short_verge",
+      "x": 22.484,
+      "z": 31.5386,
+      "yaw": 4.8285,
+      "scale": 1.045,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "plant_02_gold_wildflower",
+      "x": 21.3787,
+      "z": 35.3794,
+      "yaw": 3.5115,
+      "scale": 0.67,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_03_short_verge",
+      "x": 18.019,
+      "z": 33.7427,
+      "yaw": 4.7854,
+      "scale": 1.371,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_02_golden_meadow",
+      "x": 23.9692,
+      "z": 35.1572,
+      "yaw": 2.7204,
+      "scale": 1.134,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_02_golden_meadow",
+      "x": 22.3067,
+      "z": 31.2024,
+      "yaw": 0.7128,
+      "scale": 0.808,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_02_golden_meadow",
+      "x": 20.6694,
+      "z": 34.2491,
+      "yaw": 4.1343,
+      "scale": 0.867,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_02_golden_meadow",
+      "x": 22.873,
+      "z": 37.1959,
+      "yaw": 0.9273,
+      "scale": 1.182,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_08_damp_meadow",
+      "x": 21.5135,
+      "z": 37.141,
+      "yaw": 0.6831,
+      "scale": 1.03,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "plant_02_gold_wildflower",
+      "x": 21.4808,
+      "z": 35.6304,
+      "yaw": 3.2336,
+      "scale": 0.841,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "plant_02_gold_wildflower",
+      "x": 24.4932,
+      "z": 36.5144,
+      "yaw": 0.0982,
+      "scale": 1.134,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_02_golden_meadow",
+      "x": 23.2458,
+      "z": 35.9308,
+      "yaw": 5.7085,
+      "scale": 0.653,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_03_short_verge",
+      "x": 22.243,
+      "z": 37.086,
+      "yaw": 4.77,
+      "scale": 1.244,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_02_golden_meadow",
+      "x": 24.3349,
+      "z": 34.9595,
+      "yaw": 5.1952,
+      "scale": 1.34,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_08_damp_meadow",
+      "x": 22.0813,
+      "z": 38.0358,
+      "yaw": 0.6788,
+      "scale": 1.375,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_08_damp_meadow",
+      "x": 24.7053,
+      "z": 35.5519,
+      "yaw": 6.0762,
+      "scale": 0.815,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_08_damp_meadow",
+      "x": 22.5845,
+      "z": 34.695,
+      "yaw": 3.3814,
+      "scale": 1.139,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_08_damp_meadow",
+      "x": 20.8903,
+      "z": 32.7355,
+      "yaw": 3.7986,
+      "scale": 1.092,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "rock_05_river_roundstone",
+      "x": 20.4385,
+      "z": 33.3075,
+      "yaw": 3.9965,
+      "scale": 0.859,
+      "group": "low-rock",
+      "collider": null
+    },
+    {
+      "asset": "rock_06_river_flatstone",
+      "x": 19.4662,
+      "z": 33.7357,
+      "yaw": 4.1408,
+      "scale": 0.771,
+      "group": "low-rock",
+      "collider": null
+    },
+    {
+      "asset": "grass_02_golden_meadow",
+      "x": 29.6988,
+      "z": 37.113,
+      "yaw": 6.1845,
+      "scale": 0.93,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "plant_02_gold_wildflower",
+      "x": 32.3845,
+      "z": 34.2257,
+      "yaw": 2.2277,
+      "scale": 1.018,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_02_golden_meadow",
+      "x": 30.7854,
+      "z": 36.6636,
+      "yaw": 0.4727,
+      "scale": 0.86,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_08_damp_meadow",
+      "x": 30.1881,
+      "z": 37.4749,
+      "yaw": 0.9747,
+      "scale": 1.006,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "plant_02_gold_wildflower",
+      "x": 29.5789,
+      "z": 39.024,
+      "yaw": 2.2462,
+      "scale": 0.753,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_08_damp_meadow",
+      "x": 26.4761,
+      "z": 38.3969,
+      "yaw": 5.034,
+      "scale": 0.923,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_02_golden_meadow",
+      "x": 32.1603,
+      "z": 36.7882,
+      "yaw": 3.7629,
+      "scale": 1.16,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_08_damp_meadow",
+      "x": 28.5637,
+      "z": 40.4741,
+      "yaw": 5.1751,
+      "scale": 0.696,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_03_short_verge",
+      "x": 31.9898,
+      "z": 40.1952,
+      "yaw": 3.3396,
+      "scale": 1.436,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_08_damp_meadow",
+      "x": 30.8255,
+      "z": 38.4215,
+      "yaw": 0.7339,
+      "scale": 0.969,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_03_short_verge",
+      "x": 28.3571,
+      "z": 34.594,
+      "yaw": 3.0905,
+      "scale": 0.8,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_02_golden_meadow",
+      "x": 30.8492,
+      "z": 37.9077,
+      "yaw": 5.4755,
+      "scale": 1.041,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "plant_02_gold_wildflower",
+      "x": 29.1063,
+      "z": 37.5885,
+      "yaw": 0.5191,
+      "scale": 0.807,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_03_short_verge",
+      "x": 29.5505,
+      "z": 37.1127,
+      "yaw": 5.6693,
+      "scale": 1.189,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_03_short_verge",
+      "x": 29.1207,
+      "z": 37.7121,
+      "yaw": 0.1382,
+      "scale": 0.964,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "plant_05_blue_flax",
+      "x": 29.7501,
+      "z": 39.0035,
+      "yaw": 1.818,
+      "scale": 1.287,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_03_short_verge",
+      "x": 29.599,
+      "z": 40.9417,
+      "yaw": 4.7298,
+      "scale": 1.265,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_03_short_verge",
+      "x": 29.6091,
+      "z": 37.3899,
+      "yaw": 2.6149,
+      "scale": 1.011,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_02_golden_meadow",
+      "x": 30.9916,
+      "z": 40.2946,
+      "yaw": 1.0848,
+      "scale": 1.276,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_08_damp_meadow",
+      "x": 25.5594,
+      "z": 35.6209,
+      "yaw": 4.8036,
+      "scale": 0.845,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_03_short_verge",
+      "x": 32.1791,
+      "z": 38.3096,
+      "yaw": 0.2861,
+      "scale": 0.875,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "plant_05_blue_flax",
+      "x": 27.7086,
+      "z": 38.437,
+      "yaw": 5.8007,
+      "scale": 0.786,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "rock_05_river_roundstone",
+      "x": 28.5206,
+      "z": 36.539,
+      "yaw": 5.8836,
+      "scale": 0.628,
+      "group": "low-rock",
+      "collider": null
+    },
+    {
+      "asset": "rock_06_river_flatstone",
+      "x": 32.6219,
+      "z": 38.824,
+      "yaw": 2.8692,
+      "scale": 0.615,
+      "group": "low-rock",
+      "collider": null
+    },
+    {
+      "asset": "grass_03_short_verge",
+      "x": -12.9922,
+      "z": 62.1862,
+      "yaw": 4.923,
+      "scale": 0.985,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_08_damp_meadow",
+      "x": -12.7893,
+      "z": 59.5632,
+      "yaw": 1.7516,
+      "scale": 1.367,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_03_short_verge",
+      "x": -12.8133,
+      "z": 66.0482,
+      "yaw": 3.971,
+      "scale": 0.883,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_08_damp_meadow",
+      "x": -14.8223,
+      "z": 63.8033,
+      "yaw": 5.6598,
+      "scale": 1.08,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_03_short_verge",
+      "x": -12.4835,
+      "z": 59.9333,
+      "yaw": 3.3525,
+      "scale": 0.738,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_02_golden_meadow",
+      "x": -11.9877,
+      "z": 63.2513,
+      "yaw": 4.8048,
+      "scale": 1.334,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "plant_02_gold_wildflower",
+      "x": -10.697,
+      "z": 58.7049,
+      "yaw": 5.3055,
+      "scale": 0.761,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_03_short_verge",
+      "x": -16.6682,
+      "z": 61.0115,
+      "yaw": 5.166,
+      "scale": 0.764,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_08_damp_meadow",
+      "x": -14.3886,
+      "z": 60.7073,
+      "yaw": 6.1341,
+      "scale": 0.699,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "plant_05_blue_flax",
+      "x": -12.8132,
+      "z": 62.2147,
+      "yaw": 0.7109,
+      "scale": 0.974,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_02_golden_meadow",
+      "x": -14.786,
+      "z": 63.3083,
+      "yaw": 3.0783,
+      "scale": 0.872,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "plant_01_white_daisy",
+      "x": -11.465,
+      "z": 57.9917,
+      "yaw": 3.2946,
+      "scale": 0.723,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "plant_05_blue_flax",
+      "x": -13.9769,
+      "z": 61.0119,
+      "yaw": 5.3468,
+      "scale": 0.988,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "plant_05_blue_flax",
+      "x": -11.5852,
+      "z": 59.2925,
+      "yaw": 6.0949,
+      "scale": 1.107,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "plant_01_white_daisy",
+      "x": -12.7664,
+      "z": 61.2647,
+      "yaw": 4.7424,
+      "scale": 0.885,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_08_damp_meadow",
+      "x": -14.2106,
+      "z": 59.427,
+      "yaw": 1.3392,
+      "scale": 0.701,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_02_golden_meadow",
+      "x": -14.3683,
+      "z": 60.3928,
+      "yaw": 1.3654,
+      "scale": 0.691,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_03_short_verge",
+      "x": -15.8162,
+      "z": 60.5295,
+      "yaw": 6.1906,
+      "scale": 1.436,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_08_damp_meadow",
+      "x": -15.1901,
+      "z": 58.6036,
+      "yaw": 0.775,
+      "scale": 1.371,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_03_short_verge",
+      "x": -12.9181,
+      "z": 60.6251,
+      "yaw": 1.1866,
+      "scale": 1.081,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_03_short_verge",
+      "x": -15.2273,
+      "z": 64.0119,
+      "yaw": 2.7209,
+      "scale": 1.195,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "plant_01_white_daisy",
+      "x": -13.9937,
+      "z": 62.4859,
+      "yaw": 4.0898,
+      "scale": 0.686,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "rock_05_river_roundstone",
+      "x": -14.1848,
+      "z": 63.7023,
+      "yaw": 1.6404,
+      "scale": 0.842,
+      "group": "low-rock",
+      "collider": null
+    },
+    {
+      "asset": "rock_05_river_roundstone",
+      "x": -14.6403,
+      "z": 64.2178,
+      "yaw": 1.695,
+      "scale": 0.678,
+      "group": "low-rock",
+      "collider": null
+    },
+    {
+      "asset": "plant_05_blue_flax",
+      "x": 13.5373,
+      "z": 35.9941,
+      "yaw": 6.0616,
+      "scale": 1.381,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "plant_02_gold_wildflower",
+      "x": 13.3451,
+      "z": 34.6302,
+      "yaw": 1.3462,
+      "scale": 1.464,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "plant_01_white_daisy",
+      "x": 9.3524,
+      "z": 41.4968,
+      "yaw": 5.1431,
+      "scale": 1.297,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "plant_01_white_daisy",
+      "x": 9.0077,
+      "z": 41.9007,
+      "yaw": 2.1746,
+      "scale": 1.43,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "plant_05_blue_flax",
+      "x": 11.6693,
+      "z": 45.5463,
+      "yaw": 5.6902,
+      "scale": 1.445,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "plant_02_gold_wildflower",
+      "x": 10.098,
+      "z": 45.291,
+      "yaw": 5.9942,
+      "scale": 1.079,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_03_short_verge",
+      "x": 9.8219,
+      "z": 45.6229,
+      "yaw": 3.321,
+      "scale": 1.159,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "plant_02_gold_wildflower",
+      "x": 9.1482,
+      "z": 45.5948,
+      "yaw": 5.3419,
+      "scale": 1.139,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_03_short_verge",
+      "x": 10.5481,
+      "z": 44.6825,
+      "yaw": 0.7086,
+      "scale": 1.262,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "plant_02_gold_wildflower",
+      "x": 10.4039,
+      "z": 43.474,
+      "yaw": 5.3661,
+      "scale": 1.463,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_03_short_verge",
+      "x": 11.7866,
+      "z": 44.0946,
+      "yaw": 1.4442,
+      "scale": 1.647,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "plant_05_blue_flax",
+      "x": 11.2038,
+      "z": 45.2964,
+      "yaw": 5.6923,
+      "scale": 1.439,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "plant_05_blue_flax",
+      "x": 11.4239,
+      "z": 42.9966,
+      "yaw": 4.8437,
+      "scale": 1.386,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "plant_05_blue_flax",
+      "x": 10.3906,
+      "z": 43.7934,
+      "yaw": 3.1927,
+      "scale": 1.094,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "plant_02_gold_wildflower",
+      "x": 11.2578,
+      "z": 43.707,
+      "yaw": 4.4733,
+      "scale": 1.207,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_03_short_verge",
+      "x": 9.2653,
+      "z": 44.0292,
+      "yaw": 0.6223,
+      "scale": 1.054,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "plant_01_white_daisy",
+      "x": 20.3813,
+      "z": 41.8823,
+      "yaw": 3.5643,
+      "scale": 1.313,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_02_golden_meadow",
+      "x": 13.7682,
+      "z": 46.482,
+      "yaw": 1.0347,
+      "scale": 1.084,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "plant_02_gold_wildflower",
+      "x": 12.3684,
+      "z": 46.6521,
+      "yaw": 4.5274,
+      "scale": 1.071,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "plant_01_white_daisy",
+      "x": 14.3224,
+      "z": 46.5639,
+      "yaw": 1.5294,
+      "scale": 1.462,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "plant_01_white_daisy",
+      "x": 14.3397,
+      "z": 47.2422,
+      "yaw": 3.8459,
+      "scale": 1.578,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_08_damp_meadow",
+      "x": 14.7842,
+      "z": 45.9216,
+      "yaw": 5.3634,
+      "scale": 1.526,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "plant_02_gold_wildflower",
+      "x": 12.2544,
+      "z": 46.2643,
+      "yaw": 4.1372,
+      "scale": 1.446,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_08_damp_meadow",
+      "x": 13.3493,
+      "z": 47.4723,
+      "yaw": 0.4094,
+      "scale": 1.526,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_03_short_verge",
+      "x": 14.5838,
+      "z": 48.1347,
+      "yaw": 0.4904,
+      "scale": 1.568,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "plant_02_gold_wildflower",
+      "x": 14.8709,
+      "z": 46.1799,
+      "yaw": 1.1884,
+      "scale": 1.452,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "plant_05_blue_flax",
+      "x": 12.6948,
+      "z": 45.817,
+      "yaw": 5.53,
+      "scale": 1.549,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "plant_01_white_daisy",
+      "x": 14.1297,
+      "z": 46.1729,
+      "yaw": 0.8585,
+      "scale": 1.589,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "plant_02_gold_wildflower",
+      "x": 13.7338,
+      "z": 46.5901,
+      "yaw": 3.5506,
+      "scale": 1.487,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "plant_02_gold_wildflower",
+      "x": 22.5336,
+      "z": 48.3335,
+      "yaw": 1.054,
+      "scale": 1.634,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_03_short_verge",
+      "x": 23.7604,
+      "z": 49.3728,
+      "yaw": 2.582,
+      "scale": 1.269,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "plant_02_gold_wildflower",
+      "x": 23.8819,
+      "z": 49.2419,
+      "yaw": 3.4273,
+      "scale": 1.143,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "plant_02_gold_wildflower",
+      "x": 22.447,
+      "z": 49.1714,
+      "yaw": 3.4324,
+      "scale": 1.355,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "plant_05_blue_flax",
+      "x": 23.8232,
+      "z": 49.53,
+      "yaw": 2.3232,
+      "scale": 1.104,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "plant_05_blue_flax",
+      "x": 24.0856,
+      "z": 49.0851,
+      "yaw": 1.7229,
+      "scale": 1.426,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_02_golden_meadow",
+      "x": 23.1188,
+      "z": 49.4356,
+      "yaw": 0.3829,
+      "scale": 1.232,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "plant_05_blue_flax",
+      "x": 15.2477,
+      "z": 46.1412,
+      "yaw": 2.4914,
+      "scale": 1.405,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "plant_01_white_daisy",
+      "x": 13.9139,
+      "z": 46.3841,
+      "yaw": 2.0386,
+      "scale": 1.463,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_02_golden_meadow",
+      "x": 15.2789,
+      "z": 47.4066,
+      "yaw": 2.8413,
+      "scale": 1.308,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_03_short_verge",
+      "x": 14.2636,
+      "z": 48.0739,
+      "yaw": 2.5635,
+      "scale": 1.109,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "plant_02_gold_wildflower",
+      "x": 14.6249,
+      "z": 48.1465,
+      "yaw": 1.1998,
+      "scale": 1.254,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "plant_01_white_daisy",
+      "x": 14.1017,
+      "z": 47.9032,
+      "yaw": 5.8657,
+      "scale": 1.562,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_02_golden_meadow",
+      "x": 13.9341,
+      "z": 47.8595,
+      "yaw": 4.1805,
+      "scale": 1.256,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_02_golden_meadow",
+      "x": 15.7034,
+      "z": 46.724,
+      "yaw": 2.1264,
+      "scale": 1.417,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_03_short_verge",
+      "x": 13.9943,
+      "z": 46.0274,
+      "yaw": 0.8757,
+      "scale": 1.635,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "plant_05_blue_flax",
+      "x": 13.672,
+      "z": 47.9373,
+      "yaw": 3.4374,
+      "scale": 1.383,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "plant_02_gold_wildflower",
+      "x": 15.649,
+      "z": 47.9436,
+      "yaw": 0.8702,
+      "scale": 1.586,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "plant_01_white_daisy",
+      "x": 15.2277,
+      "z": 46.2661,
+      "yaw": 4.4158,
+      "scale": 1.46,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_03_short_verge",
+      "x": 22.0337,
+      "z": 49.1947,
+      "yaw": 1.1755,
+      "scale": 1.091,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "plant_02_gold_wildflower",
+      "x": 23.3212,
+      "z": 49.2922,
+      "yaw": 1.8873,
+      "scale": 1.403,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "plant_01_white_daisy",
+      "x": 21.5925,
+      "z": 49.1928,
+      "yaw": 5.7349,
+      "scale": 1.57,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_08_damp_meadow",
+      "x": 21.8511,
+      "z": 48.917,
+      "yaw": 2.496,
+      "scale": 1.226,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "plant_05_blue_flax",
+      "x": 22.306,
+      "z": 48.6865,
+      "yaw": 2.4066,
+      "scale": 1.369,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "plant_01_white_daisy",
+      "x": 23.522,
+      "z": 48.9105,
+      "yaw": 1.8314,
+      "scale": 1.474,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "plant_01_white_daisy",
+      "x": 22.9233,
+      "z": 49.2252,
+      "yaw": 2.8516,
+      "scale": 1.376,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_02_golden_meadow",
+      "x": 23.3394,
+      "z": 49.6076,
+      "yaw": 2.3439,
+      "scale": 1.461,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "plant_05_blue_flax",
+      "x": 14.6676,
+      "z": 48.3602,
+      "yaw": 2.5396,
+      "scale": 1.624,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_02_golden_meadow",
+      "x": 15.8352,
+      "z": 48.4972,
+      "yaw": 5.0006,
+      "scale": 1.39,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_08_damp_meadow",
+      "x": 13.5192,
+      "z": 47.9968,
+      "yaw": 1.6274,
+      "scale": 1.329,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_02_golden_meadow",
+      "x": 14.1395,
+      "z": 47.88,
+      "yaw": 2.0285,
+      "scale": 1.352,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_02_golden_meadow",
+      "x": 15.551,
+      "z": 47.6946,
+      "yaw": 1.6865,
+      "scale": 1.565,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "plant_02_gold_wildflower",
+      "x": 15.3022,
+      "z": 48.667,
+      "yaw": 1.428,
+      "scale": 1.65,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "plant_01_white_daisy",
+      "x": 15.0847,
+      "z": 47.8761,
+      "yaw": 1.4503,
+      "scale": 1.1,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "plant_01_white_daisy",
+      "x": 13.7676,
+      "z": 46.5682,
+      "yaw": 2.1155,
+      "scale": 1.256,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "plant_05_blue_flax",
+      "x": 15.0182,
+      "z": 48.1672,
+      "yaw": 5.6667,
+      "scale": 1.31,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_08_damp_meadow",
+      "x": 14.1041,
+      "z": 49.0403,
+      "yaw": 1.5198,
+      "scale": 1.281,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_08_damp_meadow",
+      "x": 22.9729,
+      "z": 49.6316,
+      "yaw": 1.8966,
+      "scale": 1.139,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "plant_02_gold_wildflower",
+      "x": 13.1388,
+      "z": 49.1957,
+      "yaw": 1.3998,
+      "scale": 1.414,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "plant_02_gold_wildflower",
+      "x": 14.281,
+      "z": 50.333,
+      "yaw": 3.6762,
+      "scale": 1.142,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_03_short_verge",
+      "x": 15.4493,
+      "z": 48.0308,
+      "yaw": 2.3332,
+      "scale": 1.597,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_03_short_verge",
+      "x": 14.3405,
+      "z": 47.5205,
+      "yaw": 1.4073,
+      "scale": 1.642,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_02_golden_meadow",
+      "x": 13.299,
+      "z": 49.3238,
+      "yaw": 4.2986,
+      "scale": 1.061,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "plant_01_white_daisy",
+      "x": 15.3089,
+      "z": 47.8133,
+      "yaw": 3.4025,
+      "scale": 1.29,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "plant_05_blue_flax",
+      "x": 13.3492,
+      "z": 48.7906,
+      "yaw": 4.0306,
+      "scale": 1.195,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "plant_01_white_daisy",
+      "x": 15.3725,
+      "z": 48.5804,
+      "yaw": 2.8676,
+      "scale": 1.614,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "plant_01_white_daisy",
+      "x": 22.057,
+      "z": 48.9721,
+      "yaw": 3.9255,
+      "scale": 1.455,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_02_golden_meadow",
+      "x": 22.7223,
+      "z": 48.6,
+      "yaw": 3.5957,
+      "scale": 1.239,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "plant_01_white_daisy",
+      "x": 20.6082,
+      "z": 56.5828,
+      "yaw": 1.3019,
+      "scale": 1.645,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "plant_05_blue_flax",
+      "x": 20.0455,
+      "z": 56.1025,
+      "yaw": 3.2946,
+      "scale": 1.201,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "plant_01_white_daisy",
+      "x": 20.3985,
+      "z": 55.1125,
+      "yaw": 3.7714,
+      "scale": 1.24,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "plant_01_white_daisy",
+      "x": 19.4101,
+      "z": 56.1894,
+      "yaw": 6.2274,
+      "scale": 1.196,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "plant_01_white_daisy",
+      "x": 21.0819,
+      "z": 55.3994,
+      "yaw": 6.2168,
+      "scale": 1.185,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_08_damp_meadow",
+      "x": 20.0282,
+      "z": 55.7817,
+      "yaw": 1.2897,
+      "scale": 1.101,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_03_short_verge",
+      "x": 20.9757,
+      "z": 55.0008,
+      "yaw": 2.7908,
+      "scale": 1.23,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "plant_02_gold_wildflower",
+      "x": 21.4028,
+      "z": 56.6091,
+      "yaw": 5.6911,
+      "scale": 1.385,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "plant_05_blue_flax",
+      "x": 19.6288,
+      "z": 56.7731,
+      "yaw": 2.3619,
+      "scale": 1.311,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "plant_02_gold_wildflower",
+      "x": 20.8506,
+      "z": 55.3734,
+      "yaw": 5.3992,
+      "scale": 1.311,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_03_short_verge",
+      "x": 20.4853,
+      "z": 54.1611,
+      "yaw": 1.9383,
+      "scale": 1.394,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_02_golden_meadow",
+      "x": 21.6852,
+      "z": 55.6506,
+      "yaw": 2.5645,
+      "scale": 1.129,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_02_golden_meadow",
+      "x": 25.4883,
+      "z": 56.5469,
+      "yaw": 2.3129,
+      "scale": 1.267,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_08_damp_meadow",
+      "x": 24.0348,
+      "z": 56.7,
+      "yaw": 3.4327,
+      "scale": 1.145,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_08_damp_meadow",
+      "x": 26.4337,
+      "z": 55.3901,
+      "yaw": 4.2184,
+      "scale": 1.167,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "plant_01_white_daisy",
+      "x": 23.9089,
+      "z": 57.0212,
+      "yaw": 6.0908,
+      "scale": 1.207,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "plant_01_white_daisy",
+      "x": 25.2653,
+      "z": 56.1623,
+      "yaw": 3.8103,
+      "scale": 1.288,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "plant_05_blue_flax",
+      "x": 23.9603,
+      "z": 57.5766,
+      "yaw": 4.5231,
+      "scale": 1.645,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "plant_01_white_daisy",
+      "x": 24.9646,
+      "z": 57.4648,
+      "yaw": 3.5,
+      "scale": 1.068,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "plant_05_blue_flax",
+      "x": 26.5576,
+      "z": 55.1341,
+      "yaw": 4.5285,
+      "scale": 1.552,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_08_damp_meadow",
+      "x": 25.6742,
+      "z": 55.2915,
+      "yaw": 3.0766,
+      "scale": 1.308,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "plant_02_gold_wildflower",
+      "x": 26.0889,
+      "z": 57.1566,
+      "yaw": 1.1894,
+      "scale": 1.092,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "plant_02_gold_wildflower",
+      "x": 26.5675,
+      "z": 55.4355,
+      "yaw": 2.2167,
+      "scale": 1.292,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "plant_05_blue_flax",
+      "x": 25.5405,
+      "z": 57.5168,
+      "yaw": 5.6223,
+      "scale": 1.053,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_03_short_verge",
+      "x": 32.7633,
+      "z": 47.9449,
+      "yaw": 3.0228,
+      "scale": 1.188,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "plant_02_gold_wildflower",
+      "x": 32.3967,
+      "z": 47.9226,
+      "yaw": 0.0034,
+      "scale": 1.613,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "plant_02_gold_wildflower",
+      "x": 32.5256,
+      "z": 48.2383,
+      "yaw": 2.4913,
+      "scale": 1.405,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_02_golden_meadow",
+      "x": 33.1663,
+      "z": 49.1497,
+      "yaw": 4.1845,
+      "scale": 1.086,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_08_damp_meadow",
+      "x": 31.8759,
+      "z": 55.9679,
+      "yaw": 0.3584,
+      "scale": 1.487,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_03_short_verge",
+      "x": 31.4073,
+      "z": 56.4219,
+      "yaw": 3.9359,
+      "scale": 1.153,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "plant_05_blue_flax",
+      "x": 29.0534,
+      "z": 57.5492,
+      "yaw": 0.5359,
+      "scale": 1.159,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "plant_01_white_daisy",
+      "x": 31.9234,
+      "z": 56.8212,
+      "yaw": 6.1996,
+      "scale": 1.444,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_08_damp_meadow",
+      "x": 29.9336,
+      "z": 57.5892,
+      "yaw": 5.1167,
+      "scale": 1.277,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_02_golden_meadow",
+      "x": 29.5784,
+      "z": 57.077,
+      "yaw": 5.4564,
+      "scale": 1.083,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_08_damp_meadow",
+      "x": 29.1213,
+      "z": 58.0112,
+      "yaw": 2.1371,
+      "scale": 1.295,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "plant_01_white_daisy",
+      "x": 29.6059,
+      "z": 57.2462,
+      "yaw": 0.3931,
+      "scale": 1.538,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "plant_05_blue_flax",
+      "x": 31.8418,
+      "z": 56.6929,
+      "yaw": 0.4182,
+      "scale": 1.13,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "plant_01_white_daisy",
+      "x": 30.4423,
+      "z": 57.5601,
+      "yaw": 1.9149,
+      "scale": 1.467,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "grass_08_damp_meadow",
+      "x": 30.2648,
+      "z": 57.0821,
+      "yaw": 3.8925,
+      "scale": 1.282,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "plant_05_blue_flax",
+      "x": 31.376,
+      "z": 58.2813,
+      "yaw": 4.609,
+      "scale": 1.326,
+      "group": "verge-cluster",
+      "collider": null
+    },
+    {
+      "asset": "bush_05_flowering_cistus",
+      "x": -55.9612,
+      "z": 47.0854,
+      "yaw": 2.9308,
+      "scale": 0.511,
+      "group": "background",
+      "collider": null
+    },
+    {
+      "asset": "rock_03_moss_boulder",
+      "x": 76.9503,
+      "z": 81.016,
+      "yaw": 5.1841,
+      "scale": 0.585,
+      "group": "background",
+      "collider": null
+    },
+    {
+      "asset": "grass_08_damp_meadow",
+      "x": -23.5154,
+      "z": 50.7491,
+      "yaw": 4.0595,
+      "scale": 0.685,
+      "group": "background",
+      "collider": null
+    },
+    {
+      "asset": "bush_02_sage",
+      "x": 48.8591,
+      "z": 32.6662,
+      "yaw": 5.4535,
+      "scale": 0.508,
+      "group": "background",
+      "collider": null
+    },
+    {
+      "asset": "grass_02_golden_meadow",
+      "x": 81.9174,
+      "z": 38.459,
+      "yaw": 0.5638,
+      "scale": 0.743,
+      "group": "background",
+      "collider": null
+    },
+    {
+      "asset": "grass_08_damp_meadow",
+      "x": 42.4831,
+      "z": 79.4632,
+      "yaw": 4.992,
+      "scale": 0.695,
+      "group": "background",
+      "collider": null
+    },
+    {
+      "asset": "grass_02_golden_meadow",
+      "x": 63.2078,
+      "z": 80.3201,
+      "yaw": 3.1119,
+      "scale": 0.708,
+      "group": "background",
+      "collider": null
+    },
+    {
+      "asset": "rock_03_moss_boulder",
+      "x": -65.3123,
+      "z": 72.4792,
+      "yaw": 4.7403,
+      "scale": 0.656,
+      "group": "background",
+      "collider": null
+    },
+    {
+      "asset": "grass_02_golden_meadow",
+      "x": 57.8794,
+      "z": 64.7693,
+      "yaw": 1.1605,
+      "scale": 0.748,
+      "group": "background",
+      "collider": null
+    },
+    {
+      "asset": "bush_02_sage",
+      "x": -75.2974,
+      "z": 74.6969,
+      "yaw": 1.0508,
+      "scale": 0.594,
+      "group": "background",
+      "collider": null
+    },
+    {
+      "asset": "rock_03_moss_boulder",
+      "x": -27.1096,
+      "z": 74.0685,
+      "yaw": 3.9515,
+      "scale": 0.601,
+      "group": "background",
+      "collider": null
+    },
+    {
+      "asset": "bush_02_sage",
+      "x": -69.84,
+      "z": 63.9775,
+      "yaw": 3.9773,
+      "scale": 0.649,
+      "group": "background",
+      "collider": null
+    },
+    {
+      "asset": "bush_02_sage",
+      "x": 4.0782,
+      "z": 83.2371,
+      "yaw": 1.7492,
+      "scale": 0.536,
+      "group": "background",
+      "collider": null
+    },
+    {
+      "asset": "bush_02_sage",
+      "x": -13.3277,
+      "z": 50.4187,
+      "yaw": 5.264,
+      "scale": 0.628,
+      "group": "background",
+      "collider": null
+    },
+    {
+      "asset": "grass_03_short_verge",
+      "x": -1.703,
+      "z": 42.8931,
+      "yaw": 2.1633,
+      "scale": 0.799,
+      "group": "background",
+      "collider": null
+    },
+    {
+      "asset": "grass_02_golden_meadow",
+      "x": 56.0874,
+      "z": 33.6962,
+      "yaw": 0.6111,
+      "scale": 1.071,
+      "group": "background",
+      "collider": null
+    },
+    {
+      "asset": "grass_03_short_verge",
+      "x": -30.1748,
+      "z": 36.354,
+      "yaw": 3.9438,
+      "scale": 0.867,
+      "group": "background",
+      "collider": null
+    },
+    {
+      "asset": "bush_02_sage",
+      "x": 54.3416,
+      "z": 61.5416,
+      "yaw": 3.4321,
+      "scale": 0.569,
+      "group": "background",
+      "collider": null
+    },
+    {
+      "asset": "bush_05_flowering_cistus",
+      "x": -24.4131,
+      "z": 84.4696,
+      "yaw": 0.5591,
+      "scale": 0.59,
+      "group": "background",
+      "collider": null
+    },
+    {
+      "asset": "bush_05_flowering_cistus",
+      "x": 17.0292,
+      "z": 55.1458,
+      "yaw": 4.8046,
+      "scale": 0.662,
+      "group": "background",
+      "collider": null
+    },
+    {
+      "asset": "grass_08_damp_meadow",
+      "x": 77.0122,
+      "z": 53.6882,
+      "yaw": 0.8383,
+      "scale": 1.145,
+      "group": "background",
+      "collider": null
+    },
+    {
+      "asset": "grass_02_golden_meadow",
+      "x": -23.8633,
+      "z": 33.411,
+      "yaw": 3.1768,
+      "scale": 0.923,
+      "group": "background",
+      "collider": null
+    },
+    {
+      "asset": "grass_08_damp_meadow",
+      "x": -19.3167,
+      "z": 48.5502,
+      "yaw": 1.2029,
+      "scale": 1.058,
+      "group": "background",
+      "collider": null
+    },
+    {
+      "asset": "grass_03_short_verge",
+      "x": -4.148,
+      "z": 64.7106,
+      "yaw": 2.5889,
+      "scale": 1.144,
+      "group": "background",
+      "collider": null
+    },
+    {
+      "asset": "bush_05_flowering_cistus",
+      "x": -24.5361,
+      "z": 76.17,
+      "yaw": 3.6076,
+      "scale": 0.604,
+      "group": "background",
+      "collider": null
+    },
+    {
+      "asset": "grass_02_golden_meadow",
+      "x": 19.8707,
+      "z": 62.8177,
+      "yaw": 0.2794,
+      "scale": 1.096,
+      "group": "background",
+      "collider": null
+    },
+    {
+      "asset": "grass_08_damp_meadow",
+      "x": -67.7345,
+      "z": 41.8717,
+      "yaw": 0.4961,
+      "scale": 0.964,
+      "group": "background",
+      "collider": null
+    },
+    {
+      "asset": "grass_08_damp_meadow",
+      "x": 47.9225,
+      "z": 63.7559,
+      "yaw": 4.41,
+      "scale": 0.906,
+      "group": "background",
+      "collider": null
+    },
+    {
+      "asset": "grass_03_short_verge",
+      "x": -60.5334,
+      "z": 60.6916,
+      "yaw": 4.5078,
+      "scale": 0.71,
+      "group": "background",
+      "collider": null
+    },
+    {
+      "asset": "grass_03_short_verge",
+      "x": 16.0145,
+      "z": 59.903,
+      "yaw": 6.0407,
+      "scale": 0.773,
+      "group": "background",
+      "collider": null
+    },
+    {
+      "asset": "bush_02_sage",
+      "x": 29.3823,
+      "z": 30.0275,
+      "yaw": 2.1511,
+      "scale": 0.681,
+      "group": "background",
+      "collider": null
+    },
+    {
+      "asset": "bush_02_sage",
+      "x": 81.4563,
+      "z": 70.0135,
+      "yaw": 0.603,
+      "scale": 0.666,
+      "group": "background",
+      "collider": null
+    },
+    {
+      "asset": "grass_08_damp_meadow",
+      "x": -64.6777,
+      "z": 59.163,
+      "yaw": 3.2742,
+      "scale": 0.994,
+      "group": "background",
+      "collider": null
+    },
+    {
+      "asset": "grass_08_damp_meadow",
+      "x": -49.3059,
+      "z": 67.4556,
+      "yaw": 2.1531,
+      "scale": 0.908,
+      "group": "background",
+      "collider": null
+    },
+    {
+      "asset": "rock_03_moss_boulder",
+      "x": -46.1644,
+      "z": 48.5085,
+      "yaw": 3.9452,
+      "scale": 0.712,
+      "group": "background",
+      "collider": null
+    },
+    {
+      "asset": "grass_02_golden_meadow",
+      "x": 51.0141,
+      "z": 74.1622,
+      "yaw": 1.2701,
+      "scale": 1.049,
+      "group": "background",
+      "collider": null
+    },
+    {
+      "asset": "rock_03_moss_boulder",
+      "x": 75.2597,
+      "z": 59.6423,
+      "yaw": 0.5021,
+      "scale": 0.607,
+      "group": "background",
+      "collider": null
+    },
+    {
+      "asset": "grass_08_damp_meadow",
+      "x": -66.2903,
+      "z": 42.6953,
+      "yaw": 5.7714,
+      "scale": 0.909,
+      "group": "background",
+      "collider": null
+    },
+    {
+      "asset": "rock_03_moss_boulder",
+      "x": 62.539,
+      "z": 73.3534,
+      "yaw": 1.1077,
+      "scale": 0.582,
+      "group": "background",
+      "collider": null
+    },
+    {
+      "asset": "grass_02_golden_meadow",
+      "x": 55.4353,
+      "z": 65.4538,
+      "yaw": 5.3814,
+      "scale": 0.951,
+      "group": "background",
+      "collider": null
+    },
+    {
+      "asset": "grass_08_damp_meadow",
+      "x": -69.3498,
+      "z": 75.8964,
+      "yaw": 1.1559,
+      "scale": 0.942,
+      "group": "background",
+      "collider": null
+    },
+    {
+      "asset": "grass_03_short_verge",
+      "x": 76.5641,
+      "z": 53.1657,
+      "yaw": 4.069,
+      "scale": 1.097,
+      "group": "background",
+      "collider": null
+    },
+    {
+      "asset": "grass_03_short_verge",
+      "x": 53.4668,
+      "z": 65.624,
+      "yaw": 1.9229,
+      "scale": 0.964,
+      "group": "background",
+      "collider": null
+    },
+    {
+      "asset": "bush_05_flowering_cistus",
+      "x": 43.7195,
+      "z": 84.6251,
+      "yaw": 1.773,
+      "scale": 0.68,
+      "group": "background",
+      "collider": null
+    },
+    {
+      "asset": "grass_08_damp_meadow",
+      "x": 86.3805,
+      "z": 72.3871,
+      "yaw": 1.7889,
+      "scale": 1.112,
+      "group": "background",
+      "collider": null
+    },
+    {
+      "asset": "grass_03_short_verge",
+      "x": 47.4299,
+      "z": 74.8817,
+      "yaw": 3.7557,
+      "scale": 0.865,
+      "group": "background",
+      "collider": null
+    },
+    {
+      "asset": "bush_02_sage",
+      "x": -86.3675,
+      "z": 76.0725,
+      "yaw": 4.923,
+      "scale": 0.598,
+      "group": "background",
+      "collider": null
+    },
+    {
+      "asset": "grass_02_golden_meadow",
+      "x": 81.9651,
+      "z": 52.634,
+      "yaw": 0.395,
+      "scale": 0.761,
+      "group": "background",
+      "collider": null
+    },
+    {
+      "asset": "grass_02_golden_meadow",
+      "x": -13.8128,
+      "z": 58.3545,
+      "yaw": 0.7709,
+      "scale": 0.66,
+      "group": "background",
+      "collider": null
+    },
+    {
+      "asset": "bush_05_flowering_cistus",
+      "x": -90.98,
+      "z": 51.1153,
+      "yaw": 5.6535,
+      "scale": 0.731,
+      "group": "background",
+      "collider": null
+    },
+    {
+      "asset": "rock_03_moss_boulder",
+      "x": -32.3878,
+      "z": 39.5283,
+      "yaw": 4.3331,
+      "scale": 0.544,
+      "group": "background",
+      "collider": null
+    },
+    {
+      "asset": "rock_03_moss_boulder",
+      "x": 26.0942,
+      "z": 63.334,
+      "yaw": 0.9836,
+      "scale": 0.666,
+      "group": "background",
+      "collider": null
+    },
+    {
+      "asset": "grass_08_damp_meadow",
+      "x": -41.1512,
+      "z": 80.9116,
+      "yaw": 3.4888,
+      "scale": 0.913,
+      "group": "background",
+      "collider": null
+    },
+    {
+      "asset": "bush_05_flowering_cistus",
+      "x": 86.7059,
+      "z": 45.5912,
+      "yaw": 6.2271,
+      "scale": 0.613,
+      "group": "background",
+      "collider": null
+    },
+    {
+      "asset": "grass_02_golden_meadow",
+      "x": -36.1026,
+      "z": 81.0689,
+      "yaw": 2.0233,
+      "scale": 0.671,
+      "group": "background",
+      "collider": null
+    },
+    {
+      "asset": "grass_03_short_verge",
+      "x": -91.6257,
+      "z": 76.0612,
+      "yaw": 4.9163,
+      "scale": 1.141,
+      "group": "background",
+      "collider": null
+    },
+    {
+      "asset": "grass_02_golden_meadow",
+      "x": -3.1377,
+      "z": 68.27,
+      "yaw": 4.4675,
+      "scale": 0.789,
+      "group": "background",
+      "collider": null
+    },
+    {
+      "asset": "grass_08_damp_meadow",
+      "x": -58.56,
+      "z": 36.0514,
+      "yaw": 3.2208,
+      "scale": 1.086,
+      "group": "background",
+      "collider": null
+    },
+    {
+      "asset": "bush_05_flowering_cistus",
+      "x": -74.9359,
+      "z": 38.6893,
+      "yaw": 5.8077,
+      "scale": 0.598,
+      "group": "background",
+      "collider": null
+    },
+    {
+      "asset": "grass_02_golden_meadow",
+      "x": 13.6092,
+      "z": 63.29,
+      "yaw": 6.2704,
+      "scale": 0.704,
+      "group": "background",
+      "collider": null
+    },
+    {
+      "asset": "rock_03_moss_boulder",
+      "x": -64.794,
+      "z": 55.9202,
+      "yaw": 1.149,
+      "scale": 0.714,
+      "group": "background",
+      "collider": null
+    },
+    {
+      "asset": "grass_03_short_verge",
+      "x": -42.219,
+      "z": 71.18,
+      "yaw": 2.3685,
+      "scale": 0.895,
+      "group": "background",
+      "collider": null
+    },
+    {
+      "asset": "grass_02_golden_meadow",
+      "x": -23.3514,
+      "z": 48.4643,
+      "yaw": 2.6134,
+      "scale": 0.907,
+      "group": "background",
+      "collider": null
+    },
+    {
+      "asset": "bush_02_sage",
+      "x": -68.326,
+      "z": 60.5427,
+      "yaw": 5.4847,
+      "scale": 0.667,
+      "group": "background",
+      "collider": null
+    },
+    {
+      "asset": "bush_02_sage",
+      "x": 33.7572,
+      "z": 62.79,
+      "yaw": 6.122,
+      "scale": 0.526,
+      "group": "background",
+      "collider": null
+    },
+    {
+      "asset": "grass_02_golden_meadow",
+      "x": -37.7051,
+      "z": 57.2273,
+      "yaw": 4.119,
+      "scale": 1.01,
+      "group": "background",
+      "collider": null
+    },
+    {
+      "asset": "bush_05_flowering_cistus",
+      "x": 36.4201,
+      "z": 61.1839,
+      "yaw": 0.3132,
+      "scale": 0.576,
+      "group": "background",
+      "collider": null
+    },
+    {
+      "asset": "grass_02_golden_meadow",
+      "x": -78.6584,
+      "z": 51.8835,
+      "yaw": 3.5995,
+      "scale": 1.047,
+      "group": "background",
+      "collider": null
+    },
+    {
+      "asset": "grass_02_golden_meadow",
+      "x": -82.7397,
+      "z": 50.1849,
+      "yaw": 3.3882,
+      "scale": 0.76,
+      "group": "background",
+      "collider": null
+    },
+    {
+      "asset": "rock_03_moss_boulder",
+      "x": -88.7176,
+      "z": 61.2575,
+      "yaw": 6.0186,
+      "scale": 0.687,
+      "group": "background",
+      "collider": null
+    },
+    {
+      "asset": "rock_03_moss_boulder",
+      "x": -84.4964,
+      "z": 69.9886,
+      "yaw": 0.6702,
+      "scale": 0.698,
+      "group": "background",
+      "collider": null
+    },
+    {
+      "asset": "grass_08_damp_meadow",
+      "x": 57.7219,
+      "z": 75.9031,
+      "yaw": 0.652,
+      "scale": 0.944,
+      "group": "background",
+      "collider": null
+    },
+    {
+      "asset": "bush_02_sage",
+      "x": -39.5036,
+      "z": 47.4963,
+      "yaw": 0.2794,
+      "scale": 0.639,
+      "group": "background",
+      "collider": null
+    },
+    {
+      "asset": "grass_03_short_verge",
+      "x": 39.881,
+      "z": 68.9599,
+      "yaw": 3.1485,
+      "scale": 0.919,
+      "group": "background",
+      "collider": null
+    },
+    {
+      "asset": "bush_05_flowering_cistus",
+      "x": 61.317,
+      "z": 41.2619,
+      "yaw": 2.5112,
+      "scale": 0.541,
+      "group": "background",
+      "collider": null
+    },
+    {
+      "asset": "rock_03_moss_boulder",
+      "x": -69.2869,
+      "z": 32.6362,
+      "yaw": 0.7118,
+      "scale": 0.632,
+      "group": "background",
+      "collider": null
+    },
+    {
+      "asset": "grass_03_short_verge",
+      "x": 73.3282,
+      "z": 33.4813,
+      "yaw": 0.8808,
+      "scale": 0.977,
+      "group": "background",
+      "collider": null
+    },
+    {
+      "asset": "bush_05_flowering_cistus",
+      "x": -1.4093,
+      "z": 66.4597,
+      "yaw": 2.913,
+      "scale": 0.595,
+      "group": "background",
+      "collider": null
+    },
+    {
+      "asset": "grass_03_short_verge",
+      "x": -16.4674,
+      "z": 61.3276,
+      "yaw": 0.9166,
+      "scale": 1.056,
+      "group": "background",
+      "collider": null
+    },
+    {
+      "asset": "grass_02_golden_meadow",
+      "x": 57.9554,
+      "z": 53.8738,
+      "yaw": 3.6774,
+      "scale": 0.952,
+      "group": "background",
+      "collider": null
+    },
+    {
+      "asset": "grass_02_golden_meadow",
+      "x": 36.65,
+      "z": 79.9633,
+      "yaw": 1.6225,
+      "scale": 0.696,
+      "group": "background",
+      "collider": null
+    },
+    {
+      "asset": "grass_02_golden_meadow",
+      "x": -30.3589,
+      "z": 36.1812,
+      "yaw": 3.9553,
+      "scale": 0.682,
+      "group": "background",
+      "collider": null
+    },
+    {
+      "asset": "bush_05_flowering_cistus",
+      "x": 87.708,
+      "z": 71.4677,
+      "yaw": 3.4327,
+      "scale": 0.612,
+      "group": "background",
+      "collider": null
+    },
+    {
+      "asset": "rock_03_moss_boulder",
+      "x": -78.8703,
+      "z": 40.4715,
+      "yaw": 0.3539,
+      "scale": 0.697,
+      "group": "background",
+      "collider": null
+    },
+    {
+      "asset": "grass_02_golden_meadow",
+      "x": -24.1545,
+      "z": 53.1761,
+      "yaw": 5.5887,
+      "scale": 0.691,
+      "group": "background",
+      "collider": null
+    },
+    {
+      "asset": "bush_02_sage",
+      "x": 26.7021,
+      "z": 40.3586,
+      "yaw": 4.401,
+      "scale": 0.666,
+      "group": "background",
+      "collider": null
+    },
+    {
+      "asset": "grass_03_short_verge",
+      "x": -12.2148,
+      "z": 66.0795,
+      "yaw": 4.1368,
+      "scale": 1.055,
+      "group": "background",
+      "collider": null
+    },
+    {
+      "asset": "grass_08_damp_meadow",
+      "x": -10.7952,
+      "z": 72.9866,
+      "yaw": 5.4643,
+      "scale": 0.782,
+      "group": "background",
+      "collider": null
+    },
+    {
+      "asset": "bush_02_sage",
+      "x": -45.7745,
+      "z": 63.5948,
+      "yaw": 5.9437,
+      "scale": 0.737,
+      "group": "background",
+      "collider": null
+    },
+    {
+      "asset": "grass_08_damp_meadow",
+      "x": -73.3939,
+      "z": 75.5486,
+      "yaw": 1.4188,
+      "scale": 0.694,
+      "group": "background",
+      "collider": null
+    },
+    {
+      "asset": "rock_03_moss_boulder",
+      "x": 16.0972,
+      "z": 59.4451,
+      "yaw": 1.3262,
+      "scale": 0.704,
+      "group": "background",
+      "collider": null
+    },
+    {
+      "asset": "bush_05_flowering_cistus",
+      "x": -66.9175,
+      "z": 69.9484,
+      "yaw": 4.2699,
+      "scale": 0.718,
+      "group": "background",
+      "collider": null
+    },
+    {
+      "asset": "grass_08_damp_meadow",
+      "x": -34.377,
+      "z": 72.525,
+      "yaw": 5.1196,
+      "scale": 0.815,
+      "group": "background",
+      "collider": null
+    },
+    {
+      "asset": "grass_08_damp_meadow",
+      "x": 66.6658,
+      "z": 47.5344,
+      "yaw": 2.1854,
+      "scale": 0.855,
+      "group": "background",
+      "collider": null
+    },
+    {
+      "asset": "rock_03_moss_boulder",
+      "x": 53.2776,
+      "z": 73.8514,
+      "yaw": 6.2364,
+      "scale": 0.577,
+      "group": "background",
+      "collider": null
+    },
+    {
+      "asset": "bush_02_sage",
+      "x": -44.5484,
+      "z": 40.76,
+      "yaw": 0.3125,
+      "scale": 0.726,
+      "group": "background",
+      "collider": null
+    },
+    {
+      "asset": "grass_03_short_verge",
+      "x": 59.3095,
+      "z": 38.5683,
+      "yaw": 3.3251,
+      "scale": 1.058,
+      "group": "background",
+      "collider": null
+    },
+    {
+      "asset": "grass_02_golden_meadow",
+      "x": -4.922,
+      "z": 46.9435,
+      "yaw": 2.0153,
+      "scale": 0.931,
+      "group": "background",
+      "collider": null
+    },
+    {
+      "asset": "bush_05_flowering_cistus",
+      "x": 92.2986,
+      "z": 44.7973,
+      "yaw": 1.5727,
+      "scale": 0.708,
+      "group": "background",
+      "collider": null
+    },
+    {
+      "asset": "bush_05_flowering_cistus",
+      "x": 61.234,
+      "z": 83.0077,
+      "yaw": 4.3183,
+      "scale": 0.661,
+      "group": "background",
+      "collider": null
+    },
+    {
+      "asset": "grass_03_short_verge",
+      "x": -32.0873,
+      "z": 32.7825,
+      "yaw": 4.7404,
+      "scale": 0.732,
+      "group": "background",
+      "collider": null
+    },
+    {
+      "asset": "grass_02_golden_meadow",
+      "x": -46.8037,
+      "z": 75.2255,
+      "yaw": 4.0319,
+      "scale": 1.133,
+      "group": "background",
+      "collider": null
+    },
+    {
+      "asset": "grass_03_short_verge",
+      "x": 44.7517,
+      "z": 54.6218,
+      "yaw": 1.5014,
+      "scale": 0.718,
+      "group": "background",
+      "collider": null
+    },
+    {
+      "asset": "rock_03_moss_boulder",
+      "x": 20.9623,
+      "z": 66.6587,
+      "yaw": 1.993,
+      "scale": 0.617,
+      "group": "background",
+      "collider": null
+    },
+    {
+      "asset": "rock_03_moss_boulder",
+      "x": 3.4312,
+      "z": 67.0559,
+      "yaw": 3.303,
+      "scale": 0.51,
+      "group": "background",
+      "collider": null
+    },
+    {
+      "asset": "grass_08_damp_meadow",
+      "x": 56.5801,
+      "z": 78.4221,
+      "yaw": 5.6547,
+      "scale": 0.805,
+      "group": "background",
+      "collider": null
+    },
+    {
+      "asset": "bush_05_flowering_cistus",
+      "x": 30.8552,
+      "z": 83.4821,
+      "yaw": 0.0172,
+      "scale": 0.679,
+      "group": "background",
+      "collider": null
+    },
+    {
+      "asset": "rock_03_moss_boulder",
+      "x": -24.5199,
+      "z": 45.5647,
+      "yaw": 5.7766,
+      "scale": 0.726,
+      "group": "background",
+      "collider": null
+    },
+    {
+      "asset": "grass_02_golden_meadow",
+      "x": -88.0856,
+      "z": 57.5855,
+      "yaw": 2.3244,
+      "scale": 0.88,
+      "group": "background",
+      "collider": null
+    },
+    {
+      "asset": "rock_03_moss_boulder",
+      "x": -16.8205,
+      "z": 63.2747,
+      "yaw": 2.8699,
+      "scale": 0.648,
+      "group": "background",
+      "collider": null
+    },
+    {
+      "asset": "grass_02_golden_meadow",
+      "x": -52.3727,
+      "z": 59.6263,
+      "yaw": 3.0585,
+      "scale": 0.801,
+      "group": "background",
+      "collider": null
+    },
+    {
+      "asset": "bush_05_flowering_cistus",
+      "x": 60.2752,
+      "z": 55.4123,
+      "yaw": 2.9297,
+      "scale": 0.564,
+      "group": "background",
+      "collider": null
+    },
+    {
+      "asset": "grass_03_short_verge",
+      "x": -70.8742,
+      "z": 79.2796,
+      "yaw": 1.3695,
+      "scale": 1.007,
+      "group": "background",
+      "collider": null
+    },
+    {
+      "asset": "bush_02_sage",
+      "x": 84.293,
+      "z": 39.2116,
+      "yaw": 2.2379,
+      "scale": 0.661,
+      "group": "background",
+      "collider": null
+    },
+    {
+      "asset": "rock_03_moss_boulder",
+      "x": 91.7603,
+      "z": 83.105,
+      "yaw": 5.1012,
+      "scale": 0.69,
+      "group": "background",
+      "collider": null
+    },
+    {
+      "asset": "bush_02_sage",
+      "x": 87.5871,
+      "z": 65.2122,
+      "yaw": 4.0114,
+      "scale": 0.516,
+      "group": "background",
+      "collider": null
+    },
+    {
+      "asset": "rock_03_moss_boulder",
+      "x": 14.7391,
+      "z": 67.9914,
+      "yaw": 5.862,
+      "scale": 0.554,
+      "group": "background",
+      "collider": null
+    },
+    {
+      "asset": "grass_03_short_verge",
+      "x": 5.6211,
+      "z": 64.6236,
+      "yaw": 1.9707,
+      "scale": 0.917,
+      "group": "background",
+      "collider": null
+    },
+    {
+      "asset": "rock_03_moss_boulder",
+      "x": -84.5007,
+      "z": 32.211,
+      "yaw": 4.3806,
+      "scale": 0.524,
+      "group": "background",
+      "collider": null
+    },
+    {
+      "asset": "grass_03_short_verge",
+      "x": 72.632,
+      "z": 66.4828,
+      "yaw": 2.8003,
+      "scale": 1.051,
+      "group": "background",
+      "collider": null
+    },
+    {
+      "asset": "grass_08_damp_meadow",
+      "x": 47.5584,
+      "z": 33.2203,
+      "yaw": 0.5286,
+      "scale": 0.713,
+      "group": "background",
+      "collider": null
+    },
+    {
+      "asset": "bush_02_sage",
+      "x": -5.5609,
+      "z": 72.5377,
+      "yaw": 5.6644,
+      "scale": 0.613,
+      "group": "background",
+      "collider": null
+    },
+    {
+      "asset": "bush_02_sage",
+      "x": 10.315,
+      "z": 67.4066,
+      "yaw": 1.5207,
+      "scale": 0.611,
+      "group": "background",
+      "collider": null
+    },
+    {
+      "asset": "rock_03_moss_boulder",
+      "x": -31.9735,
+      "z": 68.5623,
+      "yaw": 3.0789,
+      "scale": 0.565,
+      "group": "background",
+      "collider": null
+    },
+    {
+      "asset": "grass_02_golden_meadow",
+      "x": -19.865,
+      "z": 44.4622,
+      "yaw": 0.6378,
+      "scale": 0.723,
+      "group": "background",
+      "collider": null
+    },
+    {
+      "asset": "bush_02_sage",
+      "x": -34.659,
+      "z": 31.6909,
+      "yaw": 1.4134,
+      "scale": 0.578,
+      "group": "background",
+      "collider": null
+    },
+    {
+      "asset": "rock_03_moss_boulder",
+      "x": -92.3302,
+      "z": 32.1947,
+      "yaw": 2.8351,
+      "scale": 0.711,
+      "group": "background",
+      "collider": null
+    },
+    {
+      "asset": "bush_02_sage",
+      "x": 70.4918,
+      "z": 56.8852,
+      "yaw": 5.4589,
+      "scale": 0.556,
+      "group": "background",
+      "collider": null
+    }
+  ]
+}

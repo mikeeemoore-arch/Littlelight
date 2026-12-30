@@ -1,0 +1,612 @@
+{
+  "title": "Little Light Noah Refinement 07",
+  "date": "2026-12-29",
+  "status": "Integration candidate",
+  "source": "Original Little Light project assets plus generated educational illustrations",
+  "files": {
+    "CLAUDE-PROMPT.md": {
+      "sha256": "5d9627a13320bfbad18bdc4301306de9fc0744ee5aa57694d62155ac654e7196",
+      "bytes": 3021
+    },
+    "INTEGRATION.md": {
+      "sha256": "48515e4558d8a82b3795faae0d4dc72da6aa26c86443e048968eb94944aaba12",
+      "bytes": 8949
+    },
+    "PLAYTEST.md": {
+      "sha256": "84c837a3306dc99d8914023ed8cf473da547cd0d6d462b901320ec4bf1e725a9",
+      "bytes": 1714
+    },
+    "START-HERE.md": {
+      "sha256": "94f82769fe2613067c6b7fccb0eec59f1cfee5bd58885774974c0753d7ff7bcf",
+      "bytes": 3501
+    },
+    "ark/full/animals_plaque.glb": {
+      "sha256": "aacce691613873c77e788755551d225ba3dedf675eec0ebfa6e526f96fbb0daf",
+      "bytes": 9328
+    },
+    "ark/full/animals_runner.glb": {
+      "sha256": "194a2a618031162d2c427c539cd205e5ffb0d1123d8509dda2ecf6f6f77aa93b",
+      "bytes": 52648
+    },
+    "ark/full/family_plaque.glb": {
+      "sha256": "b1ed1fd6a242dd2a263c55f4f42c255e3ead60a720d7b01d2813d0bc2edf396c",
+      "bytes": 6300
+    },
+    "ark/full/family_runner.glb": {
+      "sha256": "017072f45d72a98c79014e948afa697a1f60d2c50120d63ac6769f501ba7356c",
+      "bytes": 52648
+    },
+    "ark/full/portal_hatch.glb": {
+      "sha256": "6749ba0e6a308a66ed3fae47231240d16e337cce669c055787ffcbf1da055dbd",
+      "bytes": 21416
+    },
+    "ark/full/portal_steps.glb": {
+      "sha256": "3774e49a59be7ae9d45d14ec8d28a0061dda504544671e6c06c8e02fd9d8867f",
+      "bytes": 65792
+    },
+    "ark/full/supplies_plaque.glb": {
+      "sha256": "90b272e6ff7e32cd3c9027fe64fd77ad5f69dc9e052f220fab21c3a2a52180c4",
+      "bytes": 8320
+    },
+    "ark/full/supplies_runner.glb": {
+      "sha256": "e08f9d954b8abf6833bfa87637bdce4da2c1ee31116f69c6b09053ab5bc7fcb4",
+      "bytes": 52648
+    },
+    "ark/mobile/animals_plaque.glb": {
+      "sha256": "aacce691613873c77e788755551d225ba3dedf675eec0ebfa6e526f96fbb0daf",
+      "bytes": 9328
+    },
+    "ark/mobile/animals_runner.glb": {
+      "sha256": "194a2a618031162d2c427c539cd205e5ffb0d1123d8509dda2ecf6f6f77aa93b",
+      "bytes": 52648
+    },
+    "ark/mobile/family_plaque.glb": {
+      "sha256": "b1ed1fd6a242dd2a263c55f4f42c255e3ead60a720d7b01d2813d0bc2edf396c",
+      "bytes": 6300
+    },
+    "ark/mobile/family_runner.glb": {
+      "sha256": "017072f45d72a98c79014e948afa697a1f60d2c50120d63ac6769f501ba7356c",
+      "bytes": 52648
+    },
+    "ark/mobile/portal_hatch.glb": {
+      "sha256": "6749ba0e6a308a66ed3fae47231240d16e337cce669c055787ffcbf1da055dbd",
+      "bytes": 21416
+    },
+    "ark/mobile/portal_steps.glb": {
+      "sha256": "5a03c64dc2431f22847a2e9c263c027b2c2d3f4d85aa044a15de40c5e5b95ece",
+      "bytes": 45632
+    },
+    "ark/mobile/supplies_plaque.glb": {
+      "sha256": "90b272e6ff7e32cd3c9027fe64fd77ad5f69dc9e052f220fab21c3a2a52180c4",
+      "bytes": 8320
+    },
+    "ark/mobile/supplies_runner.glb": {
+      "sha256": "e08f9d954b8abf6833bfa87637bdce4da2c1ee31116f69c6b09053ab5bc7fcb4",
+      "bytes": 52648
+    },
+    "dry-land/backdrop/far-mountains-hero.glb": {
+      "sha256": "0cccc4149ea6f3ccbc0d76594016f989e96c5c1e449653151e24f5d89cc35216",
+      "bytes": 536824
+    },
+    "dry-land/backdrop/far-mountains-mobile.glb": {
+      "sha256": "01aa2e02205aea8953d72b089705a2685e99a47f52cc6956b41d4429694fb1c3",
+      "bytes": 158956
+    },
+    "dry-land/backdrop/foothills-hero.glb": {
+      "sha256": "c8e921d22cea05d201d20709700ee8f5ad8ed59371dde3f50c57d2715731a01c",
+      "bytes": 536808
+    },
+    "dry-land/backdrop/foothills-mobile.glb": {
+      "sha256": "c5a5155b913dfe6603f1d0f268ac6366934fe3a51af71f4159e7890f38bb4820",
+      "bytes": 158948
+    },
+    "dry-land/backdrop/horizon-skirt.glb": {
+      "sha256": "c6aed44e6a94fb541eeb2febf167a755383da85425a9b00e6692ea94ec60ac98",
+      "bytes": 279764
+    },
+    "dry-land/backdrop/middle-ridges-hero.glb": {
+      "sha256": "58c1c1def5393ab9f3c0890aeabce2c17482cce750ac8018e16233e034de45b7",
+      "bytes": 536824
+    },
+    "dry-land/backdrop/middle-ridges-mobile.glb": {
+      "sha256": "4541f3a9410e74d1d7a67b60f6cdf927ca492a15ca092100742505dae2ffa99c",
+      "bytes": 158960
+    },
+    "dry-land/backdrop/warm-valley-sky.jpg": {
+      "sha256": "79bfe03a7df07e3e5fa54e56b5971e4474f774f542d317b154476e9dd83f626f",
+      "bytes": 86224
+    },
+    "dry-land/foliage/full/bush_02_sage.glb": {
+      "sha256": "c517f1df6a38e8c031d3cf77111444774d376ebd2fc9dcbab370f1360ce2693e",
+      "bytes": 300392
+    },
+    "dry-land/foliage/full/bush_05_flowering_cistus.glb": {
+      "sha256": "eca12f23608b95b4d1783dfb0356ba6e7bec20e2f5fcd3bdeed170f552c22a8c",
+      "bytes": 300416
+    },
+    "dry-land/foliage/full/grass_02_golden_meadow.glb": {
+      "sha256": "3532a6f71c7d8c548beb91063f26076a9d73d48c0ce0e945942ff1584ca17ebd",
+      "bytes": 12468
+    },
+    "dry-land/foliage/full/grass_03_short_verge.glb": {
+      "sha256": "aca2abfaa8c3826f79c1852f7787821e7a732720ef05b744bc9dca6723da2a5f",
+      "bytes": 12472
+    },
+    "dry-land/foliage/full/grass_08_damp_meadow.glb": {
+      "sha256": "9da8b04c1a00aa3b34a3ad5990592ba624725f56653a74aa9fbd0155bf4a38a2",
+      "bytes": 12472
+    },
+    "dry-land/foliage/full/plant_01_white_daisy.glb": {
+      "sha256": "58a17674da35c55d85aee80370e3ce9cbe02950fdb438b84ede7c5c6c99f374e",
+      "bytes": 35136
+    },
+    "dry-land/foliage/full/plant_02_gold_wildflower.glb": {
+      "sha256": "d90d1f5f63e7712e87bd2d3dff34016e0440eddad118dcddcccddcc74e9b5317",
+      "bytes": 29988
+    },
+    "dry-land/foliage/full/plant_05_blue_flax.glb": {
+      "sha256": "344190491578f7e43290e8c20966f361a36746dc6d4f50774319a2ac336c3025",
+      "bytes": 29976
+    },
+    "dry-land/foliage/full/rock_03_moss_boulder.glb": {
+      "sha256": "4d7c2b47208bd331f76e0d76f9f539393ede50308d28715ec10e7319e44ca364",
+      "bytes": 78888
+    },
+    "dry-land/foliage/full/rock_05_river_roundstone.glb": {
+      "sha256": "ac6e1a9595d859e1a0c728855e1dd559cbb45e2afe926706f4d2e70ec052d463",
+      "bytes": 78896
+    },
+    "dry-land/foliage/full/rock_06_river_flatstone.glb": {
+      "sha256": "23d76c27008960e45355d98ea11f1fcf3a4226eb419607184405cc7454289771",
+      "bytes": 78892
+    },
+    "dry-land/foliage/full/tree_01_olive_spreading.glb": {
+      "sha256": "e50cfba805e7b78b93e75603b9ba6bdcadef12bc15353f6c6c17d6a5f07b60fe",
+      "bytes": 472872
+    },
+    "dry-land/foliage/full/tree_04_oak_broad.glb": {
+      "sha256": "71c4a6fd8403fbd077dcb0bc919d6c42886d0febcb8a328ffbfb00e93adb3c96",
+      "bytes": 472848
+    },
+    "dry-land/foliage/full/tree_05_fig_tree.glb": {
+      "sha256": "dc251c4c0fac845a0eb52d4c5e06dfca1888e5c8872b68ee88a6357d381e0864",
+      "bytes": 472844
+    },
+    "dry-land/foliage/full/tree_07_acacia_flat.glb": {
+      "sha256": "3fe6a4667af640ed7f6416c8f64b4d832336a21a26773aa48e7bb3fef7c5cc8a",
+      "bytes": 472856
+    },
+    "dry-land/foliage/full/tree_09_cypress_tall.glb": {
+      "sha256": "3cae037f48275587a8fd71be9776f97dd98742fcda1a02f7cc78d5210f521c2b",
+      "bytes": 450964
+    },
+    "dry-land/foliage/mobile/bush_02_sage.glb": {
+      "sha256": "65bd6161cfca415e93a98622d968f5f5cdaaa98236c446110b58327dfe5b1846",
+      "bytes": 282392
+    },
+    "dry-land/foliage/mobile/bush_05_flowering_cistus.glb": {
+      "sha256": "83e5da2166725348b3ff5cb56ab5df96e60c7dae8c49b47f3f67b6f145386330",
+      "bytes": 282416
+    },
+    "dry-land/foliage/mobile/grass_02_golden_meadow.glb": {
+      "sha256": "7c067cc1c94630fbbb7bdea6420794a27ba76ad50e3fabb68e6d9ca0944d4611",
+      "bytes": 5096
+    },
+    "dry-land/foliage/mobile/grass_03_short_verge.glb": {
+      "sha256": "5d5f52e53eb54cf3479adeba571c7947c663e603e38f39610af645afd10c9950",
+      "bytes": 5100
+    },
+    "dry-land/foliage/mobile/grass_08_damp_meadow.glb": {
+      "sha256": "88e977e72b4032ddb2f6e411fbf6663f16cb44e3d3c383213883dd04045dacd6",
+      "bytes": 5100
+    },
+    "dry-land/foliage/mobile/plant_01_white_daisy.glb": {
+      "sha256": "cdfd56300f62b9b8402ec085e07ad922e4c2c86c693c54a3b3a9f01112b729d9",
+      "bytes": 17216
+    },
+    "dry-land/foliage/mobile/plant_02_gold_wildflower.glb": {
+      "sha256": "9b5243d89e4760537c9ef76ae9b72ea0b96f2043e40f1a4367980a631d5ae54e",
+      "bytes": 14128
+    },
+    "dry-land/foliage/mobile/plant_05_blue_flax.glb": {
+      "sha256": "fc376ee23ae6426c1ca905217483cc9882497cccac9c94720c0f39145b6c42e3",
+      "bytes": 14120
+    },
+    "dry-land/foliage/mobile/rock_03_moss_boulder.glb": {
+      "sha256": "5657fc847b4b0b2d46e1f0055f7c8e710b78197ee09867afdd5deaa0787e9214",
+      "bytes": 52004
+    },
+    "dry-land/foliage/mobile/rock_05_river_roundstone.glb": {
+      "sha256": "0e9a9084631fec4732d84ac7a43c7e8de0d358f3b1df8ec92ee85665dd639bd1",
+      "bytes": 52016
+    },
+    "dry-land/foliage/mobile/rock_06_river_flatstone.glb": {
+      "sha256": "713c42606aa0c6efdb413598902e8d9feb5c57b6b56c00b5f5aee24d0218adb7",
+      "bytes": 52008
+    },
+    "dry-land/foliage/mobile/tree_01_olive_spreading.glb": {
+      "sha256": "55afcb76cafa0a1aaf25c2811623a3d2c5379ad8fd4fc04d61839d54c66c8d8f",
+      "bytes": 337876
+    },
+    "dry-land/foliage/mobile/tree_04_oak_broad.glb": {
+      "sha256": "810c6aa3c5216fefef80f4de1e88fc6727384b3a494d252b8ed23fd1fd63bcff",
+      "bytes": 337848
+    },
+    "dry-land/foliage/mobile/tree_05_fig_tree.glb": {
+      "sha256": "497e4ed7ff6052a52cac6f7fca72a3fa731610e26b48e1bd149a80a785ae3215",
+      "bytes": 337848
+    },
+    "dry-land/foliage/mobile/tree_07_acacia_flat.glb": {
+      "sha256": "94cf1ffeaf9e4675f892ca115d5593312e24ac6e2355111ea6db2b9193ed6b3e",
+      "bytes": 337844
+    },
+    "dry-land/foliage/mobile/tree_09_cypress_tall.glb": {
+      "sha256": "e46def5e269b9daa323a123d753e579e9b72165d79ec92847d6a9215cf7bc28d",
+      "bytes": 326756
+    },
+    "dry-land/full/dry_land.glb": {
+      "sha256": "a171510c3e3d9e45af14b3aba261f4d3151d274490c9fdad21e9e76c52b6ff99",
+      "bytes": 5139876
+    },
+    "dry-land/mobile/dry_land_mobile.glb": {
+      "sha256": "c4d34f9cd9beb5d53dd4da247d7adb93f014f31ae6807900f35806e3776ea043",
+      "bytes": 1996688
+    },
+    "dry-land/placements.json": {
+      "sha256": "09bfd560ba9334af4a613ae4b0a7b5c0d840f44b9f96e1a72234ae591a970e39",
+      "bytes": 116228
+    },
+    "education/atlases/animals-1.png": {
+      "sha256": "3934102719bbfd3a3e0c0d6b09e53a3850cff1c84f5dd80f2ac62095535900b3",
+      "bytes": 2132182
+    },
+    "education/atlases/animals-2.png": {
+      "sha256": "f9c5f55cca3e96b6c5e3561f03f8b4eca9cab8ac308d4748d3c7d3ad99c2839c",
+      "bytes": 2044050
+    },
+    "education/atlases/animals-3.png": {
+      "sha256": "dd39b81235b885847405dd7bfd50df52742ff3aec89e399aa9331402a8ba708b",
+      "bytes": 2112112
+    },
+    "education/atlases/food-and-clues.png": {
+      "sha256": "f6739e15bcd7e48b4d56b8f6065d41a2372e4173936422a04b53e42be8dc1857",
+      "bytes": 2046948
+    },
+    "education/atlases/story-clues.png": {
+      "sha256": "c7d2249770b0e7f9d9adf5197e2222295bbeacc9693ae46335a94bb92c3f7945",
+      "bytes": 2239276
+    },
+    "education/cards/branch.webp": {
+      "sha256": "c7ba021ebac8e461b74adbae0891a88edb5c2e24515697a34591cc6321ad2ca4",
+      "bytes": 11184
+    },
+    "education/cards/camel.webp": {
+      "sha256": "db460d15e552070c1158da6b81cde46134f4f29a8e01be07128e057719d42964",
+      "bytes": 15158
+    },
+    "education/cards/cheese.webp": {
+      "sha256": "2e8c0086a7bb113defe0fa2af16fa7e8c5c12a6f2002fd8cf0501beba55a5710",
+      "bytes": 6300
+    },
+    "education/cards/chicken.webp": {
+      "sha256": "b8a09acdc82c28642d238416413bc4998c46d5b6339b844aac78cae7cbf40ca9",
+      "bytes": 14460
+    },
+    "education/cards/cow.webp": {
+      "sha256": "9172a3fe22b8ce46847775e30d45af0b4dcda5916e1545d3ec1bdd7851c1e694",
+      "bytes": 15750
+    },
+    "education/cards/deer.webp": {
+      "sha256": "7dc12c3bf9569e1daf026be5030d4265451c94f25077d50800062300ee73de52",
+      "bytes": 14280
+    },
+    "education/cards/donkey.webp": {
+      "sha256": "a7371196705fb2dbc2a088c099e27c4d5fbc8e15ec2eb79c0075917a2e1ccb23",
+      "bytes": 13914
+    },
+    "education/cards/dove.webp": {
+      "sha256": "9b29156efdf65adcbccac93346e99a5f9dc1c78b2963f592b168d356c5358c4d",
+      "bytes": 10270
+    },
+    "education/cards/dove_departing.webp": {
+      "sha256": "8937a332b0163eb00c497363f85a4e9bf046e1cc91232b66b858c6db6807f43e",
+      "bytes": 10248
+    },
+    "education/cards/dove_leaf.webp": {
+      "sha256": "c880ee42b1fca9f108cb682222e7a1973a6a56ccc97e347a4cf3d0aa2cb5ec87",
+      "bytes": 10088
+    },
+    "education/cards/duck.webp": {
+      "sha256": "af19040d3f60d3b16df4eaa2e461dde9084a6160e67372687f496a2d46fa1b25",
+      "bytes": 12050
+    },
+    "education/cards/elephant.webp": {
+      "sha256": "b3dc81f4719869be9af1f892ddb5cca400d2f3c3243f93f40357ed1b7ea4de3e",
+      "bytes": 18614
+    },
+    "education/cards/fish.webp": {
+      "sha256": "aef7d3832c728d015cd7c46f123849dfaf2810bfa31309199688f0dfb46f8e4f",
+      "bytes": 12332
+    },
+    "education/cards/fruit.webp": {
+      "sha256": "8832ce57738ef011f66f74bde1986c7dd3c0f853add61671510b6d601b6a96cf",
+      "bytes": 21444
+    },
+    "education/cards/giraffe.webp": {
+      "sha256": "1c0503f0d693bc56d748cca216ff5d2536c335ab171a77e25e071c1dadaf19fc",
+      "bytes": 10220
+    },
+    "education/cards/goat.webp": {
+      "sha256": "8ada11c1d9f77b19aa7cb255e4f0b2c5a0652dac4850c2705838791fc02651cc",
+      "bytes": 15006
+    },
+    "education/cards/grain.webp": {
+      "sha256": "e77ac1c35e9d262ea6719ff421491ca26e5e135a4134597b61397f9c6f7aebef",
+      "bytes": 23884
+    },
+    "education/cards/grass_hay.webp": {
+      "sha256": "21def7d9bacd5a21c7015b06639e01bc798093621bf80538d8dadc9de067d450",
+      "bytes": 22364
+    },
+    "education/cards/hippopotamus.webp": {
+      "sha256": "323f862965d18cb7b27197464ed52520e1d63ca14827992b93318b505fec2cd3",
+      "bytes": 14940
+    },
+    "education/cards/honey.webp": {
+      "sha256": "385db81e3876e9f5f5d651951763fe839f225c701460fe54558b1d29ddaa8265",
+      "bytes": 14344
+    },
+    "education/cards/horse.webp": {
+      "sha256": "a21f613bba750007d2efdbc4b31af2139f023cf2e1421f5471a86cd85c0d53f0",
+      "bytes": 14382
+    },
+    "education/cards/leaves.webp": {
+      "sha256": "bcbc14681b097fab03c838e7441f6a76df94d81220902db12fe6eb72d5abab2f",
+      "bytes": 15978
+    },
+    "education/cards/leopard.webp": {
+      "sha256": "d40a4c53fbba67c0dd9bee5ebf4c9ae40aa5f114c082cf46e2d1967690a72e83",
+      "bytes": 21920
+    },
+    "education/cards/lion.webp": {
+      "sha256": "649eaa179292ddbfed513a4f29c96699175ae122e0c9dc5a70a04dd7bf15fc17",
+      "bytes": 22020
+    },
+    "education/cards/lizard.webp": {
+      "sha256": "e6b2d0083747075f728c9aaf75ec5e600cc75a18aa18fc9ce22366132b294e4a",
+      "bytes": 14138
+    },
+    "education/cards/llama.webp": {
+      "sha256": "3f6a6182ec265f0540a98f42398888fd9cc4ab009e78c5e56b252469b3092047",
+      "bytes": 12006
+    },
+    "education/cards/olive_leaf.webp": {
+      "sha256": "0345cf740df01064de8fd810372582b9bf69a3c35a54b97a360d6a994d35fce0",
+      "bytes": 14486
+    },
+    "education/cards/owl.webp": {
+      "sha256": "6d48f9f63a866dd537368394ec12b76a0d3fe9f4a06b89ea288053a877d7d815",
+      "bytes": 18692
+    },
+    "education/cards/pebbles.webp": {
+      "sha256": "9ffc711ba0df9e34c19deac71a2890d8c35a837c1c5614504c731ef8b5228223",
+      "bytes": 13910
+    },
+    "education/cards/raven.webp": {
+      "sha256": "cef7bdf8d90f22e9b1de354b84c77383f9e813cbce3cc94f22e31435a90206e8",
+      "bytes": 17540
+    },
+    "education/cards/rhinoceros.webp": {
+      "sha256": "ee7b9a2e86436ed262f105973f01fcb0786d097eaa74c2b1cf9a8e312dcfd532",
+      "bytes": 15330
+    },
+    "education/cards/salt.webp": {
+      "sha256": "91a7570ee56d5e37b18672be894ae4de5fe5116e7d07e1f3faeff646912a6744",
+      "bytes": 12076
+    },
+    "education/cards/seedling.webp": {
+      "sha256": "0e0e51481388679ba2e0d5c074b96554726fe0a387f3e4ec076af35d4198025d",
+      "bytes": 16224
+    },
+    "education/cards/sheep.webp": {
+      "sha256": "4ba8307fd0408388160470a5ab32f9400f8a390aa69ff85a581f1647422930d9",
+      "bytes": 14824
+    },
+    "education/cards/sheep_pair.webp": {
+      "sha256": "502494a36a464f74fa33eebdcd080577546b636d41b66046a72e1fa07a24d856",
+      "bytes": 21424
+    },
+    "education/cards/snail.webp": {
+      "sha256": "fde7b6e04cc6ac7d3adf5726332123d213b74b161994691bb0cbd85dfc2278ef",
+      "bytes": 17090
+    },
+    "education/cards/straw.webp": {
+      "sha256": "438accaab8683a1d93d678bb23b2323296158e519070261a3867e3772bf50869",
+      "bytes": 21234
+    },
+    "education/cards/swan.webp": {
+      "sha256": "95f1339ee024f9e38c16730eab9e5e88d533c6caf006908d812142cfa7b07b27",
+      "bytes": 10876
+    },
+    "education/cards/tiger.webp": {
+      "sha256": "4e4505cfd74b37224b657d6565344a8b0f96956a578746965350de34cf115199",
+      "bytes": 19972
+    },
+    "education/cards/tortoise.webp": {
+      "sha256": "5d9ba4684b4c89d5787df1aa17d825b9e4d5b05b89d6e6c1742b26cadbbf389e",
+      "bytes": 19086
+    },
+    "education/cards/trough.webp": {
+      "sha256": "9fc00f5671199f933c1ec43ea5e441ff3efc4e90ce370e840b939276d6573a12",
+      "bytes": 18372
+    },
+    "education/cards/water.webp": {
+      "sha256": "148e6a9564753d183137ac1fa116de3c3ac97eafc8c8cc9a5f8ff96b2a2c4da6",
+      "bytes": 15848
+    },
+    "education/cards/water_mark.webp": {
+      "sha256": "bf009b483403080a31547bbe70d6c4019e8923ef2f85ed75af8bc7e000a6d356",
+      "bytes": 14184
+    },
+    "education/cards/worms.webp": {
+      "sha256": "f8b7320b97745f50b60007205abcf4a6b392901627c45a449da8b76fe36fb079",
+      "bytes": 17818
+    },
+    "education/cards/zebra.webp": {
+      "sha256": "5a773f3c65e7bf90b3592c97afa5e2cdd9e8b49c53cc396820209aedfcf7829b",
+      "bytes": 16978
+    },
+    "education/preview.html": {
+      "sha256": "7b3d7f0f4bb08dab3c2e1d4c3f7f11acced5a7a0b5b175e7b956a70b80f4b1bc",
+      "bytes": 19750
+    },
+    "education/quiz-content.json": {
+      "sha256": "6a0949c2407c3a0177d9f09636f8a26afd884a9c7e13427ee72beb7f10d67e6b",
+      "bytes": 22269
+    },
+    "education/recording-cue-sheet.tsv": {
+      "sha256": "e7970918f8d7552d76ccf5f22066257c1ee6693e22bd4df0d3fb8269964ccf8f",
+      "bytes": 10671
+    },
+    "family/full/ham.glb": {
+      "sha256": "1b7c2040a173a0f3df0fdb1dcfa0e9f7203ea690f48a7761a80b0eead1df247b",
+      "bytes": 991836
+    },
+    "family/full/ham_wife.glb": {
+      "sha256": "c867301ed580f1f3910c70e8ac99060780c7664b6b1cf8679eb64f368f42c356",
+      "bytes": 935712
+    },
+    "family/full/japheth.glb": {
+      "sha256": "1b3a3fd270dd33376e055a6d1122eef538e5b1f4e9e42d5c70bd1c97393deadd",
+      "bytes": 1060400
+    },
+    "family/full/japheth_wife.glb": {
+      "sha256": "0d6e87d286cfedeaee1d556573c0cd087de0ba9258ace367f3520e97cff9fdf6",
+      "bytes": 935708
+    },
+    "family/full/noahs_wife.glb": {
+      "sha256": "c7c30b4484bc1d67a4ef4f61e3ad55db34c56a59e1f61cfeee7a783574662a02",
+      "bytes": 935732
+    },
+    "family/full/shem.glb": {
+      "sha256": "dbc2fda71d5e4810a20769b2d4af195f7536d3f152e018105b46bf12aabaaae3",
+      "bytes": 1060380
+    },
+    "family/full/shem_wife.glb": {
+      "sha256": "469ea5de0401aaac128271252c214ec0b63aca09e6318d5df5efe56a7b8b773f",
+      "bytes": 935736
+    },
+    "family/mobile/ham.glb": {
+      "sha256": "27cf50b5e86e3b047b823b33a616908b4fcc82f6e74967b212b50863c29c170e",
+      "bytes": 466972
+    },
+    "family/mobile/ham_wife.glb": {
+      "sha256": "b76b98a43770820affe9be707734305ba2ceb1f9fa75087fcab273e9cf859768",
+      "bytes": 480492
+    },
+    "family/mobile/japheth.glb": {
+      "sha256": "453f71cb450fa3f2e45113ea9f4a5dcc99474e1fcb5ce04b607ce99d296ca062",
+      "bytes": 497948
+    },
+    "family/mobile/japheth_wife.glb": {
+      "sha256": "189e6514d709852897534ed1e85f538d2f61bed3e23cb88092aa1462b5fa5f36",
+      "bytes": 480480
+    },
+    "family/mobile/noahs_wife.glb": {
+      "sha256": "a958f6cb0500ed0386665d5486d42325c2230a51572876ccb44729e43d5d0297",
+      "bytes": 480504
+    },
+    "family/mobile/shem.glb": {
+      "sha256": "948434371c64114ae0f799884dba22474325fd5fd464d9e961b06e4db4e948d4",
+      "bytes": 497924
+    },
+    "family/mobile/shem_wife.glb": {
+      "sha256": "5172ba63e82dfae907c5acfc4d333f33dc7f5b36635a9bd67b6f3f493e18d67f",
+      "bytes": 480516
+    },
+    "review/TEST-STATUS.md": {
+      "sha256": "d3a20aa21125de27b49dbfcbd3ab8fc8cbff6892b63b5ad77d041137e900d6d8",
+      "bytes": 1166
+    },
+    "review/asset-verification.txt": {
+      "sha256": "7d04128027f1a5f3058a2a2aaff1568d7e89df9c64cf3f1f424a026db3c8c725",
+      "bytes": 12650
+    },
+    "review/deck-identity.png": {
+      "sha256": "cf38136890decd7b63c91584eccb530f1ed46f682b1d4aeeee8eda3150cb18fd",
+      "bytes": 1185990
+    },
+    "review/dry-land-overview.png": {
+      "sha256": "d8279dc5137d1715141e06f8f5aa9885dd007d7ff51427e659af1a5b3dbc638c",
+      "bytes": 1520642
+    },
+    "review/dry-land-path.png": {
+      "sha256": "d99c6fcab42d86028a0c6e221352b6e086f68b553f3356758900d76b56fb3ae5",
+      "bytes": 1348508
+    },
+    "review/education-logic-test.txt": {
+      "sha256": "aaad0a92121380d2bb56990f9b9793b312a24ba6ca53c75985d7282a9004bec5",
+      "bytes": 128
+    },
+    "review/education-preview-test.txt": {
+      "sha256": "068f677cb1052520e3ed2cb92258690bcc39617c4fb5e21c802f830ea6390f9c",
+      "bytes": 6963
+    },
+    "review/family-full.png": {
+      "sha256": "d2fc2d85b87245877f1d51b523e19e4fb55792a5134c9ed556e8dfc25b37fe2b",
+      "bytes": 1090494
+    },
+    "review/family-mobile.png": {
+      "sha256": "18957b430cda00343e4d960abe38327c3c153b7bfd4a975bc7d15f0f0d509d95",
+      "bytes": 1087624
+    },
+    "review/geometry-inventory.json": {
+      "sha256": "7de1d38717b3837ad4dc67d7a3feb75a5330c4218d620942bdb05a3045e46ae3",
+      "bytes": 11612
+    },
+    "review/stairs-hatch.png": {
+      "sha256": "f62ec57f3d26f6036f2d59e265b58799f2055b19eaaaea8d718e38e2408017ca",
+      "bytes": 1444497
+    },
+    "tools/build_art.py": {
+      "sha256": "a28b09f44c95c5ca78408edbb7adcfe53a0227039ee5755fcf4b31a8733475be",
+      "bytes": 12881
+    },
+    "tools/build_dry_layout.py": {
+      "sha256": "20ff07404f8c221dd39b7820a7a15e191866531c7a551748cc0ea327a14f8141",
+      "bytes": 4479
+    },
+    "tools/build_education.py": {
+      "sha256": "f9a75785357cbe3d8ee9b011275567f5034efc815fdbfe3f04ffb6a280f02552",
+      "bytes": 13602
+    },
+    "tools/build_horizon.py": {
+      "sha256": "267a6aca3a780f55703d92b591dbbe2e9ddc25ec9bc94fa9e3b929f49926e63a",
+      "bytes": 1813
+    },
+    "tools/render_dry.py": {
+      "sha256": "b07a7edef52b58c0d9c735d81d781ba7de4ca02d09f4f322cabb195303c3e92b",
+      "bytes": 3053
+    },
+    "tools/render_review.py": {
+      "sha256": "1aeb15bc89492f52eaa0079c0a157cc80ae66359166581a5e80a35cec6a78430",
+      "bytes": 2592
+    },
+    "tools/slice_cards.sh": {
+      "sha256": "b96f591250c3f303450a1867c8bd0d11a552f5674bfa1d24ecfe3443f340bcd2",
+      "bytes": 1099
+    },
+    "tools/test_preview.cjs": {
+      "sha256": "b185f6f8baa2976ef4a9f00af2406f8391ce9ff8a04c446d214ca3bc28bf2e2c",
+      "bytes": 2089
+    },
+    "tools/test_preview_logic.cjs": {
+      "sha256": "283f8837111ff5b7f5029505fe97cb8fcfd29c1f2ebd3ae415019dc5953be125",
+      "bytes": 1914
+    },
+    "tools/verify.py": {
+      "sha256": "02e5d92402c22f04604c3660d32dcfdfe8e9ecd4981655442f6b656858c48a03",
+      "bytes": 2847
+    }
+  }
+}

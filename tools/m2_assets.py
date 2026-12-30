@@ -21,6 +21,9 @@ ART = os.path.join(R, 'assets/ark-art-v2')            # Ark Interior Art Pack 02
 ART_PROPS = ['bedding_bundle', 'bedding_mat', 'trough_empty', 'trough_full', 'food_bin_empty', 'gate', 'lantern', 'grain_bag', 'fruit_basket', 'water_jug', 'loose_basket', 'supply_crate']
 ART_EXTRAS = ['portal_steps', 'portal_hatch']        # the authored stair flight and hatch surround, used for the ways between decks
 
+DRY7 = os.path.join(R, 'assets/refinement-07/dry-land')
+def dry7_on(): return os.path.isdir(DRY7) and os.environ.get('LL_DRY7', '1') != '0'
+
 def wanted():
     """name -> (source file inside the pack, quantise?)"""
     w = {}
@@ -47,6 +50,10 @@ def wanted():
             for k in ('runner', 'plaque'):
                 f = os.path.join(R7, f'{d}_{k}.glb')
                 if os.path.exists(f): w[f'prop_{k}_{d}'] = (f, False)
+    # Refinement 07 part 3: the dry-land terrain repainted (same vertices, same ramp, pool and landing), without the old baked trees and tufts;
+    # the game dresses it with the valley's own trees, shrubs, stones and flowers from placements.json. LL_DRY7=0 builds the old dry land.
+    if dry7_on():
+        w['world_dry_land'] = (os.path.join(DRY7, 'full/dry_land.glb'), True); w['world_dry_land_mobile'] = (os.path.join(DRY7, 'mobile/dry_land_mobile.glb'), True)
     # Family & UI 06 (candidate): refined family models take the place of the M2 ones under the same names; assets/m2 is untouched.
     # Switch off with LL_FAMILY06=0 to build with the original family.
     FAM = os.path.join(R, 'assets/family-06')

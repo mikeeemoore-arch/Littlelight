@@ -1,0 +1,5 @@
+# Verified in this delivery
+- 233 structural asset/data checks passed. Every GLB vertex/index/stream checked. Original family rigs, animation metadata, binary source animation buffers and skin weights retained; dry terrain retained positions exactly.
+- 19 educational rounds exercised via a Node mock DOM, including wrong choice, correct choice, next/done, and close/reopen; all image references resolve and decode in Pillow. This is **not a browser layout or game test**. Attempted Playwright but installed Chromium wrapper's binary was missing. Browser verification must be done in the game branch.
+- Blender loaded/rendered full/mobile family, stairs/hatch, three deck identifiers, and dry-land mobile staging with the old hull and backdrop. These are visual staging renders and do not contain actual runtime lights, UI, animals, sky or rainbow effects.
+- No phone, tablet, latest game source, game runtime integration or audio test performed. The terrain source was v0.22, and some art is reused from Environment 04. Family retains original simple faces and style; candidate changes primarily improve clothing geometry. Check on real devices prior to promotion.

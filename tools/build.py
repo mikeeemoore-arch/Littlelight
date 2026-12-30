@@ -51,7 +51,7 @@ def kit_src(m):
     return p if os.path.exists(os.path.join(R, p)) else 'assets/kit91/mobile/' + m.split('_')[0] + '/' + m + '.glb'
 compose_ids = {i for v in json.load(open(os.path.join(R, 'assets/world/compose.json')))['kits'].values() for i in v}
 # Valley Complete Art 02 extras that are switched on: the painted sky and five landmark pieces, each its own small file
-art_cfg = None
+art_cfg = None; dry7_grass = set()
 if os.path.isdir(os.path.join(R, 'assets/valley-art-02/hero')):
     os.makedirs(os.path.join(R, 'dist/art'), exist_ok=True)
     shutil.copyfile(os.path.join(R, 'assets/valley-art-02/sky/storybook_sky_equirect.jpg'), os.path.join(R, 'dist/art/sky.jpg'))
@@ -91,6 +91,17 @@ if os.path.isdir(os.path.join(R, 'assets/valley-art-02/hero')):
         for f in sorted(os.listdir(os.path.join(EDU, 'cards'))): shutil.copyfile(os.path.join(EDU, 'cards', f), os.path.join(R, 'dist/edu', f))
         q = json.load(open(os.path.join(EDU, 'quiz-content.json')))
         art_cfg['edu'] = {'images': {k: {'src': 'edu/' + os.path.basename(v['src']), 'alt': v.get('alt', '')} for k, v in q['images'].items()}, 'activities': {a['id']: a for a in q['activities']}, 'ui': q.get('ui', {})}
+    # Refinement 07 part 3: dry land dressed with the valley's own plants. The 16 models are ones the valley already ships (byte-identical files),
+    # so only the list of 549 places and the horizon skirt are added.
+    dry7_grass = set()
+    if m2_assets.dry7_on():
+        pj = json.load(open(os.path.join(m2_assets.DRY7, 'placements.json'))); ids = [a['id'] for a in pj['assets']]; groups = ['legacy-tree', 'low-rock', 'verge-cluster', 'background']
+        for i in ids:
+            if i.startswith('grass_'): dry7_grass.add(i); assert os.path.exists(os.path.join(R, kit_src(i))), i
+            else: assert i in n3_m, ('dry land needs a model the valley does not ship', i)
+        os.makedirs(os.path.join(R, 'dist/dry7'), exist_ok=True)
+        open(os.path.join(R, 'dist/dry7/skirt.json'), 'w').write('["' + b64('assets/refinement-07/dry-land/backdrop/horizon-skirt.glb') + '"]\n')
+        art_cfg['dry7'] = {'ids': ids, 'skirt': 'json:dry7/skirt.json', 'inst': [[ids.index(i['asset']), round(i['x'], 3), round(i['z'], 3), round(i['yaw'], 3), round(i['scale'], 3), groups.index(i['group'])] for i in pj['instances']]}
     art_cfg['amb'] = {}
     for f in sorted(os.listdir(os.path.join(R, 'assets/valley-art-02/ambient'))):
         open(os.path.join(R, 'dist/art', 'amb_' + f[:-4] + '.json'), 'w').write('["' + b64('assets/valley-art-02/ambient/' + f) + '"]\n'); art_cfg['amb'][f[:-4]] = 'json:art/amb_' + f[:-4] + '.json'
@@ -110,7 +121,7 @@ data = ("<script>/* embedded game data: the world placement file, the valley sce
         "window.LL_VALLEY=\"json:world/valley.json\";\n"
         "window.LL_MODELS={" + ",".join(f'{n}:"{b64("assets/models/" + n + ".glb")}"' for n in ['explorer', 'noah', 'sheep', 'rabbit', 'goat', 'deer']) + "};\n"
         "window.LL_GROUND=\"data:image/jpeg;base64," + ground_jpeg() + "\";\n"
-        "window.LL_KIT={" + ",".join(f'{m}:"{b64(kit_src(m))}"' for m in sorted({d[0] for d in dress} | {'tree_02_olive_ancient', 'tree_10_cypress_young', 'tree_12_juniper', 'grass_06_dry_foxtail', 'grass_08_damp_meadow'} | compose_ids | {'grass_01_fresh_meadow', 'grass_03_short_verge', 'grass_04_mixed_tufts'})) + "".join(f',{m}:"{b64("assets/kit91/full/plant/" + m[5:] + ".glb")}"' for m in full_ids) + "};\n"
+        "window.LL_KIT={" + ",".join(f'{m}:"{b64(kit_src(m))}"' for m in sorted({d[0] for d in dress} | {'tree_02_olive_ancient', 'tree_10_cypress_young', 'tree_12_juniper', 'grass_06_dry_foxtail', 'grass_08_damp_meadow'} | compose_ids | {'grass_01_fresh_meadow', 'grass_03_short_verge', 'grass_04_mixed_tufts'} | (dry7_grass if art_cfg else set()))) + "".join(f',{m}:"{b64("assets/kit91/full/plant/" + m[5:] + ".glb")}"' for m in full_ids) + "};\n"
         "window.LL_DRESS=" + json.dumps(dress, separators=(',', ':')) + ";\n"
         "window.LL_N3=" + (json.dumps(n3_cfg, separators=(',', ':')) if art_cfg else "null") + ";\n"
         "window.LL_OPENING=" + rd('assets/world/opening.json') + ";\n"
