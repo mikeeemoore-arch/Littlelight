@@ -167,7 +167,7 @@ const b1=await beat();ok('1. a raven is sent out and flies away over the water (
 const b2=await beat();ok('2. a dove is sent out and comes back with nothing',b2.who==='dove'&&b2.back&&!b2.leafSeen&&/dove/.test(b2.cap)&&b2.card==='Seven days later',b2);
 await step(400);await open();{const g=await G();ok('reload after two birds: back in the lookout at exactly that point of the story',g.n07.bird===2&&await ev(()=>window.__ll.IN&&window.__ll.IN.deck)==='observation'&&/Watch the birds with Noah · 2\/4/.test(await goal()),await goal())}
 await inWalk(O.observe_dove.x,O.observe_dove.z-.3,.4);
-const b3=await beat();ok('3. seven days later the dove comes back carrying the olive leaf',b3.who==='dove'&&b3.back&&b3.leaf&&b3.leafSeen&&b3.card==='Seven days later',b3);
+const b3=await beat();ok('3. seven days later the dove comes back carrying the olive leaf',b3.who==='dove'&&b3.back&&b3.leaf&&b3.leafSeen&&b3.card==='A fresh olive leaf',b3);
 const b4=await beat();ok('4. seven days later the dove goes out and does not return (no leaf, no card after)',b4.who==='dove'&&!b4.back&&!b4.leafSeen&&b4.card===null&&await ev(()=>!window.__ll.IN.lookout.bird.g.visible),b4);
 {const g=await G();ok('four beats in the Bible\'s order, counted once each; the sea has gone down',g.n07.bird===4&&await ev(()=>window.__ll.IN.lookout.sea.position.y)<-9,g.n07)}
 await p.waitForTimeout(700);ok('a storybook picture was taken at the window',await ev(()=>!!window.__ll.pics['Looking for Land']));

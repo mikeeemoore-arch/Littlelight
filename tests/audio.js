@@ -141,7 +141,7 @@ await ev(()=>window.LLS.talk.testAnswer());ok('…and the next line plays normal
   ok('a new line, Noah\'s praise, the rake, the pour, the new grass step and the grain are all silent while unapproved',r.slice(0,6).every(v=>!v)&&!r[6]&&r[7]===0,r)}
  {await ev(()=>{const b=document.getElementById('bBook');b.click()});await p.waitForTimeout(150);const t=await ev(()=>{const L=window.__ll;return{has:L.AUD.has('book.shelter')}});ok('the new storybook page has no Listen recording until it is approved',t.has===false);await ev(()=>{document.querySelectorAll('.screen.on').forEach(s=>s.classList.remove('on'));window.__ll.modal=false});}
  // the audition list plays candidates without switching them on for the game
- await ev(()=>{document.getElementById('grown').classList.add('on');window.__ll.drawAudition()});
+ await ev(()=>{document.getElementById('grown').classList.add('on');window.__ll.audView('new')});
  {const rows=await ev(()=>document.querySelectorAll('#audList button[data-aud]').length);ok('the grown-ups page lists every candidate to listen to',rows===206,rows)}
  {const r=await ev(async()=>{const A=window.__ll.AUD,out={};const b=id=>document.querySelector('#audList button[data-aud="'+id+'"]');b('guide.pour').click();await new Promise(r=>setTimeout(r,400));out.voice=A.speaking;out.label=b('guide.pour').textContent;out.gameStillOff=!A.has('rake.straw');
    b('rake.straw').click();await new Promise(r=>setTimeout(r,300));out.second=A.auditioning;out.voiceStopped=A.speaking;out.firstLabel=b('guide.pour').textContent;b('music_noah_hope').click();await new Promise(r=>setTimeout(r,300));out.music=A.auditioning;b('music_noah_hope').click();await new Promise(r=>setTimeout(r,100));out.stopped=A.auditioning;return out});

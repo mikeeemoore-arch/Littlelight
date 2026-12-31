@@ -287,7 +287,7 @@ function inCamStep(dt,force){if(camNew())return inCamStep2(dt,force);if(inCamArk
   const y=Math.min(top,Math.max(S.y,head+Math.sqrt(Math.max(0,2.9-S.d*S.d))));
   const C=IN.cam||(IN.cam={x:0,y:0,z:0});C.x=P.x-sy*S.d;C.y=y;C.z=P.z-cy*S.d;IN.shown=camYaw+S.off}
 function renderInside(){const ty=P.y+1.0;if(!IN.cam||(window.__LL_TEST&&!window.__LL_CAMEASE&&!camNew()))inCamStep(0,true);const C=IN.cam;let cx,cy,cz;
-  cx=C.x;cy=C.y;cz=C.z;camera.position.set(cx,cy,cz);camera.lookAt(P.x,ty,P.z);
+  cx=C.x;cy=C.y;cz=C.z;camera.position.set(cx,cy,cz);camera.lookAt(P.x,ty,P.z);if(window.__camFix)window.__camFix(camera,P);
   if(camNew()){if(!IN.seeDone&&IN.ready){IN.seeDone=1;seePatch(IN.group)}camera.updateMatrixWorld();SEE.uSeeC.value.set(P.x,ty,P.z).applyMatrix4(camera.matrixWorldInverse);SEE.uSeeFloor.value=IN.D.floorY+.14;SEE.uSeeOn.value=1}else SEE.uSeeOn.value=0;
   /* v0.34: a person standing right at the lens (Shem, Noah, the family) is left out of the picture for that moment, so a head never fills the corner of the screen */
   {const ppl=[helper,noah].concat(IN.fam||[]);for(const f of ppl){const o=f&&f.g;if(!o||o.parent==null)continue;const near=hyp(o.position.x-cx,o.position.z-cz)<1.15;if(near&&o.visible){o.visible=false;o.userData.camHid=1}else if(!near&&o.userData.camHid){o.visible=true;o.userData.camHid=0}}}

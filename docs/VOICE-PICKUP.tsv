@@ -5,11 +5,11 @@ Shem	The stalls are ready. Thank you, friend!		caption	src/interior.js:n3Talk	no
 Shem	Look for the pictures above the stalls.		caption	src/interior.js:n3Talk	no recording
 Shem	They are all aboard! Sheep, goats and deer, two by two.		caption	src/voyage.js:boardNow	no recording
 Shem	Every pair has its own place to rest.		caption	src/voyage.js:boardNow	no recording
+Shem	Thank you! My brothers and I will see to the water and the food.		caption	src/voyage.js:done	no recording
+Shem	Everything is tied down safely. Go up and see my father and the family.		caption	src/voyage.js:done	no recording
 Shem	Grain, fruit and water, each in its place.		caption	src/voyage.js:n5Tell	no recording
 Shem	And every gate is closed. The animals are safe inside.		caption	src/voyage.js:n5Tell	no recording
 Shem	Thank you! Everything is ready for the voyage.		caption	src/voyage.js:n5Tell	no recording
-Shem	Thank you! My brothers and I will see to the water and the food.		caption	src/voyage.js:n6Pet	no recording
-Shem	Everything is tied down safely. Go up and see my father and the family.		caption	src/voyage.js:n6Pet	no recording
 Shem	Listen! Rain on the roof.		caption	src/voyage.js:n6Rain	no recording
 Shem	God told my father this day would come. We are safe inside.		caption	src/voyage.js:n6Rain	no recording
 Shem	The sheep are a little frightened. Will you comfort them?		caption	src/voyage.js:n6Rain	no recording
@@ -22,11 +22,13 @@ Storyteller	Grain, fruit and water! Ham and Japheth carry it all to the shelves.
 Storyteller	⭐ Careful work! A gold star.		note, shown only (quiet)	src/game.js:activity	no recording
 Storyteller	Marked! Now saw along the line.		note, shown only (quiet)	src/game.js:benchWork	no recording
 Storyteller	A clean cut! Carry it to the wall.		note, shown only (quiet)	src/game.js:benchWork	no recording
+Storyteller	Noah's sons bring the other two bundles.		note, shown only (quiet)	src/game.js:contextRaw	no recording
 Storyteller	Sheep love clover. Take it to one!		note, shown only (quiet)	src/game.js:contextRaw	no recording
 Storyteller	Goats love hay. Show it to them!		note, shown only (quiet)	src/game.js:contextRaw	no recording
 Storyteller	The board went back to its bench.		note, shown only (quiet)	src/game.js:contextRaw	no recording
 Storyteller	Back to your real game.		note, shown only (quiet)	src/game.js:devExit	no recording
 Storyteller	The board is resting in place. Hammer the pegs when you are ready.		note, shown only (quiet)	src/game.js:hammerPegs	no recording
+Storyteller	Noah lifts the two beams on top.		note, shown only (quiet)	src/game.js:hammerPegs	no recording
 Storyteller	The rope is still in your hands. Try again when you like.		note, shown only (quiet)	src/game.js:measureWithNoah	no recording
 Storyteller	Fed and petted. This sheep trusts you!		note, shown only (quiet)	src/game.js:petAnimal	no recording
 Storyteller	Yum! Now give it a pat.		note, shown only (quiet)	src/game.js:petAnimal	no recording
@@ -45,15 +47,17 @@ Storyteller	The lookout is for later. Noah will go up when the rain has stopped.
 Storyteller	The door is shut. Everyone is safe inside while the water is high.		note, shown only (quiet)	src/interior.js:inContext	no recording
 Storyteller	That stays on this deck.		note, shown only (quiet)	src/interior.js:inEnter	no recording
 Storyteller	The inside of the ark could not be loaded. Please check the connection and try again.		note, shown only (quiet)	src/interior.js:inEnter	no recording
+Storyteller	The sheep are calm now.		note, shown only (quiet)	src/voyage.js:done	no recording
 Storyteller	Step back into the aisle first, so the gate can swing.		note, shown only (quiet)	src/voyage.js:n5Gate	no recording
 Storyteller	This pair is not inside yet.		note, shown only (quiet)	src/voyage.js:n5Gate	no recording
+Storyteller	Gate closed! Shem closes the other two. The animals are safe!		note, shown only (quiet)	src/voyage.js:n5Gate	no recording
 Storyteller	All three gates are closed. The animals are safe!		note, shown only (quiet)	src/voyage.js:n5Gate	no recording
 Storyteller	Everything is on its shelf! Now the gates on the animal deck.		note, shown only (quiet)	src/voyage.js:n5Place	no recording
 Storyteller	Set it on the rack by the wall.		note, shown only (quiet)	src/voyage.js:n6Context	no recording
 Storyteller	The deer have food for the journey.		note, shown only (quiet)	src/voyage.js:n6Food	no recording
-Storyteller	The sheep are calm now.		note, shown only (quiet)	src/voyage.js:n6Pet	no recording
 Storyteller	The basket is safe on its rack. Now visit the family, up the stairs.		note, shown only (quiet)	src/voyage.js:n6Rack	no recording
 Storyteller	The trough is still empty. Fill it when you are ready.		note, shown only (quiet)	src/voyage.js:n6Water	no recording
+Storyteller	! They know the way to their meadow.		note, shown only (quiet)	src/voyage.js:n8Auto	no recording
 Storyteller	It went back to where it was.		note, shown only (quiet)	src/voyage.js:voyContext	no recording
 Storyteller	A measuring rope! Noah will want this.		note, spoken	src/game.js:contextRaw	no recording
 Storyteller	The tall boards are all in. Try a short beam.		note, spoken	src/game.js:fit	no recording
@@ -104,7 +108,9 @@ Storyteller	The rain begins. Comfort the sheep, then visit Noah's family, who lo
 Storyteller	From the lookout: the water mark, a floating branch, and the raven and the dove. Then put the clues in order.		other text (hint, label or help; may not be spoken)	src/game.js:closeScreen	no recording
 Storyteller	Lead the animals out onto dry land, plant a seedling, and climb the hill to Noah.		other text (hint, label or help; may not be spoken)	src/game.js:closeScreen	no recording
 Storyteller	\n⚠ SOFTWARE DRAWING: no graphics chip is in use here. Frame rates on this screen say nothing about phones or tablets.		other text (hint, label or help; may not be spoken)	src/game.js:devStats	no recording
-Storyteller	Nothing new to listen to in this build.		other text (hint, label or help; may not be spoken)	src/game.js:drawAudition	no recording
+Storyteller	Nothing of this kind in this build.		other text (hint, label or help; may not be spoken)	src/game.js:drawAudition	no recording
+Storyteller	""". Use ""Copy my choices"" to send them."		other text (hint, label or help; may not be spoken)	src/game.js:drawAudition	no recording
+Storyteller	Nothing new in this group: these are already in the game.		other text (hint, label or help; may not be spoken)	src/game.js:drawAudition	no recording
 Storyteller	Sound is switched off, or this file did not load.		other text (hint, label or help; may not be spoken)	src/game.js:drawAudition	no recording
 Storyteller	The story is retold from Genesis 6. The helping activities are imagined for this game.		other text (hint, label or help; may not be spoken)	src/game.js:drawBook	no recording
 Storyteller	""" again. Your own game is waiting, just as you left it."		other text (hint, label or help; may not be spoken)	src/game.js:drawBook	no recording
@@ -168,12 +174,13 @@ Storyteller	The food bin is beside the door. Press the gold button to pick it up
 Storyteller	Which animal has no food yet? Look at the pictures above the gates: the deer 🦌.		other text (hint, label or help; may not be spoken)	src/missions/noah.js:top level	no recording
 Storyteller	Which stall has no food bin yet?		other text (hint, label or help; may not be spoken)	src/missions/noah.js:top level	no recording
 Storyteller	Now the deer have a place for their food!		other text (hint, label or help; may not be spoken)	src/missions/noah.js:top level	no recording
+Storyteller	Bundles of wood lie around the yard. Pick one up and carry it to the gold ring. Noah's sons will bring the rest.		other text (hint, label or help; may not be spoken)	src/missions/noah.js:top level	no recording
 Storyteller	Walk up the long ramp onto the ark. Two lanterns and a door sign mark the way in.		other text (hint, label or help; may not be spoken)	src/missions/noah.js:top level	no recording
 Storyteller	Shem is Noah's son. He is waiting just inside.		other text (hint, label or help; may not be spoken)	src/missions/noah.js:top level	no recording
 Storyteller	Talk to Shem. He wants to see what you did.		other text (hint, label or help; may not be spoken)	src/missions/noah.js:top level	no recording
 Storyteller	Walk to the animals beside the ark. They will follow you. Lead them up the long ramp to the door with two lanterns, then press the gold button.		other text (hint, label or help; may not be spoken)	src/missions/noah.js:top level	no recording
 Storyteller	Go down the stairs to the supplies deck. The list lies on the table in the middle. Stand next to it and press the gold button.		other text (hint, label or help; may not be spoken)	src/missions/noah.js:top level	no recording
-Storyteller	Go back up to the animal deck. Stand in the aisle in front of an open gate and press the gold button to close it.		other text (hint, label or help; may not be spoken)	src/missions/noah.js:top level	no recording
+Storyteller	Go back up to the animal deck. Stand in the aisle in front of an open gate and press the gold button to close it. Shem will close the others.		other text (hint, label or help; may not be spoken)	src/missions/noah.js:top level	no recording
 Storyteller	Talk to Shem on the animal deck.		other text (hint, label or help; may not be spoken)	src/missions/noah.js:top level	no recording
 Storyteller	Shem is on the animal deck. Stand next to him and press the gold button.		other text (hint, label or help; may not be spoken)	src/missions/noah.js:top level	no recording
 Storyteller	A basket has slid loose near the far stairs. Pick it up and set it on the rack by the wall.		other text (hint, label or help; may not be spoken)	src/missions/noah.js:top level	no recording
@@ -183,9 +190,9 @@ Storyteller	River centerline must have strictly increasing X and positive half-w
 Storyteller	Pass exact original river surface mesh.		other text (hint, label or help; may not be spoken)	src/valley-environment-04.js:installRiver	no recording
 Storyteller	Pass exact non-instanced terrain mesh/LOD references, one mapped material each.		other text (hint, label or help; may not be spoken)	src/valley-environment-04.js:installTerrain	no recording
 Storyteller	Dispose the old installGroundDetail before installing pack 04.		other text (hint, label or help; may not be spoken)	src/valley-environment-04.js:installTerrain	no recording
+Storyteller	Sheep feel safest close together. A calm voice and a gentle hand help them settle.		other text (hint, label or help; may not be spoken)	src/voyage.js:done	no recording
+Storyteller	You were gentle and kind.		other text (hint, label or help; may not be spoken)	src/voyage.js:done	no recording
 Storyteller	Stand by the supply list and press the gold button. Ham and Japheth will carry everything to the shelves.		other text (hint, label or help; may not be spoken)	src/voyage.js:n5Step	no recording
-Storyteller	Sheep feel safest close together. A calm voice and a gentle hand help them settle.		other text (hint, label or help; may not be spoken)	src/voyage.js:n6Pet	no recording
-Storyteller	You were gentle and kind.		other text (hint, label or help; may not be spoken)	src/voyage.js:n6Pet	no recording
 Storyteller	Stand in the aisle by the sheep stall 🐑 and press the gold button once, gently.		other text (hint, label or help; may not be spoken)	src/voyage.js:n6Step	no recording
 Storyteller	Stand in the aisle by the sheep stall 🐑 and press the gold button, gently, three times.		other text (hint, label or help; may not be spoken)	src/voyage.js:n6Step	no recording
 Storyteller	Stand in the aisle by the goat stall 🐐 and press the gold button. Hold to pour, and let go at the line.		other text (hint, label or help; may not be spoken)	src/voyage.js:n6Step	no recording
@@ -199,10 +206,9 @@ Storyteller	Stand at the middle of the window, by the 🌿 picture, and press th
 Storyteller	Stand at the right of the window, by the 🕊️ picture, next to Noah, and press the gold button.		other text (hint, label or help; may not be spoken)	src/voyage.js:n7Step	no recording
 Storyteller	Go to the table with the 🧩 picture and press the gold button. Tap the pictures in the order we saw them.		other text (hint, label or help; may not be spoken)	src/voyage.js:n7Step	no recording
 Storyteller	The wooden brace is by the stool. Stand next to it and press the gold button.		other text (hint, label or help; may not be spoken)	src/voyage.js:n7Step	no recording
+Storyteller	The other animals come down the ramp by themselves. They know the way. Watch them go, or walk with them.		other text (hint, label or help; may not be spoken)	src/voyage.js:n8Step	no recording
 Storyteller	Walk to the patch of soft earth and press the gold button.		other text (hint, label or help; may not be spoken)	src/voyage.js:n8Step	no recording
 Storyteller	Noah is standing on the little hill. Walk up to him and press the gold button.		other text (hint, label or help; may not be spoken)	src/voyage.js:n8Step	no recording
-Storyteller	This little wooden ark is yours to keep. Look for it on the hill.		story card	src/voyage.js:voyEnding	no recording
-Storyteller	Walk where you like, visit the animals, or play any part again from the storybook.		story card	src/voyage.js:voyEnding	no recording
 Storyteller	Meet Noah and bring him his measuring rope.		storybook page	src/game.js:PAGES	no recording
 Storyteller	Long ago there lived a man named Noah. Noah was a good man, and he walked with God.		storybook page	src/game.js:PAGES	no recording
 Storyteller	The world had gone wrong. People were hurting each other, and it made God very sad.		storybook page	src/game.js:PAGES	no recording
@@ -464,6 +470,8 @@ Storyteller	God made a promise to Noah, to his family and to every living creatu
 Storyteller	Never again would a flood destroy all the earth.	p03.promise.card2	story card	src/voyage.js:n8Promise	candidate, off
 Storyteller	God set a rainbow in the clouds as the sign of that promise.	p03.promise.card3	story card	src/voyage.js:n8Promise	candidate, off
 Storyteller	All eight pages are in your storybook.	p03.end.pages	story card	src/voyage.js:voyEnding	candidate, off
+Storyteller	A little wooden ark is yours to keep.	p03.end.keepsake	story card	src/voyage.js:voyEnding	candidate, off
+Storyteller	You can walk here as long as you like, or go back inside the ark.	p03.end.explore	story card	src/voyage.js:voyEnding	candidate, off
 Storyteller	You finished every mission that is built so far! Keep exploring the valley. More of Noah's story is coming.	guide.m1_finished	caption	src/game.js:checkCheer	in use
 Noah	That is the last one! Come and show me.	N02.last	caption	src/game.js:hammerPegs	in use
 Noah	Four cubits. Just right! Now we can build.	N01.measured	caption	src/game.js:measureWithNoah	in use
@@ -493,6 +501,5 @@ Storyteller	Follow the brown road and the little lights. The 🏃 button runs.	g
 Storyteller	Noah is the man in the robe by the wooden wall. Stand next to him and press the gold button.	hint.noah	other text (hint, label or help; may not be spoken)	src/missions/noah.js:top level	in use
 Storyteller	The rope is on the other workbench, under the striped roof to the left.	hint.rope	other text (hint, label or help; may not be spoken)	src/missions/noah.js:top level	in use
 Storyteller	Carry the rope to Noah's bench and press the gold button. Then pull the rope to the gold flag.	hint.measure	other text (hint, label or help; may not be spoken)	src/missions/noah.js:top level	in use
-Storyteller	Three bundles of wood lie around the yard. Pick one up and carry it to the gold ring.	hint.wood	other text (hint, label or help; may not be spoken)	src/missions/noah.js:top level	in use
 Storyteller	Talk to Noah. He wants to see what you built.	hint.inspect	other text (hint, label or help; may not be spoken)	src/missions/noah.js:top level	in use
 Storyteller	Strong and tight!	guide.win	other text (hint, label or help; may not be spoken)	src/systems/minigames.js:strike	in use

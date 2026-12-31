@@ -101,6 +101,21 @@ if os.path.isdir(os.path.join(R, 'assets/valley-art-02/hero')):
             else: assert i in n3_m, ('dry land needs a model the valley does not ship', i)
         os.makedirs(os.path.join(R, 'dist/dry7'), exist_ok=True)
         open(os.path.join(R, 'dist/dry7/skirt.json'), 'w').write('["' + b64('assets/refinement-07/dry-land/backdrop/horizon-skirt.glb') + '"]\n')
+        # v0.45: a little more care where the story ends. Flowers frame the view from the hilltop (the rainbow side), ring the planting spot and sit behind the family.
+        # Made here with a fixed seed from models the dry land already uses; nothing is added to the pack's own placements file. No colliders: all of it is off the paths.
+        import random as _r, math as _m
+        _g = _r.Random(45); extra = []
+        def _put(asset, x, z, sc): extra.append({'asset': asset, 'x': x, 'z': z, 'yaw': _g.uniform(0, 6.283), 'scale': sc, 'group': 'verge-cluster'})
+        _fl = ['plant_01_white_daisy', 'plant_02_gold_wildflower', 'plant_05_blue_flax']
+        for n in range(54):   # hilltop: an arc on the far (rainbow) side, thicker further out
+            an = _g.uniform(-1.45, 1.45); rr = 4.3 + 4.2 * _g.random() ** .8; _put(_fl[n % 3] if n % 5 else 'grass_02_golden_meadow', 36 + _m.sin(an) * rr, 54 + _m.cos(an) * rr, _g.uniform(.85, 1.45))
+        for an, rr, a2, sc in [(-1.05, 6.4, 'rock_03_moss_boulder', .8), (.95, 6.9, 'rock_03_moss_boulder', 1.0), (.2, 8.6, 'rock_06_river_flatstone', 1.1), (-1.3, 7.4, 'bush_05_flowering_cistus', 1.0), (1.35, 7.6, 'bush_05_flowering_cistus', 1.1), (-.35, 9.2, 'bush_02_sage', 1.0)]:
+            _put(a2, 36 + _m.sin(an) * rr, 54 + _m.cos(an) * rr, sc)
+        for n in range(14):   # the planting spot
+            an = n / 14 * 6.283 + _g.uniform(-.15, .15); rr = _g.uniform(1.7, 2.7); _put(_fl[n % 3], 19 + _m.sin(an) * rr, 47 + _m.cos(an) * rr, _g.uniform(.8, 1.2))
+        for n in range(12):   # behind and beside the family
+            an = _g.uniform(-.6, 2.6); rr = _g.uniform(3.6, 5.4); _put(_fl[n % 3] if n % 4 else 'grass_08_damp_meadow', 18 + _m.sin(an) * rr, 51 + _m.cos(an) * rr, _g.uniform(.9, 1.3))
+        pj['instances'] = pj['instances'] + extra
         art_cfg['dry7'] = {'ids': ids, 'skirt': 'json:dry7/skirt.json', 'inst': [[ids.index(i['asset']), round(i['x'], 3), round(i['z'], 3), round(i['yaw'], 3), round(i['scale'], 3), groups.index(i['group'])] for i in pj['instances']]}
     art_cfg['amb'] = {}
     for f in sorted(os.listdir(os.path.join(R, 'assets/valley-art-02/ambient'))):
@@ -113,6 +128,13 @@ story_man = json.load(open(os.path.join(R, 'assets/storybook/noah/manifest.json'
 os.makedirs(os.path.join(R, 'dist/story'), exist_ok=True)
 for p in story_man: shutil.copyfile(os.path.join(R, p['image_path']), os.path.join(R, 'dist/story', p['mission_id'] + '.webp'))
 story_cfg = {p['mission_id']: {'f': 'story/' + p['mission_id'] + '.webp', 'alt': p['alt']} for p in story_man}
+# v0.45: optional illustrated story-card art (assets/storybook/noah/cards/<key>.webp|jpg|png); a card without one draws its own picture
+story_cards = {}
+for f in sorted(__import__('glob').glob(os.path.join(R, 'assets/storybook/noah/cards/*'))):
+    k, ext = os.path.splitext(os.path.basename(f))
+    if ext.lower() in ('.webp', '.jpg', '.jpeg', '.png'):
+        os.makedirs(os.path.join(R, 'dist/story/cards'), exist_ok=True); shutil.copyfile(f, os.path.join(R, 'dist/story/cards', k + ext.lower())); story_cards[k] = 'story/cards/' + k + ext.lower()
+story_cfg['cards'] = story_cards
 os.makedirs(os.path.join(R, 'dist/m2'), exist_ok=True)
 for old in os.listdir(os.path.join(R, 'dist/m2')): os.remove(os.path.join(R, 'dist/m2', old))
 for n, pth in m2_files.items(): open(os.path.join(R, 'dist/m2', n + '.json'), 'w').write('["' + base64.b64encode(open(pth, 'rb').read()).decode() + '"]\n')

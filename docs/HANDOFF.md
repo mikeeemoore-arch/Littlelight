@@ -62,3 +62,7 @@ Branch **`audio-v0.42`** (from `refine-v0.41`). Audio Pack 03 merged append-only
 
 ## Update: v0.44.0 (branch `polish-v0.44`)
 Polish pass from ChatGPT's review of live v0.42.1: dry-land ramp camera, no see-through characters, signs fade out of the lens' way, sheep come to the rail to be stroked, animals turn to the child, stormy flood card with line-by-line text, tree shade and sun on dry land. Details in `docs/V0.36-GAMEPLAY.md`. Live Netlify is still v0.42.1; v0.43.0 (shorter chores) and v0.44.0 are only in the private candidate until Mike says to deploy.
+
+
+## Update: v0.45.0 (branch `final-v0.45`)
+Noah final polish: listening page by category with play-all and group marks; all 159 Pack 03 voices matched to current lines; goals read aloud when recorded; sheep come to the child's hand; story cards fade; art slot `assets/storybook/noah/cards/`; rainbow reveal reframed; family regrouped; more planting on dry land. Still needed from outside: recordings in `docs/V0.45-VOICE-PRIORITY.tsv`, the illustrated flood picture, Mike's approval of Pack 03, and a real phone/tablet pass.

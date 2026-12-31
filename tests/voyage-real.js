@@ -16,14 +16,14 @@ const open=async s=>{if(s){if(!/localhost/.test(p.url()))await p.goto('http://lo
 const G=()=>ev(()=>JSON.parse(JSON.stringify(window.__ll.G)));
 const gold=async re=>{await p.waitForFunction(re=>{const a=document.getElementById('act');return a.classList.contains('on')&&new RegExp(re).test(a.textContent)},re,{timeout:15000});await p.click('#act')};
 const capsDone=async()=>{for(let i=0;i<12;i++){if(!(await ev(()=>document.getElementById('cap').classList.contains('on'))))break;await p.click('#cap').catch(()=>{});await p.waitForTimeout(350)}};
-const card=async(max=30000)=>{await p.waitForFunction(()=>document.getElementById('story').classList.contains('on'),null,{timeout:max});const t=await ev(()=>document.getElementById('stTitle').textContent);await p.waitForTimeout(300);await p.click('#stGo');await p.waitForTimeout(400);return t};
+const card=async(max=30000)=>{await p.waitForFunction(()=>document.getElementById('story').classList.contains('on'),null,{timeout:max});const t=await ev(()=>document.getElementById('stTitle').textContent);await p.waitForTimeout(300);for(let i=0;i<4&&await ev(()=>document.getElementById('story').classList.contains('on'));i++){await p.click('#stGo').catch(()=>{});await p.waitForTimeout(550)}return t};   // since v0.44 the first tap shows every line and the second goes on; since v0.45 the card fades out
 const put=(x,z)=>ev(([x,z])=>{const L=window.__ll,P=L.P;P.x=x;P.z=z;if(L.IN&&L.IN.D.ground){P.fy=L.IN.D.ground(x,z);P.y=P.fy}P.vx=P.vz=0},[x,z]);   // standing the child at a spot is the only thing set by hand
 
 // ================= N07: four bird flights on real animation frames =================
 await open(Object.assign({},BASE,{n07:{wl:1,br:1,bird:0,sort:0,brace:0,dry:0,done:0},mdone:['N01','N02','N03','N04','N05','N06'],mshown:['N01','N02','N03','N04','N05','N06'],in:{d:'observation',x:1.8,z:2.6}}));
 ok('the real game loop is running by itself (the clock moves with no stepping)',await ev(async()=>{const t0=window.__ll.tNow;await new Promise(r=>setTimeout(r,600));return window.__ll.tNow-t0})>.3);
 const O=await ev(()=>window.__ll.M2D.observation.anchors);await put(O.observe_dove.x,O.observe_dove.z-.3);
-const want=[['raven',false,false,'Noah waited'],['dove',true,false,'Seven days later'],['dove',true,true,'Seven days later'],['dove',false,false,null]];
+const want=[['raven',false,false,'Noah waited'],['dove',true,false,'Seven days later'],['dove',true,true,'A fresh olive leaf'],['dove',false,false,null]];
 for(let i=0;i<4;i++){const t0=Date.now();await gold('Watch with Noah');
   await p.waitForFunction(()=>window.__ll.IN.lookout.fly,null,{timeout:20000});const who=await ev(()=>window.__ll.IN.lookout.bird.who);
   // sample the flight as it happens: the bird must really move, by itself
