@@ -30,6 +30,10 @@ import audio_assets, shutil
 # Recorded audio ships the same way as the interior models: as its own files beside the page (MP3 and WAV, fetched when first played).
 aud_cfg, _ = audio_assets.config('audio/'); shutil.rmtree(os.path.join(R, 'dist/audio'), ignore_errors=True)
 for rel, pth in audio_assets.files().items(): os.makedirs(os.path.dirname(os.path.join(R, 'dist/audio', rel)), exist_ok=True); shutil.copyfile(pth, os.path.join(R, 'dist/audio', rel))
+for rel, parts in audio_assets.packs().items():
+    os.makedirs(os.path.dirname(os.path.join(R, 'dist/audio', rel)), exist_ok=True)
+    with open(os.path.join(R, 'dist/audio', rel), 'wb') as _o:
+        for _p in parts: _o.write(open(_p, 'rb').read())
 m2_files = m2_assets.prepare()
 opening = json.load(open(os.path.join(R, 'assets/world/opening.json')))
 full_ids = []   # v0.28: the opening's flowers are Nature 03 models, loaded as sidecars

@@ -13,7 +13,9 @@ NOT_YET = {'amb_flood_water', 'hatch.open', 'leaf.return'}   # Audio Pack 02 cue
 PACK2 = set(json.load(open(os.path.join(SRC, 'pack02.manifest.patch.json')))['entries'])     # every cue that arrived with Audio Pack 02
 PACK3 = set(json.load(open(os.path.join(SRC, 'pack03.manifest.patch.json')))['entries']) if os.path.exists(os.path.join(SRC, 'pack03.manifest.patch.json')) else set()   # Audio Pack 03: 159 voice clips and 8 resident-animal sounds, every one a candidate
 import glob as _glob
+LATER = set()
 for _f in sorted(_glob.glob(os.path.join(SRC, 'pack[0-9][0-9].manifest.patch.json'))):   # Pack 04 onwards: same rule as Pack 03, every clip a candidate until approved.json names it
+    if int(os.path.basename(_f)[4:6]) >= 4: LATER |= set(json.load(open(_f, encoding='utf-8'))['entries'])
     if int(os.path.basename(_f)[4:6]) >= 4: PACK3 |= set(json.load(open(_f, encoding='utf-8'))['entries'])
 _ap = json.load(open(os.path.join(SRC, 'approved.json'))); APPROVED = set(_ap.get('approved', [])); REJECTED = set(_ap.get('rejected', [])); TESTING = list(_ap.get('testing', []))
 
@@ -29,6 +31,12 @@ def config(base):
         if ent[k].get('c') and any(k.startswith(pre) for pre in TESTING): ent[k]['on'] = 1          # a candidate that plays in the game for everyone while it is being tested; still listed to be judged          # candidate: ships for the audition list only; not used in play until approved
         if e.get('text'): ent[k]['x'] = e['text'][:90] if k not in PACK3 else e['text']          # the whole caption for Pack 03, so each clip can be checked word for word while listening
         if e.get('speaker'): ent[k]['w'] = e['speaker']
+    # v0.46: candidates from Pack 04 onwards travel as one bundle per pack (audio/packs/p04.pack) instead of one file each: the private candidate page may hold 512 files at most.
+    # A clip that is later approved ships as its own file again. 'k' = [bundle, offset, length].
+    off = {}
+    for k in sorted(ent):
+        if k in LATER and ent[k].get('c'):
+            pk = 'packs/' + k.split('.')[0] + '.pack'; n = os.path.getsize(os.path.join(SRC, ent[k]['p'])); ent[k]['k'] = [pk, off.get(pk, 0), n]; off[pk] = off.get(pk, 0) + n
     text = {k: v for k, v in m['exactTextIndex'].items() if v in ent}
     sl = json.load(open(os.path.join(SRC, 'slices.json'))); sl.pop('_note', None)
     w = json.load(open(os.path.join(R, 'assets/world/world-placement.json')))
@@ -36,7 +44,15 @@ def config(base):
 
 def files():
     """relative path -> absolute path of every audio file that ships"""
-    c, _ = config(''); return {e['p']: os.path.join(SRC, e['p']) for e in c['entries'].values()}
+    c, _ = config(''); return {e['p']: os.path.join(SRC, e['p']) for e in c['entries'].values() if not e.get('k')}
+
+def packs():
+    """bundle path -> the files it is made of, in offset order"""
+    c, _ = config(''); out = {}
+    for k in sorted(c['entries']):
+        e = c['entries'][k]
+        if e.get('k'): out.setdefault(e['k'][0], []).append(os.path.join(SRC, e['p']))
+    return out
 
 if __name__ == '__main__':
     if '--measure' in sys.argv:
