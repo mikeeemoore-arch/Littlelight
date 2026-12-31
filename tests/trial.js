@@ -1,0 +1,2 @@
+// LL_TRIAL=1 turns the grown-ups "try the new recordings while playing" switch on for a whole test run, so the same play-through can be compared with and without the unapproved recordings.
+module.exports=async p=>{if(!process.env.LL_TRIAL)return;await p.addInitScript(()=>{const o=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){if(k==='little-light-save'){try{const s=JSON.parse(v);s.aud=Object.assign({voice:.85,sfx:.7,amb:.45,music:.3},s.aud||{},{cand:1});v=JSON.stringify(s)}catch(e){}}return o.call(this,k,v)};window.__TRIAL=1})};

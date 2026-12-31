@@ -21,6 +21,7 @@ r v041 node tests/v041.js
 r orient node tests/orient.js
 r v044 node tests/v044.js
 r v045 node tests/v045.js
+r v046 node tests/v046.js
 r tour node tests/tour.js dist/index.html x0 gq0
 r tour3 node tests/tour.js dist/index.html x0 gq3
 echo DONE

@@ -24,7 +24,8 @@ window.LLS = window.LLS || {};
   function load(id) { const e = entry(id); if (!e || !A.ctx) return Promise.reject(new Error('no recording: ' + id)); if (A.buf.has(id)) return A.buf.get(id);
     const p = fetch(A.cfg.base + e.p, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(r.status + ' ' + e.p); return r.arrayBuffer() }).then(ab => new Promise((ok, no) => { try { const q = A.ctx.decodeAudioData(ab, ok, no); if (q && q.catch) q.catch(no) } catch (x) { no(x) } }));
     p.catch(() => A.buf.delete(id)); A.buf.set(id, p); return p }
-  function endVoice(v, natural) { if (!v || v.done) return; v.done = true; try { v.src && v.src.stop() } catch (e) { } if (A.voice === v) { A.voice = null; A.duck = 1; applyVol() } if (A.onVoiceEnd) try { A.onVoiceEnd(v.id, !!natural) } catch (e) { } }
+  function endVoice(v, natural) { if (!v || v.done) return; v.done = true; try { v.src && v.src.stop() } catch (e) { } if (A.voice === v) { A.voice = null; A.duck = 1; applyVol() } if (A.aud === v.id) A.aud = null;   /* v0.46: a voice being auditioned is over when it ends (play-all on the listening page stalled after the first voice) */
+    if (A.onVoiceEnd) try { A.onVoiceEnd(v.id, !!natural) } catch (e) { } }
 
   LLS.audio = {
     init(cfg) { A.cfg = cfg; return this },

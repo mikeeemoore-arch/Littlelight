@@ -11,7 +11,7 @@ const trial=s=>LIVE?s:Object.assign({},s,{aud:Object.assign({},s.aud,{cand:1})})
 {const man=JSON.parse(fs.readFileSync(path.join(R,'assets/audio/manifest.json'),'utf8')),patch=JSON.parse(fs.readFileSync(path.join(R,'assets/audio/pack03.manifest.patch.json'),'utf8')),ap=JSON.parse(fs.readFileSync(path.join(R,'assets/audio/approved.json'),'utf8'));
  const sha=f=>crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex'),keys=Object.keys(patch.entries),bad=keys.filter(k=>{const e=patch.entries[k],f=path.join(R,'assets/audio',e.path);return !fs.existsSync(f)||sha(f)!==e.sha256||JSON.stringify(man.entries[k])!==JSON.stringify(e)});
  ok('Pack 03: all 167 clips are in the repo with the pack\'s own hashes, and each has its entry in the manifest unchanged',keys.length===167&&bad.length===0&&keys.every(k=>k.startsWith('p03.')),bad.slice(0,3));
- const old=Object.keys(man.entries).filter(k=>!k.startsWith('p03.')),oldText=Object.entries(man.exactTextIndex).filter(([t,k])=>!k.startsWith('p03.'));
+ const old=Object.keys(man.entries).filter(k=>!/^p0[34]\./.test(k)),oldText=Object.entries(man.exactTextIndex).filter(([t,k])=>!/^p0[34]\./.test(k));
  ok('earlier recordings are all still there (166 entries, 100 exact-caption mappings) and none points at a Pack 03 clip',old.length===166&&oldText.length===100,{old:old.length,text:oldText.length});
  ok('nothing from Pack 03 is marked approved (on for testing is not approval)',!(ap.approved||[]).some(k=>k.startsWith('p03.')),ap.approved)}
 const b=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/google-chrome',args:['--no-sandbox','--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--autoplay-policy=no-user-gesture-required']});const errs=[];

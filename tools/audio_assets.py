@@ -12,6 +12,9 @@ R = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); SRC = os.pat
 NOT_YET = {'amb_flood_water', 'hatch.open', 'leaf.return'}   # Audio Pack 02 cues for N05-N08
 PACK2 = set(json.load(open(os.path.join(SRC, 'pack02.manifest.patch.json')))['entries'])     # every cue that arrived with Audio Pack 02
 PACK3 = set(json.load(open(os.path.join(SRC, 'pack03.manifest.patch.json')))['entries']) if os.path.exists(os.path.join(SRC, 'pack03.manifest.patch.json')) else set()   # Audio Pack 03: 159 voice clips and 8 resident-animal sounds, every one a candidate
+import glob as _glob
+for _f in sorted(_glob.glob(os.path.join(SRC, 'pack[0-9][0-9].manifest.patch.json'))):   # Pack 04 onwards: same rule as Pack 03, every clip a candidate until approved.json names it
+    if int(os.path.basename(_f)[4:6]) >= 4: PACK3 |= set(json.load(open(_f, encoding='utf-8'))['entries'])
 _ap = json.load(open(os.path.join(SRC, 'approved.json'))); APPROVED = set(_ap.get('approved', [])); REJECTED = set(_ap.get('rejected', [])); TESTING = list(_ap.get('testing', []))
 
 def config(base):

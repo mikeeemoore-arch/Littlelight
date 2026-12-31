@@ -6,7 +6,7 @@ const {chromium}=require('playwright-core');const fs=require('fs'),path=require(
 const target=process.argv[2]||'dist/index.html',PORT=8782;const srv=require('./serve')(path.resolve(R,target),PORT);
 let pass=0,fail=0;const ok=(n,c,d)=>{console.log((c?'PASS ':'FAIL ')+n+(d!==undefined?'  '+(typeof d==='string'?d:JSON.stringify(d)):''));c?pass++:fail++};
 (async()=>{const b=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/google-chrome',args:['--no-sandbox','--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
-const p=await b.newPage({viewport:{width:844,height:390}});const errs=[];p.on('pageerror',e=>errs.push(e.message));const lib=n=>fs.readFileSync(path.join(R,'node_modules/three',n));
+const p=await b.newPage({viewport:{width:844,height:390}});await require('./trial')(p);const errs=[];p.on('pageerror',e=>errs.push(e.message));const lib=n=>fs.readFileSync(path.join(R,'node_modules/three',n));
 await p.route('**/*',r=>{const u=r.request().url();if(u.includes('cdn.jsdelivr')&&u.includes('three.min.js'))return r.fulfill({body:lib('build/three.min.js'),contentType:'application/javascript'});if(u.includes('cdn.jsdelivr')&&u.includes('GLTFLoader.js'))return r.fulfill({body:lib('examples/js/loaders/GLTFLoader.js'),contentType:'application/javascript'});if(u.includes('cdn.jsdelivr')&&u.includes('SkeletonUtils.js'))return r.fulfill({body:lib('examples/js/utils/SkeletonUtils.js'),contentType:'application/javascript'});if(u.startsWith('http://localhost'))return r.continue();return r.abort()});
 await p.addInitScript(()=>{window.__GQ=3});   // lightest graphics so software drawing keeps up; NOT test mode
 const ev=(f,a)=>p.evaluate(f,a);

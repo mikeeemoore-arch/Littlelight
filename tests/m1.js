@@ -9,7 +9,7 @@ let fails=0;const ok=(name,c,extra)=>{console.log((c?'PASS ':'FAIL ')+name+(extr
 (async()=>{
 const b=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/google-chrome',args:['--no-sandbox','--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
 const PORTRAIT=!!process.env.PORTRAIT,VIEW=PORTRAIT?{width:390,height:844}:{width:844,height:390};   // PORTRAIT=1 plays the whole run on an upright phone screen
-const p=await b.newPage({viewport:VIEW});
+const p=await b.newPage({viewport:VIEW});await require('./trial')(p);
 const errs=[];p.on('pageerror',e=>errs.push('PAGEERR '+e.message+'\n'+(e.stack||'').split('\n').slice(0,3).join('\n')));p.on('console',m=>{if((m.type()==='warning'||m.type()==='error')&&!/ERR_FAILED|GPU stall|404/.test(m.text()))errs.push(m.type()+': '+m.text().slice(0,200))});
 await p.addInitScript(()=>{window.__LL_TEST=1});
 const lib=n=>fs.readFileSync(path.resolve(__dirname,'../node_modules/three/'+n));
