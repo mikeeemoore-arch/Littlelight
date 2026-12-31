@@ -1,0 +1,56 @@
+suggested_id	speaker	exact_caption	mission	where_in_code	existing_recording_id	existing_state
+r05.noah.01	Noah	Four cubits. Just right! Now we can build.	N01	game.js:measureWithNoah	N01.measured	in the game now
+r05.noah.02	Noah	Bring the rope to my bench, just there under the roof.	N01	game.js:talk	N01.rope_bench	in the game now
+r05.noah.03	Noah	My measuring rope is on the other bench, just over there.	N01	game.js:talk	N01.rope_other	in the game now
+r05.noah.04	Noah	Hello, little friend! I am Noah.	N01	missions/noah.js:top level	N01.hello	in the game now
+r05.noah.05	Noah	God asked me to build this great big boat. It is called an ark.	N01	missions/noah.js:top level	N01.ark	in the game now
+r05.noah.06	Noah	What would you like to know?	N01	missions/noah.js:top level	N01.menu	in the game now
+r05.noah.07	Noah	A great flood is coming. The ark will keep my family and the animals safe.	N01	missions/noah.js:top level	N01.why	in the game now
+r05.noah.08	Noah	God said 300 cubits long! A cubit is from your elbow to your fingertips.	N01	missions/noah.js:top level	N01.big	in the game now
+r05.noah.09	Noah	Yes, please! My measuring rope is on the other bench. Bring it here and we will measure a board.	N01	missions/noah.js:top level	N01.help	in the game now
+r05.noah.10	Noah	Three bundles! Now we make boards. Come to my bench.	N02	game.js:contextRaw	N02.wood_ready	none (an earlier batch was blocked)
+r05.noah.11	Noah	Well done!	N02	"game.js:fit (praise after a board is pegged; shown as ""Noah: Well done!"")"	N02.praise.done	recorded, trial only (not approved)
+r05.noah.12	Noah	That is the last one! Come and show me.	N02	game.js:hammerPegs	N02.last	in the game now
+r05.noah.13	Noah	Let me look… Straight and strong!	N02	game.js:talk	N02.inspect	none (an earlier batch was blocked)
+r05.noah.14	Noah	God said to put a door in the side of the ark. Watch: your wall will hold it!	N02	game.js:talk	N02.wall	none (an earlier batch was blocked)
+r05.noah.15	Noah	We need wood. Three bundles lie around the yard. Set them down by the wall.	N02	game.js:talk	N02.need_wood	in the game now
+r05.noah.16	Noah	Nearly there!	N02	game.js:talk	N02.nearly	in the game now
+r05.noah.17	Noah	That fits just right!	N02	game.js:updAnimals	N02.praise.fit	recorded, trial only (not approved)
+r05.noah.18	Noah	Good, strong work!	N02	game.js:updAnimals	N02.praise.strong	recorded, trial only (not approved)
+r05.noah.19	Noah	You are a fine builder!	N02	game.js:updAnimals	N02.praise.builder	recorded, trial only (not approved)
+r05.noah.20	Noah	First we measure, then we cut.	N02	missions/noah.js:top level	N02.board0	in the game now
+r05.noah.21	Noah	This one is marked already. It just needs sawing.	N02	missions/noah.js:top level	N02.board1	in the game now
+r05.noah.22	Noah	I cut this one for you. Take it to the wall.	N02	missions/noah.js:top level	N02.board2	in the game now
+r05.noah.23	Noah	A short beam this time: three cubits.	N02	missions/noah.js:top level	N02.board3	in the game now
+r05.noah.24	Noah	The last beam is ready.	N02	missions/noah.js:top level	N02.board4	in the game now
+r05.noah.25	Noah	The animals will need comfortable places to rest before they come.	N03	game.js:talk		none
+r05.noah.26	Noah	Go up the long ramp and inside the ark. My son Shem is waiting for you.	N03	game.js:talk		none
+r05.noah.27	Noah	God said the animals would come. Sheep trust a friend who feeds and pets them.	N04	game.js:talk	N04.sheep	none (an earlier batch was blocked)
+r05.noah.28	Noah	The goats by the river will follow a handful of hay.	N04	game.js:talk	N04.goats	none (an earlier batch was blocked)
+r05.noah.29	Noah	The deer in the forest are shy. Walk up slowly and stay near.	N04	game.js:talk	N04.deer	none (an earlier batch was blocked)
+r05.noah.30	Noah	Thank you, friend. We are doing just what God said.	N04	game.js:talk	N04.thanks	none (an earlier batch was blocked)
+r05.noah.31	Noah	The rain is falling, but we are safe.	N06	voyage.js:n6Family		none
+r05.noah.32	Noah	God told us what to do, and we did it.	N06	voyage.js:n6Family		none
+r05.noah.33	Noah	Now we wait, and we look after one another.	N06	voyage.js:n6Family		none
+r05.noah.34	Noah	Good and strong! The ramp will hold.	N07	voyage.js:n7Brace		none
+r05.noah.35	Noah	Come. It is time to lead the animals out.	N07	voyage.js:n7Brace		none
+r05.noah.36	Noah	First the water mark, then the branch, then the dove.	N07	voyage.js:n7Sort		none
+r05.noah.37	Noah	The ground is drying. We must wait until God tells us to go out.	N07	voyage.js:n7Sort		none
+r05.shem.01	Shem	Every stall is ready! Come and tell me.	N03	interior.js:n3Finish		none
+r05.shem.02	Shem	The stalls are ready. Thank you, friend!	N03	interior.js:n3Talk		none
+r05.shem.03	Shem	Look for the pictures above the stalls.	N03	interior.js:n3Talk		none
+r05.shem.04	Shem	Hello! I am Shem, Noah's son.	N03	interior.js:n3Talk		none
+r05.shem.05	Shem	The animals are coming soon. Each kind needs a place to rest.	N03	interior.js:n3Talk		none
+r05.shem.06	Shem	Bedding for the sheep 🐑, water for the goats 🐐, and a food bin for the deer 🦌. Look for the pictures!	N03	interior.js:n3Talk		none
+r05.shem.07	Shem	Soft bedding, fresh water and a place for food. Well done!	N03	interior.js:n3Talk		none
+r05.shem.08	Shem	Now there is a place for everyone. Go and find the animals in the valley!	N03	interior.js:n3Talk		none
+r05.shem.09	Shem	They are all aboard! Sheep, goats and deer, two by two.	N04	voyage.js:boardNow		none
+r05.shem.10	Shem	Every pair has its own place to rest.	N04	voyage.js:boardNow		none
+r05.shem.11	Shem	Grain, fruit and water, each in its place.	N05	voyage.js:n5Tell		none
+r05.shem.12	Shem	And every gate is closed. The animals are safe inside.	N05	voyage.js:n5Tell		none
+r05.shem.13	Shem	Thank you! Everything is ready for the voyage.	N05	voyage.js:n5Tell		none
+r05.shem.14	Shem	Thank you! My brothers and I will see to the water and the food.	N06	voyage.js:done		none
+r05.shem.15	Shem	Everything is tied down safely. Go up and see my father and the family.	N06	voyage.js:done		none
+r05.shem.16	Shem	Listen! Rain on the roof.	N06	voyage.js:n6Rain		none
+r05.shem.17	Shem	God told my father this day would come. We are safe inside.	N06	voyage.js:n6Rain		none
+r05.shem.18	Shem	The sheep are a little frightened. Will you comfort them?	N06	voyage.js:n6Rain		none

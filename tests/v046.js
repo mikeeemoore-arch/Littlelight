@@ -23,7 +23,7 @@ const page=(p,i)=>p.evaluate(i=>{const L=window.__ll;L.openBook('story',i)},i);
  const a=await p.evaluate(()=>{const L=window.__ll,A=L.AUD;return{trial:!!(L.G.aud&&L.G.aud.cand),goal:document.getElementById('goal').textContent,spoken:document.getElementById('goal').classList.contains('spoken'),has:A.has('p04.n07.mark'),can:A.can('Storyteller','Stand at the left of the window, by the 💧 picture, and press the gold button.'),p4:(A.log||[]).filter(l=>l.played&&/^p04/.test(l.id||'')).length}});
  ok('normal mode (trial switch off, which is how the game starts): no Pack 04 recording can play, the first lookout goal is shown but not spoken',!a.trial&&!a.has&&!a.can&&a.p4===0,a);
  await page(p,5);await p.waitForTimeout(300);const l=await p.evaluate(()=>{const b=document.getElementById('bListen');return{txt:b&&b.textContent,dis:b&&b.disabled,paras:[...document.querySelectorAll('#bookBody .leaf p')].map(e=>e.textContent.slice(0,40))}});
- ok('normal mode: the "Safe Inside" page has no Listen recording yet (the new takes wait for approval)',l.dis&&/No recording/.test(l.txt),l);await p.close()}
+ ok('normal mode: the "Safe Inside" page cannot be listened to yet, and says its recording is waiting for approval',l.dis&&/waiting for approval/.test(l.txt),l);await p.close()}
 // ---------- trial on: the first lookout goal, replay, stale speech
 {const p=await open(trial(upto('N07',{n07:{wl:0,br:0,bird:0,sort:0,brace:0,dry:0,done:0},in:{d:'lookout',x:0,z:0}})));await p.waitForTimeout(4200);
  const a=await p.evaluate(()=>({goal:document.getElementById('goal').textContent,spoken:document.getElementById('goal').classList.contains('spoken'),sp:window.__ll.AUD.speaking}));const pl=await played(p);

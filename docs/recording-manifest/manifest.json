@@ -1,0 +1,939 @@
+{
+ "schema": 1,
+ "game_version": "0.46.1",
+ "key": "speaker + exact_caption (the game matches on these, character for character, emoji included)",
+ "noah_shem": [
+  {
+   "id": "r05.noah.01",
+   "speaker": "Noah",
+   "text": "Four cubits. Just right! Now we can build.",
+   "mission": "N01",
+   "where": "game.js:measureWithNoah",
+   "existing_id": "N01.measured",
+   "existing_state": "in the game now"
+  },
+  {
+   "id": "r05.noah.02",
+   "speaker": "Noah",
+   "text": "Bring the rope to my bench, just there under the roof.",
+   "mission": "N01",
+   "where": "game.js:talk",
+   "existing_id": "N01.rope_bench",
+   "existing_state": "in the game now"
+  },
+  {
+   "id": "r05.noah.03",
+   "speaker": "Noah",
+   "text": "My measuring rope is on the other bench, just over there.",
+   "mission": "N01",
+   "where": "game.js:talk",
+   "existing_id": "N01.rope_other",
+   "existing_state": "in the game now"
+  },
+  {
+   "id": "r05.noah.04",
+   "speaker": "Noah",
+   "text": "Hello, little friend! I am Noah.",
+   "mission": "N01",
+   "where": "missions/noah.js:top level",
+   "existing_id": "N01.hello",
+   "existing_state": "in the game now"
+  },
+  {
+   "id": "r05.noah.05",
+   "speaker": "Noah",
+   "text": "God asked me to build this great big boat. It is called an ark.",
+   "mission": "N01",
+   "where": "missions/noah.js:top level",
+   "existing_id": "N01.ark",
+   "existing_state": "in the game now"
+  },
+  {
+   "id": "r05.noah.06",
+   "speaker": "Noah",
+   "text": "What would you like to know?",
+   "mission": "N01",
+   "where": "missions/noah.js:top level",
+   "existing_id": "N01.menu",
+   "existing_state": "in the game now"
+  },
+  {
+   "id": "r05.noah.07",
+   "speaker": "Noah",
+   "text": "A great flood is coming. The ark will keep my family and the animals safe.",
+   "mission": "N01",
+   "where": "missions/noah.js:top level",
+   "existing_id": "N01.why",
+   "existing_state": "in the game now"
+  },
+  {
+   "id": "r05.noah.08",
+   "speaker": "Noah",
+   "text": "God said 300 cubits long! A cubit is from your elbow to your fingertips.",
+   "mission": "N01",
+   "where": "missions/noah.js:top level",
+   "existing_id": "N01.big",
+   "existing_state": "in the game now"
+  },
+  {
+   "id": "r05.noah.09",
+   "speaker": "Noah",
+   "text": "Yes, please! My measuring rope is on the other bench. Bring it here and we will measure a board.",
+   "mission": "N01",
+   "where": "missions/noah.js:top level",
+   "existing_id": "N01.help",
+   "existing_state": "in the game now"
+  },
+  {
+   "id": "r05.noah.10",
+   "speaker": "Noah",
+   "text": "Three bundles! Now we make boards. Come to my bench.",
+   "mission": "N02",
+   "where": "game.js:contextRaw",
+   "existing_id": "N02.wood_ready",
+   "existing_state": "none (an earlier batch was blocked)"
+  },
+  {
+   "id": "r05.noah.11",
+   "speaker": "Noah",
+   "text": "Well done!",
+   "mission": "N02",
+   "where": "game.js:fit (praise after a board is pegged; shown as \"Noah: Well done!\")",
+   "existing_id": "N02.praise.done",
+   "existing_state": "recorded, trial only (not approved)"
+  },
+  {
+   "id": "r05.noah.12",
+   "speaker": "Noah",
+   "text": "That is the last one! Come and show me.",
+   "mission": "N02",
+   "where": "game.js:hammerPegs",
+   "existing_id": "N02.last",
+   "existing_state": "in the game now"
+  },
+  {
+   "id": "r05.noah.13",
+   "speaker": "Noah",
+   "text": "Let me look… Straight and strong!",
+   "mission": "N02",
+   "where": "game.js:talk",
+   "existing_id": "N02.inspect",
+   "existing_state": "none (an earlier batch was blocked)"
+  },
+  {
+   "id": "r05.noah.14",
+   "speaker": "Noah",
+   "text": "God said to put a door in the side of the ark. Watch: your wall will hold it!",
+   "mission": "N02",
+   "where": "game.js:talk",
+   "existing_id": "N02.wall",
+   "existing_state": "none (an earlier batch was blocked)"
+  },
+  {
+   "id": "r05.noah.15",
+   "speaker": "Noah",
+   "text": "We need wood. Three bundles lie around the yard. Set them down by the wall.",
+   "mission": "N02",
+   "where": "game.js:talk",
+   "existing_id": "N02.need_wood",
+   "existing_state": "in the game now"
+  },
+  {
+   "id": "r05.noah.16",
+   "speaker": "Noah",
+   "text": "Nearly there!",
+   "mission": "N02",
+   "where": "game.js:talk",
+   "existing_id": "N02.nearly",
+   "existing_state": "in the game now"
+  },
+  {
+   "id": "r05.noah.17",
+   "speaker": "Noah",
+   "text": "That fits just right!",
+   "mission": "N02",
+   "where": "game.js:updAnimals",
+   "existing_id": "N02.praise.fit",
+   "existing_state": "recorded, trial only (not approved)"
+  },
+  {
+   "id": "r05.noah.18",
+   "speaker": "Noah",
+   "text": "Good, strong work!",
+   "mission": "N02",
+   "where": "game.js:updAnimals",
+   "existing_id": "N02.praise.strong",
+   "existing_state": "recorded, trial only (not approved)"
+  },
+  {
+   "id": "r05.noah.19",
+   "speaker": "Noah",
+   "text": "You are a fine builder!",
+   "mission": "N02",
+   "where": "game.js:updAnimals",
+   "existing_id": "N02.praise.builder",
+   "existing_state": "recorded, trial only (not approved)"
+  },
+  {
+   "id": "r05.noah.20",
+   "speaker": "Noah",
+   "text": "First we measure, then we cut.",
+   "mission": "N02",
+   "where": "missions/noah.js:top level",
+   "existing_id": "N02.board0",
+   "existing_state": "in the game now"
+  },
+  {
+   "id": "r05.noah.21",
+   "speaker": "Noah",
+   "text": "This one is marked already. It just needs sawing.",
+   "mission": "N02",
+   "where": "missions/noah.js:top level",
+   "existing_id": "N02.board1",
+   "existing_state": "in the game now"
+  },
+  {
+   "id": "r05.noah.22",
+   "speaker": "Noah",
+   "text": "I cut this one for you. Take it to the wall.",
+   "mission": "N02",
+   "where": "missions/noah.js:top level",
+   "existing_id": "N02.board2",
+   "existing_state": "in the game now"
+  },
+  {
+   "id": "r05.noah.23",
+   "speaker": "Noah",
+   "text": "A short beam this time: three cubits.",
+   "mission": "N02",
+   "where": "missions/noah.js:top level",
+   "existing_id": "N02.board3",
+   "existing_state": "in the game now"
+  },
+  {
+   "id": "r05.noah.24",
+   "speaker": "Noah",
+   "text": "The last beam is ready.",
+   "mission": "N02",
+   "where": "missions/noah.js:top level",
+   "existing_id": "N02.board4",
+   "existing_state": "in the game now"
+  },
+  {
+   "id": "r05.noah.25",
+   "speaker": "Noah",
+   "text": "The animals will need comfortable places to rest before they come.",
+   "mission": "N03",
+   "where": "game.js:talk",
+   "existing_id": "",
+   "existing_state": "none"
+  },
+  {
+   "id": "r05.noah.26",
+   "speaker": "Noah",
+   "text": "Go up the long ramp and inside the ark. My son Shem is waiting for you.",
+   "mission": "N03",
+   "where": "game.js:talk",
+   "existing_id": "",
+   "existing_state": "none"
+  },
+  {
+   "id": "r05.noah.27",
+   "speaker": "Noah",
+   "text": "God said the animals would come. Sheep trust a friend who feeds and pets them.",
+   "mission": "N04",
+   "where": "game.js:talk",
+   "existing_id": "N04.sheep",
+   "existing_state": "none (an earlier batch was blocked)"
+  },
+  {
+   "id": "r05.noah.28",
+   "speaker": "Noah",
+   "text": "The goats by the river will follow a handful of hay.",
+   "mission": "N04",
+   "where": "game.js:talk",
+   "existing_id": "N04.goats",
+   "existing_state": "none (an earlier batch was blocked)"
+  },
+  {
+   "id": "r05.noah.29",
+   "speaker": "Noah",
+   "text": "The deer in the forest are shy. Walk up slowly and stay near.",
+   "mission": "N04",
+   "where": "game.js:talk",
+   "existing_id": "N04.deer",
+   "existing_state": "none (an earlier batch was blocked)"
+  },
+  {
+   "id": "r05.noah.30",
+   "speaker": "Noah",
+   "text": "Thank you, friend. We are doing just what God said.",
+   "mission": "N04",
+   "where": "game.js:talk",
+   "existing_id": "N04.thanks",
+   "existing_state": "none (an earlier batch was blocked)"
+  },
+  {
+   "id": "r05.noah.31",
+   "speaker": "Noah",
+   "text": "The rain is falling, but we are safe.",
+   "mission": "N06",
+   "where": "voyage.js:n6Family",
+   "existing_id": "",
+   "existing_state": "none"
+  },
+  {
+   "id": "r05.noah.32",
+   "speaker": "Noah",
+   "text": "God told us what to do, and we did it.",
+   "mission": "N06",
+   "where": "voyage.js:n6Family",
+   "existing_id": "",
+   "existing_state": "none"
+  },
+  {
+   "id": "r05.noah.33",
+   "speaker": "Noah",
+   "text": "Now we wait, and we look after one another.",
+   "mission": "N06",
+   "where": "voyage.js:n6Family",
+   "existing_id": "",
+   "existing_state": "none"
+  },
+  {
+   "id": "r05.noah.34",
+   "speaker": "Noah",
+   "text": "Good and strong! The ramp will hold.",
+   "mission": "N07",
+   "where": "voyage.js:n7Brace",
+   "existing_id": "",
+   "existing_state": "none"
+  },
+  {
+   "id": "r05.noah.35",
+   "speaker": "Noah",
+   "text": "Come. It is time to lead the animals out.",
+   "mission": "N07",
+   "where": "voyage.js:n7Brace",
+   "existing_id": "",
+   "existing_state": "none"
+  },
+  {
+   "id": "r05.noah.36",
+   "speaker": "Noah",
+   "text": "First the water mark, then the branch, then the dove.",
+   "mission": "N07",
+   "where": "voyage.js:n7Sort",
+   "existing_id": "",
+   "existing_state": "none"
+  },
+  {
+   "id": "r05.noah.37",
+   "speaker": "Noah",
+   "text": "The ground is drying. We must wait until God tells us to go out.",
+   "mission": "N07",
+   "where": "voyage.js:n7Sort",
+   "existing_id": "",
+   "existing_state": "none"
+  },
+  {
+   "id": "r05.shem.01",
+   "speaker": "Shem",
+   "text": "Every stall is ready! Come and tell me.",
+   "mission": "N03",
+   "where": "interior.js:n3Finish",
+   "existing_id": "",
+   "existing_state": "none"
+  },
+  {
+   "id": "r05.shem.02",
+   "speaker": "Shem",
+   "text": "The stalls are ready. Thank you, friend!",
+   "mission": "N03",
+   "where": "interior.js:n3Talk",
+   "existing_id": "",
+   "existing_state": "none"
+  },
+  {
+   "id": "r05.shem.03",
+   "speaker": "Shem",
+   "text": "Look for the pictures above the stalls.",
+   "mission": "N03",
+   "where": "interior.js:n3Talk",
+   "existing_id": "",
+   "existing_state": "none"
+  },
+  {
+   "id": "r05.shem.04",
+   "speaker": "Shem",
+   "text": "Hello! I am Shem, Noah's son.",
+   "mission": "N03",
+   "where": "interior.js:n3Talk",
+   "existing_id": "",
+   "existing_state": "none"
+  },
+  {
+   "id": "r05.shem.05",
+   "speaker": "Shem",
+   "text": "The animals are coming soon. Each kind needs a place to rest.",
+   "mission": "N03",
+   "where": "interior.js:n3Talk",
+   "existing_id": "",
+   "existing_state": "none"
+  },
+  {
+   "id": "r05.shem.06",
+   "speaker": "Shem",
+   "text": "Bedding for the sheep 🐑, water for the goats 🐐, and a food bin for the deer 🦌. Look for the pictures!",
+   "mission": "N03",
+   "where": "interior.js:n3Talk",
+   "existing_id": "",
+   "existing_state": "none"
+  },
+  {
+   "id": "r05.shem.07",
+   "speaker": "Shem",
+   "text": "Soft bedding, fresh water and a place for food. Well done!",
+   "mission": "N03",
+   "where": "interior.js:n3Talk",
+   "existing_id": "",
+   "existing_state": "none"
+  },
+  {
+   "id": "r05.shem.08",
+   "speaker": "Shem",
+   "text": "Now there is a place for everyone. Go and find the animals in the valley!",
+   "mission": "N03",
+   "where": "interior.js:n3Talk",
+   "existing_id": "",
+   "existing_state": "none"
+  },
+  {
+   "id": "r05.shem.09",
+   "speaker": "Shem",
+   "text": "They are all aboard! Sheep, goats and deer, two by two.",
+   "mission": "N04",
+   "where": "voyage.js:boardNow",
+   "existing_id": "",
+   "existing_state": "none"
+  },
+  {
+   "id": "r05.shem.10",
+   "speaker": "Shem",
+   "text": "Every pair has its own place to rest.",
+   "mission": "N04",
+   "where": "voyage.js:boardNow",
+   "existing_id": "",
+   "existing_state": "none"
+  },
+  {
+   "id": "r05.shem.11",
+   "speaker": "Shem",
+   "text": "Grain, fruit and water, each in its place.",
+   "mission": "N05",
+   "where": "voyage.js:n5Tell",
+   "existing_id": "",
+   "existing_state": "none"
+  },
+  {
+   "id": "r05.shem.12",
+   "speaker": "Shem",
+   "text": "And every gate is closed. The animals are safe inside.",
+   "mission": "N05",
+   "where": "voyage.js:n5Tell",
+   "existing_id": "",
+   "existing_state": "none"
+  },
+  {
+   "id": "r05.shem.13",
+   "speaker": "Shem",
+   "text": "Thank you! Everything is ready for the voyage.",
+   "mission": "N05",
+   "where": "voyage.js:n5Tell",
+   "existing_id": "",
+   "existing_state": "none"
+  },
+  {
+   "id": "r05.shem.14",
+   "speaker": "Shem",
+   "text": "Thank you! My brothers and I will see to the water and the food.",
+   "mission": "N06",
+   "where": "voyage.js:done",
+   "existing_id": "",
+   "existing_state": "none"
+  },
+  {
+   "id": "r05.shem.15",
+   "speaker": "Shem",
+   "text": "Everything is tied down safely. Go up and see my father and the family.",
+   "mission": "N06",
+   "where": "voyage.js:done",
+   "existing_id": "",
+   "existing_state": "none"
+  },
+  {
+   "id": "r05.shem.16",
+   "speaker": "Shem",
+   "text": "Listen! Rain on the roof.",
+   "mission": "N06",
+   "where": "voyage.js:n6Rain",
+   "existing_id": "",
+   "existing_state": "none"
+  },
+  {
+   "id": "r05.shem.17",
+   "speaker": "Shem",
+   "text": "God told my father this day would come. We are safe inside.",
+   "mission": "N06",
+   "where": "voyage.js:n6Rain",
+   "existing_id": "",
+   "existing_state": "none"
+  },
+  {
+   "id": "r05.shem.18",
+   "speaker": "Shem",
+   "text": "The sheep are a little frightened. Will you comfort them?",
+   "mission": "N06",
+   "where": "voyage.js:n6Rain",
+   "existing_id": "",
+   "existing_state": "none"
+  }
+ ],
+ "essential_instructions": [
+  {
+   "id": "r05.guide.01",
+   "speaker": "Storyteller",
+   "text": "The bundle of bedding is beside the door. Press the gold button to pick it up.",
+   "mission": "N03",
+   "trigger": "mission text (takeHint)"
+  },
+  {
+   "id": "r05.guide.02",
+   "speaker": "Storyteller",
+   "text": "Look for the sheep picture 🐑 above a gate. Walk in through the open gate.",
+   "mission": "N03",
+   "trigger": "mission text (carryHint)"
+  },
+  {
+   "id": "r05.guide.03",
+   "speaker": "Storyteller",
+   "text": "The bedding is for the sheep 🐑.",
+   "mission": "N03",
+   "trigger": "mission text (wrong)"
+  },
+  {
+   "id": "r05.guide.04",
+   "speaker": "Storyteller",
+   "text": "Stand by the bundle in the sheep stall and press the gold button. Slide your finger over the floor to rake the straw.",
+   "mission": "N03",
+   "trigger": "mission text (workHint)"
+  },
+  {
+   "id": "r05.guide.05",
+   "speaker": "Storyteller",
+   "text": "The bundle is waiting in the stall. Spread it when you are ready.",
+   "mission": "N03",
+   "trigger": "mission text (later)"
+  },
+  {
+   "id": "r05.guide.06",
+   "speaker": "Storyteller",
+   "text": "A soft bed for the sheep!",
+   "mission": "N03",
+   "trigger": "mission text (cheer)"
+  },
+  {
+   "id": "r05.guide.07",
+   "speaker": "Storyteller",
+   "text": "The empty trough is beside the door. Press the gold button to pick it up.",
+   "mission": "N03",
+   "trigger": "mission text (takeHint)"
+  },
+  {
+   "id": "r05.guide.08",
+   "speaker": "Storyteller",
+   "text": "Look for the goat picture 🐐 above a gate. Walk in through the open gate.",
+   "mission": "N03",
+   "trigger": "mission text (carryHint)"
+  },
+  {
+   "id": "r05.guide.09",
+   "speaker": "Storyteller",
+   "text": "The trough is for the goats 🐐.",
+   "mission": "N03",
+   "trigger": "mission text (wrong)"
+  },
+  {
+   "id": "r05.guide.10",
+   "speaker": "Storyteller",
+   "text": "Stand by the trough in the goat stall and press the gold button. Press and hold to pour. Let go at the gold line.",
+   "mission": "N03",
+   "trigger": "mission text (workHint)"
+  },
+  {
+   "id": "r05.guide.11",
+   "speaker": "Storyteller",
+   "text": "Full to the top!",
+   "mission": "N03",
+   "trigger": "mission text (full)"
+  },
+  {
+   "id": "r05.guide.12",
+   "speaker": "Storyteller",
+   "text": "The trough is in its stall. Fill it when you are ready.",
+   "mission": "N03",
+   "trigger": "mission text (later)"
+  },
+  {
+   "id": "r05.guide.13",
+   "speaker": "Storyteller",
+   "text": "Fresh water for the goats!",
+   "mission": "N03",
+   "trigger": "mission text (cheer)"
+  },
+  {
+   "id": "r05.guide.14",
+   "speaker": "Storyteller",
+   "text": "The food bin is beside the door. Press the gold button to pick it up.",
+   "mission": "N03",
+   "trigger": "mission text (takeHint)"
+  },
+  {
+   "id": "r05.guide.15",
+   "speaker": "Storyteller",
+   "text": "Which animal has no food yet? Look at the pictures above the gates: the deer 🦌.",
+   "mission": "N03",
+   "trigger": "mission text (carryHint)"
+  },
+  {
+   "id": "r05.guide.16",
+   "speaker": "Storyteller",
+   "text": "Which stall has no food bin yet?",
+   "mission": "N03",
+   "trigger": "mission text (wrong)"
+  },
+  {
+   "id": "r05.guide.17",
+   "speaker": "Storyteller",
+   "text": "Now the deer have a place for their food!",
+   "mission": "N03",
+   "trigger": "mission text (cheer)"
+  },
+  {
+   "id": "r05.guide.18",
+   "speaker": "Storyteller",
+   "text": "Bundles of wood lie around the yard. Pick one up and carry it to the gold ring. Noah's sons will bring the rest.",
+   "mission": "N02",
+   "trigger": "hint for a goal (read aloud when the goal appears, and on tapping the goal)"
+  },
+  {
+   "id": "r05.guide.19",
+   "speaker": "Storyteller",
+   "text": "Walk up the long ramp onto the ark. Two lanterns and a door sign mark the way in.",
+   "mission": "N03",
+   "trigger": "hint for a goal (read aloud when the goal appears, and on tapping the goal)"
+  },
+  {
+   "id": "r05.guide.20",
+   "speaker": "Storyteller",
+   "text": "Shem is Noah's son. He is waiting just inside.",
+   "mission": "N03",
+   "trigger": "hint for a goal (read aloud when the goal appears, and on tapping the goal)"
+  },
+  {
+   "id": "r05.guide.21",
+   "speaker": "Storyteller",
+   "text": "Talk to Shem. He wants to see what you did.",
+   "mission": "N03",
+   "trigger": "hint for a goal (read aloud when the goal appears, and on tapping the goal)"
+  },
+  {
+   "id": "r05.guide.22",
+   "speaker": "Storyteller",
+   "text": "Walk to the animals beside the ark. They will follow you. Lead them up the long ramp to the door with two lanterns, then press the gold button.",
+   "mission": "N04",
+   "trigger": "hint for a goal (read aloud when the goal appears, and on tapping the goal)"
+  },
+  {
+   "id": "r05.guide.23",
+   "speaker": "Storyteller",
+   "text": "Go down the stairs to the supplies deck. The list lies on the table in the middle. Stand next to it and press the gold button.",
+   "mission": "N05",
+   "trigger": "hint for a goal (read aloud when the goal appears, and on tapping the goal)"
+  },
+  {
+   "id": "r05.guide.24",
+   "speaker": "Storyteller",
+   "text": "Go back up to the animal deck. Stand in the aisle in front of an open gate and press the gold button to close it. Shem will close the others.",
+   "mission": "N05",
+   "trigger": "hint for a goal (read aloud when the goal appears, and on tapping the goal)"
+  },
+  {
+   "id": "r05.guide.25",
+   "speaker": "Storyteller",
+   "text": "Talk to Shem on the animal deck.",
+   "mission": "N05",
+   "trigger": "hint for a goal (read aloud when the goal appears, and on tapping the goal)"
+  },
+  {
+   "id": "r05.guide.26",
+   "speaker": "Storyteller",
+   "text": "Shem is on the animal deck. Stand next to him and press the gold button.",
+   "mission": "N06",
+   "trigger": "hint for a goal (read aloud when the goal appears, and on tapping the goal)"
+  },
+  {
+   "id": "r05.guide.27",
+   "speaker": "Storyteller",
+   "text": "Go up the stairs to the family deck. Noah is there with his family. Stand next to him and press the gold button.",
+   "mission": "N06",
+   "trigger": "hint for a goal (read aloud when the goal appears, and on tapping the goal)"
+  },
+  {
+   "id": "r05.guide.28",
+   "speaker": "Storyteller",
+   "text": "Sheep feel safest close together. A calm voice and a gentle hand help them settle.",
+   "mission": "N06",
+   "trigger": "learning card after comforting the sheep: the fact line"
+  },
+  {
+   "id": "r05.guide.29",
+   "speaker": "Storyteller",
+   "text": "You were gentle and kind.",
+   "mission": "N06",
+   "trigger": "learning card after comforting the sheep: praise for the right answer"
+  },
+  {
+   "id": "r05.guide.30",
+   "speaker": "Storyteller",
+   "text": "Stand by the supply list and press the gold button. Ham and Japheth will carry everything to the shelves.",
+   "mission": "N05",
+   "trigger": "hint for the goal \"read the supply list\""
+  },
+  {
+   "id": "r05.guide.31",
+   "speaker": "Storyteller",
+   "text": "Stand in the aisle by the sheep stall 🐑 and press the gold button once, gently.",
+   "mission": "N06",
+   "trigger": "hint for the goal \"Comfort the sheep\""
+  }
+ ],
+ "learning_cards": [
+  {
+   "id": "r05.edu.01",
+   "speaker": "Japheth",
+   "text": "The ark is three hundred cubits long. A cubit is about as long as a grown-up's arm, from elbow to fingertips!",
+   "where": "family member on the ark, when greeted"
+  },
+  {
+   "id": "r05.edu.02",
+   "speaker": "Storyteller",
+   "text": "The food can wait. Come back to the list when you like.",
+   "where": "resident card: the fact, or the kind word for a wrong pick; or a food-game notice"
+  },
+  {
+   "id": "r05.edu.03",
+   "speaker": "Storyteller",
+   "text": "Grain, fruit and water! Ham and Japheth carry it all to the shelves.",
+   "where": "resident card: the fact, or the kind word for a wrong pick; or a food-game notice"
+  },
+  {
+   "id": "r05.edu.04",
+   "speaker": "Storyteller",
+   "text": "Have another look!",
+   "where": "any learning card: after a wrong pick"
+  },
+  {
+   "id": "r05.edu.05",
+   "speaker": "Storyteller",
+   "text": "What do the animals eat?",
+   "where": "resident card: the fact, or the kind word for a wrong pick; or a food-game notice"
+  },
+  {
+   "id": "r05.edu.06",
+   "speaker": "Storyteller",
+   "text": "An elephant uses its trunk to drink, to pick up food and to say hello.",
+   "where": "resident card: the fact, or the kind word for a wrong pick; or a food-game notice"
+  },
+  {
+   "id": "r05.edu.07",
+   "speaker": "Storyteller",
+   "text": "Giraffes are the tallest land animals. Their long necks reach the highest leaves.",
+   "where": "resident card: the fact, or the kind word for a wrong pick; or a food-game notice"
+  },
+  {
+   "id": "r05.edu.08",
+   "speaker": "Storyteller",
+   "text": "Every zebra has its own pattern of stripes. No two are the same.",
+   "where": "resident card: the fact, or the kind word for a wrong pick; or a food-game notice"
+  },
+  {
+   "id": "r05.edu.09",
+   "speaker": "Storyteller",
+   "text": "That is a horse. It has no stripes.",
+   "where": "resident card: the fact, or the kind word for a wrong pick; or a food-game notice"
+  },
+  {
+   "id": "r05.edu.10",
+   "speaker": "Storyteller",
+   "text": "Male lions usually have manes. Lions live together in a family called a pride.",
+   "where": "resident card: the fact, or the kind word for a wrong pick; or a food-game notice"
+  },
+  {
+   "id": "r05.edu.11",
+   "speaker": "Storyteller",
+   "text": "That is a leopard. It has spots.",
+   "where": "resident card: the fact, or the kind word for a wrong pick; or a food-game notice"
+  },
+  {
+   "id": "r05.edu.12",
+   "speaker": "Storyteller",
+   "text": "Donkeys are strong and sure-footed. They can carry heavy loads up steep paths.",
+   "where": "resident card: the fact, or the kind word for a wrong pick; or a food-game notice"
+  },
+  {
+   "id": "r05.edu.13",
+   "speaker": "Storyteller",
+   "text": "That is a snail. Look for four sturdy legs!",
+   "where": "resident card: the fact, or the kind word for a wrong pick; or a food-game notice"
+  },
+  {
+   "id": "r05.edu.14",
+   "speaker": "Storyteller",
+   "text": "Hens lay eggs. A chick can walk and peck on the very day it hatches.",
+   "where": "resident card: the fact, or the kind word for a wrong pick; or a food-game notice"
+  },
+  {
+   "id": "r05.edu.15",
+   "speaker": "Storyteller",
+   "text": "That is an owl. It hunts at night.",
+   "where": "resident card: the fact, or the kind word for a wrong pick; or a food-game notice"
+  },
+  {
+   "id": "r05.edu.16",
+   "speaker": "Storyteller",
+   "text": "Ducks have webbed feet for paddling, and feathers that keep the water off.",
+   "where": "resident card: the fact, or the kind word for a wrong pick; or a food-game notice"
+  },
+  {
+   "id": "r05.edu.17",
+   "speaker": "Storyteller",
+   "text": "That is a chicken. Look for the duck's webbed feet!",
+   "where": "resident card: the fact, or the kind word for a wrong pick; or a food-game notice"
+  },
+  {
+   "id": "r05.edu.18",
+   "speaker": "Storyteller",
+   "text": "Two elephants, side by side.",
+   "where": "answer line on the \"Meet the elephants\" card"
+  },
+  {
+   "id": "r05.edu.19",
+   "speaker": "Storyteller",
+   "text": "Two giraffes, side by side.",
+   "where": "answer line on the \"Meet the giraffes\" card"
+  },
+  {
+   "id": "r05.edu.20",
+   "speaker": "Storyteller",
+   "text": "Two zebras, side by side.",
+   "where": "answer line on the \"Meet the zebras\" card"
+  },
+  {
+   "id": "r05.edu.21",
+   "speaker": "Storyteller",
+   "text": "Two lions, side by side.",
+   "where": "answer line on the \"Meet the lions\" card"
+  },
+  {
+   "id": "r05.edu.22",
+   "speaker": "Storyteller",
+   "text": "Two donkeys, side by side.",
+   "where": "answer line on the \"Meet the donkeys\" card"
+  },
+  {
+   "id": "r05.edu.23",
+   "speaker": "Storyteller",
+   "text": "Two tortoises, side by side.",
+   "where": "answer line on the \"Meet the tortoises\" card"
+  },
+  {
+   "id": "r05.edu.24",
+   "speaker": "Storyteller",
+   "text": "Two chickens, side by side.",
+   "where": "answer line on the \"Meet the chickens\" card"
+  },
+  {
+   "id": "r05.edu.25",
+   "speaker": "Storyteller",
+   "text": "Two ducks, side by side.",
+   "where": "answer line on the \"Meet the ducks\" card"
+  },
+  {
+   "id": "r05.edu.26",
+   "speaker": "Storyteller",
+   "text": "Yes! A pair: two of the same kind.",
+   "where": "resident card: praise for the right pair"
+  },
+  {
+   "id": "r05.edu.27",
+   "speaker": "Storyteller",
+   "text": "Not that one. Have another look!",
+   "where": "food game: question, or the kind word for a wrong pick, or the praise for the right one"
+  },
+  {
+   "id": "r05.edu.28",
+   "speaker": "Storyteller",
+   "text": "Sheep do not eat fish. They graze on plants.",
+   "where": "food game: question, or the kind word for a wrong pick, or the praise for the right one"
+  },
+  {
+   "id": "r05.edu.29",
+   "speaker": "Storyteller",
+   "text": "Not honey. Sheep graze on plants.",
+   "where": "food game: question, or the kind word for a wrong pick, or the praise for the right one"
+  },
+  {
+   "id": "r05.edu.30",
+   "speaker": "Storyteller",
+   "text": "Giraffes do not eat cheese. Look up high!",
+   "where": "food game: question, or the kind word for a wrong pick, or the praise for the right one"
+  },
+  {
+   "id": "r05.edu.31",
+   "speaker": "Storyteller",
+   "text": "Not worms. A giraffe eats from the treetops.",
+   "where": "food game: question, or the kind word for a wrong pick, or the praise for the right one"
+  },
+  {
+   "id": "r05.edu.32",
+   "speaker": "Storyteller",
+   "text": "Yes! A giraffe's long neck reaches leaves other animals cannot.",
+   "where": "food game: question, or the kind word for a wrong pick, or the praise for the right one"
+  },
+  {
+   "id": "r05.edu.33",
+   "speaker": "Storyteller",
+   "text": "What does every animal need to drink?",
+   "where": "food game: question, or the kind word for a wrong pick, or the praise for the right one"
+  },
+  {
+   "id": "r05.edu.34",
+   "speaker": "Storyteller",
+   "text": "Salt would make them thirstier!",
+   "where": "food game: question, or the kind word for a wrong pick, or the praise for the right one"
+  },
+  {
+   "id": "r05.edu.35",
+   "speaker": "Storyteller",
+   "text": "Pebbles are not a drink. What fills the trough?",
+   "where": "food game: question, or the kind word for a wrong pick, or the praise for the right one"
+  },
+  {
+   "id": "r05.edu.36",
+   "speaker": "Storyteller",
+   "text": "Yes! Every living thing needs water. God told Noah to store food for his family and all the animals (Genesis 6:21).",
+   "where": "food game: question, or the kind word for a wrong pick, or the praise for the right one"
+  }
+ ]
+}

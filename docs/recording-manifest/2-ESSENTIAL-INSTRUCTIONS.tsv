@@ -1,0 +1,32 @@
+suggested_id	speaker	exact_caption	mission	trigger
+r05.guide.01	Storyteller	The bundle of bedding is beside the door. Press the gold button to pick it up.	N03	mission text (takeHint)
+r05.guide.02	Storyteller	Look for the sheep picture 🐑 above a gate. Walk in through the open gate.	N03	mission text (carryHint)
+r05.guide.03	Storyteller	The bedding is for the sheep 🐑.	N03	mission text (wrong)
+r05.guide.04	Storyteller	Stand by the bundle in the sheep stall and press the gold button. Slide your finger over the floor to rake the straw.	N03	mission text (workHint)
+r05.guide.05	Storyteller	The bundle is waiting in the stall. Spread it when you are ready.	N03	mission text (later)
+r05.guide.06	Storyteller	A soft bed for the sheep!	N03	mission text (cheer)
+r05.guide.07	Storyteller	The empty trough is beside the door. Press the gold button to pick it up.	N03	mission text (takeHint)
+r05.guide.08	Storyteller	Look for the goat picture 🐐 above a gate. Walk in through the open gate.	N03	mission text (carryHint)
+r05.guide.09	Storyteller	The trough is for the goats 🐐.	N03	mission text (wrong)
+r05.guide.10	Storyteller	Stand by the trough in the goat stall and press the gold button. Press and hold to pour. Let go at the gold line.	N03	mission text (workHint)
+r05.guide.11	Storyteller	Full to the top!	N03	mission text (full)
+r05.guide.12	Storyteller	The trough is in its stall. Fill it when you are ready.	N03	mission text (later)
+r05.guide.13	Storyteller	Fresh water for the goats!	N03	mission text (cheer)
+r05.guide.14	Storyteller	The food bin is beside the door. Press the gold button to pick it up.	N03	mission text (takeHint)
+r05.guide.15	Storyteller	Which animal has no food yet? Look at the pictures above the gates: the deer 🦌.	N03	mission text (carryHint)
+r05.guide.16	Storyteller	Which stall has no food bin yet?	N03	mission text (wrong)
+r05.guide.17	Storyteller	Now the deer have a place for their food!	N03	mission text (cheer)
+r05.guide.18	Storyteller	Bundles of wood lie around the yard. Pick one up and carry it to the gold ring. Noah's sons will bring the rest.	N02	hint for a goal (read aloud when the goal appears, and on tapping the goal)
+r05.guide.19	Storyteller	Walk up the long ramp onto the ark. Two lanterns and a door sign mark the way in.	N03	hint for a goal (read aloud when the goal appears, and on tapping the goal)
+r05.guide.20	Storyteller	Shem is Noah's son. He is waiting just inside.	N03	hint for a goal (read aloud when the goal appears, and on tapping the goal)
+r05.guide.21	Storyteller	Talk to Shem. He wants to see what you did.	N03	hint for a goal (read aloud when the goal appears, and on tapping the goal)
+r05.guide.22	Storyteller	Walk to the animals beside the ark. They will follow you. Lead them up the long ramp to the door with two lanterns, then press the gold button.	N04	hint for a goal (read aloud when the goal appears, and on tapping the goal)
+r05.guide.23	Storyteller	Go down the stairs to the supplies deck. The list lies on the table in the middle. Stand next to it and press the gold button.	N05	hint for a goal (read aloud when the goal appears, and on tapping the goal)
+r05.guide.24	Storyteller	Go back up to the animal deck. Stand in the aisle in front of an open gate and press the gold button to close it. Shem will close the others.	N05	hint for a goal (read aloud when the goal appears, and on tapping the goal)
+r05.guide.25	Storyteller	Talk to Shem on the animal deck.	N05	hint for a goal (read aloud when the goal appears, and on tapping the goal)
+r05.guide.26	Storyteller	Shem is on the animal deck. Stand next to him and press the gold button.	N06	hint for a goal (read aloud when the goal appears, and on tapping the goal)
+r05.guide.27	Storyteller	Go up the stairs to the family deck. Noah is there with his family. Stand next to him and press the gold button.	N06	hint for a goal (read aloud when the goal appears, and on tapping the goal)
+r05.guide.28	Storyteller	Sheep feel safest close together. A calm voice and a gentle hand help them settle.	N06	learning card after comforting the sheep: the fact line
+r05.guide.29	Storyteller	You were gentle and kind.	N06	learning card after comforting the sheep: praise for the right answer
+r05.guide.30	Storyteller	Stand by the supply list and press the gold button. Ham and Japheth will carry everything to the shelves.	N05	"hint for the goal ""read the supply list"""
+r05.guide.31	Storyteller	Stand in the aisle by the sheep stall 🐑 and press the gold button once, gently.	N06	"hint for the goal ""Comfort the sheep"""

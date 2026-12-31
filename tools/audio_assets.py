@@ -14,6 +14,7 @@ PACK2 = set(json.load(open(os.path.join(SRC, 'pack02.manifest.patch.json')))['en
 PACK3 = set(json.load(open(os.path.join(SRC, 'pack03.manifest.patch.json')))['entries']) if os.path.exists(os.path.join(SRC, 'pack03.manifest.patch.json')) else set()   # Audio Pack 03: 159 voice clips and 8 resident-animal sounds, every one a candidate
 import glob as _glob
 LATER = set()
+AUDITION_DRAFTS = {'draft.book.n05', 'draft.book.n07', 'draft.book.n08'}   # v0.46.1: whole-page storybook recordings whose words equal the page as it reads now; shipped as candidates so they can be auditioned (the N06 draft is left out: its words differ)
 for _f in sorted(_glob.glob(os.path.join(SRC, 'pack[0-9][0-9].manifest.patch.json'))):   # Pack 04 onwards: same rule as Pack 03, every clip a candidate until approved.json names it
     if int(os.path.basename(_f)[4:6]) >= 4: LATER |= set(json.load(open(_f, encoding='utf-8'))['entries'])
     if int(os.path.basename(_f)[4:6]) >= 4: PACK3 |= set(json.load(open(_f, encoding='utf-8'))['entries'])
@@ -23,11 +24,11 @@ def config(base):
     m = json.load(open(os.path.join(SRC, 'manifest.json'))); ent = {}; skipped = []
     for k, e in m['entries'].items():
         if not e.get('path') or e.get('status') != 'draft_recorded': skipped.append((k, 'no recording')); continue
-        if (e.get('draft_script') or k.startswith('draft.')) and k not in PACK3: skipped.append((k, 'draft script, not approved')); continue   # Pack 03's clips are all marked draft: they ship, but only as candidates (below), so they can be listened to on the grown-ups page
+        if (e.get('draft_script') or k.startswith('draft.')) and k not in PACK3 and k not in AUDITION_DRAFTS: skipped.append((k, 'draft script, not approved')); continue   # Pack 03's clips are all marked draft: they ship, but only as candidates (below), so they can be listened to on the grown-ups page
         if k in NOT_YET: skipped.append((k, 'scene not built yet')); continue
         if k in REJECTED: skipped.append((k, 'rejected after listening')); continue
         ent[k] = {'t': e['type'], 'p': e['path'], 'd': e.get('duration') or 0}
-        if (k in PACK2 or k in PACK3) and k not in APPROVED: ent[k]['c'] = 1
+        if (k in PACK2 or k in PACK3 or k in AUDITION_DRAFTS) and k not in APPROVED: ent[k]['c'] = 1
         if ent[k].get('c') and any(k.startswith(pre) for pre in TESTING): ent[k]['on'] = 1          # a candidate that plays in the game for everyone while it is being tested; still listed to be judged          # candidate: ships for the audition list only; not used in play until approved
         if e.get('text'): ent[k]['x'] = e['text'][:90] if k not in PACK3 else e['text']          # the whole caption for Pack 03, so each clip can be checked word for word while listening
         if e.get('speaker'): ent[k]['w'] = e['speaker']

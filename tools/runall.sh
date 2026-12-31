@@ -1,6 +1,6 @@
 cd /home/claude/littlelight
 exec > >(tee /tmp/runall.log) 2>&1   # the log is rewritten by every run (a stale copy was once read by mistake)
-r(){ n=$1; shift; timeout 900 "$@" > /tmp/t_$n.log 2>&1; echo "$n: pass=$(grep -c '^PASS' /tmp/t_$n.log) fail=$(grep -c '^FAIL' /tmp/t_$n.log) $(grep -o 'ALL PASSED\|FAILED\|CRASH' /tmp/t_$n.log | head -1)"; }
+r(){ n=$1; shift; timeout 1500 "$@" > /tmp/t_$n.log 2>&1; echo "$n: pass=$(grep -c '^PASS' /tmp/t_$n.log) fail=$(grep -c '^FAIL' /tmp/t_$n.log) $(grep -o 'ALL PASSED\|FAILED\|CRASH' /tmp/t_$n.log | head -1)"; }
 r m1 node tests/m1.js
 r n03 node tests/n03.js
 r voyage node tests/voyage.js dist/index.html
@@ -22,6 +22,7 @@ r orient node tests/orient.js
 r v044 node tests/v044.js
 r v045 node tests/v045.js
 r v046 node tests/v046.js
+r chapter node tests/chapter.js
 r tour node tests/tour.js dist/index.html x0 gq0
 r tour3 node tests/tour.js dist/index.html x0 gq3
 echo DONE

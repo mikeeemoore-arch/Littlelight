@@ -15,33 +15,11 @@ Shem	God told my father this day would come. We are safe inside.		caption	src/vo
 Shem	The sheep are a little frightened. Will you comfort them?		caption	src/voyage.js:n6Rain	no recording
 Shem	The animals may be a little frightened. Let us look after them.		caption	src/voyage.js:n6Rain	no recording
 Japheth	The ark is three hundred cubits long. A cubit is about as long as a grown-up's arm, from elbow to fingertips!		caption (greeting)	src/ark-residents.js:HOUSE	no recording
-Noah's wife	Welcome, little helper. I'm Noah's wife.		caption (greeting)	src/ark-residents.js:HOUSE	no recording
-Noah's wife	We are packing food for the journey. There will be room for everyone.		caption (greeting)	src/ark-residents.js:HOUSE	no recording
 Storyteller	The food can wait. Come back to the list when you like.		note, shown only (quiet)	src/ark-residents.js:foodQuiz	no recording
 Storyteller	Grain, fruit and water! Ham and Japheth carry it all to the shelves.		note, shown only (quiet)	src/ark-residents.js:foodQuiz	no recording
-Storyteller	⭐ Careful work! A gold star.		note, shown only (quiet)	src/game.js:activity	no recording
-Storyteller	Marked! Now saw along the line.		note, shown only (quiet)	src/game.js:benchWork	no recording
-Storyteller	A clean cut! Carry it to the wall.		note, shown only (quiet)	src/game.js:benchWork	no recording
-Storyteller	Noah's sons bring the other two bundles.		note, shown only (quiet)	src/game.js:contextRaw	no recording
-Storyteller	Sheep love clover. Take it to one!		note, shown only (quiet)	src/game.js:contextRaw	no recording
-Storyteller	Goats love hay. Show it to them!		note, shown only (quiet)	src/game.js:contextRaw	no recording
-Storyteller	The board went back to its bench.		note, shown only (quiet)	src/game.js:contextRaw	no recording
 Storyteller	Back to your real game.		note, shown only (quiet)	src/game.js:devExit	no recording
-Storyteller	The board is resting in place. Hammer the pegs when you are ready.		note, shown only (quiet)	src/game.js:hammerPegs	no recording
-Storyteller	Noah lifts the two beams on top.		note, shown only (quiet)	src/game.js:hammerPegs	no recording
-Storyteller	The rope is still in your hands. Try again when you like.		note, shown only (quiet)	src/game.js:measureWithNoah	no recording
-Storyteller	Fed and petted. This sheep trusts you!		note, shown only (quiet)	src/game.js:petAnimal	no recording
-Storyteller	Yum! Now give it a pat.		note, shown only (quiet)	src/game.js:petAnimal	no recording
-Storyteller	This sheep trusts you now!		note, shown only (quiet)	src/game.js:petAnimal	no recording
-Storyteller	It likes that. It would love some clover too.		note, shown only (quiet)	src/game.js:petAnimal	no recording
-Storyteller	Look around! The ark is far ahead, and the meadow is full of life.		note, shown only (quiet)	src/game.js:play	no recording
 Storyteller	There you go. Everything you did is saved.		note, shown only (quiet)	src/game.js:rescue	no recording
 Storyteller	The valley art did not load on this device.		note, shown only (quiet)	src/game.js:start	no recording
-Storyteller	The goats smell the hay! They will follow you.		note, shown only (quiet)	src/game.js:updAnimals	no recording
-Storyteller	The goats stopped. They follow the hay.		note, shown only (quiet)	src/game.js:updAnimals	no recording
-Storyteller	Goats are curious. It will come right back!		note, shown only (quiet)	src/game.js:updAnimals	no recording
-Storyteller	Too fast! Walk slowly near the deer.		note, shown only (quiet)	src/game.js:updAnimals	no recording
-Storyteller	🤫 Shh… walk softly. Do not run.		note, shown only (quiet)	src/game.js:updOutside	no recording
 Storyteller	It went back to its place by the stairs.		note, shown only (quiet)	src/interior.js:inContext	no recording
 Storyteller	The lookout is for later. Noah will go up when the rain has stopped.		note, shown only (quiet)	src/interior.js:inContext	no recording
 Storyteller	The door is shut. Everyone is safe inside while the water is high.		note, shown only (quiet)	src/interior.js:inContext	no recording
@@ -59,10 +37,6 @@ Storyteller	The basket is safe on its rack. Now visit the family, up the stairs.
 Storyteller	The trough is still empty. Fill it when you are ready.		note, shown only (quiet)	src/voyage.js:n6Water	no recording
 Storyteller	! They know the way to their meadow.		note, shown only (quiet)	src/voyage.js:n8Auto	no recording
 Storyteller	It went back to where it was.		note, shown only (quiet)	src/voyage.js:voyContext	no recording
-Storyteller	A measuring rope! Noah will want this.		note, spoken	src/game.js:contextRaw	no recording
-Storyteller	The tall boards are all in. Try a short beam.		note, spoken	src/game.js:fit	no recording
-Storyteller	Both beams are in. Try a tall board.		note, spoken	src/game.js:fit	no recording
-Storyteller	Both rabbits are snug in their pen!		note, spoken	src/game.js:penDone	no recording
 Storyteller	Leave test mode first.		note, spoken	src/game.js:replay	no recording
 Storyteller	Fresh start!		note, spoken	src/game.js:restoreCode	no recording
 Storyteller	This rabbit trusts you now. You can pet it!		note, spoken	src/game.js:updAnimals	no recording
@@ -99,36 +73,16 @@ Storyteller	Salt would make them thirstier!		other text (hint, label or help; ma
 Storyteller	Pebbles are not a drink. What fills the trough?		other text (hint, label or help; may not be spoken)	src/ark-residents.js:quiz	no recording
 Storyteller	Yes! Every living thing needs water. God told Noah to store food for his family and all the animals (Genesis 6:21).		other text (hint, label or help; may not be spoken)	src/ark-residents.js:quiz	no recording
 Storyteller	Pass the original GLTFLoader result and your existing THREE namespace.		other text (hint, label or help; may not be spoken)	src/environment-motion.js:installValleyMotion	no recording
-Storyteller	Make a friend in the meadow, meet Noah, and measure a board with his rope.		other text (hint, label or help; may not be spoken)	src/game.js:closeScreen	no recording
-Storyteller	Bring wood, then measure, saw, carry, fit and hammer the door wall together.		other text (hint, label or help; may not be spoken)	src/game.js:closeScreen	no recording
-Storyteller	Go inside the ark and get three stalls ready: bedding, water and a food bin.		other text (hint, label or help; may not be spoken)	src/game.js:closeScreen	no recording
-Storyteller	Win the trust of the sheep, the goats and the deer, lead each pair to the ark, and take them aboard.		other text (hint, label or help; may not be spoken)	src/game.js:closeScreen	no recording
-Storyteller	Read the supply list, choose what the animals eat, and close the stall gates.		other text (hint, label or help; may not be spoken)	src/game.js:closeScreen	no recording
-Storyteller	The rain begins. Comfort the sheep, then visit Noah's family, who look after everything else.		other text (hint, label or help; may not be spoken)	src/game.js:closeScreen	no recording
-Storyteller	From the lookout: the water mark, a floating branch, and the raven and the dove. Then put the clues in order.		other text (hint, label or help; may not be spoken)	src/game.js:closeScreen	no recording
-Storyteller	Lead the animals out onto dry land, plant a seedling, and climb the hill to Noah.		other text (hint, label or help; may not be spoken)	src/game.js:closeScreen	no recording
 Storyteller	\n⚠ SOFTWARE DRAWING: no graphics chip is in use here. Frame rates on this screen say nothing about phones or tablets.		other text (hint, label or help; may not be spoken)	src/game.js:devStats	no recording
 Storyteller	Nothing of this kind in this build.		other text (hint, label or help; may not be spoken)	src/game.js:drawAudition	no recording
 Storyteller	""". Use ""Copy my choices"" to send them."		other text (hint, label or help; may not be spoken)	src/game.js:drawAudition	no recording
 Storyteller	Nothing new in this group: these are already in the game.		other text (hint, label or help; may not be spoken)	src/game.js:drawAudition	no recording
 Storyteller	Sound is switched off, or this file did not load.		other text (hint, label or help; may not be spoken)	src/game.js:drawAudition	no recording
-Storyteller	The story is retold from Genesis 6. The helping activities are imagined for this game.		other text (hint, label or help; may not be spoken)	src/game.js:drawBook	no recording
-Storyteller	""" again. Your own game is waiting, just as you left it."		other text (hint, label or help; may not be spoken)	src/game.js:drawBook	no recording
-Storyteller	▲ is you. The gold ring is where your next goal is.		other text (hint, label or help; may not be spoken)	src/game.js:drawBook	no recording
-Storyteller	▲ is you. The gold ring is where your next goal is. ✨ are little lights you have found.		other text (hint, label or help; may not be spoken)	src/game.js:drawBook	no recording
-Storyteller	You stood on the deck of the ark!		other text (hint, label or help; may not be spoken)	src/game.js:drawBook	no recording
-Storyteller	? ? ? Somewhere high up, past the river…		other text (hint, label or help; may not be spoken)	src/game.js:drawBook	no recording
-Storyteller	The shy forest rabbits trust you.		other text (hint, label or help; may not be spoken)	src/game.js:drawBook	no recording
-Storyteller	? ? ? Someone shy lives in the forest to the east…		other text (hint, label or help; may not be spoken)	src/game.js:drawBook	no recording
-Storyteller	Soft and woolly. They love clover and follow whoever has some.		other text (hint, label or help; may not be spoken)	src/game.js:drawBook	no recording
-Storyteller	Curious and playful. Pet one and they follow, as long as you walk calmly.		other text (hint, label or help; may not be spoken)	src/game.js:drawBook	no recording
-Storyteller	Very shy. Stand still and let them decide to trust you.		other text (hint, label or help; may not be spoken)	src/game.js:drawBook	no recording
-Storyteller	Shy and quick. Stand very still and they will come to trust you.		other text (hint, label or help; may not be spoken)	src/game.js:drawBook	no recording
-Storyteller	Gentle birds that flutter away when you come close.		other text (hint, label or help; may not be spoken)	src/game.js:drawBook	no recording
-Storyteller	They dance over the flowers all across the valley.		other text (hint, label or help; may not be spoken)	src/game.js:drawBook	no recording
-Storyteller	Visit the animals in their meadows, the seedling and the little ark on the hill, or go back inside the ark. You can play any part again from the storybook.		other text (hint, label or help; may not be spoken)	src/game.js:goalRaw	no recording
+Storyteller	The story is retold from Genesis 6–9. The helping activities are imagined for this game.		other text (hint, label or help; may not be spoken)	src/game.js:drawBook1	no recording
+Storyteller	""" again. Your own game is waiting, just as you left it."		other text (hint, label or help; may not be spoken)	src/game.js:drawBook1	no recording
+Storyteller	Curious and playful. Pet one and they follow, as long as you walk calmly.		other text (hint, label or help; may not be spoken)	src/game.js:drawBook1	no recording
+Storyteller	Very shy. Stand still and let them decide to trust you.		other text (hint, label or help; may not be spoken)	src/game.js:drawBook1	no recording
 Storyteller	You did everything! More is coming.		other text (hint, label or help; may not be spoken)	src/game.js:goalRaw	no recording
-Storyteller	A cubit is from your elbow to your fingertips.		other text (hint, label or help; may not be spoken)	src/game.js:measureWithNoah	no recording
 Storyteller	That does not look like a Little Light backup code.		other text (hint, label or help; may not be spoken)	src/game.js:restoreCode	no recording
 Storyteller	That code is damaged or incomplete.		other text (hint, label or help; may not be spoken)	src/game.js:restoreCode	no recording
 Storyteller	That code is not a saved game this version can open.		other text (hint, label or help; may not be spoken)	src/game.js:restoreCode	no recording
@@ -154,9 +108,6 @@ Storyteller	This one is marked already. It just needs sawing.		other text (hint,
 Storyteller	I cut this one for you. Take it to the wall.		other text (hint, label or help; may not be spoken)	src/missions/noah.js:top level	no recording
 Storyteller	A short beam this time: three cubits.		other text (hint, label or help; may not be spoken)	src/missions/noah.js:top level	no recording
 Storyteller	The last beam is ready.		other text (hint, label or help; may not be spoken)	src/missions/noah.js:top level	no recording
-Storyteller	Sheep trust you once they are fed and petted.		other text (hint, label or help; may not be spoken)	src/missions/noah.js:top level	no recording
-Storyteller	Goats follow anyone holding hay. They wander off to look at things, then come back.		other text (hint, label or help; may not be spoken)	src/missions/noah.js:top level	no recording
-Storyteller	Deer are shy. Walk up slowly and stay near until the hearts fill.		other text (hint, label or help; may not be spoken)	src/missions/noah.js:top level	no recording
 Storyteller	The bundle of bedding is beside the door. Press the gold button to pick it up.		other text (hint, label or help; may not be spoken)	src/missions/noah.js:top level	no recording
 Storyteller	Look for the sheep picture 🐑 above a gate. Walk in through the open gate.		other text (hint, label or help; may not be spoken)	src/missions/noah.js:top level	no recording
 Storyteller	The bedding is for the sheep 🐑.		other text (hint, label or help; may not be spoken)	src/missions/noah.js:top level	no recording
@@ -198,47 +149,27 @@ Storyteller	Stand in the aisle by the sheep stall 🐑 and press the gold button
 Storyteller	Stand in the aisle by the goat stall 🐐 and press the gold button. Hold to pour, and let go at the line.		other text (hint, label or help; may not be spoken)	src/voyage.js:n6Step	no recording
 Storyteller	Stand in the aisle by the deer stall 🦌 and press the gold button.		other text (hint, label or help; may not be spoken)	src/voyage.js:n6Step	no recording
 Storyteller	What did we see first? Tap the pictures in order.		other text (hint, label or help; may not be spoken)	src/voyage.js:n7Sort	no recording
-Storyteller	Water mark, branch, dove. The water is going down!		other text (hint, label or help; may not be spoken)	src/voyage.js:n7Sort	no recording
-Storyteller	Yes! What came next?		other text (hint, label or help; may not be spoken)	src/voyage.js:n7Sort	no recording
-Storyteller	Not that one yet. Think back: what did we look at before?		other text (hint, label or help; may not be spoken)	src/voyage.js:n7Sort	no recording
-Storyteller	Stand at the left of the window, by the 💧 picture, and press the gold button.		other text (hint, label or help; may not be spoken)	src/voyage.js:n7Step	no recording
-Storyteller	Stand at the middle of the window, by the 🌿 picture, and press the gold button.		other text (hint, label or help; may not be spoken)	src/voyage.js:n7Step	no recording
-Storyteller	Stand at the right of the window, by the 🕊️ picture, next to Noah, and press the gold button.		other text (hint, label or help; may not be spoken)	src/voyage.js:n7Step	no recording
 Storyteller	Go to the table with the 🧩 picture and press the gold button. Tap the pictures in the order we saw them.		other text (hint, label or help; may not be spoken)	src/voyage.js:n7Step	no recording
-Storyteller	The wooden brace is by the stool. Stand next to it and press the gold button.		other text (hint, label or help; may not be spoken)	src/voyage.js:n7Step	no recording
-Storyteller	The other animals come down the ramp by themselves. They know the way. Watch them go, or walk with them.		other text (hint, label or help; may not be spoken)	src/voyage.js:n8Step	no recording
-Storyteller	Walk to the patch of soft earth and press the gold button.		other text (hint, label or help; may not be spoken)	src/voyage.js:n8Step	no recording
-Storyteller	Noah is standing on the little hill. Walk up to him and press the gold button.		other text (hint, label or help; may not be spoken)	src/voyage.js:n8Step	no recording
+Storyteller	Warm light shines through the windows of the wooden ark as it floats safely in the rain.		other text (hint, label or help; may not be spoken)	src/voyage.js:voyContext	no recording
 Storyteller	Meet Noah and bring him his measuring rope.		storybook page	src/game.js:PAGES	no recording
 Storyteller	Long ago there lived a man named Noah. Noah was a good man, and he walked with God.		storybook page	src/game.js:PAGES	no recording
 Storyteller	The world had gone wrong. People were hurting each other, and it made God very sad.		storybook page	src/game.js:PAGES	no recording
 Storyteller	God told Noah that a great flood was coming, and to build an ark. An ark is a giant boat. It would keep Noah, his family and the animals safe.		storybook page	src/game.js:PAGES	no recording
-Storyteller	Finish the door wall and show Noah.		storybook page	src/game.js:PAGES	no recording
 Storyteller	God told Noah just how to build the ark. Make it out of gopher wood. Make rooms inside. Cover it with pitch, inside and out.		storybook page	src/game.js:PAGES	no recording
 Storyteller	Make it 300 cubits long, 50 cubits wide and 30 cubits high. A cubit is about as long as a grown-up's arm, from elbow to fingertips. That is longer than a football field, and the ark in this valley is that big!		storybook page	src/game.js:PAGES	no recording
 Storyteller	Give it a roof, three decks, and a door in the side.		storybook page	src/game.js:PAGES	no recording
-Storyteller	Get three stalls ready inside the ark.		storybook page	src/game.js:PAGES	no recording
 Storyteller	The ark needed room for Noah's family and for living creatures.		storybook page	src/game.js:PAGES	no recording
 Storyteller	Noah made preparations for them, including food for the journey.		storybook page	src/game.js:PAGES	no recording
 Storyteller	In our adventure, we help make the animals comfortable.		storybook page	src/game.js:PAGES	no recording
-Storyteller	Bring the sheep, goats and deer to the ark.		storybook page	src/game.js:PAGES	no recording
 Storyteller	God said that two of every kind of animal would come to Noah, a male and a female, to be kept alive.		storybook page	src/game.js:PAGES	no recording
 Storyteller	God told Noah to bring every kind of food too, for his family and for the animals.		storybook page	src/game.js:PAGES	no recording
 Storyteller	Noah did everything just as God told him.		storybook page	src/game.js:PAGES	no recording
-Storyteller	Choose what the animals eat, then close the gates.		storybook page	src/game.js:PAGES	no recording
 Storyteller	Noah was told to gather food for the journey.		storybook page	src/game.js:PAGES	no recording
 Storyteller	Preparing takes patience and teamwork.		storybook page	src/game.js:PAGES	no recording
 Storyteller	In our adventure, every basket and water jug has a place.		storybook page	src/game.js:PAGES	no recording
-Storyteller	Look after the animals while it rains, then visit the family.		storybook page	src/game.js:PAGES	no recording
-Storyteller	The rain came, and the flood covered the land.		storybook page	src/game.js:PAGES	no recording
-Storyteller	Noah, his family and the animals aboard were kept safe.		storybook page	src/game.js:PAGES	no recording
-Storyteller	They waited while the waters covered the land.		storybook page	src/game.js:PAGES	no recording
-Storyteller	The Bible describes a terrible loss of life outside the ark. Noah, his family, and the animals aboard were kept safe.		storybook page	src/game.js:PAGES	no recording
-Storyteller	Watch from the lookout with Noah.		storybook page	src/game.js:PAGES	no recording
 Storyteller	Noah opened a window and sent out a raven. Later he sent a dove, but it came back because it could not find a place to rest.		storybook page	src/game.js:PAGES	no recording
 Storyteller	After waiting, he sent it again. This time it returned with a fresh olive leaf.		storybook page	src/game.js:PAGES	no recording
 Storyteller	Noah waited again. The dove went out and did not return. Noah knew the waters were going down.		storybook page	src/game.js:PAGES	no recording
-Storyteller	Lead the animals out and climb the hill to Noah.		storybook page	src/game.js:PAGES	no recording
 Storyteller	When it was time, Noah, his family and the animals came out of the ark.		storybook page	src/game.js:PAGES	no recording
 Storyteller	God made a covenant with Noah and every living creature. The rainbow was a sign of that promise.		storybook page	src/game.js:PAGES	no recording
 Storyteller	In our adventure, we plant a little seedling to remember hope and new beginnings.		storybook page	src/game.js:PAGES	no recording
@@ -269,6 +200,8 @@ Storyteller	Somewhere, the tops of the trees must be near.	p03.land.trees	captio
 Ham	I'm Ham, Noah's son. We're getting things ready together.	p03.house.ham.1	caption (greeting)	src/ark-residents.js:HOUSE	candidate, off
 Ham	There is a lot of wood to carry. Thank you for helping my father!	p03.house.ham.2	caption (greeting)	src/ark-residents.js:HOUSE	candidate, off
 Japheth	I'm Japheth, Noah's son. We're helping our family prepare.	p03.house.japheth.1	caption (greeting)	src/ark-residents.js:HOUSE	candidate, off
+Noah's wife	Welcome, little helper. I'm Noah's wife.	p04.wife.hello	caption (greeting)	src/ark-residents.js:HOUSE	candidate, off
+Noah's wife	We are packing food for the journey. There will be room for everyone.	p04.wife.food	caption (greeting)	src/ark-residents.js:HOUSE	candidate, off
 Shem's wife	I'm Shem's wife.	p03.house.shemwife.1	caption (greeting)	src/ark-residents.js:HOUSE	candidate, off
 Shem's wife	Shem is inside, making the stalls ready for the animals.	p03.house.shemwife.2	caption (greeting)	src/ark-residents.js:HOUSE	candidate, off
 Ham's wife	I'm Ham's wife.	p03.house.hamwife.1	caption (greeting)	src/ark-residents.js:HOUSE	candidate, off
@@ -422,8 +355,32 @@ Storyteller	Goat	p03.edu.meet.sheep.match.option.goat	education card (converted,
 Storyteller	Sheep	p03.edu.meet.sheep.match.option.sheep	education card (converted, not offered in play)	assets/refinement-07/education/quiz-content.json:meet.sheep.match.option.sheep	candidate, off
 Storyteller	Which animal is the same kind as the sheep?	p03.edu.meet.sheep.match.question	education card (converted, not offered in play)	assets/refinement-07/education/quiz-content.json:meet.sheep.match.question	candidate, off
 Storyteller	Yes! A pair is two of the same kind.	p03.edu.meet.elephant.match.success	education card (converted, not offered in play)	assets/refinement-07/education/quiz-content.json:meet.sheep.match.success	candidate, off
+Storyteller	⭐ Careful work! A gold star.	p04.yard.star	note, shown only (quiet)	src/game.js:activity	candidate, off
+Storyteller	Marked! Now saw along the line.	p04.yard.mark	note, shown only (quiet)	src/game.js:benchWork	candidate, off
+Storyteller	A clean cut! Carry it to the wall.	p04.yard.cut	note, shown only (quiet)	src/game.js:benchWork	candidate, off
+Storyteller	Noah's sons bring the other two bundles.	p04.yard.team	note, shown only (quiet)	src/game.js:contextRaw	candidate, off
+Storyteller	Sheep love clover. Take it to one!	p04.valley.clover	note, shown only (quiet)	src/game.js:contextRaw	candidate, off
+Storyteller	Goats love hay. Show it to them!	p04.valley.hay	note, shown only (quiet)	src/game.js:contextRaw	candidate, off
+Storyteller	The board went back to its bench.	p04.yard.return	note, shown only (quiet)	src/game.js:contextRaw	candidate, off
+Storyteller	The board is resting in place. Hammer the pegs when you are ready.	p04.yard.pegs	note, shown only (quiet)	src/game.js:hammerPegs	candidate, off
+Storyteller	Noah lifts the two beams on top.	p04.yard.beams	note, shown only (quiet)	src/game.js:hammerPegs	candidate, off
+Storyteller	The rope is still in your hands. Try again when you like.	p04.yard.again	note, shown only (quiet)	src/game.js:measureWithNoah	candidate, off
+Storyteller	Fed and petted. This sheep trusts you!	p04.valley.sheep	note, shown only (quiet)	src/game.js:petAnimal	candidate, off
+Storyteller	Yum! Now give it a pat.	p04.valley.pat	note, shown only (quiet)	src/game.js:petAnimal	candidate, off
+Storyteller	This sheep trusts you now!	p04.valley.trust	note, shown only (quiet)	src/game.js:petAnimal	candidate, off
+Storyteller	It likes that. It would love some clover too.	p04.valley.more	note, shown only (quiet)	src/game.js:petAnimal	candidate, off
+Storyteller	Look around! The ark is far ahead, and the meadow is full of life.	p04.valley.meet	note, shown only (quiet)	src/game.js:play	candidate, off
+Storyteller	The goats smell the hay! They will follow you.	p04.valley.follow	note, shown only (quiet)	src/game.js:updAnimals	candidate, off
+Storyteller	The goats stopped. They follow the hay.	p04.valley.stop	note, shown only (quiet)	src/game.js:updAnimals	candidate, off
+Storyteller	Goats are curious. It will come right back!	p04.valley.wait	note, shown only (quiet)	src/game.js:updAnimals	candidate, off
+Storyteller	Too fast! Walk slowly near the deer.	p04.valley.deer	note, shown only (quiet)	src/game.js:updAnimals	candidate, off
+Storyteller	🤫 Shh… walk softly. Do not run.	p04.valley.shh	note, shown only (quiet)	src/game.js:updOutside	candidate, off
 Storyteller	Every animal is out on dry land!	p03.promise.animals	note, shown only (quiet)	src/voyage.js:n8Free	candidate, off
 Storyteller	A little seedling, for hope and new beginnings.	p03.promise.seedling	note, shown only (quiet)	src/voyage.js:n8Plant	candidate, off
+Storyteller	A measuring rope! Noah will want this.	p04.yard.rope	note, spoken	src/game.js:contextRaw	candidate, off
+Storyteller	The tall boards are all in. Try a short beam.	p04.yard.short	note, spoken	src/game.js:fit	candidate, off
+Storyteller	Both beams are in. Try a tall board.	p04.yard.tall	note, spoken	src/game.js:fit	candidate, off
+Storyteller	Both rabbits are snug in their pen!	p04.find.pen	note, spoken	src/game.js:penDone	candidate, off
 Storyteller	🦌 The deer trust you. They will follow you now.	guide.deer.trust	note, spoken	src/game.js:updAnimals	candidate, off
 Storyteller	🐇 The rabbits trust you now! They will hop along behind you.	guide.rabbit.trust	note, spoken	src/game.js:updAnimals	candidate, off
 Storyteller	Shh… rabbits are shy. Come close, then stand very still.	guide.rabbit.hint	note, spoken	src/game.js:updAnimals	candidate, off
@@ -444,7 +401,30 @@ Storyteller	That is a swan. It has a long curved neck.	p03.edu.meet.duck.match.h
 Storyteller	What do sheep love to eat?	p03.edu.food.sheep.question	other text (hint, label or help; may not be spoken)	src/ark-residents.js:quiz	candidate, off
 Storyteller	Yes! Sheep graze on grass, and hay is dried grass.	p03.edu.food.sheep.success	other text (hint, label or help; may not be spoken)	src/ark-residents.js:quiz	candidate, off
 Storyteller	What does a giraffe reach for?	p03.edu.food.giraffe.question	other text (hint, label or help; may not be spoken)	src/ark-residents.js:quiz	candidate, off
+Storyteller	Make a friend in the meadow, meet Noah, and measure a board with his rope.	p04.n01.brief	other text (hint, label or help; may not be spoken)	src/game.js:closeScreen	candidate, off
+Storyteller	Bring wood, then measure, saw, carry, fit and hammer the door wall together.	p04.n02.brief	other text (hint, label or help; may not be spoken)	src/game.js:closeScreen	candidate, off
+Storyteller	Go inside the ark and get three stalls ready: bedding, water and a food bin.	p04.n03.brief	other text (hint, label or help; may not be spoken)	src/game.js:closeScreen	candidate, off
+Storyteller	Win the trust of the sheep, the goats and the deer, lead each pair to the ark, and take them aboard.	p04.n04.brief	other text (hint, label or help; may not be spoken)	src/game.js:closeScreen	candidate, off
+Storyteller	Read the supply list, choose what the animals eat, and close the stall gates.	p04.n05.brief	other text (hint, label or help; may not be spoken)	src/game.js:closeScreen	candidate, off
+Storyteller	The rain begins. Comfort the sheep, then visit Noah's family, who look after everything else.	p04.n06.brief	other text (hint, label or help; may not be spoken)	src/game.js:closeScreen	candidate, off
+Storyteller	From the lookout: the water mark, a floating branch, and the raven and the dove. Then put the clues in order.	p04.n07.brief	other text (hint, label or help; may not be spoken)	src/game.js:closeScreen	candidate, off
+Storyteller	Lead the animals out onto dry land, plant a seedling, and climb the hill to Noah.	p04.n08.brief	other text (hint, label or help; may not be spoken)	src/game.js:closeScreen	candidate, off
+Storyteller	▲ is you. The gold ring is where your next goal is.	p04.guide.map	other text (hint, label or help; may not be spoken)	src/game.js:drawBook1	candidate, off
+Storyteller	▲ is you. The gold ring is where your next goal is. ✨ are little lights you have found.	p04.guide.lights	other text (hint, label or help; may not be spoken)	src/game.js:drawBook1	candidate, off
+Storyteller	You stood on the deck of the ark!	p04.book.deck	other text (hint, label or help; may not be spoken)	src/game.js:drawBook1	candidate, off
+Storyteller	? ? ? Somewhere high up, past the river…	p04.book.high	other text (hint, label or help; may not be spoken)	src/game.js:drawBook1	candidate, off
+Storyteller	The shy forest rabbits trust you.	p04.book.friends	other text (hint, label or help; may not be spoken)	src/game.js:drawBook1	candidate, off
+Storyteller	? ? ? Someone shy lives in the forest to the east…	p04.book.east	other text (hint, label or help; may not be spoken)	src/game.js:drawBook1	candidate, off
+Storyteller	Soft and woolly. They love clover and follow whoever has some.	p04.book.sheep	other text (hint, label or help; may not be spoken)	src/game.js:drawBook1	candidate, off
+Storyteller	Shy and quick. Stand very still and they will come to trust you.	p04.book.rabbits	other text (hint, label or help; may not be spoken)	src/game.js:drawBook1	candidate, off
+Storyteller	Gentle birds that flutter away when you come close.	p04.book.birds	other text (hint, label or help; may not be spoken)	src/game.js:drawBook1	candidate, off
+Storyteller	They dance over the flowers all across the valley.	p04.book.wings	other text (hint, label or help; may not be spoken)	src/game.js:drawBook1	candidate, off
+Storyteller	Visit the animals in their meadows, the seedling and the little ark on the hill, or go back inside the ark. You can play any part again from the storybook.	p04.n08.free	other text (hint, label or help; may not be spoken)	src/game.js:goalRaw	candidate, off
+Storyteller	A cubit is from your elbow to your fingertips.	p04.n01.cubit	other text (hint, label or help; may not be spoken)	src/game.js:measureWithNoah	candidate, off
 Storyteller	The door wall is part of the ark now!	guide.wall.done	other text (hint, label or help; may not be spoken)	src/game.js:wallJoinsArk	candidate, off
+Storyteller	Sheep trust you once they are fed and petted.	p04.n04.sheep	other text (hint, label or help; may not be spoken)	src/missions/noah.js:top level	candidate, off
+Storyteller	Goats follow anyone holding hay. They wander off to look at things, then come back.	p04.n04.goat	other text (hint, label or help; may not be spoken)	src/missions/noah.js:top level	candidate, off
+Storyteller	Deer are shy. Walk up slowly and stay near until the hearts fill.	p04.n04.deer	other text (hint, label or help; may not be spoken)	src/missions/noah.js:top level	candidate, off
 Storyteller	Hold to pour. Let go at the line.	guide.pour	other text (hint, label or help; may not be spoken)	src/missions/noah.js:top level	candidate, off
 Storyteller	Fresh, cool water!	guide.waterfresh	other text (hint, label or help; may not be spoken)	src/missions/noah.js:top level	candidate, off
 Storyteller	Cut clean through!	guide.cut	other text (hint, label or help; may not be spoken)	src/systems/minigames.js:slide	candidate, off
@@ -459,6 +439,16 @@ Storyteller	In the evening it came back with a fresh olive leaf!	p03.land.leaf	o
 Storyteller	Noah waited seven days more.	p03.land.wait2	other text (hint, label or help; may not be spoken)	src/voyage.js:n6Show	candidate, off
 Storyteller	Noah sent the dove once more.	p03.land.dove3	other text (hint, label or help; may not be spoken)	src/voyage.js:n6Show	candidate, off
 Storyteller	This time it did not come back. The water was going down.	p03.land.dove3_gone	other text (hint, label or help; may not be spoken)	src/voyage.js:n6Show	candidate, off
+Storyteller	Water mark, branch, dove. The water is going down!	p04.n07.success	other text (hint, label or help; may not be spoken)	src/voyage.js:n7Sort	candidate, off
+Storyteller	Yes! What came next?	p04.n07.next	other text (hint, label or help; may not be spoken)	src/voyage.js:n7Sort	candidate, off
+Storyteller	Not that one yet. Think back: what did we look at before?	p04.n07.try	other text (hint, label or help; may not be spoken)	src/voyage.js:n7Sort	candidate, off
+Storyteller	Stand at the left of the window, by the 💧 picture, and press the gold button.	p04.n07.mark	other text (hint, label or help; may not be spoken)	src/voyage.js:n7Step	candidate, off
+Storyteller	Stand at the middle of the window, by the 🌿 picture, and press the gold button.	p04.n07.branch	other text (hint, label or help; may not be spoken)	src/voyage.js:n7Step	candidate, off
+Storyteller	Stand at the right of the window, by the 🕊️ picture, next to Noah, and press the gold button.	p04.n07.dove	other text (hint, label or help; may not be spoken)	src/voyage.js:n7Step	candidate, off
+Storyteller	The wooden brace is by the stool. Stand next to it and press the gold button.	p04.n07.brace	other text (hint, label or help; may not be spoken)	src/voyage.js:n7Step	candidate, off
+Storyteller	The other animals come down the ramp by themselves. They know the way. Watch them go, or walk with them.	p04.n08.exit	other text (hint, label or help; may not be spoken)	src/voyage.js:n8Step	candidate, off
+Storyteller	Walk to the patch of soft earth and press the gold button.	p04.n08.seed	other text (hint, label or help; may not be spoken)	src/voyage.js:n8Step	candidate, off
+Storyteller	Noah is standing on the little hill. Walk up to him and press the gold button.	p04.n08.hill	other text (hint, label or help; may not be spoken)	src/voyage.js:n8Step	candidate, off
 Storyteller	Rain fell, and the water rose.	p03.flood.calm1	story card	src/voyage.js:n6Rain	candidate, off
 Storyteller	Noah, his family and the animals were safe inside the ark.	p03.flood.calm2	story card	src/voyage.js:n6Rain	candidate, off
 Storyteller	Noah, his family and the animals went inside, and the door was shut.	p03.flood.card1	story card	src/voyage.js:n6Rain	candidate, off
@@ -472,6 +462,17 @@ Storyteller	God set a rainbow in the clouds as the sign of that promise.	p03.pro
 Storyteller	All eight pages are in your storybook.	p03.end.pages	story card	src/voyage.js:voyEnding	candidate, off
 Storyteller	A little wooden ark is yours to keep.	p03.end.keepsake	story card	src/voyage.js:voyEnding	candidate, off
 Storyteller	You can walk here as long as you like, or go back inside the ark.	p03.end.explore	story card	src/voyage.js:voyEnding	candidate, off
+Storyteller	Finish the door wall and show Noah.	p04.pages.two	storybook page	src/game.js:PAGES	candidate, off
+Storyteller	Get three stalls ready inside the ark.	p04.pages.three	storybook page	src/game.js:PAGES	candidate, off
+Storyteller	Bring the sheep, goats and deer to the ark.	p04.pages.four	storybook page	src/game.js:PAGES	candidate, off
+Storyteller	Choose what the animals eat, then close the gates.	p04.pages.five	storybook page	src/game.js:PAGES	candidate, off
+Storyteller	Look after the animals while it rains, then visit the family.	p04.pages.six	storybook page	src/game.js:PAGES	candidate, off
+Storyteller	The rain came, and the flood covered the land.	p04.pages.rain	storybook page	src/game.js:PAGES	candidate, off
+Storyteller	Noah, his family and the animals aboard were kept safe.	p04.pages.safe	storybook page	src/game.js:PAGES	candidate, off
+Storyteller	They waited while the waters covered the land.	p04.pages.wait	storybook page	src/game.js:PAGES	candidate, off
+Storyteller	The Bible describes a terrible loss of life outside the ark. Noah, his family, and the animals aboard were kept safe.	p04.pages.full	storybook page	src/game.js:PAGES	candidate, off
+Storyteller	Watch from the lookout with Noah.	p04.pages.seven	storybook page	src/game.js:PAGES	candidate, off
+Storyteller	Lead the animals out and climb the hill to Noah.	p04.pages.eight	storybook page	src/game.js:PAGES	candidate, off
 Storyteller	You finished every mission that is built so far! Keep exploring the valley. More of Noah's story is coming.	guide.m1_finished	caption	src/game.js:checkCheer	in use
 Noah	That is the last one! Come and show me.	N02.last	caption	src/game.js:hammerPegs	in use
 Noah	Four cubits. Just right! Now we can build.	N01.measured	caption	src/game.js:measureWithNoah	in use
