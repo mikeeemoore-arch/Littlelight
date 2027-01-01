@@ -11,14 +11,19 @@
    - Sound starts only after a real tap (unlock), stops when the page is hidden or the game is paused, and comes back with the ambience only. */
 window.LLS = window.LLS || {};
 (function () {
-  const A = { cfg: null, ctx: null, master: null, bus: {}, buf: new Map(), set: { on: true, speak: true, cand: false, vol: { voice: .85, sfx: .7, amb: .45, music: .3 } },
+  const A = { cfg: null, ctx: null, master: null, bus: {}, buf: new Map(), set: { on: true, speak: true, cand: false, alt: '', vol: { voice: .85, sfx: .7, amb: .45, music: .3 } },
     voice: null, token: 0, holds: new Map(), aud: null, audTok: 0, audSrc: null, loops: new Map(), last: new Map(), lastSlice: new Map(), fx: new Set(), log: [], paused: false, lastSay: { id: null, t: 0 }, onVoiceEnd: null, duck: 1, ambWant: {} };
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), now = () => (typeof performance !== 'undefined' ? performance.now() : Date.now()) / 1000;
   const plain = s => String(s).replace(/[^\w\s.,!?'’:;()\-–…]/g, '').replace(/\s+/g, ' ').trim();      // captions carry emoji and pictures; transcripts do not
   function raw(id) { const e = A.cfg && A.cfg.entries[id]; return e && e.p ? e : null }
   // A candidate (c:1) is a recording nobody has approved yet. It is never used in play: only in the audition list, or with the trial switch on.
-  function entry(id) { const e = raw(id); return e && (!e.c || e.on || A.set.cand || A.aud === id) ? e : null }   /* e.on: a candidate switched on for everyone while it is being tested (approved.json 'testing') */
-  function idFor(who, text) { if (!A.cfg) return null; const T = A.cfg.text, k = who + '|' + String(text).trim(); return T[k] || T[who + '|' + plain(text)] || null }
+  /* v0.47: an ALTERNATE take (e.a = its set, for example 'p05') is a second recording of a line. It is used only while the trial switch is on AND its set is the one chosen
+     (or while it is being auditioned). The trial switch alone never brings it in, so with the set not chosen everything resolves exactly as before. */
+  const altBad = new Set();
+  function entry(id) { const e = raw(id); if (e && e.a) return (A.set.cand && A.set.alt === e.a && !altBad.has(id)) || A.aud === id ? e : null; return e && (!e.c || e.on || A.set.cand || A.aud === id) ? e : null }   /* e.on: a candidate switched on for everyone while it is being tested (approved.json 'testing') */
+  function idFor0(who, text) { if (!A.cfg) return null; const T = A.cfg.text, k = who + '|' + String(text).trim(); return T[k] || T[who + '|' + plain(text)] || null }   // the catalogue: one recording per line
+  function altFor(who, text) { if (A.cfg && A.set.cand && A.set.alt && A.cfg.alt && A.cfg.alt[A.set.alt]) { const id = A.cfg.alt[A.set.alt][who + '|' + String(text).trim()]; if (id && entry(id)) return id } return null }
+  function idFor(who, text) { return altFor(who, text) || idFor0(who, text) }   // the chosen alternate set first, exact key only; on a miss, the catalogue as before
   function applyVol() { if (!A.ctx) return; const t = A.ctx.currentTime, v = A.set.vol; A.master.gain.setTargetAtTime(A.set.on ? 1 : 0, t, .05);
     A.bus.voice.gain.setTargetAtTime(clamp(v.voice, 0, 1), t, .05); A.bus.sfx.gain.setTargetAtTime(clamp(v.sfx, 0, 1), t, .05); A.bus.amb.gain.setTargetAtTime(clamp(v.amb, 0, 1) * A.duck, t, .12); A.bus.music.gain.setTargetAtTime(clamp(v.music, 0, 1), t, .05) }
   const PACKS = new Map(); function pack(f) { if (!PACKS.has(f)) { const q = fetch(A.cfg.base + f, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(r.status + ' ' + f); return r.arrayBuffer() }); q.catch(() => PACKS.delete(f)); PACKS.set(f, q) } return PACKS.get(f) }
@@ -37,18 +42,21 @@ window.LLS = window.LLS || {};
     unlock() { if (!A.cfg) return false; try { if (!A.ctx) { const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return false; A.ctx = new AC(); A.master = A.ctx.createGain(); A.master.connect(A.ctx.destination);
           for (const b of ['voice', 'sfx', 'amb', 'music']) { const g = A.ctx.createGain(); g.connect(A.master); A.bus[b] = g } applyVol() }
         if (!A.paused && A.ctx.state !== 'running') A.ctx.resume().catch(() => { }); return true } catch (e) { return false } },
-    settings(next) { if (next) { if (next.on != null) A.set.on = !!next.on; if (next.speak != null) A.set.speak = !!next.speak; if (next.vol) Object.assign(A.set.vol, next.vol); if (next.cand != null) A.set.cand = !!next.cand; if (!A.set.on || !A.set.speak) this.stopVoice(); applyVol() } return JSON.parse(JSON.stringify(A.set)) },
-    has(id) { return !!entry(id) }, idFor,
+    settings(next) { if (next) { if (next.on != null) A.set.on = !!next.on; if (next.speak != null) A.set.speak = !!next.speak; if (next.vol) Object.assign(A.set.vol, next.vol); if (next.cand != null) A.set.cand = !!next.cand; if (next.alt != null) A.set.alt = String(next.alt || ''); if (!A.set.on || !A.set.speak) this.stopVoice(); applyVol() } return JSON.parse(JSON.stringify(A.set)) },
+    has(id) { return !!entry(id) }, idFor, idFor0, get altSets() { return A.cfg && A.cfg.alt ? Object.keys(A.cfg.alt) : [] }, altKeys(set) { return A.cfg && A.cfg.alt && A.cfg.alt[set] ? Object.assign({}, A.cfg.alt[set]) : {} }, get altBad() { return [...altBad] },
     /* Speak a caption if (and only if) there is a recording of exactly that line by that speaker.
        opts: prio 0–3, explicit (the child pressed Listen or asked for a hint: plays even when automatic voices are off), id (a stable cue id, preferred over text).
        Returns { id, dur } when a recording will play, otherwise null. */
-    say(who, text, opts) { opts = opts || {}; const id = (opts.id && entry(opts.id) ? opts.id : null) || idFor(who, text), e = id && entry(id), cur = A.voice, prio = e && e.w && e.w !== 'Storyteller' ? Math.max(opts.prio || 0, 3) : opts.prio || 0;   // a character's own voice is dialogue, even when the words appear as a passing notice
+    say(who, text, opts) { opts = opts || {}; const id = altFor(who, text) || (opts.id && entry(opts.id) ? opts.id : null) || idFor0(who, text),   /* v0.47: the chosen alternate take comes first even when the game names a cue id (conversation lines do) */
+       e = id && entry(id), cur = A.voice, prio = e && e.w && e.w !== 'Storyteller' ? Math.max(opts.prio || 0, 3) : opts.prio || 0;   // a character's own voice is dialogue, even when the words appear as a passing notice
       if (!e) { A.log.push({ who, text: String(text), id: id || null, played: false, why: id ? 'no file' : 'no recording of this line' }); if (cur && prio >= cur.prio) endVoice(cur); return null }   // a new line of dialogue with no recording still ends the old one
       if (cur && cur.id === id && now() - cur.t0 < 1.5) return { id, dur: e.d };                                       // the same line asked for twice in a row (a caption and its toast)
       if (cur && cur.prio > prio) { A.log.push({ who, text: String(text), id, played: false, why: 'something more important was speaking' }); return null }
       if (!A.set.on || (!A.set.speak && !opts.explicit) || !A.ctx || A.paused) { A.log.push({ who, text: String(text), id, played: false, why: !A.ctx ? 'sound not started yet' : 'voices are off' }); if (cur && prio >= cur.prio) endVoice(cur); return null }
       if (cur) endVoice(cur); const v = { id, prio, t0: now(), src: null, done: false }; A.voice = v; A.duck = .4; applyVol(); A.log.push({ who, text: String(text), id, played: true });
-      load(id).then(b => { if (v.done || A.voice !== v) return; const s = A.ctx.createBufferSource(); s.buffer = b; s.connect(A.bus.voice); s.onended = () => endVoice(v, true); v.src = s; s.start() }).catch(() => endVoice(v));
+      load(id).then(b => { if (v.done || A.voice !== v) return; const s = A.ctx.createBufferSource(); s.buffer = b; s.connect(A.bus.voice); s.onended = () => endVoice(v, true); v.src = s; s.start() }).catch(() => {
+        if (e.a && !altBad.has(id)) { altBad.add(id); A.log.push({ who, text: String(text), id, played: false, why: 'the trial take did not load: falling back to the earlier recording' }); const live = A.voice === v && !v.done; v.done = true; if (A.voice === v) { A.voice = null; A.duck = 1; applyVol() } if (live) LLS.audio.say(who, text, opts); return }   // an alternate take that cannot load steps aside for good this session; the line is asked for again the old way
+        endVoice(v) });
       return { id, dur: e.d } },
     /* every one-off effect that is sounding stops now (leaving a deck: an animal's call must not follow the child up the stairs) */
     stopFx() { A.fx.forEach(s => { try { s.stop() } catch (e) { } }); A.fx.clear() },

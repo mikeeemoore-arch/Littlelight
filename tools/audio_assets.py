@@ -39,9 +39,19 @@ def config(base):
         if k in LATER and ent[k].get('c'):
             pk = 'packs/' + k.split('.')[0] + '.pack'; n = os.path.getsize(os.path.join(SRC, ent[k]['p'])); ent[k]['k'] = [pk, off.get(pk, 0), n]; off[pk] = off.get(pk, 0) + n
     text = {k: v for k, v in m['exactTextIndex'].items() if v in ent}
+    # v0.47: alternate voice sets (Pack 05: Noah 2, Shem 1). Kept OUT of the catalogue index: the same speaker|caption may already have a recording, which stays the fallback.
+    # Each take is a candidate marked with its set ('a'); the game uses it only with the trial switch on AND that set chosen. One bundle per set.
+    alt = {}
+    for f in sorted(_glob.glob(os.path.join(SRC, 'pack[0-9][0-9].alt.patch.json'))):
+        name = 'p' + os.path.basename(f)[4:6]; pj = json.load(open(f, encoding='utf-8')); idx = {}; o = 0
+        for k in sorted(pj['entries']):
+            e = pj['entries'][k]; assert k not in ent, ('alternate id clashes with the catalogue', k); n = os.path.getsize(os.path.join(SRC, e['path']))
+            ent[k] = {'t': 'voice', 'p': e['path'], 'd': round(e.get('duration', 0), 2), 'c': 1, 'a': name, 'x': e['text'], 'w': e['speaker'], 'k': ['packs/' + name + '.alt.pack', o, n]}; o += n
+        for t, k in pj['exactTextIndex'].items(): idx[t] = k
+        alt[name] = idx
     sl = json.load(open(os.path.join(SRC, 'slices.json'))); sl.pop('_note', None)
     w = json.load(open(os.path.join(R, 'assets/world/world-placement.json')))
-    return {'base': base, 'entries': ent, 'text': text, 'slices': {k: v for k, v in sl.items() if k in ent}, 'roads': w.get('roads', [])}, skipped
+    return {'base': base, 'entries': ent, 'text': text, 'alt': alt, 'slices': {k: v for k, v in sl.items() if k in ent}, 'roads': w.get('roads', [])}, skipped
 
 def files():
     """relative path -> absolute path of every audio file that ships"""

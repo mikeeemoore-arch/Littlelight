@@ -10,7 +10,7 @@ let fails=0;const ok=(name,c,extra)=>{console.log((c?'PASS ':'FAIL ')+name+(extr
 (async()=>{
 const b=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/google-chrome',args:['--no-sandbox','--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
 const PORTRAIT=!!process.env.PORTRAIT,VIEW=PORTRAIT?{width:390,height:844}:{width:844,height:390};   // PORTRAIT=1 plays the whole run on an upright phone screen
-const ctx=await b.newContext(Object.assign({viewport:VIEW},VID?{recordVideo:{dir:VID,size:VIEW}}:{}));const p=await ctx.newPage();await require('./trial')(p);
+const ctx=await b.newContext(Object.assign({viewport:VIEW},VID?{recordVideo:{dir:VID,size:VIEW}}:{}));const p=await ctx.newPage();await require('./trial')(p);await require('./trial')(p);
 const errs=[];p.on('pageerror',e=>errs.push('PAGEERR '+e.message+'\n'+(e.stack||'').split('\n').slice(0,3).join('\n')));p.on('console',m=>{if((m.type()==='warning'||m.type()==='error')&&!/ERR_FAILED|GPU stall|404/.test(m.text()))errs.push(m.type()+': '+m.text().slice(0,200))});
 await p.addInitScript(()=>{window.__LL_TEST=1;window.__LL_QUIZ=1;window.__GQ=3});   // the game clock is stepped by the test (same update function, same movement controller); the learning-card versions of the missions are on, as in ordinary play
 const lib=n=>fs.readFileSync(path.resolve(__dirname,'../node_modules/three/'+n));
@@ -217,5 +217,6 @@ await reopen('after the ending');{const g=await G(),s=await state();ok('closed a
 await grab();
 ok('guidance used: the gold button was pressed for '+seenLabels.length+' different jobs, on these decks in turn (the walker had to step round something '+sidesteps+' times)',seenLabels.length>=9,{labels:seenLabels,decks,sidesteps});
 ok('no script errors or warnings in the whole sitting',errs.length===0,errs.slice(0,4));
+{const pl=require('./trial').played;if(pl.length){const by={};pl.forEach(([id,w])=>{const k=(/^r05/.test(id)?'Pack 05 ':/^p0[34]/.test(id)?'Pack 03/04 ':'earlier ')+w;by[k]=(by[k]||0)+1});console.log('VOICES started in this sitting: '+JSON.stringify(by));console.log('PACK05 takes heard: '+[...new Set(pl.filter(q=>/^r05/.test(q[0])).map(q=>q[0]))].sort().join(' '))}}
 console.log('game time played: '+(sim/60).toFixed(1)+' minutes');console.log(fails?'FAILED: '+fails:'ALL PASSED');
 await ctx.close();await b.close();srv.close();process.exit(fails?1:0)})().catch(e=>{console.log('TEST CRASH '+e.message.slice(0,1500));process.exit(1)});

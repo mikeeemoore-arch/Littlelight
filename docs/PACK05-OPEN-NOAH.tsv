@@ -1,0 +1,22 @@
+id	mission	speaker	caption	new_take	prior_id	prior_state	code
+r05.noah.11	N02	Noah	Well done!	blocked	N02.praise.done	recorded, trial only (not approved)	"game.js:fit (praise after a board is pegged; shown as ""Noah: Well done!"")"
+r05.noah.16	N02	Noah	Nearly there!	blocked	N02.nearly	in the game now	game.js:talk
+r05.noah.17	N02	Noah	That fits just right!	blocked	N02.praise.fit	recorded, trial only (not approved)	game.js:updAnimals
+r05.noah.18	N02	Noah	Good, strong work!	blocked	N02.praise.strong	recorded, trial only (not approved)	game.js:updAnimals
+r05.noah.19	N02	Noah	You are a fine builder!	blocked	N02.praise.builder	recorded, trial only (not approved)	game.js:updAnimals
+r05.noah.20	N02	Noah	First we measure, then we cut.	blocked	N02.board0	in the game now	missions/noah.js:top level
+r05.noah.21	N02	Noah	This one is marked already. It just needs sawing.	blocked	N02.board1	in the game now	missions/noah.js:top level
+r05.noah.22	N02	Noah	I cut this one for you. Take it to the wall.	blocked	N02.board2	in the game now	missions/noah.js:top level
+r05.noah.23	N02	Noah	A short beam this time: three cubits.	blocked	N02.board3	in the game now	missions/noah.js:top level
+r05.noah.24	N02	Noah	The last beam is ready.	blocked	N02.board4	in the game now	missions/noah.js:top level
+r05.noah.25	N03	Noah	The animals will need comfortable places to rest before they come.	blocked		none	game.js:talk
+r05.noah.26	N03	Noah	Go up the long ramp and inside the ark. My son Shem is waiting for you.	blocked		none	game.js:talk
+r05.noah.27	N04	Noah	God said the animals would come. Sheep trust a friend who feeds and pets them.	blocked	N04.sheep	none (an earlier batch was blocked)	game.js:talk
+r05.noah.28	N04	Noah	The goats by the river will follow a handful of hay.	blocked	N04.goats	none (an earlier batch was blocked)	game.js:talk
+r05.noah.29	N04	Noah	The deer in the forest are shy. Walk up slowly and stay near.	blocked	N04.deer	none (an earlier batch was blocked)	game.js:talk
+r05.noah.30	N04	Noah	Thank you, friend. We are doing just what God said.	blocked	N04.thanks	none (an earlier batch was blocked)	game.js:talk
+r05.noah.31	N06	Noah	The rain is falling, but we are safe.	withheld - voice mismatch		none	voyage.js:n6Family
+r05.noah.32	N06	Noah	God told us what to do, and we did it.	withheld - voice mismatch		none	voyage.js:n6Family
+r05.noah.33	N06	Noah	Now we wait, and we look after one another.	withheld - voice mismatch		none	voyage.js:n6Family
+r05.noah.36	N07	Noah	First the water mark, then the branch, then the dove.	withheld - voice mismatch		none	voyage.js:n7Sort
+r05.noah.37	N07	Noah	The ground is drying. We must wait until God tells us to go out.	withheld - voice mismatch		none	voyage.js:n7Sort

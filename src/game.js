@@ -1,5 +1,5 @@
 "use strict";
-const $=id=>document.getElementById(id),VER='0.46.1',PLAYTEST=/[?&#]playtest/i.test(location.search+location.hash),SAVE=PLAYTEST?'little-light-save-playtest':'little-light-save'   /* v0.40: add ?playtest to the address for a separate save used only for testing; the ordinary save is never read or written in that mode */,TAU=Math.PI*2;
+const $=id=>document.getElementById(id),VER='0.47.0',PLAYTEST=/[?&#]playtest/i.test(location.search+location.hash),SAVE=PLAYTEST?'little-light-save-playtest':'little-light-save'   /* v0.40: add ?playtest to the address for a separate save used only for testing; the ordinary save is never read or written in that mode */,TAU=Math.PI*2;
 const rnd=(a,b)=>a+Math.random()*(b-a),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),hyp=Math.hypot;
 let seed=11;const R=()=>(seed=(seed*16807)%2147483647)/2147483647;
 
@@ -39,7 +39,7 @@ function ambStart(){AUD.unlock();applyAudio();AUD.preload(['footstep.grass','foo
 function ambUpdate(){if(!playing)return AUD.ambience({});if(IN&&IN.deck==='dry')return AUD.ambience(AUD.has('amb_dry_land')?{amb_dry_land:.7}:{amb_valley:.7});if(IN){const f=flood()?(G.calm?.22:.5):0;return AUD.ambience(AUD.has('amb_ark_storm')?{amb_ark:.9,amb_ark_storm:f}:{amb_ark:.9,amb_rain:f*.8})}const cl=W.water.centerline,i=clamp(Math.round(P.x-W.bounds.xMin),0,cl.length-1),dz=Math.abs(P.z-cl[i][1]);
   const Z=W.zones&&W.zones.forest,f=Z&&AUD.has('amb_forest')?clamp(Math.min(P.x-Z.xMin,Z.xMax-P.x,P.z-Z.zMin,Z.zMax-P.z)/12,0,1):0;
   AUD.ambience({amb_valley:(P.fy>ARK.deckY-1?.55:.8)*(1-.75*f),amb_forest:.75*f,amb_river:Math.pow(clamp(1-dz/30,0,1),1.5)})}
-function applyAudio(){if(!G.aud||typeof G.aud!=='object')G.aud=Object.assign({},AUDVOL);for(const k in AUDVOL)if(typeof G.aud[k]!=='number')G.aud[k]=AUDVOL[k];AUD.settings({on:!!G.sound,speak:!!G.voice,vol:G.aud,cand:!!G.aud.cand})}
+function applyAudio(){if(!G.aud||typeof G.aud!=='object')G.aud=Object.assign({},AUDVOL);for(const k in AUDVOL)if(typeof G.aud[k]!=='number')G.aud[k]=AUDVOL[k];AUD.settings({on:!!G.sound,speak:!!G.voice,vol:G.aud,cand:!!G.aud.cand,alt:G.aud.cand&&typeof G.aud.alt==='string'?G.aud.alt:''})}   /* v0.47: aud.alt = the alternate voice set chosen for the trial ('' = none). An old save has none, and needs no change. */
 /* say(text, who, importance, more): plays the recording of exactly this line by this speaker, if there is one. Returns {id,dur} or null. */
 function say(t,who,prio,more){return AUD.say(who||'Storyteller',t,Object.assign({prio:prio||0},more||{}))}
 function setVoice(on){G.voice=on?1:0;const t=on?'🗣️ Voices: on':'🗣️ Voices: off';$('bVoice0').textContent=t;$('bVoice1').textContent=t;applyAudio()}
@@ -1394,7 +1394,7 @@ const AUDKIND={voice:'🗣️',sfx:'🔔',ambience:'🌿',music:'🎵'};
 function audChoices(){const c=AUD.list().filter(e=>e.c),y=c.filter(e=>audMarks[e.id]===1).map(e=>e.id),n=c.filter(e=>audMarks[e.id]===-1).map(e=>e.id),u=c.filter(e=>!audMarks[e.id]).map(e=>e.id);return'Little Light '+VER+' audition\nApproved ('+y.length+'): '+(y.join(', ')||'none')+'\nRejected ('+n.length+'): '+(n.join(', ')||'none')+'\nNot listened to ('+u.length+'): '+(u.join(', ')||'none')}
 /* v0.45 listening page: every recording in the build, sorted the way a grown-up would look for it (by who speaks, by mission, animal sounds, ambience, music),
    with "play all" for a group and a thumbs-up for a whole group. Marks are only notes on this device: nothing here switches a recording on in the game. */
-const AUDVIEWS=[['who','🗣️ By character'],['mission','🧭 By mission'],['animal','🐑 Animal sounds'],['amb','🌿 Ambience'],['music','🎵 Music'],['sfx','🔔 Other sounds'],['new','🆕 Everything new']];
+const AUDVIEWS=[['p05','🎙️ Pack 05: Noah 2 and Shem 1'],['who','🗣️ By character'],['mission','🧭 By mission'],['animal','🐑 Animal sounds'],['amb','🌿 Ambience'],['music','🎵 Music'],['sfx','🔔 Other sounds'],['new','🆕 Everything new']];
 const AUDANIMAL=/^(p03\.animal\.|sheep$|goat$|deer$|rabbit|dove$|raven|songbird$|wings$)/,AUDWHO=['Storyteller','Noah','Shem','Ham','Japheth',"Noah's wife","Shem's wife","Ham's wife","Japheth's wife"];
 const AUDEDU={food:'what the animals eat',meet:'meeting the animals',birds:'the raven and the dove',flood:'the flood',hope:'the promise'};
 function audMission(e){const id=e.id.replace(/^draft\./,''),p=id.split('.');if(/^N0\d/.test(p[0]))return MIS_NAME(p[0]);
@@ -1403,7 +1403,8 @@ function audMission(e){const id=e.id.replace(/^draft\./,''),p=id.split('.');if(/
   if(p[0]==='book')return '📖 Storybook pages';if(p[0]==='hint')return '💡 Hints (tap the goal)';if(p[0]==='guide')return '🧭 Guide lines and praise';return 'Other'}
 function MIS_NAME(id){const m=MISSIONS.find(m=>m.id===id);return id+(m?' · '+m.n:'')}
 let audV='who',audRun=null;const audOpen={};
-function audGroups(v){const all=AUD.list(),G2=new Map(),put=(k,e)=>{if(!G2.has(k))G2.set(k,[]);G2.get(k).push(e)};
+function audGroups(v){const every=AUD.list(),all=every.filter(e=>!e.a),G2=new Map(),put=(k,e)=>{if(!G2.has(k))G2.set(k,[]);G2.get(k).push(e)};
+  if(v==='p05'){const t=every.filter(e=>e.a==='p05').sort((a,b)=>a.id.localeCompare(b.id));return[['Shem 1 (new voice)',t.filter(e=>e.w==='Shem')],['Noah 2 (new voice)',t.filter(e=>e.w==='Noah')]].filter(g=>g[1].length)}   /* v0.47: the alternate set has its own page, split by character, and stays out of every other view */
   if(v==='new')return[['',all.filter(e=>e.c).sort((a,b)=>(a.t+a.id).localeCompare(b.t+b.id))]];
   all.forEach(e=>{if(v==='who'){if(e.t==='voice')put(e.w||'Storyteller',e)}else if(v==='mission'){if(e.t==='voice')put(audMission(e),e)}else if(v==='animal'){if(e.t==='sfx'&&AUDANIMAL.test(e.id))put('Animal sounds',e)}else if(v==='amb'){if(e.t==='ambience')put('Ambience',e)}else if(v==='music'){if(e.t==='music')put('Music',e)}else if(v==='sfx'){if(e.t==='sfx'&&!AUDANIMAL.test(e.id))put('Other sounds',e)}});
   const out=[...G2.entries()];if(v==='who')out.sort((a,b)=>{const i=AUDWHO.indexOf(a[0]),j=AUDWHO.indexOf(b[0]);return(i<0?99:i)-(j<0?99:j)});else out.sort((a,b)=>a[0].localeCompare(b[0]));out.forEach(g=>g[1].sort((a,b)=>a.id.localeCompare(b.id)));return out}
@@ -1413,11 +1414,11 @@ function audPlayAll(ids,btn){const same=audRun&&audRun.btn===btn;audStopRun();do
   const R={ids,i:-1,btn,gap:0,iv:0},row=id=>document.querySelector('#audList button[data-aud="'+id+'"]'),next=()=>{const was=row(R.ids[R.i]);if(was){was.textContent='▶';was.parentNode.style.background=''}R.i++;if(R.i>=R.ids.length){audStopRun();btn.textContent='▶ Play all';$('audNote').textContent='Played all '+R.ids.length+'.';return}
     const id=R.ids[R.i],b=row(id);if(!AUD.audition(id)){R.gap=.05;return}if(b){b.textContent='⏹';b.parentNode.style.background='#fff0c4';if(b.parentNode.scrollIntoView)b.parentNode.scrollIntoView({block:'nearest'})}$('audNote').textContent='Playing '+(R.i+1)+' of '+R.ids.length};
   audRun=R;btn.textContent='⏹ Stop';next();R.iv=setInterval(()=>{if(audRun!==R)return;if(AUD.auditioning)R.gap=.45;else if((R.gap-=.15)<=0)next()},150)}
-function drawAudition(){if($('calmBox'))$('calmBox').checked=!!G.calm;const box=$('audList');if(!box)return;audStopRun();$('audTry').checked=!!(G.aud&&G.aud.cand);
+function drawAudition(){if($('calmBox'))$('calmBox').checked=!!G.calm;const box=$('audList');if(!box)return;audStopRun();$('audTry').checked=!!(G.aud&&G.aud.cand);audAltDraw();
   let bar=$('audBar');if(!bar){bar=el('div','','');bar.id='audBar';bar.style.cssText='display:flex;flex-wrap:wrap;gap:6px;margin:6px 0';box.parentNode.insertBefore(bar,box)}bar.innerHTML='';
   AUDVIEWS.forEach(([k,n])=>{const b=el('button','plain mini',n);b.dataset.view=k;if(k===audV)b.style.cssText='background:#ffd66b;border-color:#8a6a1c';b.onclick=()=>{audV=k;drawAudition()};bar.appendChild(b)});
   box.innerHTML='';const groups=audGroups(audV);if(!groups.length||!groups.some(g=>g[1].length)){box.textContent='Nothing of this kind in this build.';return}
-  const state=e=>!e.c?'in the game':e.on?'new · playing for testing':'new · trial only';
+  const state=e=>e.a?'new voice · trial only, and only with "Use the Pack 05 voices" on'+(AUD.idFor0(e.w,e.x)?' · the line keeps its earlier recording as the fallback':' · the line has no other recording'):!e.c?'in the game':e.on?'new · playing for testing':'new · trial only';
   groups.forEach(([name,list])=>{let body=box;const ids=list.map(e=>e.id),cand=list.filter(e=>e.c);
     if(audV!=='new'){const key=audV+'|'+name,open=audOpen[key]!=null?audOpen[key]:groups.length<3,h=el('div','audgrp',''),t=el('button','plain mini',''),pa=el('button','plain mini','▶ Play all'),ya=el('button','plain mini','👍 All'),ca=el('button','plain mini','↺');
       h.style.cssText='display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:6px 0;border-bottom:2px solid #e6d2a8;position:sticky;top:0;background:#fffaf0;z-index:1';t.style.cssText='flex:1;min-width:150px;text-align:left;font-weight:800';
@@ -1433,7 +1434,8 @@ function drawAudition(){if($('calmBox'))$('calmBox').checked=!!G.calm;const box=
       yes.onclick=()=>{audMarks[e.id]=audMarks[e.id]===1?0:1;audSaveMarks();mark()};no.onclick=()=>{audMarks[e.id]=audMarks[e.id]===-1?0:-1;audSaveMarks();mark()};
       r.appendChild(play);r.appendChild(nm);if(e.c){r.appendChild(yes);r.appendChild(no)}body.appendChild(r)})})}
 function showVol(){[['vVoice','voice'],['vSfx','sfx'],['vAmb','amb'],['vMusic','music']].forEach(([id,k])=>{const e=$(id);if(e)e.value=Math.round((G.aud&&G.aud[k]!=null?G.aud[k]:AUDVOL[k])*100)})}
-$('audTry').onchange=()=>{G.aud.cand=$('audTry').checked?1:0;applyAudio();save()};$('audCopy').onclick=()=>{const t=audChoices();const done=()=>$('audNote').textContent='Copied. Paste it into a message.';if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,()=>{$('audNote').textContent=t});else $('audNote').textContent=t};
+$('audTry').onchange=()=>{G.aud.cand=$('audTry').checked?1:0;applyAudio();save();audAltDraw()};function audAltDraw(){const b=$('audAlt');if(!b)return;b.disabled=!G.aud.cand;b.checked=!!G.aud.cand&&G.aud.alt==='p05';b.parentNode.style.opacity=G.aud.cand?1:.5}
+$('audAlt').onchange=()=>{G.aud.alt=$('audAlt').checked?'p05':'';applyAudio();save();audAltDraw();drawAudition()};$('audCopy').onclick=()=>{const t=audChoices();const done=()=>$('audNote').textContent='Copied. Paste it into a message.';if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,()=>{$('audNote').textContent=t});else $('audNote').textContent=t};
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible')AUD.pause();else if(!$('pause').classList.contains('on'))AUD.resume()});const SENS=[[.6,'slow'],[1,'normal'],[1.5,'fast']];function setSens(v){G.sens=v;$('bSens').textContent='🎥 Camera: '+(SENS.find(s=>s[0]===v)||SENS[1])[1]}
 $('bSens').onclick=()=>{const i=SENS.findIndex(s=>s[0]===G.sens);setSens(SENS[(i+1)%3][0]);save()};$('mc').onclick=()=>{mcT=0;$('mc').classList.remove('on')};$('bGrass').onclick=()=>{setGrass(G.grass===0);save()};
 function backupCode(){save();const raw=localStorage.getItem(SAVE)||JSON.stringify(G);return 'LL1.'+btoa(unescape(encodeURIComponent(raw)))}
